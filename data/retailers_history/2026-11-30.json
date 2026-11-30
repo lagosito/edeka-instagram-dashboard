@@ -1,0 +1,348 @@
+{
+ "stand": "2026-11-30",
+ "kosten_usd": 0.020076,
+ "konten": [
+  {
+   "handle": "sainsburys",
+   "name": "Sainsbury’s",
+   "land": "GB",
+   "follower": 412868,
+   "n_reels": 12
+  },
+  {
+   "handle": "aldiuk",
+   "name": "Aldi UK",
+   "land": "GB",
+   "follower": 947011,
+   "n_reels": 8
+  },
+  {
+   "handle": "tesco",
+   "name": "Tesco",
+   "land": "GB",
+   "follower": 726906,
+   "n_reels": 12
+  },
+  {
+   "handle": "marksandspencer",
+   "name": "Marks & Spencer",
+   "land": "GB",
+   "follower": 2666794,
+   "n_reels": 12
+  },
+  {
+   "handle": "amazonfresh",
+   "name": "Amazon Fresh",
+   "land": "US",
+   "follower": 110546,
+   "n_reels": 0
+  },
+  {
+   "handle": "lidlgb",
+   "name": "Lidl GB",
+   "land": "GB",
+   "follower": 527425,
+   "n_reels": 10
+  },
+  {
+   "handle": "wholefoods",
+   "name": "Whole Foods",
+   "land": "US",
+   "follower": 3100606,
+   "n_reels": 12
+  },
+  {
+   "handle": "walmart",
+   "name": "Walmart",
+   "land": "US",
+   "follower": 4134623,
+   "n_reels": 12
+  },
+  {
+   "handle": "traderjoes",
+   "name": "Trader Joe’s",
+   "land": "US",
+   "follower": 4007394,
+   "n_reels": 10
+  },
+  {
+   "handle": "albertheijn",
+   "name": "Albert Heijn",
+   "land": "NL",
+   "follower": 312872,
+   "n_reels": 12
+  },
+  {
+   "handle": "carrefourfrance",
+   "name": "Carrefour",
+   "land": "FR",
+   "follower": 758033,
+   "n_reels": 12
+  },
+  {
+   "handle": "migros",
+   "name": "Migros",
+   "land": "CH",
+   "follower": 319184,
+   "n_reels": 11
+  }
+ ],
+ "formate": {
+  "Humor/Team/Alltag": {
+   "anzahl": 34,
+   "rel_engagement_med": 1.116
+  },
+  "Spar-Tipp": {
+   "anzahl": 17,
+   "rel_engagement_med": 0.792
+  },
+  "Rezept-Tutorial": {
+   "anzahl": 11,
+   "rel_engagement_med": 1.059
+  },
+  "Sonstiges": {
+   "anzahl": 39,
+   "rel_engagement_med": 0.987
+  },
+  "Produkt-Test": {
+   "anzahl": 9,
+   "rel_engagement_med": 0.844
+  },
+  "Haul/Einkauf": {
+   "anzahl": 13,
+   "rel_engagement_med": 0.876
+  }
+ },
+ "top": [
+  {
+   "handle": "tesco",
+   "name": "Tesco",
+   "land": "GB",
+   "url": "https://www.instagram.com/reel/DgAmfo3nXo0/",
+   "caption": "The secret to perfectly crisp and craggy parsnips is here! Recipe below ⬇️ \n\n2kg parsnips, peeled, trimmed and cut into chunky batons\n1 tbsp bicarbonate of soda",
+   "thumbnail": "https://scontent-lga3-1.cdninstagram.com/v/t51.82787-15/918732333_17915248482560511_7077358962211926808_n.jpg?stp=dst-jpg_e15_p360x360_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDAzNTM5NDU2NjA3NzkwNTQ2MDE3OTE1MjQ4NDc5NTYwNTEx.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjc3Mi5zZHIudmlkZW9fZGVmYXVsdF9jb3Zlcl9mcmFtZS5DMyJ9&_nc_ohc=SLu3J9cLKGUQ7kNvwF6BPtI&_nc_oc=AdpeBYX_9HPgxNe7CRIYnSwt3KmYmu8_kP3fCyTTBwW-dp-nqF81dCA56zWMI-Zr4XKDNZ32m1UmuY6AkqvJB-n1&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-lga3-1.cdninstagram.com&_nc_gid=-d7wkjULAl30zGQq0MrC9g&_nc_ss=7a39b&_nc_ct=RQosPBUIFQQlBAAAAA&oh=00_AQUWt02mKE_V4h8MjZ-h6Bc8gzjkNAqbebUPC4X5mD3lvw&oe=6B1364C7",
+   "datum": "2026-11-21",
+   "likes": 24075,
+   "comments": 285,
+   "views": 1509038,
+   "followers": 726906,
+   "format": "Rezept-Tutorial",
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "rel_engagement": 121.641,
+   "eng_follower": 3.3512
+  },
+  {
+   "handle": "walmart",
+   "name": "Walmart",
+   "land": "US",
+   "url": "https://www.instagram.com/reel/Df7tDIVKuqo/",
+   "caption": "it gets better every time 🥚 @probably_prisma\n\nshop hatchin’ yoshi and more top toys at the link in bio",
+   "thumbnail": "https://scontent-ams2-1.cdninstagram.com/v/t51.82787-15/916027404_18657860482002995_8273478612869083130_n.jpg?stp=dst-jpg_e15_s640x640_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDAzNDAxNjAxODQzNjkwOTczNjE4NjU3ODYwNDc2MDAyOTk1.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjcyMC5zZHIudmlkZW9fdXNlcl91cGxvYWRlZF90aHVtYm5haWwuQzMifQ%3D%3D&_nc_ohc=fBmnt2Xh2zcQ7kNvwGxo-jL&_nc_oc=AdpQ__OEDA1ojceGn-SnJ6-guulzEt7bfAVxvqYf-PdSTgxxgCoaAYlURl2ZN_Y-nPg&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-ams2-1.cdninstagram.com&_nc_gid=kDdd9Ur325ofygDRBqQllA&_nc_ss=7a39b&_nc_ct=RQosPBUIFQwlBAAAAA&oh=00_AQX2x7QlX3LP6LAUANkoJqm7Vm52TSMhbRyQV39bZPTfIA&oe=6B136254",
+   "datum": "2026-11-19",
+   "likes": 40311,
+   "comments": 216,
+   "views": 2460358,
+   "followers": 4134623,
+   "format": "Haul/Einkauf",
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "rel_engagement": 85.235,
+   "eng_follower": 0.9802
+  },
+  {
+   "handle": "marksandspencer",
+   "name": "Marks & Spencer",
+   "land": "GB",
+   "url": "https://www.instagram.com/reel/DgVhjsconOr/",
+   "caption": "What I eat in a day as a nutritionist, cold and flu season edition.\n\nAd Breakfast was my cheat’s spicy red pepper shakshuka.  Fun fact, eggs contain every vitam",
+   "thumbnail": "https://scontent-lga3-1.cdninstagram.com/v/t51.71878-15/935882798_4536218259926042_8568490649422277207_n.jpg?stp=dst-jpg_e15_p360x360_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MTI4MzgyOTA3NjQ4OTEzMTE2MjczMTMxMTIwMTAyNjU%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMifQ%3D%3D&_nc_ohc=k0DlS9W-qkgQ7kNvwHKy3Nu&_nc_oc=Adp1FIXXPooK7MEs7e05Hgk7ENywf-YNGeSx3jjnD8aGxMx2_IJ2FBPB9O9dfcSTDrdieN6yw2A5E0KXi-TGGrIp&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-lga3-1.cdninstagram.com&_nc_gid=WE4UvrLoV9G557TKufjhEQ&_nc_ss=7a39b&_nc_ct=RQosPBUIFQ4lBAAAAA&oh=00_AQVCs5fWhcRlGl02fFpNUKLkQKcUl5V3sRSj1vY1KwKJcw&oe=6B1386F1",
+   "datum": "2026-11-29",
+   "likes": 10691,
+   "comments": 107,
+   "views": 570871,
+   "followers": 2666794,
+   "format": "Sonstiges",
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "rel_engagement": 34.755,
+   "eng_follower": 0.4049
+  },
+  {
+   "handle": "migros",
+   "name": "Migros",
+   "land": "CH",
+   "url": "https://www.instagram.com/reel/DfreU99CvIX/",
+   "caption": "Unsere Liebsten sind das grösste Geschenk. Passen wir auf einander auf. ❤️",
+   "thumbnail": "https://scontent-iev1-1.cdninstagram.com/v/t51.71878-15/902158889_1450322297078685_5300928452441269628_n.jpg?_nc_gt=1796057473685&stp=dst-jpg_e15_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAyOTQ0NzY3MzkyMDI4NzI1NTE4NjQzMzg3NDc3MDQ3MTIy.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMifQ%3D%3D&_nc_ohc=7O5uJptPDr8Q7kNvwFF7df7&_nc_oc=Ador9vw3QSGEpOugTcy_l4-BMe02OccWYUKbV0MmjuvjMWYW7jTD8R_6aPXBguA2FhLQUfgD6W5ykxE-H0etdMGO&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-iev1-1.cdninstagram.com&_nc_gid=1Jj5Li7-5UTTskvtQKV2bQ&_nc_ss=7a39b&_nc_ct=RQosPBUIFQ4lBAAAAA&oh=00_AQX0XdNgk1dzp5Zj1CPV0qiYrR8fMjlx46_66R_F-N15zQ&oe=6B136F43",
+   "datum": "2026-11-13",
+   "likes": 14033,
+   "comments": 242,
+   "views": 613458,
+   "followers": 319184,
+   "format": "Sonstiges",
+   "uebertragbar": 2,
+   "transfer": "direkt",
+   "rel_engagement": 34.482,
+   "eng_follower": 4.4723
+  },
+  {
+   "handle": "sainsburys",
+   "name": "Sainsbury’s",
+   "land": "GB",
+   "url": "https://www.instagram.com/reel/DfkV2YgMTqC/",
+   "caption": "A surprise DJ set… in Sainsbury’s!?🪩🔊\n\nThat’s right. We took internet sensation Auntie Ann out of her kitchen and into the supermarket, to give shoppers a VERY ",
+   "thumbnail": "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-15/898537362_18644585587023601_6575353446375576438_n.jpg?stp=dst-jpg_e15_s640x640_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDAyNzQ0MDA2MjkxNDQ0MzkwNjE4NjQ0NTg1NTg0MDIzNjAx.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMifQ%3D%3D&_nc_ohc=iHstnOxPXAsQ7kNvwFW6qG0&_nc_oc=Ado_A5pefDtZ9At5eoq2rdepQbQdyM_6FY1dIr6tfd0j1yi9h8zUzyABAENNAkSKqIMgnbNdWPHKy-0XtrN9sAX2&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_gid=wz5cfiJ_LGdRt_lgpIh6gQ&_nc_ss=7a39b&_nc_ct=RQosPBUIFQ4lBAAAAA&oh=00_AQXWv8LsQzG2S9jaRkDKVdX1ZAjcWzLh3e6Zz9AF10M-9Q&oe=6B138281",
+   "datum": "2026-11-10",
+   "likes": 3272,
+   "comments": 106,
+   "views": 135422,
+   "followers": 412868,
+   "format": "Humor/Team/Alltag",
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "rel_engagement": 17.064,
+   "eng_follower": 0.8182
+  },
+  {
+   "handle": "walmart",
+   "name": "Walmart",
+   "land": "US",
+   "url": "https://www.instagram.com/reel/Df7QE3CK-8G/",
+   "caption": "the people yearn for pepé",
+   "thumbnail": "https://scontent-ams2-1.cdninstagram.com/v/t51.82787-15/907608868_18657805984002995_7404414014981819000_n.jpg?stp=dst-jpg_e15_s640x640_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDAzMzg4ODU5Mzk1NDcyOTczNDE4NjU3ODA1OTgxMDAyOTk1.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMifQ%3D%3D&_nc_ohc=3MypHUKY7bgQ7kNvwEIiyn0&_nc_oc=AdqACUIC7ShfyUBK0anH_La-5X_x8wpVU61tAJxy8ahMNDAsznUG3hCEpSVNr9WYXWs&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-ams2-1.cdninstagram.com&_nc_gid=kDdd9Ur325ofygDRBqQllA&_nc_ss=7a39b&_nc_ct=RQosPBUIFQ4lBAAAAA&oh=00_AQXvZLJeFrpHBoojM9lNvpSg2c3Fp7PcCiUNjoegPPxXiQ&oe=6B13841A",
+   "datum": "2026-11-19",
+   "likes": 5460,
+   "comments": 69,
+   "views": 111522,
+   "followers": 4134623,
+   "format": "Humor/Team/Alltag",
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "rel_engagement": 11.626,
+   "eng_follower": 0.1337
+  },
+  {
+   "handle": "lidlgb",
+   "name": "Lidl GB",
+   "land": "GB",
+   "url": "https://www.instagram.com/reel/DfrvEpHNNGJ/",
+   "caption": "@shaunwilliamson64’s been busy spreading a Lidl Christmas cheer and getting this earworm stuck in your head 👀 Get in! 💪🎄",
+   "thumbnail": "https://scontent-ams4-1.cdninstagram.com/v/t51.82787-15/896488246_18649115215013441_4308098292077939208_n.jpg?stp=dst-jpg_e15_s640x640_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDAyOTUyMTMxODgyMTI4NjI4MTE4NjQ5MTE1MjEyMDEzNDQx.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMifQ%3D%3D&_nc_ohc=1YNnFDzU_DAQ7kNvwFnt7VC&_nc_oc=AdqW8eFPoOzF1RHMRl3q6BWOHeBXGm06iUUCaqI-DH5VwWKhcLAZYbutY30kh-_Tbzc&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-ams4-1.cdninstagram.com&_nc_gid=GpzHZD-7xGmy9lP0FBM_gw&_nc_ss=7a39b&_nc_ct=RQosPBUIFQ4lBAAAAA&oh=00_AQX0FmFZD6CPuUjG2Idn2WfyA8rEgikDO3qTpgucpJPm8A&oe=6B139011",
+   "datum": "2026-11-13",
+   "likes": 16893,
+   "comments": 249,
+   "views": 10836190,
+   "followers": 527425,
+   "format": "Humor/Team/Alltag",
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "rel_engagement": 8.934,
+   "eng_follower": 3.2501
+  },
+  {
+   "handle": "albertheijn",
+   "name": "Albert Heijn",
+   "land": "NL",
+   "url": "https://www.instagram.com/reel/Df-A1cROMXV/",
+   "caption": "Yappen met @jipdijkstra 🎙️ De podkassa is geopend! En deze keer met een nieuwe sidekick. Say hi tegen Denise! 💬",
+   "thumbnail": "https://scontent-ams2-1.cdninstagram.com/v/t51.82787-15/916641969_18655560862060890_4127537670229552354_n.jpg?stp=dst-jpg_e15_s640x640_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzNDY2NTk4ODY1NjUxNDUxNzE4NjU1NTYwODU2MDYwODkw.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMifQ%3D%3D&_nc_ohc=q5Zm6b7cJtQQ7kNvwEu7Xih&_nc_oc=AdpIJ-YGZZURHIJXhxWUQeyGT2L0e82tgHNh9_k11qEsIELUxF-6G-LiozMNRIr8vbI&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-ams2-1.cdninstagram.com&_nc_gid=58R0M8Um7ND6T1psSHygnQ&_nc_ss=7a39b&_nc_ct=RQosPBUIFQ4lBAAAAA&oh=00_AQW4ZD0_VXdppWYxiw_3f4fl6Y2mC9dwkYWKLgRjkejKuQ&oe=6B138BD1",
+   "datum": "2026-11-20",
+   "likes": 7052,
+   "comments": 69,
+   "views": 1910857,
+   "followers": 312872,
+   "format": "Humor/Team/Alltag",
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "rel_engagement": 7.327,
+   "eng_follower": 2.276
+  },
+  {
+   "handle": "sainsburys",
+   "name": "Sainsbury’s",
+   "land": "GB",
+   "url": "https://www.instagram.com/reel/DfhLNOENqu_/",
+   "caption": "Save this for your Christmas weekend brunch🎄✨\n\nOur gingerbread French toast bake, made with the Taste the Difference brioche loaf and gingerbread biscuits, is t",
+   "thumbnail": "https://scontent-lga3-1.cdninstagram.com/v/t51.71878-15/876843639_29120358024264184_87552912720475344_n.jpg?stp=dst-jpegr_e15_p360x360_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDAyNjU0ODgyODgxMzgzMTEwMzIyNDY5MzQzNzkyNDUzMzQ%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjY0MC5oZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMifQ%3D%3D&_nc_ohc=0LFWmPRYXnwQ7kNvwHyt9TX&_nc_oc=AdoFNL8AljGNFaOzHsiLMfO63rjl549B7iZpYquOPTEUtkb1CkhSDS99wgsN6VhYZpCTa-xntw6eICR2JHbFK350&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&se=-1&_nc_ht=scontent-lga3-1.cdninstagram.com&_nc_gid=wz5cfiJ_LGdRt_lgpIh6gQ&_nc_ss=7a39b&_nc_ct=RQosPBUIFQ4lAgAAAA&oh=00_AQXxk8DNnhSyrNmWXBWDFb93-ozJtTdPYXaB9-8axsmHBA&oe=6B137C53",
+   "datum": "2026-11-06",
+   "likes": 1154,
+   "comments": 21,
+   "views": 71174,
+   "followers": 412868,
+   "format": "Rezept-Tutorial",
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "rel_engagement": 5.935,
+   "eng_follower": 0.2846
+  }
+ ],
+ "pruefung": [
+  {
+   "handle": "tesco",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "sainsburys",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "aldiuk",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "lidlgb",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "marksandspencer",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "amazonfresh",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "wholefoods",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "traderjoes",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "walmart",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "albertheijn",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "carrefourfrance",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "coop_ch",
+   "ok": false,
+   "grund": "nicht gefunden (found=false)"
+  },
+  {
+   "handle": "migros",
+   "ok": true,
+   "grund": "ok (verified)"
+  }
+ ],
+ "n_reels": 123
+}

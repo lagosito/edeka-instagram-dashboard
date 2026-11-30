@@ -1,57 +1,52 @@
 {
- "stand": "2026-11-26 12:08",
- "n_posts": 17,
- "n_kommentare": 273,
- "kosten_usd": 0.026356,
+ "stand": "2026-11-30 16:52",
+ "n_posts": 19,
+ "n_kommentare": 371,
+ "kosten_usd": 0.032319,
  "ton": {
-  "positiv": 64,
-  "neutral": 15,
-  "negativ": 21
+  "positiv": 76,
+  "neutral": 13,
+  "negativ": 11
  },
  "n_ton": {
-  "positiv": 175,
-  "neutral": 42,
-  "negativ": 56
+  "positiv": 282,
+  "neutral": 47,
+  "negativ": 42
  },
  "themen": [
   {
    "thema": "Sonstiges",
-   "anzahl": 131
+   "anzahl": 214
   },
   {
    "thema": "Lob für Content",
-   "anzahl": 49
+   "anzahl": 92
   },
   {
    "thema": "Markt/Service",
-   "anzahl": 43
+   "anzahl": 26
   },
   {
    "thema": "Produkt/Qualität",
-   "anzahl": 27
+   "anzahl": 21
   },
   {
    "thema": "Rezept/Idee",
-   "anzahl": 11
+   "anzahl": 13
   },
   {
    "thema": "Preis",
-   "anzahl": 8
+   "anzahl": 3
   },
   {
    "thema": "App/Angebote",
-   "anzahl": 4
+   "anzahl": 2
   }
  ],
- "offene_fragen": 11,
+ "offene_fragen": 0,
  "beispiele": [
   {
-   "text": "Ich möchte gerne gewinnen da ich nicht viel Geld habe leider",
-   "ton": "negativ",
-   "thema": "Preis"
-  },
-  {
-   "text": "Team noch nie gewonnen",
+   "text": "Yveltal aber kaufrecht verlosen ist crazy",
    "ton": "negativ",
    "thema": "Sonstiges"
   },
@@ -61,52 +56,50 @@
    "thema": "Sonstiges"
   },
   {
-   "text": "Bitte",
+   "text": "Kein Like arbeitet weiter",
+   "ton": "negativ",
+   "thema": "Sonstiges"
+  },
+  {
+   "text": "Nachtara",
    "ton": "neutral",
    "thema": "Sonstiges"
   },
   {
-   "text": "Pls",
+   "text": "Karpador.",
    "ton": "neutral",
    "thema": "Sonstiges"
   },
   {
-   "text": "Quajutsu🥷🏽",
+   "text": "Evoli",
    "ton": "neutral",
    "thema": "Sonstiges"
   },
   {
-   "text": "Mega Aktion!",
+   "text": "Urgl 🦤✨️",
    "ton": "positiv",
-   "thema": "App/Angebote"
+   "thema": "Sonstiges"
   },
   {
-   "text": "Mega ❤️🙌🙌🔥",
+   "text": "Pikachu 🔥",
    "ton": "positiv",
-   "thema": "Lob für Content"
+   "thema": "Sonstiges"
   }
  ],
  "posts": [
   {
-   "url": "https://www.instagram.com/p/DfrGSaHBOEk/",
-   "profil": "edeka.berlin",
-   "n": 21,
-   "anteil_positiv": 86,
-   "anteil_negativ": 5
-  },
-  {
    "url": "https://www.instagram.com/p/Df69VMWjHBo/",
    "profil": "edeka.fromm",
    "n": 44,
-   "anteil_positiv": 82,
-   "anteil_negativ": 0
+   "anteil_positiv": 68,
+   "anteil_negativ": 2
   },
   {
-   "url": "https://www.instagram.com/p/DfsW04nsqkG/",
-   "profil": "edeka_stiegler",
-   "n": 6,
-   "anteil_positiv": 83,
-   "anteil_negativ": 17
+   "url": "https://www.instagram.com/p/DgPhoGHgRZw/",
+   "profil": "edekakarriere",
+   "n": 23,
+   "anteil_positiv": 100,
+   "anteil_negativ": 0
   },
   {
    "url": "https://www.instagram.com/p/Df7QO3XOux4/",
@@ -116,6 +109,27 @@
    "anteil_negativ": 41
   },
   {
+   "url": "https://www.instagram.com/p/DgPbVTRMt41/",
+   "profil": "edeka.ziegler",
+   "n": 25,
+   "anteil_positiv": 72,
+   "anteil_negativ": 20
+  },
+  {
+   "url": "https://www.instagram.com/p/Df1_QiBhf4E/",
+   "profil": "edekafischer",
+   "n": 8,
+   "anteil_positiv": 62,
+   "anteil_negativ": 12
+  },
+  {
+   "url": "https://www.instagram.com/p/DgSj3XGg91q/",
+   "profil": "edekakleinhessling",
+   "n": 5,
+   "anteil_positiv": 20,
+   "anteil_negativ": 20
+  },
+  {
    "url": "https://www.instagram.com/p/Df_tuszO7ex/",
    "profil": "edekawiele",
    "n": 2,
@@ -123,74 +137,67 @@
    "anteil_negativ": 50
   },
   {
-   "url": "https://www.instagram.com/p/Df1_QiBhf4E/",
-   "profil": "edekafischer",
-   "n": 7,
-   "anteil_positiv": 71,
-   "anteil_negativ": 14
-  },
-  {
-   "url": "https://www.instagram.com/p/Df9da6Ysh6d/",
+   "url": "https://www.instagram.com/p/DgRuTtuMoq7/",
    "profil": "edeka.ziegler",
-   "n": 19,
-   "anteil_positiv": 21,
-   "anteil_negativ": 74
-  },
-  {
-   "url": "https://www.instagram.com/p/DgIVYx_PDVG/",
-   "profil": "edeka_warnowpark",
-   "n": 5,
+   "n": 3,
    "anteil_positiv": 100,
    "anteil_negativ": 0
   },
   {
-   "url": "https://www.instagram.com/p/Dfz01QQCOKz/",
-   "profil": "edeka.fleck",
-   "n": 6,
+   "url": "https://www.instagram.com/p/DgHo7fUAt2C/",
+   "profil": "edekakarriere",
+   "n": 41,
    "anteil_positiv": 83,
+   "anteil_negativ": 12
+  },
+  {
+   "url": "https://www.instagram.com/p/DgIVYx_PDVG/",
+   "profil": "edeka_warnowpark",
+   "n": 10,
+   "anteil_positiv": 100,
+   "anteil_negativ": 0
+  },
+  {
+   "url": "https://www.instagram.com/p/DgR4gCOKXq3/",
+   "profil": "edeka_warnowpark",
+   "n": 14,
+   "anteil_positiv": 93,
    "anteil_negativ": 0
   },
   {
    "url": "https://www.instagram.com/p/Df47vGMoEHW/",
    "profil": "edeka_nolte",
-   "n": 13,
-   "anteil_positiv": 69,
-   "anteil_negativ": 15
+   "n": 14,
+   "anteil_positiv": 64,
+   "anteil_negativ": 21
   },
   {
    "url": "https://www.instagram.com/p/DgFy__sGryU/",
    "profil": "edekajakobi",
-   "n": 12,
-   "anteil_positiv": 100,
+   "n": 17,
+   "anteil_positiv": 94,
    "anteil_negativ": 0
+  },
+  {
+   "url": "https://www.instagram.com/p/DgUg-oTx8DC/",
+   "profil": "edekasuedbayern",
+   "n": 24,
+   "anteil_positiv": 88,
+   "anteil_negativ": 4
   },
   {
    "url": "https://www.instagram.com/p/Df1fTB3uxDY/",
    "profil": "edekalippstadt",
-   "n": 8,
-   "anteil_positiv": 38,
-   "anteil_negativ": 38
+   "n": 9,
+   "anteil_positiv": 67,
+   "anteil_negativ": 33
   },
   {
-   "url": "https://www.instagram.com/p/Df7xBY5I75J/",
-   "profil": "edeka_gebauer",
-   "n": 41,
-   "anteil_positiv": 39,
-   "anteil_negativ": 22
-  },
-  {
-   "url": "https://www.instagram.com/p/Df42apuNP1H/",
-   "profil": "edekavogt",
-   "n": 4,
-   "anteil_positiv": 75,
-   "anteil_negativ": 25
-  },
-  {
-   "url": "https://www.instagram.com/p/DgIjNM6sbce/",
-   "profil": "edeka_stiegler",
-   "n": 11,
-   "anteil_positiv": 100,
-   "anteil_negativ": 0
+   "url": "https://www.instagram.com/p/DfrGSaHBOEk/",
+   "profil": "edeka.berlin",
+   "n": 25,
+   "anteil_positiv": 92,
+   "anteil_negativ": 4
   },
   {
    "url": "https://www.instagram.com/p/DRpeeUciIGE/",
@@ -200,17 +207,24 @@
    "anteil_negativ": 29
   },
   {
-   "url": "https://www.instagram.com/p/DfcCxNiOz3c/",
-   "profil": "edekawiele",
-   "n": 18,
-   "anteil_positiv": 72,
-   "anteil_negativ": 22
+   "url": "https://www.instagram.com/p/DfsW04nsqkG/",
+   "profil": "edeka_stiegler",
+   "n": 6,
+   "anteil_positiv": 83,
+   "anteil_negativ": 17
+  },
+  {
+   "url": "https://www.instagram.com/p/Debw2IKCuF8/",
+   "profil": "edeka_struve",
+   "n": 45,
+   "anteil_positiv": 78,
+   "anteil_negativ": 0
   }
  ],
- "fazit": "Die Mehrheit der Kommentare zu EDEKA-Posts ist positiv, insbesondere im Hinblick auf den Content. Es gibt allerdings auch einige negative Rückmeldungen, die auf Preis- und Teamproblematik hinweisen. Offene Fragen könnten genutzt werden, um die Interaktion und Kundenzufriedenheit zu verbessern.",
+ "fazit": "Die überwiegende Mehrheit der Kommentare zu EDEKA-Instagram-Posts ist positiv, was auf eine allgemein gute Resonanz auf den Content hinweist. Es gibt jedoch auch vereinzelt negative Rückmeldungen, die auf Verbesserungspotenzial hindeuten. Insgesamt scheint der Fokus auf Interaktion und kreativen Inhalten gut anzukommen.",
  "aktionen": [
-  "Ein monatlicher Preisnachlass auf ausgewählte Produkte, um das Budget der Kunden zu entlasten.",
-  "Ein Gewinnspiel, bei dem Kunden an einer Verlosung teilnehmen können, um die positive Interaktion und das Engagement zu fördern.",
-  "Eine regelmäßige Umfrage auf Instagram, um direkte Rückmeldungen zu Service- und Produktqualität zu erhalten und den Kundenwünschen besser gerecht zu werden."
+  "EDEKA könnte gezielt Inhalte zu beliebten Themen wie Pokémon bereitstellen, um die Interaktion zu fördern.",
+  "Eine Umfrage unter den Followern könnte durchgeführt werden, um gezielt auf ihre Wünsche und Anregungen einzugehen.",
+  "EDEKA sollte regelmäßige Gewinnspiele oder Aktionen in den Posts einführen, um das Engagement weiter zu steigern."
  ]
 }
