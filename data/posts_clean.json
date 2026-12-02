@@ -2,62 +2,62 @@
  {
   "id": "https://www.instagram.com/p/Dfz19UIFOi6/",
   "profil": "edeka",
-  "likes": 162,
+  "likes": 163,
   "kommentare": 6,
   "datum": "2026-11-16T17:01:29Z",
   "format": "reel",
   "follower": 300966,
   "likes_ok": true,
   "thema": "Gewinnspiel",
-  "interaktionen": 168
+  "interaktionen": 169
  },
  {
   "id": "https://www.instagram.com/p/Df9FV8aD_Oh/",
   "profil": "edeka",
-  "likes": 418,
+  "likes": 420,
   "kommentare": 7,
   "datum": "2026-11-20T07:09:31Z",
   "format": "reel",
   "follower": 300966,
   "likes_ok": true,
   "thema": "Angebot/Preis",
-  "interaktionen": 425
+  "interaktionen": 427
  },
  {
   "id": "https://www.instagram.com/p/DgaNksXoLkQ/",
   "profil": "edeka",
-  "likes": 34,
-  "kommentare": 1,
+  "likes": 37,
+  "kommentare": 2,
   "datum": "2026-12-01T14:38:47Z",
   "format": "reel",
   "follower": 300966,
   "likes_ok": true,
   "thema": "Rezept/Food",
-  "interaktionen": 35
+  "interaktionen": 39
  },
  {
   "id": "https://www.instagram.com/p/DgZm6WeD49w/",
   "profil": "edeka",
-  "likes": 57,
+  "likes": 61,
   "kommentare": 0,
   "datum": "2026-12-01T09:00:20Z",
   "format": "carousel",
   "follower": 300966,
   "likes_ok": true,
   "thema": "Rezept/Food",
-  "interaktionen": 57
+  "interaktionen": 61
  },
  {
   "id": "https://www.instagram.com/p/DgUd62-OtHR/",
   "profil": "edeka",
-  "likes": 274,
+  "likes": 275,
   "kommentare": 3,
   "datum": "2026-11-29T09:05:04Z",
   "format": "reel",
   "follower": 300966,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 277
+  "interaktionen": 278
  },
  {
   "id": "https://www.instagram.com/p/DgSGSH_zB7_/",
@@ -134,14 +134,14 @@
  {
   "id": "https://www.instagram.com/p/DgZ93ZMICOE/",
   "profil": "edekasuedwest",
-  "likes": 100,
+  "likes": 102,
   "kommentare": 3,
   "datum": "2026-12-01T13:13:40Z",
   "format": "reel",
   "follower": 70168,
   "likes_ok": true,
   "thema": "Rezept/Food",
-  "interaktionen": 103
+  "interaktionen": 105
  },
  {
   "id": "https://www.instagram.com/p/DgZljayI8Nh/",
@@ -170,33 +170,45 @@
  {
   "id": "https://www.instagram.com/p/DgXV9Oyostp/",
   "profil": "edekasuedwest",
-  "likes": 376,
+  "likes": 378,
   "kommentare": 2,
   "datum": "2026-11-30T11:56:29Z",
   "format": "reel",
   "follower": 70168,
   "likes_ok": true,
   "thema": "Event/Aktion",
-  "interaktionen": 378
+  "interaktionen": 380
  },
  {
   "id": "https://www.instagram.com/p/DgXArFfob3T/",
   "profil": "edekasuedwest",
-  "likes": 93,
+  "likes": 94,
   "kommentare": 5,
   "datum": "2026-11-30T08:52:19Z",
   "format": "reel",
   "follower": 70168,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 98
+  "interaktionen": 99
  },
  {
   "id": "https://www.instagram.com/p/DgVOCKquTlz/",
   "profil": "edekasuedwest",
-  "likes": 105,
+  "likes": 106,
   "kommentare": 2,
   "datum": "2026-11-29T16:05:03Z",
+  "format": "reel",
+  "follower": 70168,
+  "likes_ok": true,
+  "thema": "Rezept/Food",
+  "interaktionen": 108
+ },
+ {
+  "id": "https://www.instagram.com/p/DgSm7eXOuf3/",
+  "profil": "edekasuedwest",
+  "likes": 98,
+  "kommentare": 9,
+  "datum": "2026-11-28T15:45:04Z",
   "format": "reel",
   "follower": 70168,
   "likes_ok": true,
@@ -204,28 +216,16 @@
   "interaktionen": 107
  },
  {
-  "id": "https://www.instagram.com/p/DgSm7eXOuf3/",
-  "profil": "edekasuedwest",
-  "likes": 97,
-  "kommentare": 9,
-  "datum": "2026-11-28T15:45:04Z",
-  "format": "reel",
-  "follower": 70168,
-  "likes_ok": true,
-  "thema": "Rezept/Food",
-  "interaktionen": 106
- },
- {
   "id": "https://www.instagram.com/p/DgSOT5HOmzb/",
   "profil": "edekasuedwest",
-  "likes": 223,
+  "likes": 226,
   "kommentare": 12,
   "datum": "2026-11-28T12:10:04Z",
   "format": "reel",
   "follower": 70168,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 235
+  "interaktionen": 238
  },
  {
   "id": "https://www.instagram.com/p/DgR1HJ2uIED/",
@@ -254,26 +254,26 @@
  {
   "id": "https://www.instagram.com/p/DgQDxaums62/",
   "profil": "edekakochschule",
-  "likes": 66,
+  "likes": 70,
   "kommentare": 0,
   "datum": "2026-11-27T16:00:10Z",
   "format": "carousel",
   "follower": 35683,
   "likes_ok": true,
   "thema": "Rezept/Food",
-  "interaktionen": 66
+  "interaktionen": 70
  },
  {
   "id": "https://www.instagram.com/p/DgAfoo1g-qr/",
   "profil": "edekakochschule",
-  "likes": 51,
+  "likes": 53,
   "kommentare": 0,
   "datum": "2026-11-21T16:00:01Z",
   "format": "reel",
   "follower": 35683,
   "likes_ok": true,
   "thema": "Rezept/Food",
-  "interaktionen": 51
+  "interaktionen": 53
  },
  {
   "id": "https://www.instagram.com/p/Df6mD3RAHPF/",
@@ -314,14 +314,14 @@
  {
   "id": "https://www.instagram.com/p/DffItCxD2K8/",
   "profil": "edekakochschule",
-  "likes": 272,
+  "likes": 271,
   "kommentare": 14,
   "datum": "2026-11-08T16:00:30Z",
   "format": "carousel",
   "follower": 35683,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 286
+  "interaktionen": 285
  },
  {
   "id": "https://www.instagram.com/p/DfZHuAIDFnh/",
@@ -338,26 +338,26 @@
  {
   "id": "https://www.instagram.com/p/DgZg6u6RH27/",
   "profil": "edekasuedbayern",
-  "likes": 261,
+  "likes": 279,
   "kommentare": 2,
   "datum": "2026-12-01T08:08:43Z",
   "format": "reel",
   "follower": 28682,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 263
+  "interaktionen": 281
  },
  {
   "id": "https://www.instagram.com/p/DgUg-oTx8DC/",
   "profil": "edekasuedbayern",
-  "likes": 518,
-  "kommentare": 455,
+  "likes": 523,
+  "kommentare": 460,
   "datum": "2026-11-29T09:32:30Z",
   "format": "photo",
   "follower": 28682,
   "likes_ok": true,
   "thema": "Gewinnspiel",
-  "interaktionen": 973
+  "interaktionen": 983
  },
  {
   "id": "https://www.instagram.com/p/DgPrVn7ROdE/",
@@ -482,26 +482,26 @@
  {
   "id": "https://www.instagram.com/p/DS5Zk-vDEfX/",
   "profil": "edeka_stiegler",
-  "likes": 71753,
+  "likes": 71752,
   "kommentare": 1428,
   "datum": "2025-12-30T18:00:00Z",
   "format": "reel",
   "follower": 22669,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 73181
+  "interaktionen": 73180
  },
  {
   "id": "https://www.instagram.com/p/DgX_42nMdvf/",
   "profil": "edeka_stiegler",
-  "likes": 73,
+  "likes": 74,
   "kommentare": 2,
   "datum": "2026-11-30T18:00:04Z",
   "format": "reel",
   "follower": 22669,
   "likes_ok": true,
   "thema": "Event/Aktion",
-  "interaktionen": 75
+  "interaktionen": 76
  },
  {
   "id": "https://www.instagram.com/p/DgNzqtYs2TA/",
@@ -530,14 +530,14 @@
  {
   "id": "https://www.instagram.com/p/DgIjNM6sbce/",
   "profil": "edeka_stiegler",
-  "likes": 399,
+  "likes": 400,
   "kommentare": 348,
   "datum": "2026-11-23T18:00:02Z",
   "format": "reel",
   "follower": 22669,
   "likes_ok": true,
   "thema": "Gewinnspiel",
-  "interaktionen": 747
+  "interaktionen": 748
  },
  {
   "id": "https://www.instagram.com/p/DgDZjVrDP-F/",
@@ -662,14 +662,14 @@
  {
   "id": "https://www.instagram.com/p/DgaoTPNAbGk/",
   "profil": "edeka.fleck",
-  "likes": 15,
+  "likes": 16,
   "kommentare": 0,
   "datum": "2026-12-01T18:32:12Z",
   "format": "reel",
   "follower": 27186,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 15
+  "interaktionen": 16
  },
  {
   "id": "https://www.instagram.com/p/DgX_61XiLsH/",
@@ -686,14 +686,14 @@
  {
   "id": "https://www.instagram.com/p/DgVZK3GCMi9/",
   "profil": "edeka.fleck",
-  "likes": 49,
+  "likes": 50,
   "kommentare": 0,
   "datum": "2026-11-29T17:43:18Z",
   "format": "carousel",
   "follower": 27186,
   "likes_ok": true,
   "thema": "Event/Aktion",
-  "interaktionen": 49
+  "interaktionen": 50
  },
  {
   "id": "https://www.instagram.com/p/DgS7jiiiT5l/",
@@ -770,14 +770,14 @@
  {
   "id": "https://www.instagram.com/p/DgaBxVUgFs_/",
   "profil": "edeka_struve",
-  "likes": 202,
-  "kommentare": 96,
+  "likes": 213,
+  "kommentare": 102,
   "datum": "2026-12-01T12:55:02Z",
   "format": "carousel",
   "follower": 15815,
   "likes_ok": true,
   "thema": "Gewinnspiel",
-  "interaktionen": 298
+  "interaktionen": 315
  },
  {
   "id": "https://www.instagram.com/p/Dej4bdjCjMO/",
@@ -902,50 +902,50 @@
  {
   "id": "https://www.instagram.com/p/DRpeeUciIGE/",
   "profil": "edeka_nolte",
-  "likes": 135381,
-  "kommentare": 5381,
+  "likes": 135378,
+  "kommentare": 5380,
   "datum": "2025-11-29T17:04:51Z",
   "format": "reel",
   "follower": 15369,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 140762
+  "interaktionen": 140758
  },
  {
   "id": "https://www.instagram.com/p/DRnJbtFiPvL/",
   "profil": "edeka_nolte",
   "likes": 67154,
-  "kommentare": 1446,
+  "kommentare": 1445,
   "datum": "2025-11-28T19:22:01Z",
   "format": "reel",
   "follower": 15369,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 68600
+  "interaktionen": 68599
  },
  {
   "id": "https://www.instagram.com/p/DH0ThPwoIVs/",
   "profil": "edeka_nolte",
-  "likes": 5831,
+  "likes": 5830,
   "kommentare": 175,
   "datum": "2025-03-30T08:51:18Z",
   "format": "reel",
   "follower": 15369,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 6006
+  "interaktionen": 6005
  },
  {
   "id": "https://www.instagram.com/p/DgadqlFIxal/",
   "profil": "edeka_nolte",
-  "likes": 25,
+  "likes": 27,
   "kommentare": 2,
   "datum": "2026-12-01T17:00:13Z",
   "format": "reel",
   "follower": 15369,
   "likes_ok": true,
   "thema": "Event/Aktion",
-  "interaktionen": 27
+  "interaktionen": 29
  },
  {
   "id": "https://www.instagram.com/p/DgStYSUo9AN/",
@@ -998,14 +998,14 @@
  {
   "id": "https://www.instagram.com/p/Df47vGMoEHW/",
   "profil": "edeka_nolte",
-  "likes": 826,
+  "likes": 827,
   "kommentare": 30,
   "datum": "2026-11-18T16:28:05Z",
   "format": "reel",
   "follower": 15369,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 856
+  "interaktionen": 857
  },
  {
   "id": "https://www.instagram.com/p/Dfuw7zTR9qi/",
@@ -1046,230 +1046,230 @@
  {
   "id": "https://www.instagram.com/p/Debd5n1DEyS/",
   "profil": "edekakarriere",
-  "likes": 196,
+  "likes": 197,
   "kommentare": 6,
   "datum": "2026-10-13T09:17:17Z",
   "format": "carousel",
   "follower": 15138,
   "likes_ok": true,
   "thema": "Recruiting/Karriere",
-  "interaktionen": 202
+  "interaktionen": 203
  },
  {
   "id": "https://www.instagram.com/p/DeT7UG1hPXa/",
   "profil": "edekakarriere",
-  "likes": 5096,
+  "likes": 5098,
   "kommentare": 8,
   "datum": "2026-10-09T11:00:02Z",
   "format": "reel",
   "follower": 15138,
   "likes_ok": true,
   "thema": "Recruiting/Karriere",
-  "interaktionen": 5104
+  "interaktionen": 5106
  },
  {
   "id": "https://www.instagram.com/p/DgUZ4LLhDEn/",
   "profil": "edekakarriere",
-  "likes": 93,
+  "likes": 94,
   "kommentare": 0,
   "datum": "2026-11-29T08:30:04Z",
   "format": "reel",
   "follower": 15138,
   "likes_ok": true,
   "thema": "Recruiting/Karriere",
-  "interaktionen": 93
+  "interaktionen": 94
  },
  {
   "id": "https://www.instagram.com/p/DgPhoGHgRZw/",
   "profil": "edekakarriere",
-  "likes": 1649,
-  "kommentare": 1799,
+  "likes": 1686,
+  "kommentare": 1903,
   "datum": "2026-11-28T23:00:04Z",
   "format": "photo",
   "follower": 15138,
   "likes_ok": true,
   "thema": "Gewinnspiel",
-  "interaktionen": 3448
+  "interaktionen": 3589
  },
  {
   "id": "https://www.instagram.com/p/DgPhDHUgzIt/",
   "profil": "edekakarriere",
-  "likes": 161,
+  "likes": 162,
   "kommentare": 8,
   "datum": "2026-11-27T10:57:29Z",
   "format": "reel",
   "follower": 15138,
   "likes_ok": true,
   "thema": "Recruiting/Karriere",
-  "interaktionen": 169
+  "interaktionen": 170
  },
  {
   "id": "https://www.instagram.com/p/DgIHrFiAlnP/",
   "profil": "edekakarriere",
-  "likes": 148,
+  "likes": 149,
   "kommentare": 2,
   "datum": "2026-11-24T14:01:15Z",
   "format": "reel",
   "follower": 15138,
   "likes_ok": true,
   "thema": "Recruiting/Karriere",
-  "interaktionen": 150
+  "interaktionen": 151
  },
  {
   "id": "https://www.instagram.com/p/DgHo7fUAt2C/",
   "profil": "edekakarriere",
-  "likes": 1054,
+  "likes": 1056,
   "kommentare": 158,
   "datum": "2026-11-24T09:32:17Z",
   "format": "reel",
   "follower": 15138,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 1212
+  "interaktionen": 1214
  },
  {
   "id": "https://www.instagram.com/p/DgE_SZGsJPg/",
   "profil": "edekakarriere",
-  "likes": 75,
+  "likes": 76,
   "kommentare": 3,
   "datum": "2026-11-23T08:49:34Z",
   "format": "reel",
   "follower": 15138,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 78
+  "interaktionen": 79
  },
  {
   "id": "https://www.instagram.com/p/Df6xkQSssny/",
   "profil": "edekakarriere",
-  "likes": 168,
+  "likes": 169,
   "kommentare": 3,
   "datum": "2026-11-19T09:37:21Z",
   "format": "reel",
   "follower": 15138,
   "likes_ok": true,
   "thema": "Recruiting/Karriere",
-  "interaktionen": 171
+  "interaktionen": 172
  },
  {
   "id": "https://www.instagram.com/p/Df4sbFBsc2L/",
   "profil": "edekakarriere",
-  "likes": 386,
+  "likes": 420,
   "kommentare": 4,
   "datum": "2026-11-18T14:15:36Z",
   "format": "reel",
   "follower": 15138,
   "likes_ok": true,
   "thema": "Recruiting/Karriere",
-  "interaktionen": 390
+  "interaktionen": 424
  },
  {
   "id": "https://www.instagram.com/p/DfzULdpjNDl/",
   "profil": "edekakarriere",
-  "likes": 306,
+  "likes": 307,
   "kommentare": 0,
   "datum": "2026-11-16T12:05:30Z",
   "format": "carousel",
   "follower": 15138,
   "likes_ok": true,
   "thema": "Recruiting/Karriere",
-  "interaktionen": 306
+  "interaktionen": 307
  },
  {
   "id": "https://www.instagram.com/p/DfrvppbDFai/",
   "profil": "edekakarriere",
-  "likes": 523,
+  "likes": 524,
   "kommentare": 9,
   "datum": "2026-11-13T13:31:38Z",
   "format": "carousel",
   "follower": 15138,
   "likes_ok": true,
   "thema": "Region/Lieferant",
-  "interaktionen": 532
+  "interaktionen": 533
  },
  {
   "id": "https://www.instagram.com/p/DgZl12Ohh3N/",
   "profil": "edeka.ziegler",
-  "likes": 5903,
-  "kommentare": 228,
+  "likes": 6900,
+  "kommentare": 264,
   "datum": "2026-12-01T08:52:53Z",
   "format": "reel",
   "follower": 14902,
   "likes_ok": true,
   "thema": "Rezept/Food",
-  "interaktionen": 6131
+  "interaktionen": 7164
  },
  {
   "id": "https://www.instagram.com/p/DgXPv2PM8Bf/",
   "profil": "edeka.ziegler",
-  "likes": 228,
+  "likes": 236,
   "kommentare": 1,
   "datum": "2026-11-30T11:01:15Z",
   "format": "reel",
   "follower": 14902,
   "likes_ok": true,
   "thema": "Rezept/Food",
-  "interaktionen": 229
+  "interaktionen": 237
  },
  {
   "id": "https://www.instagram.com/p/DgW3hvSMRr7/",
   "profil": "edeka.ziegler",
-  "likes": 128,
+  "likes": 130,
   "kommentare": 6,
   "datum": "2026-11-30T07:29:36Z",
   "format": "reel",
   "follower": 14902,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 134
+  "interaktionen": 136
  },
  {
   "id": "https://www.instagram.com/p/DgVP7azMCpo/",
   "profil": "edeka.ziegler",
-  "likes": 445,
+  "likes": 451,
   "kommentare": 3,
   "datum": "2026-11-29T16:23:29Z",
   "format": "reel",
   "follower": 14902,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 448
+  "interaktionen": 454
  },
  {
   "id": "https://www.instagram.com/p/DgUbLvgsc_N/",
   "profil": "edeka.ziegler",
-  "likes": 103,
+  "likes": 104,
   "kommentare": 0,
   "datum": "2026-11-29T08:42:45Z",
   "format": "reel",
   "follower": 14902,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 103
+  "interaktionen": 104
  },
  {
   "id": "https://www.instagram.com/p/DgRuTtuMoq7/",
   "profil": "edeka.ziegler",
-  "likes": 1287,
+  "likes": 1295,
   "kommentare": 5,
   "datum": "2026-11-28T07:32:26Z",
   "format": "reel",
   "follower": 14902,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 1292
+  "interaktionen": 1300
  },
  {
   "id": "https://www.instagram.com/p/DgPbVTRMt41/",
   "profil": "edeka.ziegler",
-  "likes": 1407,
+  "likes": 1413,
   "kommentare": 37,
   "datum": "2026-11-27T10:10:12Z",
   "format": "reel",
   "follower": 14902,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 1444
+  "interaktionen": 1450
  },
  {
   "id": "https://www.instagram.com/p/DgNnYf6sXYJ/",
@@ -1310,14 +1310,14 @@
  {
   "id": "https://www.instagram.com/p/DgKSLz0McQe/",
   "profil": "edeka.ziegler",
-  "likes": 111,
+  "likes": 112,
   "kommentare": 2,
   "datum": "2026-11-25T10:19:32Z",
   "format": "reel",
   "follower": 14902,
   "likes_ok": true,
   "thema": "Rezept/Food",
-  "interaktionen": 113
+  "interaktionen": 114
  },
  {
   "id": "https://www.instagram.com/p/DfPavcDDeO-/",
@@ -1346,26 +1346,26 @@
  {
   "id": "https://www.instagram.com/p/DgaJULASCHo/",
   "profil": "edeka.foodservice",
-  "likes": 85,
+  "likes": 93,
   "kommentare": 1,
   "datum": "2026-12-01T14:30:30Z",
   "format": "reel",
   "follower": 9949,
   "likes_ok": true,
   "thema": "Recruiting/Karriere",
-  "interaktionen": 86
+  "interaktionen": 94
  },
  {
   "id": "https://www.instagram.com/p/DgXP1hfNQiq/",
   "profil": "edeka.foodservice",
-  "likes": 193,
+  "likes": 197,
   "kommentare": 0,
   "datum": "2026-11-30T11:00:13Z",
   "format": "carousel",
   "follower": 9949,
   "likes_ok": true,
   "thema": "Rezept/Food",
-  "interaktionen": 193
+  "interaktionen": 197
  },
  {
   "id": "https://www.instagram.com/p/DgRuND4IUwI/",
@@ -1464,16 +1464,28 @@
   "interaktionen": 242
  },
  {
+  "id": "https://www.instagram.com/p/DgbvQnBt783/",
+  "profil": "edeka_goerge",
+  "likes": 3,
+  "kommentare": 2,
+  "datum": "2026-12-02T04:52:57Z",
+  "format": "reel",
+  "follower": 8543,
+  "likes_ok": true,
+  "thema": "Recruiting/Karriere",
+  "interaktionen": 5
+ },
+ {
   "id": "https://www.instagram.com/p/DgZMTsFjYYQ/",
   "profil": "edeka_goerge",
   "likes": 3,
-  "kommentare": 258,
+  "kommentare": 280,
   "datum": "2026-12-01T05:07:52Z",
   "format": "carousel",
   "follower": 8543,
   "likes_ok": true,
   "thema": "Gewinnspiel",
-  "interaktionen": 261
+  "interaktionen": 283
  },
  {
   "id": "https://www.instagram.com/p/DgWmdrQDVcf/",
@@ -1596,18 +1608,6 @@
   "interaktionen": 6
  },
  {
-  "id": "https://www.instagram.com/p/DfgXQV7jDyv/",
-  "profil": "edeka_goerge",
-  "likes": 3,
-  "kommentare": 0,
-  "datum": "2026-11-09T03:26:49Z",
-  "format": "carousel",
-  "follower": 8543,
-  "likes_ok": true,
-  "thema": "Humor/Team/Azubi",
-  "interaktionen": 3
- },
- {
   "id": "https://www.instagram.com/p/DcboU1fgafI/",
   "profil": "edeka.nst",
   "likes": 58833,
@@ -1622,14 +1622,14 @@
  {
   "id": "https://www.instagram.com/p/Dgad27Gq8Gq/",
   "profil": "edeka.nst",
-  "likes": 239,
+  "likes": 289,
   "kommentare": 16,
   "datum": "2026-12-01T17:00:49Z",
   "format": "reel",
   "follower": 8223,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 255
+  "interaktionen": 305
  },
  {
   "id": "https://www.instagram.com/p/DgX86jhh7BO/",
@@ -1778,74 +1778,74 @@
  {
   "id": "https://www.instagram.com/p/DgaPwsjCBX0/",
   "profil": "edeka_gebauer",
-  "likes": 49,
-  "kommentare": 54,
+  "likes": 53,
+  "kommentare": 58,
   "datum": "2026-12-01T14:57:17Z",
   "format": "carousel",
   "follower": 7948,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 103
+  "interaktionen": 111
  },
  {
   "id": "https://www.instagram.com/p/DgZgDOcS_HY/",
   "profil": "edeka_gebauer",
-  "likes": 2846,
-  "kommentare": 3341,
+  "likes": 2971,
+  "kommentare": 3471,
   "datum": "2026-12-01T08:00:05Z",
   "format": "reel",
   "follower": 7948,
   "likes_ok": true,
   "thema": "Gewinnspiel",
-  "interaktionen": 6187
+  "interaktionen": 6442
  },
  {
   "id": "https://www.instagram.com/p/DgXyQZRpsr7/",
   "profil": "edeka_gebauer",
-  "likes": 43,
+  "likes": 45,
   "kommentare": 4,
   "datum": "2026-11-30T16:01:23Z",
   "format": "reel",
   "follower": 7948,
   "likes_ok": true,
   "thema": "Rezept/Food",
-  "interaktionen": 47
+  "interaktionen": 49
  },
  {
   "id": "https://www.instagram.com/p/DgXuuHZjcJY/",
   "profil": "edeka_gebauer",
-  "likes": 176,
-  "kommentare": 141,
+  "likes": 178,
+  "kommentare": 142,
   "datum": "2026-11-30T15:30:06Z",
   "format": "photo",
   "follower": 7948,
   "likes_ok": true,
   "thema": "Gewinnspiel",
-  "interaktionen": 317
+  "interaktionen": 320
  },
  {
   "id": "https://www.instagram.com/p/DgVGjK-Bf5s/",
   "profil": "edeka_gebauer",
-  "likes": 375,
+  "likes": 378,
   "kommentare": 7,
   "datum": "2026-11-29T15:00:54Z",
   "format": "reel",
   "follower": 7948,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 382
+  "interaktionen": 385
  },
  {
   "id": "https://www.instagram.com/p/DgQD2c_Slv6/",
   "profil": "edeka_gebauer",
-  "likes": 143,
+  "likes": 144,
   "kommentare": 13,
   "datum": "2026-11-27T16:00:07Z",
   "format": "reel",
   "follower": 7948,
   "likes_ok": true,
   "thema": "Gewinnspiel",
-  "interaktionen": 156
+  "interaktionen": 157
  },
  {
   "id": "https://www.instagram.com/p/DgNfO_nCpb3/",
@@ -1862,62 +1862,62 @@
  {
   "id": "https://www.instagram.com/p/DgIcRcPyYzV/",
   "profil": "edeka_gebauer",
-  "likes": 138,
+  "likes": 139,
   "kommentare": 6,
   "datum": "2026-11-24T17:00:06Z",
   "format": "reel",
   "follower": 7948,
   "likes_ok": true,
   "thema": "Gewinnspiel",
-  "interaktionen": 144
+  "interaktionen": 145
  },
  {
   "id": "https://www.instagram.com/p/DgaJWhihjSd/",
   "profil": "edeka.nordwest",
-  "likes": 21,
+  "likes": 25,
   "kommentare": 2,
   "datum": "2026-12-01T14:01:58Z",
   "format": "reel",
   "follower": 9293,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 23
+  "interaktionen": 27
  },
  {
   "id": "https://www.instagram.com/p/DgXyi5ZRikW/",
   "profil": "edeka.nordwest",
-  "likes": 1422,
-  "kommentare": 1073,
+  "likes": 1459,
+  "kommentare": 1096,
   "datum": "2026-11-30T16:04:49Z",
   "format": "reel",
   "follower": 9293,
   "likes_ok": true,
   "thema": "Gewinnspiel",
-  "interaktionen": 2495
+  "interaktionen": 2555
  },
  {
   "id": "https://www.instagram.com/p/DgUkMwzJ226/",
   "profil": "edeka.nordwest",
-  "likes": 197,
+  "likes": 199,
   "kommentare": 152,
   "datum": "2026-11-29T10:01:39Z",
   "format": "reel",
   "follower": 9293,
   "likes_ok": true,
   "thema": "Gewinnspiel",
-  "interaktionen": 349
+  "interaktionen": 351
  },
  {
   "id": "https://www.instagram.com/p/DgK1FmINrFE/",
   "profil": "edeka.nordwest",
-  "likes": 37,
+  "likes": 39,
   "kommentare": 3,
   "datum": "2026-11-25T15:16:26Z",
   "format": "reel",
   "follower": 9293,
   "likes_ok": true,
   "thema": "Rezept/Food",
-  "interaktionen": 40
+  "interaktionen": 42
  },
  {
   "id": "https://www.instagram.com/p/Df97gicju80/",
@@ -1995,13 +1995,13 @@
   "id": "https://www.instagram.com/p/DfrGSaHBOEk/",
   "profil": "edeka.berlin",
   "likes": 16570,
-  "kommentare": 38753,
+  "kommentare": 38751,
   "datum": "2026-11-13T07:31:31Z",
   "format": "reel",
   "follower": 28600,
   "likes_ok": true,
   "thema": "Gewinnspiel",
-  "interaktionen": 55323
+  "interaktionen": 55321
  },
  {
   "id": "https://www.instagram.com/p/DgZm5m8OtpU/",
@@ -2090,14 +2090,14 @@
  {
   "id": "https://www.instagram.com/p/Df4nep7z2FU/",
   "profil": "edeka.berlin",
-  "likes": 233,
+  "likes": 234,
   "kommentare": 46,
   "datum": "2026-11-18T13:31:47Z",
   "format": "reel",
   "follower": 28600,
   "likes_ok": true,
   "thema": "Gesund/Bio/Protein",
-  "interaktionen": 279
+  "interaktionen": 280
  },
  {
   "id": "https://www.instagram.com/p/Df1zNSsCLWG/",
@@ -2126,26 +2126,26 @@
  {
   "id": "https://www.instagram.com/p/DgZgG8bBUEG/",
   "profil": "edeka.minden.hannover",
-  "likes": 77,
+  "likes": 80,
   "kommentare": 0,
   "datum": "2026-12-01T08:01:50Z",
   "format": "reel",
   "follower": 8914,
   "likes_ok": true,
   "thema": "Event/Aktion",
-  "interaktionen": 77
+  "interaktionen": 80
  },
  {
   "id": "https://www.instagram.com/p/DgVWfBSx6ta/",
   "profil": "edeka.minden.hannover",
-  "likes": 83,
+  "likes": 85,
   "kommentare": 0,
   "datum": "2026-11-29T17:21:27Z",
   "format": "photo",
   "follower": 8914,
   "likes_ok": true,
   "thema": "Event/Aktion",
-  "interaktionen": 83
+  "interaktionen": 85
  },
  {
   "id": "https://www.instagram.com/p/DgKgijJiikX/",
@@ -2282,50 +2282,50 @@
  {
   "id": "https://www.instagram.com/p/Dga0skngh8T/",
   "profil": "edeka_warnowpark",
-  "likes": 13,
+  "likes": 16,
   "kommentare": 1,
   "datum": "2026-12-01T20:20:42Z",
   "format": "reel",
   "follower": 8113,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 14
+  "interaktionen": 17
  },
  {
   "id": "https://www.instagram.com/p/DgXCIrJA4hO/",
   "profil": "edeka_warnowpark",
-  "likes": 79,
+  "likes": 81,
   "kommentare": 30,
   "datum": "2026-11-30T09:00:32Z",
   "format": "photo",
   "follower": 8113,
   "likes_ok": true,
   "thema": "Gewinnspiel",
-  "interaktionen": 109
+  "interaktionen": 111
  },
  {
   "id": "https://www.instagram.com/p/DgR4gCOKXq3/",
   "profil": "edeka_warnowpark",
-  "likes": 379,
-  "kommentare": 811,
+  "likes": 380,
+  "kommentare": 842,
   "datum": "2026-11-28T09:00:09Z",
   "format": "photo",
   "follower": 8113,
   "likes_ok": true,
   "thema": "Gewinnspiel",
-  "interaktionen": 1190
+  "interaktionen": 1222
  },
  {
   "id": "https://www.instagram.com/p/DgPTsqqNms1/",
   "profil": "edeka_warnowpark",
-  "likes": 63,
+  "likes": 66,
   "kommentare": 2,
   "datum": "2026-11-27T09:00:04Z",
   "format": "photo",
   "follower": 8113,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 65
+  "interaktionen": 68
  },
  {
   "id": "https://www.instagram.com/p/DgNUMtVBVa2/",
@@ -2342,14 +2342,14 @@
  {
   "id": "https://www.instagram.com/p/DgKKHLWoDr9/",
   "profil": "edeka_warnowpark",
-  "likes": 175,
+  "likes": 177,
   "kommentare": 101,
   "datum": "2026-11-25T09:00:07Z",
   "format": "photo",
   "follower": 8113,
   "likes_ok": true,
   "thema": "Gewinnspiel",
-  "interaktionen": 276
+  "interaktionen": 278
  },
  {
   "id": "https://www.instagram.com/p/DgIVYx_PDVG/",
@@ -2366,14 +2366,14 @@
  {
   "id": "https://www.instagram.com/p/DgFAiUiNzVX/",
   "profil": "edeka_warnowpark",
-  "likes": 285,
+  "likes": 286,
   "kommentare": 132,
   "datum": "2026-11-23T09:00:13Z",
   "format": "photo",
   "follower": 8113,
   "likes_ok": true,
   "thema": "Gewinnspiel",
-  "interaktionen": 417
+  "interaktionen": 418
  },
  {
   "id": "https://www.instagram.com/p/DgCbuo0J-PK/",
@@ -2558,26 +2558,26 @@
  {
   "id": "https://www.instagram.com/p/DgaV5ZuohyC/",
   "profil": "edekawiele",
-  "likes": 39,
+  "likes": 40,
   "kommentare": 6,
   "datum": "2026-12-01T15:52:52Z",
   "format": "reel",
   "follower": 7539,
   "likes_ok": true,
   "thema": "Rezept/Food",
-  "interaktionen": 45
+  "interaktionen": 46
  },
  {
   "id": "https://www.instagram.com/p/DgUtEZGujs5/",
   "profil": "edekawiele",
-  "likes": 225,
+  "likes": 228,
   "kommentare": 137,
   "datum": "2026-11-29T11:28:25Z",
   "format": "reel",
   "follower": 7539,
   "likes_ok": true,
   "thema": "Gewinnspiel",
-  "interaktionen": 362
+  "interaktionen": 365
  },
  {
   "id": "https://www.instagram.com/p/DgR_-D9OZJv/",
@@ -2666,26 +2666,26 @@
  {
   "id": "https://www.instagram.com/p/DgatzBvs6UT/",
   "profil": "edeka_buchner",
-  "likes": 38,
+  "likes": 44,
   "kommentare": 0,
   "datum": "2026-12-01T19:19:49Z",
   "format": "photo",
   "follower": 5200,
   "likes_ok": true,
   "thema": "Region/Lieferant",
-  "interaktionen": 38
+  "interaktionen": 44
  },
  {
   "id": "https://www.instagram.com/p/DgatLEVBitA/",
   "profil": "edeka_buchner",
-  "likes": 22,
+  "likes": 26,
   "kommentare": 0,
   "datum": "2026-12-01T19:14:21Z",
   "format": "photo",
   "follower": 5200,
   "likes_ok": true,
   "thema": "Angebot/Preis",
-  "interaktionen": 22
+  "interaktionen": 26
  },
  {
   "id": "https://www.instagram.com/p/DgPCWD7hkcA/",
@@ -3230,14 +3230,14 @@
  {
   "id": "https://www.instagram.com/p/DgalCzeR3yt/",
   "profil": "edekafischer",
-  "likes": 20,
+  "likes": 28,
   "kommentare": 1,
   "datum": "2026-12-01T18:08:34Z",
   "format": "reel",
   "follower": 4894,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 21
+  "interaktionen": 29
  },
  {
   "id": "https://www.instagram.com/p/DgaCZV6Dc54/",
@@ -3254,14 +3254,14 @@
  {
   "id": "https://www.instagram.com/p/DgX5CkPxSG4/",
   "profil": "edekafischer",
-  "likes": 10,
+  "likes": 11,
   "kommentare": 0,
   "datum": "2026-11-30T17:06:09Z",
   "format": "reel",
   "follower": 4894,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 10
+  "interaktionen": 11
  },
  {
   "id": "https://www.instagram.com/p/DgNM_Hlt2F7/",
@@ -3278,26 +3278,26 @@
  {
   "id": "https://www.instagram.com/p/DgNKcm9BbVY/",
   "profil": "edekafischer",
-  "likes": 64,
+  "likes": 65,
   "kommentare": 2,
   "datum": "2026-11-26T13:00:00Z",
   "format": "reel",
   "follower": 4894,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 66
+  "interaktionen": 67
  },
  {
   "id": "https://www.instagram.com/p/DgF3lPWDfus/",
   "profil": "edekafischer",
-  "likes": 6,
+  "likes": 7,
   "kommentare": 0,
   "datum": "2026-11-23T17:06:06Z",
   "format": "reel",
   "follower": 4894,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 6
+  "interaktionen": 7
  },
  {
   "id": "https://www.instagram.com/p/DgFd7qmNZ-w/",
@@ -3374,14 +3374,14 @@
  {
   "id": "https://www.instagram.com/p/DgaZmLklMP5/",
   "profil": "edeka.harburg",
-  "likes": 16,
+  "likes": 19,
   "kommentare": 2,
   "datum": "2026-12-01T16:23:14Z",
   "format": "photo",
   "follower": 4151,
   "likes_ok": true,
   "thema": "Event/Aktion",
-  "interaktionen": 18
+  "interaktionen": 21
  },
  {
   "id": "https://www.instagram.com/p/DgR4gJOjPiA/",
@@ -3506,14 +3506,14 @@
  {
   "id": "https://www.instagram.com/p/DgZ-Pl8obbK/",
   "profil": "edeka_meyer",
-  "likes": 37,
+  "likes": 38,
   "kommentare": 0,
   "datum": "2026-12-01T12:25:23Z",
   "format": "reel",
   "follower": 4207,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 37
+  "interaktionen": 38
  },
  {
   "id": "https://www.instagram.com/p/DgXHO9VIldU/",
@@ -3758,14 +3758,14 @@
  {
   "id": "https://www.instagram.com/p/DgaajD6jY5X/",
   "profil": "ecentereggert",
-  "likes": 18,
+  "likes": 19,
   "kommentare": 0,
   "datum": "2026-12-01T16:31:32Z",
   "format": "carousel",
   "follower": 4142,
   "likes_ok": true,
   "thema": "Region/Lieferant",
-  "interaktionen": 18
+  "interaktionen": 19
  },
  {
   "id": "https://www.instagram.com/p/DgZZKVRPQkq/",
@@ -3878,14 +3878,14 @@
  {
   "id": "https://www.instagram.com/p/DgakxYXgKIC/",
   "profil": "edeka_eble",
-  "likes": 11,
+  "likes": 15,
   "kommentare": 0,
   "datum": "2026-12-01T18:01:32Z",
   "format": "photo",
   "follower": 4394,
   "likes_ok": true,
   "thema": "Recruiting/Karriere",
-  "interaktionen": 11
+  "interaktionen": 15
  },
  {
   "id": "https://www.instagram.com/p/DgXBOeBEd8V/",
@@ -4046,26 +4046,26 @@
  {
   "id": "https://www.instagram.com/p/Df7QO3XOux4/",
   "profil": "edekalippstadt",
-  "likes": 2579,
+  "likes": 2580,
   "kommentare": 50,
   "datum": "2026-11-19T14:08:41Z",
   "format": "reel",
   "follower": 3970,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 2629
+  "interaktionen": 2630
  },
  {
   "id": "https://www.instagram.com/p/Df1fTB3uxDY/",
   "profil": "edekalippstadt",
-  "likes": 727,
+  "likes": 730,
   "kommentare": 22,
   "datum": "2026-11-17T08:24:46Z",
   "format": "reel",
   "follower": 3970,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 749
+  "interaktionen": 752
  },
  {
   "id": "https://www.instagram.com/p/DfrsQseu2Li/",
@@ -4130,14 +4130,14 @@
  {
   "id": "https://www.instagram.com/p/DgZpfA-zYNW/",
   "profil": "edekajakobi",
-  "likes": 68,
+  "likes": 69,
   "kommentare": 4,
   "datum": "2026-12-01T09:23:33Z",
   "format": "reel",
   "follower": 4107,
   "likes_ok": true,
   "thema": "Event/Aktion",
-  "interaktionen": 72
+  "interaktionen": 73
  },
  {
   "id": "https://www.instagram.com/p/DgPYQWgJSkk/",
@@ -4166,14 +4166,14 @@
  {
   "id": "https://www.instagram.com/p/DgKbIUvDpw9/",
   "profil": "edekajakobi",
-  "likes": 219,
+  "likes": 220,
   "kommentare": 11,
   "datum": "2026-11-25T11:28:51Z",
   "format": "carousel",
   "follower": 4107,
   "likes_ok": true,
   "thema": "Event/Aktion",
-  "interaktionen": 230
+  "interaktionen": 231
  },
  {
   "id": "https://www.instagram.com/p/DgFy__sGryU/",
@@ -4250,14 +4250,14 @@
  {
   "id": "https://www.instagram.com/p/DVgfd_kjC-_/",
   "profil": "ecenterluening",
-  "likes": 20636,
+  "likes": 20634,
   "kommentare": 991,
   "datum": "2026-03-05T15:25:14Z",
   "format": "reel",
   "follower": 3564,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 21627
+  "interaktionen": 21625
  },
  {
   "id": "https://www.instagram.com/p/DVv9do0DHP2/",
@@ -4346,14 +4346,14 @@
  {
   "id": "https://www.instagram.com/p/DgZ8CdWjfNz/",
   "profil": "ecenter_brawopark",
-  "likes": 48,
-  "kommentare": 33,
+  "likes": 49,
+  "kommentare": 34,
   "datum": "2026-12-01T12:04:57Z",
   "format": "carousel",
   "follower": 3620,
   "likes_ok": true,
-  "thema": "nicht zugeordnet",
-  "interaktionen": 81
+  "thema": "Gewinnspiel",
+  "interaktionen": 83
  },
  {
   "id": "https://www.instagram.com/p/DgZeq5lOGqi/",
@@ -4364,7 +4364,7 @@
   "format": "photo",
   "follower": 3620,
   "likes_ok": true,
-  "thema": "nicht zugeordnet",
+  "thema": "Gewinnspiel",
   "interaktionen": 16
  },
  {
@@ -4904,7 +4904,7 @@
   "format": "carousel",
   "follower": 4399,
   "likes_ok": false,
-  "thema": "nicht zugeordnet",
+  "thema": "Angebot/Preis",
   "interaktionen": null
  },
  {
@@ -4934,14 +4934,14 @@
  {
   "id": "https://www.instagram.com/p/DgW0_0CFdv1/",
   "profil": "edeka.sigmund",
-  "likes": 119,
+  "likes": 120,
   "kommentare": 0,
   "datum": "2026-11-30T07:06:09Z",
   "format": "carousel",
   "follower": 4399,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 119
+  "interaktionen": 120
  },
  {
   "id": "https://www.instagram.com/p/DgR_boQhmPO/",
@@ -5006,26 +5006,26 @@
  {
   "id": "https://www.instagram.com/p/Db3aSO7Ikj5/",
   "profil": "edeka_fedele",
-  "likes": 16308,
+  "likes": 16307,
   "kommentare": 60,
   "datum": "2026-08-10T16:10:11Z",
   "format": "reel",
   "follower": 2888,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 16368
+  "interaktionen": 16367
  },
  {
   "id": "https://www.instagram.com/p/DTvdsDHjPGg/",
   "profil": "edeka_fedele",
-  "likes": 95066,
+  "likes": 95064,
   "kommentare": 168,
   "datum": "2026-01-20T18:07:07Z",
   "format": "reel",
   "follower": 2888,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 95234
+  "interaktionen": 95232
  },
  {
   "id": "https://www.instagram.com/p/DgPim5bo_68/",
@@ -5582,14 +5582,14 @@
  {
   "id": "https://www.instagram.com/p/Df5C_8eugCg/",
   "profil": "edekafriedebold",
-  "likes": 160,
+  "likes": 161,
   "kommentare": 4,
   "datum": "2026-11-18T17:31:28Z",
   "format": "reel",
   "follower": 4760,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 164
+  "interaktionen": 165
  },
  {
   "id": "https://www.instagram.com/p/DfpgkNaOBGL/",
@@ -6074,14 +6074,14 @@
  {
   "id": "https://www.instagram.com/p/DgXJgW1EdU-/",
   "profil": "edekabrand",
-  "likes": 37,
+  "likes": 38,
   "kommentare": 1,
   "datum": "2026-11-30T10:04:54Z",
   "format": "carousel",
   "follower": 2507,
   "likes_ok": true,
   "thema": "Event/Aktion",
-  "interaktionen": 38
+  "interaktionen": 39
  },
  {
   "id": "https://www.instagram.com/p/DgFWQUBiPyt/",
@@ -6326,14 +6326,14 @@
  {
   "id": "https://www.instagram.com/p/Dgak8UQBtYR/",
   "profil": "edekaschuler",
-  "likes": 5,
+  "likes": 6,
   "kommentare": 0,
   "datum": "2026-12-01T18:09:25Z",
   "format": "reel",
   "follower": 2295,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 5
+  "interaktionen": 6
  },
  {
   "id": "https://www.instagram.com/p/DgZ7gaDin7A/",
@@ -6434,7 +6434,7 @@
  {
   "id": "https://www.instagram.com/p/DgAgNnmEj9B/",
   "profil": "edekaschuler",
-  "likes": 0,
+  "likes": 1,
   "kommentare": 0,
   "datum": "2026-11-21T15:01:41Z",
   "format": "reel",
@@ -6482,14 +6482,14 @@
  {
   "id": "https://www.instagram.com/p/DgalBl3P6VI/",
   "profil": "edeka.seidl",
-  "likes": 9,
+  "likes": 11,
   "kommentare": 0,
   "datum": "2026-12-01T18:08:11Z",
   "format": "reel",
   "follower": 2272,
   "likes_ok": true,
-  "thema": "nicht zugeordnet",
-  "interaktionen": 9
+  "thema": "Sonstiges",
+  "interaktionen": 11
  },
  {
   "id": "https://www.instagram.com/p/DgX5CsrxfoI/",
@@ -6818,14 +6818,14 @@
  {
   "id": "https://www.instagram.com/p/DgZzNXIBqI8/",
   "profil": "ecenter.sulingen",
-  "likes": 674,
-  "kommentare": 23,
+  "likes": 714,
+  "kommentare": 25,
   "datum": "2026-12-01T10:48:18Z",
   "format": "reel",
   "follower": 2343,
   "likes_ok": true,
-  "thema": "nicht zugeordnet",
-  "interaktionen": 697
+  "thema": "Humor/Team/Azubi",
+  "interaktionen": 739
  },
  {
   "id": "https://www.instagram.com/p/DgUZ-zxFuBk/",
@@ -7046,14 +7046,14 @@
  {
   "id": "https://www.instagram.com/p/Dfm2zpFoGDr/",
   "profil": "edekakappe",
-  "likes": 263,
+  "likes": 264,
   "kommentare": 7,
   "datum": "2026-11-11T15:59:46Z",
   "format": "reel",
   "follower": 2137,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 270
+  "interaktionen": 271
  },
  {
   "id": "https://www.instagram.com/p/DfHMXPYIW5T/",
@@ -8450,26 +8450,26 @@
  {
   "id": "https://www.instagram.com/p/DgalUeIubz8/",
   "profil": "edekavossler",
-  "likes": 5,
+  "likes": 6,
   "kommentare": 1,
   "datum": "2026-12-01T18:07:15Z",
   "format": "reel",
   "follower": 1767,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 6
+  "interaktionen": 7
  },
  {
   "id": "https://www.instagram.com/p/DgX5Zw9x3yt/",
   "profil": "edekavossler",
-  "likes": 4,
+  "likes": 5,
   "kommentare": 0,
   "datum": "2026-11-30T17:04:58Z",
   "format": "reel",
   "follower": 1767,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 4
+  "interaktionen": 5
  },
  {
   "id": "https://www.instagram.com/p/DgIOrE2itLK/",
@@ -8882,26 +8882,26 @@
  {
   "id": "https://www.instagram.com/p/Df69VMWjHBo/",
   "profil": "edeka.fromm",
-  "likes": 4179,
-  "kommentare": 4600,
+  "likes": 4190,
+  "kommentare": 4612,
   "datum": "2026-11-19T11:19:47Z",
   "format": "carousel",
   "follower": 5601,
   "likes_ok": true,
   "thema": "Gewinnspiel",
-  "interaktionen": 8779
+  "interaktionen": 8802
  },
  {
   "id": "https://www.instagram.com/p/DgPaipIiGGT/",
   "profil": "edeka.fromm",
-  "likes": 671,
+  "likes": 673,
   "kommentare": 0,
   "datum": "2026-11-27T09:59:50Z",
   "format": "carousel",
   "follower": 5601,
   "likes_ok": true,
   "thema": "Gewinnspiel",
-  "interaktionen": 671
+  "interaktionen": 673
  },
  {
   "id": "https://www.instagram.com/p/DeOdveOApah/",
@@ -10262,26 +10262,26 @@
  {
   "id": "https://www.instagram.com/p/Dgap9Wwxhpw/",
   "profil": "edekabueto",
-  "likes": 72,
+  "likes": 89,
   "kommentare": 2,
   "datum": "2026-12-01T18:51:34Z",
   "format": "reel",
   "follower": 1526,
   "likes_ok": true,
   "thema": "Event/Aktion",
-  "interaktionen": 74
+  "interaktionen": 91
  },
  {
   "id": "https://www.instagram.com/p/DgakzPrR0Ne/",
   "profil": "edekabueto",
-  "likes": 22,
+  "likes": 23,
   "kommentare": 0,
   "datum": "2026-12-01T18:01:56Z",
   "format": "reel",
   "follower": 1526,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 22
+  "interaktionen": 23
  },
  {
   "id": "https://www.instagram.com/p/DgZ7j5tjxKH/",
@@ -10298,14 +10298,14 @@
  {
   "id": "https://www.instagram.com/p/DgZ7mE5lIfu/",
   "profil": "edekabueto",
-  "likes": 2,
+  "likes": 3,
   "kommentare": 0,
   "datum": "2026-12-01T15:00:43Z",
   "format": "photo",
   "follower": 1526,
   "likes_ok": true,
   "thema": "Gesund/Bio/Protein",
-  "interaktionen": 2
+  "interaktionen": 3
  },
  {
   "id": "https://www.instagram.com/p/DgZcooVIqeZ/",
@@ -10334,38 +10334,38 @@
  {
   "id": "https://www.instagram.com/p/DgZDkeBIiPQ/",
   "profil": "edekabueto",
-  "likes": 70,
+  "likes": 71,
   "kommentare": 0,
   "datum": "2026-12-01T03:53:10Z",
   "format": "reel",
   "follower": 1526,
   "likes_ok": true,
   "thema": "Region/Lieferant",
-  "interaktionen": 70
+  "interaktionen": 71
  },
  {
   "id": "https://www.instagram.com/p/DgX-_CrRdxj/",
   "profil": "edekabueto",
-  "likes": 346,
-  "kommentare": 28,
+  "likes": 347,
+  "kommentare": 29,
   "datum": "2026-11-30T17:53:17Z",
   "format": "reel",
   "follower": 1526,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 374
+  "interaktionen": 376
  },
  {
   "id": "https://www.instagram.com/p/DgX5CgbARUn/",
   "profil": "edekabueto",
-  "likes": 25,
+  "likes": 26,
   "kommentare": 0,
   "datum": "2026-11-30T17:05:59Z",
   "format": "reel",
   "follower": 1526,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 25
+  "interaktionen": 26
  },
  {
   "id": "https://www.instagram.com/p/DgULG6bIJqi/",
@@ -10934,26 +10934,26 @@
  {
   "id": "https://www.instagram.com/p/DgakvQRypju/",
   "profil": "edeka_schliermann",
-  "likes": 10,
+  "likes": 16,
   "kommentare": 0,
   "datum": "2026-12-01T18:07:39Z",
   "format": "reel",
   "follower": 1385,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 10
+  "interaktionen": 16
  },
  {
   "id": "https://www.instagram.com/p/DgZWIFGDkef/",
   "profil": "edeka_schliermann",
-  "likes": 7,
+  "likes": 8,
   "kommentare": 0,
   "datum": "2026-12-01T06:33:40Z",
   "format": "carousel",
   "follower": 1385,
   "likes_ok": true,
   "thema": "Event/Aktion",
-  "interaktionen": 7
+  "interaktionen": 8
  },
  {
   "id": "https://www.instagram.com/p/DgX5G-QAfe8/",
@@ -11054,14 +11054,14 @@
  {
   "id": "https://www.instagram.com/p/DgZjkPpT3RT/",
   "profil": "e_center_tbb",
-  "likes": 94,
+  "likes": 99,
   "kommentare": 3,
   "datum": "2026-12-01T08:32:07Z",
   "format": "reel",
   "follower": 1507,
   "likes_ok": true,
   "thema": "Rezept/Food",
-  "interaktionen": 97
+  "interaktionen": 102
  },
  {
   "id": "https://www.instagram.com/p/DgHeeIrAi-1/",
@@ -11342,14 +11342,14 @@
  {
   "id": "https://www.instagram.com/p/DgUnNx6oi9o/",
   "profil": "edekacenterspecht",
-  "likes": 66,
+  "likes": 67,
   "kommentare": 27,
   "datum": "2026-11-29T10:27:21Z",
   "format": "reel",
   "follower": 1332,
   "likes_ok": true,
   "thema": "Gewinnspiel",
-  "interaktionen": 93
+  "interaktionen": 94
  },
  {
   "id": "https://www.instagram.com/p/DgO4Uv8oZ_r/",
@@ -11618,26 +11618,26 @@
  {
   "id": "https://www.instagram.com/p/De7Nmcygn17/",
   "profil": "edeka_gabriel",
-  "likes": 595,
+  "likes": 596,
   "kommentare": 19,
   "datum": "2026-10-25T17:12:08Z",
   "format": "reel",
   "follower": 1459,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 614
+  "interaktionen": 615
  },
  {
   "id": "https://www.instagram.com/p/DZ5a1t2gI0j/",
   "profil": "edeka_gabriel",
-  "likes": 4247,
+  "likes": 4246,
   "kommentare": 163,
   "datum": "2026-06-22T17:52:04Z",
   "format": "reel",
   "follower": 1459,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 4410
+  "interaktionen": 4409
  },
  {
   "id": "https://www.instagram.com/p/DWmEwmciAY-/",
@@ -11654,14 +11654,14 @@
  {
   "id": "https://www.instagram.com/p/DgajTWlgnHt/",
   "profil": "edeka_gabriel",
-  "likes": 16,
-  "kommentare": 2,
+  "likes": 20,
+  "kommentare": 3,
   "datum": "2026-12-01T17:49:15Z",
   "format": "reel",
   "follower": 1459,
   "likes_ok": true,
   "thema": "Angebot/Preis",
-  "interaktionen": 18
+  "interaktionen": 23
  },
  {
   "id": "https://www.instagram.com/p/DgYJIzWAOXy/",
@@ -11786,26 +11786,26 @@
  {
   "id": "https://www.instagram.com/p/Dgak5V6JyS4/",
   "profil": "edeka_suschkow",
-  "likes": 29,
+  "likes": 33,
   "kommentare": 1,
   "datum": "2026-12-01T18:08:08Z",
   "format": "reel",
   "follower": 1403,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 30
+  "interaktionen": 34
  },
  {
   "id": "https://www.instagram.com/p/DgX5DAapRTn/",
   "profil": "edeka_suschkow",
-  "likes": 72,
+  "likes": 73,
   "kommentare": 3,
   "datum": "2026-11-30T17:06:09Z",
   "format": "reel",
   "follower": 1403,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 75
+  "interaktionen": 76
  },
  {
   "id": "https://www.instagram.com/p/DgXGm4Pt0nf/",
@@ -13694,14 +13694,14 @@
  {
   "id": "https://www.instagram.com/p/DgalJBpKdPk/",
   "profil": "edekakonig",
-  "likes": 3,
+  "likes": 5,
   "kommentare": 0,
   "datum": "2026-12-01T18:06:36Z",
   "format": "reel",
   "follower": 1103,
   "likes_ok": true,
   "thema": "Event/Aktion",
-  "interaktionen": 3
+  "interaktionen": 5
  },
  {
   "id": "https://www.instagram.com/p/DgX5dj-hGyL/",
@@ -13718,14 +13718,14 @@
  {
   "id": "https://www.instagram.com/p/DgX444vGpq_/",
   "profil": "edekakonig",
-  "likes": 7,
+  "likes": 8,
   "kommentare": 1,
   "datum": "2026-11-30T16:58:57Z",
   "format": "photo",
   "follower": 1103,
   "likes_ok": true,
   "thema": "Event/Aktion",
-  "interaktionen": 8
+  "interaktionen": 9
  },
  {
   "id": "https://www.instagram.com/p/DgUfgnDjZiM/",
@@ -13934,14 +13934,14 @@
  {
   "id": "https://www.instagram.com/p/DgaDqKjijM2/",
   "profil": "ecenter.peine",
-  "likes": 8,
+  "likes": 9,
   "kommentare": 0,
   "datum": "2026-12-01T13:11:34Z",
   "format": "photo",
   "follower": 1047,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 8
+  "interaktionen": 9
  },
  {
   "id": "https://www.instagram.com/p/DgClS07FzZ1/",
@@ -14364,16 +14364,28 @@
   "interaktionen": null
  },
  {
+  "id": "https://www.instagram.com/p/DgbigH_DVmb/",
+  "profil": "ecenter_fabig_bueckeburg",
+  "likes": 0,
+  "kommentare": 0,
+  "datum": "2026-12-02T04:00:20Z",
+  "format": "photo",
+  "follower": 1059,
+  "likes_ok": false,
+  "thema": "Angebot/Preis",
+  "interaktionen": null
+ },
+ {
   "id": "https://www.instagram.com/p/DgZ05CACa3e/",
   "profil": "ecenter_fabig_bueckeburg",
-  "likes": 6,
+  "likes": 7,
   "kommentare": 0,
   "datum": "2026-12-01T11:02:34Z",
   "format": "photo",
   "follower": 1059,
   "likes_ok": true,
   "thema": "Event/Aktion",
-  "interaktionen": 6
+  "interaktionen": 7
  },
  {
   "id": "https://www.instagram.com/p/DgW3elZmEbU/",
@@ -14494,18 +14506,6 @@
   "likes_ok": true,
   "thema": "Event/Aktion",
   "interaktionen": 14
- },
- {
-  "id": "https://www.instagram.com/p/DfjbaU5F1QM/",
-  "profil": "ecenter_fabig_bueckeburg",
-  "likes": 11,
-  "kommentare": 0,
-  "datum": "2026-11-10T08:01:05Z",
-  "format": "photo",
-  "follower": 1059,
-  "likes_ok": true,
-  "thema": "Event/Aktion",
-  "interaktionen": 11
  },
  {
   "id": "https://www.instagram.com/p/DgalK-HP5ii/",
@@ -14798,14 +14798,14 @@
  {
   "id": "https://www.instagram.com/p/Dgak2sQBUw9/",
   "profil": "ecenter.eckental",
-  "likes": 12,
+  "likes": 13,
   "kommentare": 1,
   "datum": "2026-12-01T18:07:11Z",
   "format": "reel",
   "follower": 1002,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 13
+  "interaktionen": 14
  },
  {
   "id": "https://www.instagram.com/p/DgZxrv-CrnB/",
@@ -14955,13 +14955,13 @@
   "id": "https://www.instagram.com/p/DgZkh3vDEMb/",
   "profil": "ecenter_borghorst",
   "likes": 12,
-  "kommentare": 7,
+  "kommentare": 8,
   "datum": "2026-12-01T08:39:31Z",
   "format": "carousel",
   "follower": 996,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 19
+  "interaktionen": 20
  },
  {
   "id": "https://www.instagram.com/p/DgUSg9vxkMe/",
@@ -15830,14 +15830,14 @@
  {
   "id": "https://www.instagram.com/p/DgASG_7osxJ/",
   "profil": "edeka_paak_erfurt",
-  "likes": 622,
+  "likes": 623,
   "kommentare": 18,
   "datum": "2026-11-21T13:01:59Z",
   "format": "reel",
   "follower": 1120,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 640
+  "interaktionen": 641
  },
  {
   "id": "https://www.instagram.com/p/Df5BP4lDjl9/",
@@ -15998,14 +15998,14 @@
  {
   "id": "https://www.instagram.com/p/Df42apuNP1H/",
   "profil": "edekavogt",
-  "likes": 722,
+  "likes": 724,
   "kommentare": 13,
   "datum": "2026-11-18T15:43:55Z",
   "format": "reel",
   "follower": 2026,
   "likes_ok": true,
   "thema": "Event/Aktion",
-  "interaktionen": 735
+  "interaktionen": 737
  },
  {
   "id": "https://www.instagram.com/p/Dfw0I_ft9tz/",
@@ -16190,14 +16190,14 @@
  {
   "id": "https://www.instagram.com/p/DgVW6tzNN8X/",
   "profil": "edeka.giessenwest",
-  "likes": 76,
-  "kommentare": 35,
+  "likes": 78,
+  "kommentare": 36,
   "datum": "2026-11-29T17:26:17Z",
   "format": "reel",
   "follower": 1048,
   "likes_ok": true,
   "thema": "Gewinnspiel",
-  "interaktionen": 111
+  "interaktionen": 114
  },
  {
   "id": "https://www.instagram.com/p/Df9-VOvItmb/",
@@ -16226,14 +16226,14 @@
  {
   "id": "https://www.instagram.com/p/DffVnBooGoP/",
   "profil": "edeka.giessenwest",
-  "likes": 142,
+  "likes": 143,
   "kommentare": 2,
   "datum": "2026-11-08T18:01:38Z",
   "format": "reel",
   "follower": 1048,
   "likes_ok": true,
   "thema": "Angebot/Preis",
-  "interaktionen": 144
+  "interaktionen": 145
  },
  {
   "id": "https://www.instagram.com/p/DfAi5rqoHw8/",
@@ -17234,14 +17234,14 @@
  {
   "id": "https://www.instagram.com/p/DgZUVyfo6Fb/",
   "profil": "edeka_gashi",
-  "likes": 5,
+  "likes": 6,
   "kommentare": 0,
   "datum": "2026-12-01T06:18:21Z",
   "format": "photo",
   "follower": 899,
   "likes_ok": true,
   "thema": "Event/Aktion",
-  "interaktionen": 5
+  "interaktionen": 6
  },
  {
   "id": "https://www.instagram.com/p/DgXb58_D-lb/",
@@ -18722,14 +18722,14 @@
  {
   "id": "https://www.instagram.com/p/DgaAC0UCvXZ/",
   "profil": "ecenter_wernigerode",
-  "likes": 11,
+  "likes": 12,
   "kommentare": 0,
   "datum": "2026-12-01T12:39:58Z",
   "format": "photo",
   "follower": 734,
   "likes_ok": true,
   "thema": "Angebot/Preis",
-  "interaktionen": 11
+  "interaktionen": 12
  },
  {
   "id": "https://www.instagram.com/p/DgUMIsXTjGi/",
@@ -19622,14 +19622,14 @@
  {
   "id": "https://www.instagram.com/p/DgYL6gxsZ8h/",
   "profil": "edeka.mueser",
-  "likes": 47,
-  "kommentare": 24,
+  "likes": 49,
+  "kommentare": 25,
   "datum": "2026-11-30T19:46:36Z",
   "format": "reel",
   "follower": 691,
   "likes_ok": true,
   "thema": "Gewinnspiel",
-  "interaktionen": 71
+  "interaktionen": 74
  },
  {
   "id": "https://www.instagram.com/p/DgVjrT8yZmj/",
@@ -20222,14 +20222,14 @@
  {
   "id": "https://www.instagram.com/p/DgUd34LMMn5/",
   "profil": "edeka_rohling",
-  "likes": 122,
+  "likes": 123,
   "kommentare": 79,
   "datum": "2026-11-29T09:05:40Z",
   "format": "reel",
   "follower": 835,
   "likes_ok": true,
   "thema": "Gewinnspiel",
-  "interaktionen": 201
+  "interaktionen": 202
  },
  {
   "id": "https://www.instagram.com/p/DgCqApUiEnP/",
@@ -21758,14 +21758,14 @@
  {
   "id": "https://www.instagram.com/p/DgaCeAmDWVQ/",
   "profil": "nordfrischecenter",
-  "likes": 52,
+  "likes": 55,
   "kommentare": 3,
   "datum": "2026-12-01T13:01:47Z",
   "format": "reel",
   "follower": 554,
   "likes_ok": true,
   "thema": "Recruiting/Karriere",
-  "interaktionen": 55
+  "interaktionen": 58
  },
  {
   "id": "https://www.instagram.com/p/DgPgSwAGeZj/",
@@ -22538,26 +22538,26 @@
  {
   "id": "https://www.instagram.com/p/DgXvqpqgm4V/",
   "profil": "edekakleinhessling",
-  "likes": 116,
+  "likes": 117,
   "kommentare": 5,
   "datum": "2026-11-30T15:38:46Z",
   "format": "reel",
   "follower": 662,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 121
+  "interaktionen": 122
  },
  {
   "id": "https://www.instagram.com/p/DgSj3XGg91q/",
   "profil": "edekakleinhessling",
-  "likes": 1349,
+  "likes": 1351,
   "kommentare": 8,
   "datum": "2026-11-28T15:19:59Z",
   "format": "reel",
   "follower": 662,
   "likes_ok": true,
   "thema": "Humor/Team/Azubi",
-  "interaktionen": 1357
+  "interaktionen": 1359
  },
  {
   "id": "https://www.instagram.com/p/DgK4b03ASsD/",
@@ -22946,14 +22946,14 @@
  {
   "id": "https://www.instagram.com/p/DgUWedgv03G/",
   "profil": "edeka_rotthowe",
-  "likes": 1,
+  "likes": 2,
   "kommentare": 0,
   "datum": "2026-11-29T08:00:08Z",
   "format": "reel",
   "follower": 423,
-  "likes_ok": false,
+  "likes_ok": true,
   "thema": "Angebot/Preis",
-  "interaktionen": null
+  "interaktionen": 2
  },
  {
   "id": "https://www.instagram.com/p/Df9Uk-1FcYO/",
@@ -23774,14 +23774,14 @@
  {
   "id": "https://www.instagram.com/p/DgYCe2ENXnd/",
   "profil": "edekaschnelle",
-  "likes": 28,
+  "likes": 29,
   "kommentare": 1,
   "datum": "2026-11-30T18:23:13Z",
   "format": "photo",
   "follower": 384,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 29
+  "interaktionen": 30
  },
  {
   "id": "https://www.instagram.com/p/DgPC-jfN58N/",
@@ -25803,13 +25803,13 @@
   "id": "https://www.instagram.com/p/DgZqr6mIBnp/",
   "profil": "ecenter_saak_osnabrueck",
   "likes": 18,
-  "kommentare": 0,
+  "kommentare": 1,
   "datum": "2026-12-01T09:33:59Z",
   "format": "reel",
   "follower": 231,
   "likes_ok": true,
   "thema": "Sonstiges",
-  "interaktionen": 18
+  "interaktionen": 19
  },
  {
   "id": "https://www.instagram.com/p/DgUfTKdIsYm/",
