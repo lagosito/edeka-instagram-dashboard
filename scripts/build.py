@@ -2561,7 +2561,7 @@ TEMPLATE = """<!DOCTYPE html>
       <div class="rp-slot" data-for="s0"><div class="grid" id="rpwrap">
         <div class="card span6">
           <h3>Redaktionsplan @edeka.berlin</h3>
-          <p class="hint">Was wann auf welchem Kanal kommt. Karten auf einen anderen Tag ziehen (am Handy: kurz gedrückt halten und ziehen), Klick auf eine Karte zum Bearbeiten. Gestreift = noch zu klären, blau umrandet = verschoben. Stand: Redaktionsplanung von Playpoint (27.11.2026), keine Freigabe.</p>
+          <p class="hint">Was wann auf welchem Kanal kommt. Ansicht nach Monat, Woche, Tag oder als Liste; Klick auf ein Datum öffnet die Tagesansicht. Karten auf einen anderen Tag ziehen (am Handy: kurz gedrückt halten und ziehen), Klick auf eine Karte zum Bearbeiten. Gestreift = noch zu klären, blau umrandet = verschoben. Stand: Redaktionsplanung von Playpoint (27.11.2026), keine Freigabe.</p>
           <div id="rp"><p class="sub2">Redaktionsplan wird geladen …</p></div>
         </div>
         <div class="card span3">
