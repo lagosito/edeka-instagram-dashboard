@@ -92,6 +92,9 @@
   + '.rp-bos small{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}'
   + '.rp-bos b{display:block;font-size:28px;letter-spacing:-.6px;line-height:1.1;margin-top:4px}.rp-bos b span{font-size:13px;font-weight:600;color:#6E6A60;letter-spacing:0;margin-left:4px}'
   + '.rp-bos em{display:block;font-style:normal;font-size:12px;color:#6E6A60;margin-top:2px}.rp-bos .zero b{color:#A3301B}'
+  + '.rp-bar2{display:flex;height:10px;border-radius:999px;overflow:hidden;background:#E1DED6;margin:0 0 10px}.rp-bar2 span{background:var(--b);height:100%}'
+  + '.rp-miss{display:block;margin-top:6px;font-size:11.5px;line-height:1.35;color:#A3301B;font-weight:600}.rp-miss i{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--b);margin:0 3px 0 4px}'
+  + '.rp-wnote .rp-miss{display:inline;margin:0 0 0 6px}'
   + '.rp-bosh{font-size:13.5px;color:#6E6A60;margin:0 0 8px}.rp-bosh b{color:#16150F}'
   + '.rp-lg .rp-lgb{display:grid;gap:9px;align-items:stretch;margin-top:8px;padding-top:14px;border-top:1px solid #E1DED6}'
   + '@media(max-width:860px){.rp-next{grid-template-columns:1fr}.rp-bos{grid-template-columns:repeat(2,minmax(0,1fr))}}'
@@ -145,7 +148,7 @@
     var h='<div class="rp-grid"><div class="rp-hd">KW</div>'+DN.map(function(x){return '<div class="rp-hd">'+x+'</div>'}).join('');
     for(var w=0;w<6;w++){
       if(w>0&&d.slice(0,7)!==V.m)break;
-      h+='<div class="rp-kw"><b>KW '+kw(d)+'</b>'+esc((D.weekNotes||{})[d]||'')+'</div>';
+      h+='<div class="rp-kw"><b>KW '+kw(d)+'</b>'+esc((D.weekNotes||{})[d]||'')+missing(d)+'</div>';
       for(var j=0;j<7;j++){
         var dd=d, evs=list.filter(function(e){return e.d===dd});
         h+='<div class="rp-day'+(d.slice(0,7)===V.m?'':' out')+'" data-rpdrop="'+d+'"><div class="rp-n"><button data-rpday="'+d+'" title="Tagesansicht">'+(+d.slice(8))+'</button>'+(hol.indexOf(d)>-1?'<small>Feiertag</small>':'')+'</div>'+evs.map(function(e){return chip(e)}).join('')+'</div>';
@@ -158,7 +161,7 @@
     r=r||month().r; var list=vis(), d=r[0], h='<div class="rp-ag">', hol=D.holidays||[];
     while(d<=r[1]){
       var dd=d, evs=list.filter(function(e){return e.d===dd});
-      if(d===r[0]||wd(d)===0){var n=(D.weekNotes||{})[d];h+='<div class="rp-agkw"><b>KW '+kw(d)+'</b>'+(n?' · '+esc(n):'')+'</div>'}
+      if(d===r[0]||wd(d)===0){var n=(D.weekNotes||{})[d];h+='<div class="rp-agkw"><b>KW '+kw(d)+'</b>'+(n?' · '+esc(n):'')+missing(mon(d))+'</div>'}
       h+='<div class="rp-agd'+(wd(d)>4?' we':'')+'" data-rpdrop="'+d+'"><div class="rp-agh"><button data-rpday="'+d+'"><b>'+DN[wd(d)]+' '+d.slice(8)+'.'+d.slice(5,7)+'.</b></button>'+(hol.indexOf(d)>-1?'<small>Feiertag</small>':'')+'</div><div class="rp-agc">'+evs.map(function(e){return chip(e)}).join('')+'</div></div>';
       d=add(d,1);
     }
@@ -168,7 +171,7 @@
     return '<button class="rp-ev rp-'+e.ch+(e.st==='z'?' offen':'')+(moved(e)?' moved':'')+'" data-rpi="'+esc(e.id)+'" title="'+esc(e.ti)+'">'
       +bo(e)+'<em>'+(e.t?esc(e.t)+' · ':'')+esc(CH[e.ch])+'</em>'+esc(e.ti)+(e.de?'<small>'+esc(e.de)+'</small>':'')+'</button>';
   }
-  function wnote(m){var n=(D.weekNotes||{})[m];return '<p class="rp-wnote"><b>KW '+kw(m)+'</b> · '+dm(m)+'–'+dm(add(m,6))+add(m,6).slice(0,4)+(n?' · '+esc(n):'')+'</p>'}
+  function wnote(m){var n=(D.weekNotes||{})[m];return '<p class="rp-wnote"><b>KW '+kw(m)+'</b> · '+dm(m)+'–'+dm(add(m,6))+add(m,6).slice(0,4)+(n?' · '+esc(n):'')+missing(m)+'</p>'}
   function week(){
     var m=V.wk, list=vis(), hol=D.holidays||[], td=today(), h=wnote(m)+'<div class="rp-wk">';
     for(var j=0;j<7;j++){
@@ -209,6 +212,12 @@
     V.m=V.day.slice(0,7)==='2026-11'?'2026-12':V.day.slice(0,7);
     render();
   }
+  function missing(m){
+    var e=add(m,6), list=D.entries.filter(function(x){return x.d&&x.d>=m&&x.d<=e});
+    if(!list.length)return '';
+    var miss=BOK.filter(function(k){return !list.some(function(x){return x.bo===k})});
+    return miss.length?'<span class="rp-miss" title="In dieser Woche ist kein Asset für diese Botschaft geplant">fehlt:'+miss.map(function(k){return '<i style="--b:'+BO[k].c+'"></i>'+esc(BO[k].n)}).join('')+'</span>':'';
+  }
   function period(){
     if(V.v==='woche')return {a:V.wk,b:add(V.wk,6),n:'in KW '+kw(V.wk)};
     if(V.v==='tag')return {a:V.day,b:V.day,n:'am '+fmt(V.day)};
@@ -220,7 +229,9 @@
     var h='<p class="rp-bosh"><b>Botschaften '+esc(p.n)+'</b> · '+tot+' Asset'+(tot===1?'':'s')+' geplant'+(none?' · '+none+' ohne Botschaft':'')+'. Klick blendet eine Botschaft aus oder ein.</p><div class="rp-bos">';
     BOK.forEach(function(k){var b=BO[k], n=list.filter(function(e){return e.bo===k}).length, pc=tot?Math.round(n*100/tot):0;
       h+='<button data-rpb="'+k+'" style="--b:'+b.c+'" class="'+(V.offB[k]?'off ':'')+(n?'':'zero')+'" aria-pressed="'+(!V.offB[k])+'"><small><i></i>'+esc(b.n)+'</small><b>'+n+'<span>'+(tot?pc+' %':'')+'</span></b><em>'+esc(b.d)+'</em></button>'});
-    return h+'</div>';
+    h+='</div>';
+    if(tot)h=h.replace('<div class="rp-bos">','<div class="rp-bar2" role="img" aria-label="Anteil je Botschaft">'+BOK.map(function(k){var n=list.filter(function(e){return e.bo===k}).length;return n?'<span style="--b:'+BO[k].c+';width:'+(n*100/tot)+'%" title="'+esc(BO[k].n)+': '+n+'"></span>':''}).join('')+'</div><div class="rp-bos">');
+    return h;
   }
   function table(){
     var r=vis().filter(inM);
