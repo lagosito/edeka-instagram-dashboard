@@ -626,5 +626,52 @@
   "2026-12-26",
   "2027-01-01"
  ],
- "updated": "2026-11-27T10:00:00.000Z"
+ "updated": "2026-11-27T10:00:00.000Z",
+ "campaigns": [
+  {
+   "id": "bw",
+   "n": "Black Week",
+   "a": "2026-11-23",
+   "b": "2026-11-30",
+   "c": "#16150F",
+   "claim": "Preisstörung! Preise abgestürzt!",
+   "idee": "Vorlauf der Preis-Kampagne: Begeisterung wecken und auf die folgenden Phasen vorbereiten."
+  },
+  {
+   "id": "wn",
+   "n": "Weihnachten",
+   "a": "2026-12-01",
+   "b": "2026-12-27",
+   "c": "#9E1B1B",
+   "claim": "Die besten Geschenke sitzen bereits am Tisch.",
+   "idee": "Der Preis eines Festes ist nicht, was es kostet. Sondern wer fehlt. Genuss, den sich jeder leisten kann, damit kein Platz leer bleibt.",
+   "regel": "Kein Preisvergleich, kein „billig“. Die Kampagne behauptet keinen Preis, sie zeigt Wert.",
+   "sign": "Glaubst du nicht? Überzeug dich selbst."
+  },
+  {
+   "id": "ts",
+   "n": "Teaser Jahresstart",
+   "a": "2026-12-28",
+   "b": "2026-12-31",
+   "c": "#C99700",
+   "claim": "Günstiger woanders?",
+   "idee": "Neugier auf den Jahresstart: „Neues Jahr, neue Regeln. Ab nächster Woche wird abgerechnet!“ Auflösung an Neujahr als „unser Neujahrsvorsatz“.",
+   "regel": "Nur anteasern, noch nichts auflösen."
+  },
+  {
+   "id": "js",
+   "n": "Jahresstart 2027",
+   "a": "2027-01-01",
+   "b": "2027-01-31",
+   "c": "#D62D20",
+   "claim": "Günstiger woanders? Glauben wir nicht.",
+   "idee": "Beweis statt Behauptung: Gut&Günstig zu 99 % preisgleich mit Discounter-Eigenmarken, auch Marken und Bio günstig. Dazu gesunder Start ins Jahr: O&G, Protein, Bio.",
+   "regel": "Verglichen wird nur der Regalpreis. App-Preis und Aktionen sind der Bonus, nie das Argument.",
+   "sign": "Glaubst du nicht? Rechne nach."
+  }
+ ],
+ "campaignNext": {
+  "d": "2027-02-01",
+  "n": "App-Only- und Payback-Los-Ausgabekampagne (Q1 2027)"
+ }
 }
