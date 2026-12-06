@@ -355,9 +355,9 @@
   function render(){
     var root=$('rp'); if(!root||!D)return;
     var cnt=function(c){return D.entries.filter(function(e){return e.ch===c&&inM(e)}).length};
-    root.innerHTML = acc('ar','Artikel der Woche',sumArt(),articles())
-      + acc('ka','Kampagnen',sumKa(),campaigns())
+    root.innerHTML = acc('ka','Kampagnen',sumKa(),campaigns())
       + acc('bo','Botschaften',sumBo(),bos())
+      + acc('ar','Artikel der Woche',sumArt(),articles())
       + status()
       + '<div class="rp-bar"><div class="rp-seg">'+[['monat','Monat'],['woche','Woche'],['tag','Tag'],['liste','Liste']].map(function(x){return '<button data-rpv="'+x[0]+'" class="'+(V.v===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'
       + (V.v==='woche'||V.v==='tag'?nav():'<div class="rp-seg">'+MONTHS.map(function(m){return '<button data-rpm="'+m.k+'" class="'+(V.m===m.k?'on':'')+'">'+m.n+'</button>'}).join('')+'</div>')
