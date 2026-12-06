@@ -1,0 +1,174 @@
+{
+ "weeks": {
+  "2026-W50": {
+   "kw": 50,
+   "von": "2026-12-07",
+   "arts": [
+    {
+     "p": 1,
+     "n": "Jacobs Krönung Kaffee 500g",
+     "k": [
+      "social",
+      "radio",
+      "web"
+     ]
+    },
+    {
+     "p": 2,
+     "n": "Rotkäppchen Sekt 0,75Ltr",
+     "k": [
+      "social",
+      "radio",
+      "web"
+     ]
+    },
+    {
+     "p": 3,
+     "n": "Ritter Sport Bunte Vielfalt",
+     "k": [
+      "social",
+      "radio",
+      "web"
+     ]
+    },
+    {
+     "p": 4,
+     "n": "Frosta Fertiggerichte",
+     "k": [
+      "social",
+      "web"
+     ]
+    },
+    {
+     "p": 5,
+     "n": "EDEKA Bio Salatgurke",
+     "k": [
+      "social",
+      "web"
+     ]
+    },
+    {
+     "p": 6,
+     "n": "Geramont Weichkäse",
+     "k": [
+      "social"
+     ]
+    },
+    {
+     "p": 7,
+     "n": "EDEKA Herzstücke Fruchtsäfte",
+     "k": [
+      "social",
+      "web"
+     ]
+    },
+    {
+     "p": 8,
+     "n": "Müller Joghurt mit der Ecke",
+     "k": [
+      "social"
+     ]
+    },
+    {
+     "p": 9,
+     "n": "DR.Oetker Ofenfrische Pizza",
+     "k": [
+      "social"
+     ]
+    },
+    {
+     "p": 10,
+     "n": "Maggi Fix, Herzensküche, Würzpaste",
+     "k": [
+      "social"
+     ]
+    }
+   ]
+  },
+  "2026-W51": {
+   "kw": 51,
+   "von": "2026-12-14",
+   "arts": [
+    {
+     "p": 1,
+     "n": "C&W Festtagstorten",
+     "k": [
+      "social",
+      "radio",
+      "web"
+     ]
+    },
+    {
+     "p": 2,
+     "n": "Barilla Pasta",
+     "k": [
+      "social",
+      "radio",
+      "web"
+     ]
+    },
+    {
+     "p": 3,
+     "n": "Melitta Kaffee",
+     "k": [
+      "social",
+      "web"
+     ]
+    },
+    {
+     "p": 4,
+     "n": "Clementinen 2,3 kg Kiste",
+     "k": [
+      "social",
+      "web"
+     ]
+    },
+    {
+     "p": 5,
+     "n": "Lavazza Kaffee 1kg",
+     "k": [
+      "social"
+     ]
+    },
+    {
+     "p": 6,
+     "n": "Rotkäppchen Sekt 0,75ltr",
+     "k": [
+      "social",
+      "web"
+     ]
+    },
+    {
+     "p": 7,
+     "n": "Mövenpick Eis",
+     "k": [
+      "social",
+      "web"
+     ]
+    },
+    {
+     "p": 8,
+     "n": "Bertolli Olivenöl",
+     "k": [
+      "social"
+     ]
+    },
+    {
+     "p": 9,
+     "n": "Bärenmarke Milch 1ltr",
+     "k": [
+      "social"
+     ]
+    },
+    {
+     "p": 10,
+     "n": "Choclait Chips/Choco Crossies",
+     "k": [
+      "social"
+     ]
+    }
+   ]
+  }
+ },
+ "quelle": "Artikelplanung EDEKA Minden-Hannover (online extern), Stand 06.12.2026"
+}
