@@ -997,8 +997,9 @@ body{margin:0;background:#E7E4DC;color:#16150F;font:500 15px/1.45 'Inter Tight',
 .tabd{font-size:11px;color:#6E6A60;font-weight:500;margin-top:2px}
 .tab2.on .tabd{color:#6E6A60}
 .tab2.dim{opacity:.6}
-/* Fuer den Kunden ausgeblendet (06.12.2026): 01 Ueberblick, 04 Trends & Stimmen, 05 Details. Zum Einblenden diese Zeile loeschen. */
-.tab2[data-s="s1"],.tab2[data-s="s6"],.tab2[data-s="s5"]{display:none!important}
+/* Kundenansicht (06.12.2026): nur Redaktionsplan, 02 Inhalte, 03 Wettbewerb. Ausgeblendet: Uebersicht, 01, 04, 05, 06. Zum Einblenden den Selektor aus dieser Liste loeschen. */
+.tab2[data-s="s0"],.tab2[data-s="s1"],.tab2[data-s="s6"],.tab2[data-s="s5"],.tab2[data-s="s3"]{display:none!important}
+.tab2[data-s="s7"]{order:-1}
 .meta{background:#F2F0EB;border-radius:999px;padding:11px 20px;font-size:14px;font-weight:600;color:#8C9AB3;white-space:nowrap}
 /* Hero */
 .hero{padding:40px 0 14px}
@@ -1119,6 +1120,8 @@ a:hover{text-decoration:underline}
 
 
 JS = """
+/* Kundenansicht: Start im Redaktionsplan */
+document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('.tab2[data-s="s0"]');if(t&&getComputedStyle(t).display==='none'&&document.getElementById('s7'))sec('s7');});
 function sec(id, el){
   document.querySelectorAll('.sec').forEach(s=>s.style.display='none');
   document.getElementById(id).style.display='block';
