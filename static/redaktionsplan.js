@@ -358,7 +358,7 @@
     root.innerHTML = acc('ka','Kampagnen',sumKa(),campaigns())
       + acc('bo','Botschaften',sumBo(),bos())
       + acc('ar','Artikel der Woche',sumArt(),articles())
-      + status()
+      /* + status()  Bearbeiten-Leiste vorerst ausgeblendet (06.12.2026) */
       + '<div class="rp-bar"><div class="rp-seg">'+[['monat','Monat'],['woche','Woche'],['tag','Tag'],['liste','Liste']].map(function(x){return '<button data-rpv="'+x[0]+'" class="'+(V.v===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'
       + (V.v==='woche'||V.v==='tag'?nav():'<div class="rp-seg">'+MONTHS.map(function(m){return '<button data-rpm="'+m.k+'" class="'+(V.m===m.k?'on':'')+'">'+m.n+'</button>'}).join('')+'</div>')
       + '<div class="rp-chips" style="display:none" aria-hidden="true">'+Object.keys(CH).map(function(c){return '<button class="rp-chip rp-'+c+(V.off[c]?' off':'')+'" data-rpc="'+c+'"><i></i>'+esc(CH[c])+' '+cnt(c)+'</button>'}).join('')+'</div></div>'
