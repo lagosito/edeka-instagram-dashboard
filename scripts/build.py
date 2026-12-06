@@ -997,6 +997,8 @@ body{margin:0;background:#E7E4DC;color:#16150F;font:500 15px/1.45 'Inter Tight',
 .tabd{font-size:11px;color:#6E6A60;font-weight:500;margin-top:2px}
 .tab2.on .tabd{color:#6E6A60}
 .tab2.dim{opacity:.6}
+/* Fuer den Kunden ausgeblendet (06.12.2026): 01 Ueberblick, 04 Trends & Stimmen, 05 Details. Zum Einblenden diese Zeile loeschen. */
+.tab2[data-s="s1"],.tab2[data-s="s6"],.tab2[data-s="s5"]{display:none!important}
 .meta{background:#F2F0EB;border-radius:999px;padding:11px 20px;font-size:14px;font-weight:600;color:#8C9AB3;white-space:nowrap}
 /* Hero */
 .hero{padding:40px 0 14px}
