@@ -2555,8 +2555,8 @@ TEMPLATE = """<!DOCTYPE html>
     </nav>
     <div class="hero">
       <span class="eyb">Social Check · EDEKA<span class="eybst"> · {STAND}</span></span>
-      <h1 class="h1">Wissen, was wirkt.</h1>
-      <p class="subline">Aus Instagram-Daten werden klare Empfehlungen für besseres Marketing.</p>
+      <h1 class="h1">Jeder Post mit Plan.</h1>
+      <p class="subline">@edeka.berlin: Kampagnen, Botschaften und Artikel der Woche an einem Ort.</p>
     </div>
 
     <!-- 00 WAS JETZT TUN -->
