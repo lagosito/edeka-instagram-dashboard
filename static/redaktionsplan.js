@@ -356,7 +356,6 @@
     var root=$('rp'); if(!root||!D)return;
     var cnt=function(c){return D.entries.filter(function(e){return e.ch===c&&inM(e)}).length};
     root.innerHTML = acc('ar','Artikel der Woche',sumArt(),articles())
-      + acc('nx','Als Nächstes',sumNext(),next())
       + acc('ka','Kampagnen',sumKa(),campaigns())
       + acc('bo','Botschaften',sumBo(),bos())
       + status()
