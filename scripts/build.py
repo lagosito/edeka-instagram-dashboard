@@ -583,6 +583,36 @@ for i, b in enumerate(ueberflieger):
     IMGMAP[b.get('image')] = dl(b.get('image'), f"f{i:02d}_{b['handle']}.jpg")
 
 
+# ---------------- Feed-Vorschau @edeka.berlin ----------------
+# Die zuletzt erfassten Beiträge von @edeka.berlin mit lokal gespeichertem Vorschaubild.
+# Der Redaktionsplan stellt geplante Feed-Posts davor (static/redaktionsplan.js).
+FEED_HANDLE = 'edeka.berlin'
+FEED_DIR = os.path.join(IMG, 'feed')
+os.makedirs(FEED_DIR, exist_ok=True)
+try:
+    _fraw = next((a.get('posts') or [] for a in json.load(open(RAW)) if a.get('handle') == FEED_HANDLE), [])
+except Exception:
+    _fraw = []
+_feed = []
+for _i, _p in enumerate(_fraw):
+    _code = _p.get('code')
+    if not _code:
+        continue
+    _ts = _p.get('taken_at') or ''
+    # Angeheftet: steht vor einem neueren Beitrag (Instagram zeigt Angeheftetes zuerst)
+    _pin = any((_q.get('taken_at') or '') > _ts for _q in _fraw[_i + 1:])
+    _img = dl(_p.get('image'), 'feed/%s.jpg' % _code)
+    _feed.append({'code': _code, 'url': _p.get('url') or 'https://www.instagram.com/p/%s/' % _code,
+                  'ts': _ts, 'kind': _p.get('kind') or 'photo', 'pin': _pin, 'img': _img,
+                  'likes': _p.get('likes'), 'kommentare': _p.get('comments')})
+_keep = {'%s.jpg' % f['code'] for f in _feed}
+for _f in os.listdir(FEED_DIR):
+    if _f.endswith('.jpg') and _f not in _keep:
+        os.remove(os.path.join(FEED_DIR, _f))
+json.dump({'handle': FEED_HANDLE, 'follower': LIVE_FOLLOWER.get(FEED_HANDLE), 'stand': META.get('scrape_date'),
+           'posts': _feed}, open(os.path.join(DATA, 'feed_edeka_berlin.json'), 'w'), ensure_ascii=False, indent=1)
+print('Feed-Vorschau:', len(_feed), 'Beiträge,', sum(1 for f in _feed if f['img']), 'mit Bild')
+
 # ---------------- Historie (Snapshots) ----------------
 HIST_DIR = os.path.join(DATA, 'history')
 
@@ -2566,8 +2596,11 @@ TEMPLATE = """<!DOCTYPE html>
       <div class="rp-slot" data-for="s0"><div class="grid" id="rpwrap">
         <div class="card span6">
           <h3>Redaktionsplan @edeka.berlin</h3>
-          <p class="hint">Was wann auf welchem Kanal kommt. Ansicht nach Monat, Woche, Tag oder als Liste; Klick auf ein Datum öffnet die Tagesansicht. Karten auf einen anderen Tag ziehen (am Handy: kurz gedrückt halten und ziehen), Klick auf eine Karte zum Bearbeiten. Gestreift = noch zu klären, blau umrandet = verschoben. Stand: Redaktionsplanung von Playpoint (27.11.2026), keine Freigabe.</p>
-          <div id="rp"><p class="sub2">Redaktionsplan wird geladen …</p></div>
+          <p class="hint">Links der Plan, rechts wie der Feed von @edeka.berlin damit aussieht. Karten auf einen anderen Tag ziehen (am Handy: kurz gedrückt halten und ziehen), der Feed rechts ordnet sich sofort neu. Kacheln im Feed aufeinander ziehen tauscht ihre Termine; ein Bild auf eine geplante Kachel ziehen zeigt den Look. Gestreift = noch zu klären, blau umrandet = verschoben. Stand: Redaktionsplanung von Playpoint (27.11.2026), keine Freigabe.</p>
+          <div class="rp-split">
+            <div id="rp"><p class="sub2">Redaktionsplan wird geladen …</p></div>
+            <aside class="rp-feedcol" id="rpfeed" aria-label="Feed-Vorschau @edeka.berlin"></aside>
+          </div>
         </div>
         <div class="card span3">
           <h3>Noch ohne Termin</h3>

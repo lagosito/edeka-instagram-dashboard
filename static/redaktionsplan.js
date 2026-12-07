@@ -134,12 +134,49 @@
   + '@media(max-width:760px){.rp-wk{grid-template-columns:1fr}.rp-wd{min-height:0;flex-direction:row;flex-wrap:wrap}.rp-wd .rp-wh{display:flex;gap:8px;align-items:baseline;border:0;padding:2px;margin:0}.rp-wd .rp-wh b{font-size:16px}.rp-wd>.rp-ev{flex:1 1 100%;touch-action:pan-y}.rp-wn{display:block}.rp-strip button{min-height:48px;padding:6px 2px}.rp-dr{grid-template-columns:56px minmax(0,1fr);gap:8px}.rp-dt{font-size:16px}}'
   + '@media(max-width:760px){.rp-list thead{display:none}.rp-list tr{display:grid;padding:8px 0;border-bottom:1px solid #E1DED6}.rp-list td{border:0;padding:3px 0}.rp-chips{display:flex;gap:6px;overflow-x:auto;width:100%;padding-bottom:4px}.rp-chip{flex:none}}'
   + '@media(max-width:600px){.rp-panel{left:0;right:0;bottom:0;width:100%;border-radius:18px 18px 0 0;max-height:86vh}}'
-  + '@media(prefers-reduced-motion:reduce){.rp-day,.rp-agd,.rp-back,.rp-wd{transition:none}.rp-ghost{transform:none}}';
+  + '@media(prefers-reduced-motion:reduce){.rp-day,.rp-agd,.rp-back,.rp-wd{transition:none}.rp-ghost{transform:none}}'
+  /* Feed-Vorschau rechts neben dem Plan */
+  + '.rp-split{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}'
+  + '.rp-feedcol{position:sticky;top:84px;align-self:start}'
+  + '@media(max-width:1180px){.rp-split{grid-template-columns:minmax(0,1fr)}.rp-feedcol{position:static;max-width:430px;width:100%;margin:6px auto 0}}'
+  + '.ig{background:#fff;border-radius:26px;padding:14px 0 0;overflow:hidden;font-family:"Inter Tight",Inter,sans-serif;color:#16150F}'
+  + '.ig-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 16px 12px;font-size:15px;font-weight:700}'
+  + '.ig-top small{font-size:11.5px;font-weight:600;color:#6E6A60;background:#F2F0EB;border-radius:999px;padding:3px 9px;white-space:nowrap}'
+  + '.ig-hd{display:grid;grid-template-columns:68px minmax(0,1fr);gap:14px;align-items:center;padding:0 16px}'
+  + '.ig-av{width:68px;height:68px;border-radius:50%;background:#FFD43B;color:#1D4A9B;display:grid;place-items:center;font:800 30px/1 "Inter Tight",Inter,sans-serif;box-shadow:0 0 0 2px #fff,0 0 0 4px #E1DED6}'
+  + '.ig-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;gap:4px}.ig-st b{display:block;font-size:16px;letter-spacing:-.2px}.ig-st span{font-size:11.5px;color:#6E6A60}.ig-st .pl b{color:#2A60FF}'
+  + '.ig-nm{padding:10px 16px 12px;font-size:13px;line-height:1.4}.ig-nm b{display:block;font-size:13.5px}'
+  + '.ig-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #EEEBE4}.ig-tabs span{display:grid;place-items:center;height:40px;color:#B8B3A7}.ig-tabs span.on{color:#16150F;box-shadow:inset 0 -1.5px 0 #16150F}.ig-tabs svg{width:20px;height:20px}'
+  + '.ig-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}'
+  + '.ig-t{position:relative;aspect-ratio:3/4;overflow:hidden;background:#EEEBE4;display:block;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;min-width:0}'
+  + '.ig-t img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}'
+  + '.ig-t .ic{position:absolute;top:6px;right:6px;width:16px;height:16px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}'
+  + '.ig-t.plan{background:color-mix(in srgb,var(--b) 16%,#fff);box-shadow:inset 0 0 0 2px var(--b);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}'
+  + '.ig-t.plan.offen{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--b) 22%,#fff) 0 6px,color-mix(in srgb,var(--b) 9%,#fff) 6px 12px)}'
+  + '.ig-t.plan .ic{color:#16150F;filter:none;opacity:.55}.ig-t.plan.has .ic{color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55));opacity:1}'
+  + '.ig-dt{position:absolute;top:6px;left:6px;max-width:calc(100% - 34px);overflow:hidden;text-overflow:ellipsis;font-size:10.5px;font-weight:700;background:#2A60FF;color:#fff;border-radius:999px;padding:1px 7px;white-space:nowrap}'
+  + '.ig-pl{position:absolute;left:0;right:0;bottom:0;padding:22px 7px 7px;font-size:11.5px;line-height:1.22;font-weight:700}'
+  + '.ig-pl span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.ig-pl small{display:block;font-size:10px;font-weight:600;opacity:.7;margin-top:2px}'
+  + '.ig-t.plan.has .ig-pl{background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff}'
+  + '.ig-t.over{box-shadow:inset 0 0 0 3px #2A60FF;filter:brightness(.93)}.ig-t.sel{box-shadow:inset 0 0 0 3px #16150F}.ig-t.lift{opacity:.3}'
+  + '.ig-t:focus-visible{outline:3px solid #2A60FF;outline-offset:-3px}'
+  + '.ig-t.real:hover img{filter:brightness(.9)}'
+  + '.ig-lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#6E6A60;padding:12px 16px 4px}.ig-lg i{display:inline-block;width:10px;height:13px;border-radius:2px;vertical-align:-2px;margin-right:5px}'
+  + '.ig-hint{font-size:12px;color:#6E6A60;line-height:1.45;padding:4px 16px 16px;margin:0}.ig-hint b{color:#16150F}.ig-msg{color:#A3301B;font-weight:600}'
+  + '.rp-ghost.ig-t{width:110px;height:auto}';
 
   var CH = {reel:'Instagram Reel',karussell:'Instagram Feed',story:'Instagram Story',tiktok:'TikTok',whatsapp:'WhatsApp',aktion:'Gewinnspiel / Aktion'};
   var CHD = {reel:'POV-Serie, Wein-Gewinnspiel, E center',karussell:'App-Angebote / digitaler Handzettel',story:'App-Adventskalender täglich, App-Angebote',tiktok:'im aktuellen Plan nicht belegt',whatsapp:'im aktuellen Plan nicht belegt',aktion:'Weihnachtsgewinnspiel: Start, Schluss, Auslosung'};
   var BO = {frequenz:{n:'Frequenz',d:'Social bringt Menschen in den Markt',c:'#E8590C'},app:{n:'App',d:'Jeder Inhalt führt in die EDEKA App',c:'#7048E8'},frische:{n:'Frische',d:'Frische, die man im Feed sieht',c:'#0CA678'},region:{n:'Regionalität',d:'Herkunft als Beweis für Qualität',c:'#8B5E34'}};
   var BOK = ['frequenz','app','frische','region'];
+  /* Feed-Vorschau: welche Kanäle im Instagram-Raster landen, echte Beiträge aus data/feed_edeka_berlin.json */
+  var FEEDCH = {reel:'Reel',karussell:'Karussell',aktion:'Aktion'};
+  var FD = null, IMGK = 'edeka-rp-img', PI = (function(){try{return JSON.parse(localStorage.getItem('edeka-rp-img'))||{}}catch(e){return {}}})(), FMSG = '';
+  var ICO = {
+    reel:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M9 3l3 5.5M15 3l3 5.5" /><path d="M10 12v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>',
+    carousel:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h11a3 3 0 0 1 3 3v11a1 1 0 0 1-2 0V6a1 1 0 0 0-1-1H7a1 1 0 0 1 0-2z"/><rect x="3" y="7" width="14" height="14" rx="3"/></svg>',
+    pin:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M15 3l6 6-2 1-3 3 .5 5-1.5 1.5-4.5-4.5L5 20l-1-1 5.5-5.5L5 9l1.5-1.5 5 .5 3-3z"/></svg>'
+  };
   function bo(e){var b=BO[e.bo];return b?'<span class="rp-bo" style="--b:'+b.c+'" title="Botschaft: '+esc(b.n)+' · '+esc(b.d)+'"><i></i>'+esc(b.n)+'</span>':'<span class="rp-bo none" style="--b:#D3CFC5" title="Noch keiner Botschaft zugeordnet"><i></i>ohne Botschaft</span>'}
   var ORD = {aktion:0,reel:1,karussell:2,tiktok:3,story:4,whatsapp:5};
   var DN = ['Mo','Di','Mi','Do','Fr','Sa','So'];
@@ -352,6 +389,52 @@
     var p=period(), list=D.entries.filter(function(e){return e.d&&e.d>=p.a&&e.d<=p.b&&!V.off[e.ch]});
     return esc(p.n)+': '+BOK.map(function(k){return esc(BO[k].n)+' '+list.filter(function(e){return e.bo===k}).length}).join(' · ');
   }
+  function feedPlan(){
+    var td=today();
+    return vis().filter(function(e){return e.d&&e.d>=td&&FEEDCH[e.ch]}).sort(function(a,b){return b.d.localeCompare(a.d)||(b.t||'').localeCompare(a.t||'')});
+  }
+  function realTile(p){
+    var ic=p.pin?ICO.pin:p.kind==='reel'?ICO.reel:p.kind==='carousel'?ICO.carousel:'';
+    var when=p.ts?p.ts.slice(8,10)+'.'+p.ts.slice(5,7)+'.':'';
+    return '<a class="ig-t real" href="'+esc(p.url)+'" target="_blank" rel="noopener" title="Online seit '+esc(when)+(p.pin?' · angeheftet':'')+' · auf Instagram öffnen">'
+      +(p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':'')+ic+'</a>';
+  }
+  function planTile(e){
+    var b=BO[e.bo], c=b?b.c:'#B8B3A7', im=PI[e.id];
+    return '<button class="ig-t plan'+(e.st==='z'?' offen':'')+(im?' has':'')+(V.sel===e.id?' sel':'')+'" style="--b:'+c+'" data-rpi="'+esc(e.id)+'" data-rpswap="'+esc(e.id)+'" title="Geplant: '+esc(fmt(e.d)+(e.t?' '+e.t:'')+' · '+e.ti)+'">'
+      +(im?'<img src="'+im+'" alt="">':'')+'<span class="ig-dt">'+esc(fmt(e.d))+(e.t?' '+esc(e.t):'')+'</span>'
+      +(e.ch==='reel'?ICO.reel:e.ch==='karussell'?ICO.carousel:'')
+      +'<span class="ig-pl"><span>'+esc(e.ti)+'</span><small>'+esc(FEEDCH[e.ch])+(b?' · '+esc(b.n):'')+'</small></span></button>';
+  }
+  function feed(){
+    var el=$('rpfeed'); if(!el||!D)return;
+    if(!FD){el.innerHTML='';return}
+    var plan=feedPlan(), posts=FD.posts||[], pins=posts.filter(function(p){return p.pin}), rest=posts.filter(function(p){return !p.pin}).sort(function(a,b){return (b.ts||'').localeCompare(a.ts||'')});
+    var st=FD.stand?FD.stand.slice(8)+'.'+FD.stand.slice(5,7)+'.':'';
+    var fol=FD.follower?String(FD.follower).replace(/\B(?=(\d{3})+(?!\d))/g,'.'):'–';
+    el.innerHTML='<div class="ig"><div class="ig-top"><span>Feed-Vorschau</span><small>'+(st?'Instagram-Stand '+st:'Instagram')+'</small></div>'
+      +'<div class="ig-hd"><div class="ig-av" aria-hidden="true">E</div><div class="ig-st"><div class="pl"><b>'+plan.length+'</b><span>geplant</span></div><div><b>'+posts.length+'</b><span>zuletzt online</span></div><div><b>'+fol+'</b><span>Follower</span></div></div></div>'
+      +'<div class="ig-nm"><b>EDEKA Berlin</b>@'+esc(FD.handle||'edeka.berlin')+'</div>'
+      +'<div class="ig-tabs" aria-hidden="true"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 9.5v5l4-2.5z" fill="currentColor"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></span></div>'
+      +'<div class="ig-g">'+pins.map(realTile).join('')+plan.map(planTile).join('')+rest.map(realTile).join('')+'</div>'
+      +'<div class="ig-lg"><span><i style="background:#E9EEFF;box-shadow:inset 0 0 0 2px #2A60FF"></i>geplant (farbig = Botschaft)</span><span><i style="background:#8A8577"></i>schon online</span></div>'
+      +'<p class="ig-hint">'+(FMSG?'<span class="ig-msg">'+esc(FMSG)+'</span><br>':'')+'Kacheln aufeinander ziehen tauscht die Termine. <b>Bild auf eine geplante Kachel ziehen</b> (oder Kachel öffnen → Vorschaubild) zeigt den Look. Bilder bleiben nur in diesem Browser. Zeigt Reels, Karussells und Aktionen ab heute; Stories erscheinen nicht im Raster.</p></div>';
+  }
+  function shrink(file,cb){
+    var r=new FileReader();
+    r.onload=function(){var im=new Image();im.onload=function(){var w=540,h=720,c=document.createElement('canvas');c.width=w;c.height=h;var k=Math.max(w/im.width,h/im.height),dw=im.width*k,dh=im.height*k;c.getContext('2d').drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh);cb(c.toDataURL('image/jpeg',.82))};im.onerror=function(){cb(null)};im.src=r.result};
+    r.readAsDataURL(file);
+  }
+  function setImg(id,url){
+    var prev=PI[id]; if(url)PI[id]=url;else delete PI[id];
+    try{localStorage.setItem(IMGK,JSON.stringify(PI));FMSG=''}catch(e){if(url){if(prev)PI[id]=prev;else delete PI[id]}FMSG='Speicher im Browser ist voll: erst andere Vorschaubilder entfernen.'}
+    feed(); if(V.sel===id)show(id);
+  }
+  function swap(a,b){
+    var x=byId(a), y=byId(b); if(!x||!y||a===b)return;
+    V.undo.push({_multi:[Object.assign({},x),Object.assign({},y)]});
+    var d=x.d,t=x.t; x.d=y.d;x.t=y.t;y.d=d;y.t=t; V.msg=''; changed();
+  }
   function render(){
     var root=$('rp'); if(!root||!D)return;
     var cnt=function(c){return D.entries.filter(function(e){return e.ch===c&&inM(e)}).length};
@@ -366,6 +449,7 @@
     var b=$('rpback');
     if(b){var bl=D.entries.filter(function(e){return !e.d});b.innerHTML=bl.length?bl.map(function(e){return chip(e,true)}).join(''):'<p class="sub2" style="margin:0">Alles eingeplant.</p>'}
     if(V.sel)show(V.sel);
+    feed();
   }
   function show(id,msg){
     var e=byId(id); if(!e)return; V.sel=id;
@@ -378,6 +462,7 @@
       +'<label for="rpfbo">Botschaft</label><select id="rpfbo"><option value="">ohne Botschaft</option>'+BOK.map(function(k){return '<option value="'+k+'"'+(e.bo===k?' selected':'')+'>'+BO[k].n+'</option>'}).join('')+'</select>'
       +(function(){var w=e.d?artWeek(mon(e.d)):null;return '<label for="rpfar">Artikel der Woche</label><select id="rpfar"><option value="">kein Artikel</option>'+(w?w.arts.map(function(a){return '<option'+(e.ar===a.n?' selected':'')+'>'+esc(a.n)+'</option>'}).join(''):'')+(e.ar&&!(w&&w.arts.some(function(a){return a.n===e.ar}))?'<option selected>'+esc(e.ar)+'</option>':'')+'</select>'+(w?'':'<p class="sub2" style="margin:2px 0 0">'+(e.d?'Für diese Woche liegt keine Artikelplanung vor.':'Erst ein Datum setzen.')+'</p>')})()
       +'<label for="rpfsrc">Baustein</label><input id="rpfsrc" value="'+esc(e.src)+'">'
+      +(FEEDCH[e.ch]?'<label for="rpfimg">Vorschaubild für den Feed</label><div class="rp-row">'+(PI[e.id]?'<img src="'+PI[e.id]+'" alt="" style="width:54px;height:72px;object-fit:cover;border-radius:6px;flex:none">':'')+'<input id="rpfimg" type="file" accept="image/*" style="padding:8px 12px;flex:1 1 160px">'+(PI[e.id]?'<button class="rp-btn" data-rpa="imgdel">Bild entfernen</button>':'')+'</div>':'')
       +'<div class="rp-row" style="margin-top:12px"><button class="rp-btn pri" data-rpa="sv">Text speichern</button><span class="sub2" aria-live="polite">'+esc(msg||'')+'</span></div>'
       +'<label for="rpnd">Verschieben auf</label><div class="rp-row"><input type="date" id="rpnd" min="2026-11-30" max="2027-01-31" value="'+(e.d||'')+'"><button class="rp-btn" data-rpa="go">Übernehmen</button><button class="rp-btn" data-rpa="unplan">Ohne Termin</button></div>'
       +(e.d?'<div class="rp-row"><button class="rp-btn" data-rpa="dm">← Vortag</button><button class="rp-btn" data-rpa="dp">Folgetag →</button></div>':'')
@@ -385,7 +470,7 @@
       +'<div class="rp-row" style="margin-top:16px">'+(V.del===id?'<button class="rp-btn del" data-rpa="delok">Ja, Karte löschen</button><button class="rp-btn" data-rpa="delno">Abbrechen</button>':'<button class="rp-btn del" data-rpa="del">Karte löschen</button>')+'</div>';
     $('rppanel').classList.add('on');
   }
-  function closePanel(){V.sel=null;V.del=null;var p=$('rppanel');if(p)p.classList.remove('on')}
+  function closePanel(){var had=V.sel;V.sel=null;V.del=null;var p=$('rppanel');if(p)p.classList.remove('on');if(had)feed()}
   function change(id,patch,msg){
     var e=byId(id); if(!e)return;
     if(Object.keys(patch).every(function(k){return e[k]===patch[k]})){if(msg)show(id,'Keine Änderung.');return}
@@ -407,7 +492,8 @@
     else if(a==='delno'){V.del=null;show(V.sel)}
     else if(a==='delok'){var i=D.entries.findIndex(function(x){return x.id===V.sel});if(i>-1){var r=Object.assign({},D.entries[i]);r._del=true;r._i=i;V.undo.push(r);D.entries.splice(i,1);closePanel();changed()}}
     else if(a==='new'){var id='n'+Date.now().toString(36);D.entries.push({id:id,d:null,t:'',ch:'reel',ti:'Neue Karte',de:'',src:'',st:'z',o:null,bo:null});V.undo.push({id:id,_new:true});changed();show(id,'Text eintragen, speichern und die Karte aus „Noch ohne Termin“ auf einen Tag ziehen.');var f=$('rpfti');if(f){f.focus();f.select()}}
-    else if(a==='undo'){var p=V.undo.pop();if(p){if(p._new){D.entries=D.entries.filter(function(x){return x.id!==p.id});if(V.sel===p.id)closePanel()}else if(p._del){var i2=p._i;delete p._del;delete p._i;D.entries.splice(Math.min(i2,D.entries.length),0,p)}else{var t=byId(p.id);if(t)Object.assign(t,p)}changed()}}
+    else if(a==='imgdel'){if(V.sel)setImg(V.sel,null)}
+    else if(a==='undo'){var p=V.undo.pop();if(p&&p._multi){p._multi.forEach(function(o){var t0=byId(o.id);if(t0)Object.assign(t0,o)});changed()}else if(p){if(p._new){D.entries=D.entries.filter(function(x){return x.id!==p.id});if(V.sel===p.id)closePanel()}else if(p._del){var i2=p._i;delete p._del;delete p._i;D.entries.splice(Math.min(i2,D.entries.length),0,p)}else{var t=byId(p.id);if(t)Object.assign(t,p)}changed()}}
     else if(a==='copy'){var txt=JSON.stringify({entries:D.entries,weekNotes:D.weekNotes,holidays:D.holidays,updated:D.updated},null,1);
       try{navigator.clipboard.writeText(txt).then(function(){V.msg='Stand kopiert: an make happen schicken, dann wird er für alle übernommen.';render()},function(){V.msg='Kopieren wurde vom Browser blockiert.';render()})}catch(err){V.msg='Kopieren wurde vom Browser blockiert.';render()}}
     else if(a==='reset'){V.reset=true;render()}
@@ -419,7 +505,8 @@
   var drag=null, justDragged=false, lp=null;
   function place(x,y){
     drag.g.style.left=(x-20)+'px';drag.g.style.top=(y-14)+'px';
-    var t=document.elementFromPoint(x,y), z=t&&t.closest('[data-rpdrop]');
+    var t=document.elementFromPoint(x,y), z=t&&t.closest('[data-rpdrop],[data-rpswap]');
+    if(z&&z.getAttribute('data-rpswap')===drag.id)z=null;
     if(z!==drag.over){if(drag.over)drag.over.classList.remove('over');if(z)z.classList.add('over');drag.over=z}
   }
   function startGhost(c){drag.g=c.cloneNode(true);drag.g.classList.add('rp-ghost');document.body.appendChild(drag.g);c.classList.add('lift')}
@@ -427,9 +514,9 @@
     if(!drag)return; var d=drag; drag=null;
     if(!d.on)return; justDragged=true; setTimeout(function(){justDragged=false},0);
     if(d.iv)clearInterval(d.iv); d.g.remove(); d.el.classList.remove('lift'); if(d.over)d.over.classList.remove('over');
-    if(ok&&d.over){var v=d.over.getAttribute('data-rpdrop');change(d.id,{d:v==='none'?null:v})}
+    if(ok&&d.over){var sw=d.over.getAttribute('data-rpswap');if(sw){swap(d.id,sw);return}var v=d.over.getAttribute('data-rpdrop');change(d.id,{d:v==='none'?null:v})}
   }
-  var SEL='.rp-grid .rp-ev,.rp-back .rp-ev,.rp-ag .rp-ev,.rp-wk .rp-ev';
+  var SEL='.rp-grid .rp-ev,.rp-back .rp-ev,.rp-ag .rp-ev,.rp-wk .rp-ev,.ig-t.plan';
   document.addEventListener('pointerdown',function(ev){
     if(ev.pointerType==='touch')return;
     var c=ev.target.closest&&ev.target.closest(SEL); if(!c||ev.button>0)return;
@@ -459,7 +546,13 @@
   },{passive:false});
   document.addEventListener('touchend',function(ev){if(lp){clearTimeout(lp.tm);lp=null}if(drag&&drag.on){ev.preventDefault();endDrag(true)}},{passive:false});
   document.addEventListener('touchcancel',function(){if(lp){clearTimeout(lp.tm);lp=null}if(drag)endDrag(false)});
-  document.addEventListener('contextmenu',function(ev){if(ev.target.closest&&ev.target.closest('.rp-ev'))ev.preventDefault()});
+  document.addEventListener('contextmenu',function(ev){if(ev.target.closest&&ev.target.closest('.rp-ev,.ig-t.plan'))ev.preventDefault()});
+  /* Bilddatei auf eine geplante Kachel ziehen */
+  function fileTile(ev){var t=ev.target.closest&&ev.target.closest('.ig-t.plan');return t&&ev.dataTransfer&&Array.prototype.indexOf.call(ev.dataTransfer.types||[],'Files')>-1?t:null}
+  document.addEventListener('dragover',function(ev){var t=fileTile(ev);if(!t)return;ev.preventDefault();ev.dataTransfer.dropEffect='copy';document.querySelectorAll('.ig-t.over').forEach(function(x){if(x!==t)x.classList.remove('over')});t.classList.add('over')});
+  document.addEventListener('dragleave',function(ev){var t=ev.target.closest&&ev.target.closest('.ig-t.plan');if(t&&!t.contains(ev.relatedTarget))t.classList.remove('over')});
+  document.addEventListener('drop',function(ev){var t=fileTile(ev);if(!t)return;ev.preventDefault();t.classList.remove('over');var f=ev.dataTransfer.files[0];if(!f||!/^image\//.test(f.type)){FMSG='Bitte eine Bilddatei (JPG, PNG) ziehen.';feed();return}var id=t.getAttribute('data-rpswap');shrink(f,function(u){if(u)setImg(id,u)})});
+  document.addEventListener('change',function(ev){if(ev.target&&ev.target.id==='rpfimg'&&V.sel){var f=ev.target.files[0],id=V.sel;if(f)shrink(f,function(u){if(u)setImg(id,u)})}});
 
   document.addEventListener('click',function(ev){
     if(justDragged)return;
@@ -500,6 +593,7 @@
       if(new Date().toISOString().slice(0,7)==='2027-01')V.m='2027-01';
       V.day=clamp(today()); V.wk=mon(V.day);
       side(); render();
+      fetch('data/feed_edeka_berlin.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(f){if(f&&f.posts){FD=f;feed()}}).catch(function(){});
       fetch('data/artikelplanung.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(a){if(a&&a.weeks){ART=a.weeks;D.artQuelle=a.quelle;render()}}).catch(function(){});
     }).catch(function(){var r=$('rp');if(r)r.innerHTML='<p class="sub2">Redaktionsplan konnte nicht geladen werden (data/redaktionsplan.json).</p>'});
   }

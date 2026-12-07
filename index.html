@@ -531,8 +531,11 @@ body{padding:0!important;background:#fff!important}
       <div class="rp-slot" data-for="s0"><div class="grid" id="rpwrap">
         <div class="card span6">
           <h3>Redaktionsplan @edeka.berlin</h3>
-          <p class="hint">Was wann auf welchem Kanal kommt. Ansicht nach Monat, Woche, Tag oder als Liste; Klick auf ein Datum öffnet die Tagesansicht. Karten auf einen anderen Tag ziehen (am Handy: kurz gedrückt halten und ziehen), Klick auf eine Karte zum Bearbeiten. Gestreift = noch zu klären, blau umrandet = verschoben. Stand: Redaktionsplanung von Playpoint (27.11.2026), keine Freigabe.</p>
-          <div id="rp"><p class="sub2">Redaktionsplan wird geladen …</p></div>
+          <p class="hint">Links der Plan, rechts wie der Feed von @edeka.berlin damit aussieht. Karten auf einen anderen Tag ziehen (am Handy: kurz gedrückt halten und ziehen), der Feed rechts ordnet sich sofort neu. Kacheln im Feed aufeinander ziehen tauscht ihre Termine; ein Bild auf eine geplante Kachel ziehen zeigt den Look. Gestreift = noch zu klären, blau umrandet = verschoben. Stand: Redaktionsplanung von Playpoint (27.11.2026), keine Freigabe.</p>
+          <div class="rp-split">
+            <div id="rp"><p class="sub2">Redaktionsplan wird geladen …</p></div>
+            <aside class="rp-feedcol" id="rpfeed" aria-label="Feed-Vorschau @edeka.berlin"></aside>
+          </div>
         </div>
         <div class="card span3">
           <h3>Noch ohne Termin</h3>
@@ -867,5 +870,5 @@ function seg(id, el){
 }
 </script>
 <script src="static/render.js?v=844b989547"></script>
-<script src="static/redaktionsplan.js?v=facc7309df"></script>
+<script src="static/redaktionsplan.js?v=db9ea8492f"></script>
 </body></html>
