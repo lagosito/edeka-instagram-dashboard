@@ -1,38 +1,38 @@
 {
- "stand": "2026-12-07 05:12",
- "n_posts": 18,
- "n_kommentare": 285,
- "kosten_usd": 0.025284,
+ "stand": "2026-12-07 16:58",
+ "n_posts": 19,
+ "n_kommentare": 352,
+ "kosten_usd": 0.028215,
  "ton": {
-  "positiv": 82,
-  "neutral": 5,
-  "negativ": 13
+  "positiv": 83,
+  "neutral": 11,
+  "negativ": 7
  },
  "n_ton": {
-  "positiv": 234,
-  "neutral": 15,
-  "negativ": 36
+  "positiv": 292,
+  "neutral": 37,
+  "negativ": 23
  },
  "themen": [
   {
    "thema": "Sonstiges",
-   "anzahl": 106
+   "anzahl": 180
   },
   {
    "thema": "Lob für Content",
-   "anzahl": 104
+   "anzahl": 113
   },
   {
    "thema": "Markt/Service",
-   "anzahl": 39
+   "anzahl": 34
   },
   {
    "thema": "Produkt/Qualität",
-   "anzahl": 23
+   "anzahl": 13
   },
   {
    "thema": "Rezept/Idee",
-   "anzahl": 8
+   "anzahl": 6
   },
   {
    "thema": "Preis",
@@ -40,24 +40,34 @@
   },
   {
    "thema": "App/Angebote",
-   "anzahl": 2
+   "anzahl": 3
   }
  ],
- "offene_fragen": 2,
+ "offene_fragen": 0,
  "beispiele": [
   {
-   "text": "Hauchdünn geschnitten 😂",
+   "text": "Ich selbst bin kein Fußball Fan außer von meiner Tochter😅, aber meine Tochter. Diese wartet seit 8 Jahren darauf das ihr Vater sein leeres Versprechen einhält, einmal mit ihr ins S",
    "ton": "negativ",
-   "thema": "Produkt/Qualität"
+   "thema": "Sonstiges"
   },
   {
-   "text": "Solange das Essen nicht berechnet wird wenn du das futterst, ist alles gut",
+   "text": "Und was soll das bringen??? Feuerwerkskörper wurden immer schon verkauft und werden auch wo anders verkauft.",
+   "ton": "negativ",
+   "thema": "Sonstiges"
+  },
+  {
+   "text": "Ist ja kein Wunder, wenn man schlechtes Feuerwerk viel zu teuer verkaufen möchte und es dann keiner kauft. Dann springt man auf die Umwelt- und Tierschiene auf, um gut dazu stehen.",
    "ton": "negativ",
    "thema": "Preis"
   },
   {
-   "text": "Ich sehe: viel zu wenig Maggi 😂",
-   "ton": "negativ",
+   "text": "Jetzt ist er fertig!",
+   "ton": "neutral",
+   "thema": "Sonstiges"
+  },
+  {
+   "text": "Habt ihr auch eine tierleidfreie Version?",
+   "ton": "neutral",
    "thema": "Rezept/Idee"
   },
   {
@@ -66,158 +76,155 @@
    "thema": "Produkt/Qualität"
   },
   {
-   "text": "Mit …",
-   "ton": "neutral",
-   "thema": "Sonstiges"
-  },
-  {
-   "text": "Ich denke immer: \"Hunger\", \"könnte ich auch mal wieder essen\", \"wann hab ich Pause?\", \"ich muss Pipi🫪\"",
-   "ton": "neutral",
-   "thema": "Markt/Service"
-  },
-  {
-   "text": "So muss ein Fleischer aussehen, Maschine😎💪🏻",
+   "text": "Bester Mann theo ✌🏼♥️",
    "ton": "positiv",
    "thema": "Lob für Content"
   },
   {
-   "text": "anständiger Junge ich kenn ihn jahrelang hat immer sauber und fair versucht zu bedienen👍",
+   "text": "Theo bester man 🙌",
    "ton": "positiv",
-   "thema": "Markt/Service"
+   "thema": "Lob für Content"
   }
  ],
  "posts": [
   {
    "url": "https://www.instagram.com/p/DgZl12Ohh3N/",
    "profil": "edeka.ziegler",
-   "n": 18,
-   "anteil_positiv": 89,
-   "anteil_negativ": 6
-  },
-  {
-   "url": "https://www.instagram.com/p/DgZgDOcS_HY/",
-   "profil": "edeka_gebauer",
-   "n": 12,
-   "anteil_positiv": 100,
+   "n": 23,
+   "anteil_positiv": 87,
    "anteil_negativ": 0
   },
   {
    "url": "https://www.instagram.com/p/DgjzRIBScsu/",
    "profil": "edeka_gebauer",
-   "n": 11,
+   "n": 12,
    "anteil_positiv": 100,
    "anteil_negativ": 0
   },
   {
    "url": "https://www.instagram.com/p/DgXyi5ZRikW/",
    "profil": "edeka.nordwest",
-   "n": 16,
-   "anteil_positiv": 100,
-   "anteil_negativ": 0
+   "n": 34,
+   "anteil_positiv": 91,
+   "anteil_negativ": 3
   },
   {
    "url": "https://www.instagram.com/p/DgcE0l5SYX-/",
    "profil": "edeka_gebauer",
-   "n": 12,
-   "anteil_positiv": 92,
+   "n": 7,
+   "anteil_positiv": 100,
    "anteil_negativ": 0
   },
   {
    "url": "https://www.instagram.com/p/DgdDWYmi_WT/",
    "profil": "edeka.schneidermarkt",
-   "n": 19,
-   "anteil_positiv": 89,
-   "anteil_negativ": 5
+   "n": 17,
+   "anteil_positiv": 94,
+   "anteil_negativ": 0
   },
   {
    "url": "https://www.instagram.com/p/DgepqUpyAiE/",
    "profil": "edeka_gebauer",
-   "n": 14,
-   "anteil_positiv": 93,
+   "n": 23,
+   "anteil_positiv": 96,
    "anteil_negativ": 0
-  },
-  {
-   "url": "https://www.instagram.com/p/DgPbVTRMt41/",
-   "profil": "edeka.ziegler",
-   "n": 27,
-   "anteil_positiv": 63,
-   "anteil_negativ": 30
   },
   {
    "url": "https://www.instagram.com/p/Dgad27Gq8Gq/",
    "profil": "edeka.nst",
-   "n": 9,
+   "n": 12,
+   "anteil_positiv": 100,
+   "anteil_negativ": 0
+  },
+  {
+   "url": "https://www.instagram.com/p/DgR4gCOKXq3/",
+   "profil": "edeka_warnowpark",
+   "n": 10,
    "anteil_positiv": 100,
    "anteil_negativ": 0
   },
   {
    "url": "https://www.instagram.com/p/Dgc4YRrzanI/",
    "profil": "edekaernst",
-   "n": 23,
-   "anteil_positiv": 96,
-   "anteil_negativ": 4
-  },
-  {
-   "url": "https://www.instagram.com/p/DgR4gCOKXq3/",
-   "profil": "edeka_warnowpark",
-   "n": 9,
-   "anteil_positiv": 100,
-   "anteil_negativ": 0
-  },
-  {
-   "url": "https://www.instagram.com/p/DgRuTtuMoq7/",
-   "profil": "edeka.ziegler",
-   "n": 3,
-   "anteil_positiv": 100,
-   "anteil_negativ": 0
+   "n": 30,
+   "anteil_positiv": 93,
+   "anteil_negativ": 7
   },
   {
    "url": "https://www.instagram.com/p/DgSj3XGg91q/",
    "profil": "edekakleinhessling",
    "n": 5,
    "anteil_positiv": 20,
-   "anteil_negativ": 80
+   "anteil_negativ": 40
+  },
+  {
+   "url": "https://www.instagram.com/p/Dgo8yjqyDHh/",
+   "profil": "edeka_gebauer",
+   "n": 8,
+   "anteil_positiv": 100,
+   "anteil_negativ": 0
+  },
+  {
+   "url": "https://www.instagram.com/p/DghZ1fboYGh/",
+   "profil": "edekakarriere",
+   "n": 12,
+   "anteil_positiv": 100,
+   "anteil_negativ": 0
   },
   {
    "url": "https://www.instagram.com/p/DgHo7fUAt2C/",
    "profil": "edekakarriere",
-   "n": 32,
-   "anteil_positiv": 88,
-   "anteil_negativ": 6
+   "n": 27,
+   "anteil_positiv": 78,
+   "anteil_negativ": 22
   },
   {
    "url": "https://www.instagram.com/p/DgZzNXIBqI8/",
    "profil": "ecenter.sulingen",
-   "n": 12,
-   "anteil_positiv": 42,
-   "anteil_negativ": 58
+   "n": 17,
+   "anteil_positiv": 47,
+   "anteil_negativ": 53
+  },
+  {
+   "url": "https://www.instagram.com/p/DgUg-oTx8DC/",
+   "profil": "edekasuedbayern",
+   "n": 13,
+   "anteil_positiv": 100,
+   "anteil_negativ": 0
   },
   {
    "url": "https://www.instagram.com/p/DfrGSaHBOEk/",
    "profil": "edeka.berlin",
-   "n": 19,
-   "anteil_positiv": 89,
-   "anteil_negativ": 11
+   "n": 18,
+   "anteil_positiv": 100,
+   "anteil_negativ": 0
   },
   {
    "url": "https://www.instagram.com/p/DRpeeUciIGE/",
    "profil": "edeka_nolte",
-   "n": 27,
-   "anteil_positiv": 52,
-   "anteil_negativ": 37
+   "n": 10,
+   "anteil_positiv": 50,
+   "anteil_negativ": 20
   },
   {
    "url": "https://www.instagram.com/p/Df69VMWjHBo/",
    "profil": "edeka.fromm",
-   "n": 17,
-   "anteil_positiv": 76,
+   "n": 37,
+   "anteil_positiv": 57,
+   "anteil_negativ": 3
+  },
+  {
+   "url": "https://www.instagram.com/p/Debw2IKCuF8/",
+   "profil": "edeka_struve",
+   "n": 37,
+   "anteil_positiv": 73,
    "anteil_negativ": 0
   }
  ],
- "fazit": "Die meisten Kommentare zu EDEKA-Instagram-Posts sind positiv, insbesondere im Hinblick auf den Content und den Service. Es gibt jedoch auch einige negative Rückmeldungen zu Produkten und Preisen, die ernst genommen werden sollten. Die Kunden schätzen die Transparenz und die Qualität, die EDEKA bietet.",
+ "fazit": "Die Kommentare zu den EDEKA-Instagram-Posts sind überwiegend positiv, insbesondere das Lob für den Content. Einige negative Rückmeldungen konzentrieren sich auf Themen wie Preisgestaltung und Verkaufsstrategien. Insgesamt zeigt sich großes Interesse und Engagement der Community für diverse Themen und Unterstützung für die Marke.",
  "aktionen": [
-  "EDEKA sollte gezielte Maßnahmen ergreifen, um die Rückmeldungen zu Produktqualität und Preisgestaltung zu analysieren und bei Bedarf Anpassungen vorzunehmen.",
-  "Es wäre sinnvoll, die positive Resonanz auf den Content zu nutzen und regelmäßig neue, ansprechende Inhalte zu erstellen, die die Kundenbindung stärken.",
-  "EDEKA könnte offene Fragen der Kunden proaktiv beantworten und Herausforderungen in den sozialen Medien transparent kommunizieren, um die Kundenzufriedenheit zu erhöhen."
+  "EDEKA sollte regelmäßig interaktive Posts erstellen, um das Engagement der Nutzer zu fördern.",
+  "Ein wöchentlicher Fokus auf Nachhaltigkeit und tierleidfreie Produkte könnte die positiven Reaktionen weiter steigern.",
+  "EDEKA könnte die häufigsten Fragen und Anliegen der Community in zukünftigen Posts gezielt ansprechen, um die Nutzerzufriedenheit zu erhöhen."
  ]
 }

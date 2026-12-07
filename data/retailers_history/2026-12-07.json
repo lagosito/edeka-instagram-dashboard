@@ -1,0 +1,348 @@
+{
+ "stand": "2026-12-07",
+ "kosten_usd": 0.014894,
+ "konten": [
+  {
+   "handle": "aldiuk",
+   "name": "Aldi UK",
+   "land": "GB",
+   "follower": 949925,
+   "n_reels": 12
+  },
+  {
+   "handle": "sainsburys",
+   "name": "Sainsbury’s",
+   "land": "GB",
+   "follower": 413188,
+   "n_reels": 12
+  },
+  {
+   "handle": "lidlgb",
+   "name": "Lidl GB",
+   "land": "GB",
+   "follower": 530670,
+   "n_reels": 10
+  },
+  {
+   "handle": "tesco",
+   "name": "Tesco",
+   "land": "GB",
+   "follower": 727742,
+   "n_reels": 12
+  },
+  {
+   "handle": "marksandspencer",
+   "name": "Marks & Spencer",
+   "land": "GB",
+   "follower": 2672676,
+   "n_reels": 12
+  },
+  {
+   "handle": "amazonfresh",
+   "name": "Amazon Fresh",
+   "land": "US",
+   "follower": 110468,
+   "n_reels": 0
+  },
+  {
+   "handle": "traderjoes",
+   "name": "Trader Joe’s",
+   "land": "US",
+   "follower": 4015989,
+   "n_reels": 11
+  },
+  {
+   "handle": "wholefoods",
+   "name": "Whole Foods",
+   "land": "US",
+   "follower": 3100926,
+   "n_reels": 12
+  },
+  {
+   "handle": "walmart",
+   "name": "Walmart",
+   "land": "US",
+   "follower": 4140626,
+   "n_reels": 12
+  },
+  {
+   "handle": "carrefourfrance",
+   "name": "Carrefour",
+   "land": "FR",
+   "follower": 759074,
+   "n_reels": 12
+  },
+  {
+   "handle": "albertheijn",
+   "name": "Albert Heijn",
+   "land": "NL",
+   "follower": 316139,
+   "n_reels": 12
+  },
+  {
+   "handle": "migros",
+   "name": "Migros",
+   "land": "CH",
+   "follower": 321563,
+   "n_reels": 11
+  }
+ ],
+ "formate": {
+  "Sonstiges": {
+   "anzahl": 42,
+   "rel_engagement_med": 0.937
+  },
+  "Humor/Team/Alltag": {
+   "anzahl": 38,
+   "rel_engagement_med": 1.123
+  },
+  "Spar-Tipp": {
+   "anzahl": 13,
+   "rel_engagement_med": 1.059
+  },
+  "Haul/Einkauf": {
+   "anzahl": 12,
+   "rel_engagement_med": 0.936
+  },
+  "Rezept-Tutorial": {
+   "anzahl": 14,
+   "rel_engagement_med": 1.162
+  },
+  "Produkt-Test": {
+   "anzahl": 9,
+   "rel_engagement_med": 0.799
+  }
+ },
+ "top": [
+  {
+   "handle": "lidlgb",
+   "name": "Lidl GB",
+   "land": "GB",
+   "url": "https://www.instagram.com/reel/DgZqUZAN_-4/",
+   "caption": "Low budget, high standards. Very Amanda.",
+   "thumbnail": "https://scontent-dfw6-1.cdninstagram.com/v/t51.82787-15/937669844_18654601186013441_2810579727066715387_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjQ0ODI1OTczMTk0NzQ0ODE4NjU0NjAxMTgwMDEzNDQx.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuSyJ9&_nc_ohc=XEUb3vv4ZmMQ7kNvwHvCD10&_nc_oc=Adq0xth6AX7aeVY6LDRltggPHnJ5dXWs_bpxE4vK4Zy19LGs703-p5IsokkOTQVZSck&_nc_zt=23&_nc_ht=scontent-dfw6-1.cdninstagram.com&_nc_gid=gkOkoWgB6zcaNhXf5XnU6w&_nc_ss=72789&_nc_ct=FQQ1Ciw8FQgVDiUEAAAA&oh=00_AQUuekbfJCoUfOFlQCTYFZxTEWBjtsqrbBfeuztK5k0_tQ&oe=6B1CA546",
+   "datum": "2026-12-01",
+   "likes": 310093,
+   "comments": 14802,
+   "views": 7319878,
+   "followers": 530670,
+   "format": "Humor/Team/Alltag",
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "rel_engagement": 130.61,
+   "eng_follower": 61.2235
+  },
+  {
+   "handle": "migros",
+   "name": "Migros",
+   "land": "CH",
+   "url": "https://www.instagram.com/reel/DfreU99CvIX/",
+   "caption": "Unsere Liebsten sind das grösste Geschenk. Passen wir auf einander auf. ❤️",
+   "thumbnail": "https://scontent-atl3-1.cdninstagram.com/v/t51.71878-15/902158889_1450322297078685_5300928452441269628_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAyOTQ0NzY3MzkyMDI4NzI1NTE4NjQzMzg3NDc3MDQ3MTIy.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuSyJ9&_nc_ohc=tHB6MLvjbPUQ7kNvwFpU0Jg&_nc_oc=AdoZDwNnOTFarMZ72xPa93fiIkS7HSWpODujJDsVH2EJuk5udC7YP0EnS5ybb_oBk6w&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&_nc_gid=kSriqQR4YXvaRRNzXfWbbQ&_nc_ss=72789&_nc_ct=FQQ1Ciw8FQgVDiUEAAAA&oh=00_AQVysK3NvwlVD8Xb_Vg6gEE9kyIxiy5AgvBk9M9PeOaO1A&oe=6B1CA9C3",
+   "datum": "2026-11-13",
+   "likes": 14128,
+   "comments": 208,
+   "views": 616271,
+   "followers": 321563,
+   "format": "Sonstiges",
+   "uebertragbar": 2,
+   "transfer": "direkt",
+   "rel_engagement": 34.721,
+   "eng_follower": 4.4582
+  },
+  {
+   "handle": "sainsburys",
+   "name": "Sainsbury’s",
+   "land": "GB",
+   "url": "https://www.instagram.com/reel/DfkV2YgMTqC/",
+   "caption": "A surprise DJ set… in Sainsbury’s!?🪩🔊\n\nThat’s right. We took internet sensation Auntie Ann out of her kitchen and into the supermarket, to give shoppers a VERY ",
+   "thumbnail": "https://scontent-dfw6-1.cdninstagram.com/v/t51.82787-15/898537362_18644585587023601_6575353446375576438_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDAyNzQ0MDA2MjkxNDQ0MzkwNjE4NjQ0NTg1NTg0MDIzNjAx.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuSyJ9&_nc_ohc=DdH0ThUPoeYQ7kNvwGPXvwm&_nc_oc=AdrOwhSP6Cxyvjrhqc7L0WjmBM7ZhHiCjDOJmlqOTXBens9xDp0p5lPiYxZ2KKwv-94&_nc_zt=23&_nc_ht=scontent-dfw6-1.cdninstagram.com&_nc_gid=4eIL6lSbK7ZJxMJnfqzckA&_nc_ss=72789&_nc_ct=FQQ1Ciw8FQgVDiUEAAAA&oh=00_AQWLlCP5TbWHQ27csI2yHEwZGhfFARRAcQnsEn89LYMlaw&oe=6B1CBD01",
+   "datum": "2026-11-10",
+   "likes": 3345,
+   "comments": 103,
+   "views": 138598,
+   "followers": 413188,
+   "format": "Humor/Team/Alltag",
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "rel_engagement": 20.479,
+   "eng_follower": 0.8345
+  },
+  {
+   "handle": "tesco",
+   "name": "Tesco",
+   "land": "GB",
+   "url": "https://www.instagram.com/reel/DgS3uVnNsH6/",
+   "caption": "More time to enjoy Christmas!= freeze ahead roast potatoes 🎅🥔🎄 Recipe below ⬇️ \n\n2.5kg Maris Piper potatoes, peeled and halved\n6 tbsp goose fat\n4 tbsp vegetable",
+   "thumbnail": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/933471319_17916250230560511_7865574612737007504_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDUzNjg5MjU2NTI3NTEzMDE3OTE2MjUwMjI3NTYwNTEx.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjExNTIuc2RyLnZpZGVvX2RlZmF1bHRfY292ZXJfZnJhbWUuQzMuQSJ9&_nc_ohc=lxl8fTNexnEQ7kNvwHB4rq2&_nc_oc=AdqxWXtimXZ-wlM4sX-QV1apCJCsGTk2IxRf1doVnWWAl3BmIyrb8vCTwLfWWbHjfE0&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&_nc_gid=2LgqxFgIGgB2WWlqB2b5pg&_nc_ss=72789&_nc_ct=FQQ1Ciw8FQgVBCUEAAAA&oh=00_AQVEjUSV5N43G7p_aHr7jU0wOIMC99AqKSBbDkU5lLWflg&oe=6B1CB7F3",
+   "datum": "2026-11-28",
+   "likes": 3220,
+   "comments": 19,
+   "views": 1986344,
+   "followers": 727742,
+   "format": "Rezept-Tutorial",
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "rel_engagement": 12.754,
+   "eng_follower": 0.4451
+  },
+  {
+   "handle": "albertheijn",
+   "name": "Albert Heijn",
+   "land": "NL",
+   "url": "https://www.instagram.com/reel/DgmROKqhlrQ/",
+   "caption": "Kerst, lekker voor elkaar 💜🎄",
+   "thumbnail": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/945585375_18660027391060890_680862653783226227_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTk5NzA1NTU1MzE5ODgwMDE4NjYwMDI3MzgyMDYwODkw.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuSyJ9&_nc_ohc=YNe9Ya_kvvgQ7kNvwFUeWRS&_nc_oc=AdrAo__92SrO0PoTbp-nUfxjFMhdoWG5T2ovTRLV505EAPoo-9GwoWAgTib38RE7rr4&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&_nc_gid=HwR92RZKsekcdD_gn92jgg&_nc_ss=72789&_nc_ct=FQQ1Ciw8FQgVDiUEAAAA&oh=00_AQUOJq78gY7pqzQkhQNWT19lll4NumPEA2TeVMr3D0kdjg&oe=6B1C9D1E",
+   "datum": "2026-12-06",
+   "likes": 21629,
+   "comments": 355,
+   "views": 1043221,
+   "followers": 316139,
+   "format": "Humor/Team/Alltag",
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "rel_engagement": 12.027,
+   "eng_follower": 6.9539
+  },
+  {
+   "handle": "marksandspencer",
+   "name": "Marks & Spencer",
+   "land": "GB",
+   "url": "https://www.instagram.com/reel/DgnV0G8zVCG/",
+   "caption": "POV: your order arrives and suddenly you want to keep *everything* 👀\n \n@voguewilliams has found all our kidswear gems. Matching cotton rugby tops, knitted balac",
+   "thumbnail": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/944756560_18660924991008750_6896566674187348885_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NjI5ODczMDA2Nzc0Mjg1NDE4NjYwOTI0OTg4MDA4NzUw.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEwODAuc2RyLnZpZGVvX2RlZmF1bHRfY292ZXJfZnJhbWUuQzMuQSJ9&_nc_ohc=Jshqq418UYMQ7kNvwFfuG2b&_nc_oc=Ado106Q7Vd3LvRifmwV3gxelGh1lOczWmnacgSaqmvGOjzBpCUSp4IJKD_3HK1Ne2OI&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&_nc_gid=ylM9Te3xriwVabUrN3vM0g&_nc_ss=72789&_nc_ct=FQQ1Ciw8FQgVBCUEAAAA&oh=00_AQWZ4-Uu4tF1vLyaJ3m5Y-zYd5BePVm0MbVevpB7kqKPdg&oe=6B1CB78B",
+   "datum": "2026-12-06",
+   "likes": 2609,
+   "comments": 30,
+   "views": 246132,
+   "followers": 2672676,
+   "format": "Haul/Einkauf",
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "rel_engagement": 10.123,
+   "eng_follower": 0.0987
+  },
+  {
+   "handle": "lidlgb",
+   "name": "Lidl GB",
+   "land": "GB",
+   "url": "https://www.instagram.com/reel/DfrvEpHNNGJ/",
+   "caption": "@shaunwilliamson64’s been busy spreading a Lidl Christmas cheer and getting this earworm stuck in your head 👀 Get in! 💪🎄",
+   "thumbnail": "https://scontent-dfw6-2.cdninstagram.com/v/t51.82787-15/896488246_18649115215013441_4308098292077939208_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDAyOTUyMTMxODgyMTI4NjI4MTE4NjQ5MTE1MjEyMDEzNDQx.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuSyJ9&_nc_ohc=3dFaPCnAaWMQ7kNvwG1j5To&_nc_oc=AdqcJG9fN01QKK1wcRgNVBvUKbBcx84hL-QD_4SxdzsWDrInVDxRB-wSriqyqJlNtZc&_nc_zt=23&_nc_ht=scontent-dfw6-2.cdninstagram.com&_nc_gid=MKwbEum5B1NEZ50OCgJoVA&_nc_ss=72789&_nc_ct=FQQ1Ciw8FQgVDiUEAAAA&oh=00_AQXa66cEorOgf32bXLUt8aqZv238HTITYRWkL_rTLkqSLg&oe=6B1CCA91",
+   "datum": "2026-11-13",
+   "likes": 19639,
+   "comments": 9,
+   "views": 14906155,
+   "followers": 530670,
+   "format": "Humor/Team/Alltag",
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "rel_engagement": 7.899,
+   "eng_follower": 3.7025
+  },
+  {
+   "handle": "traderjoes",
+   "name": "Trader Joe’s",
+   "land": "US",
+   "url": "https://www.instagram.com/reel/Dgdv4WJhfwg/",
+   "caption": "Fun and Hot Cocoa go hand-in-hand for the holiday season, and we’ve brought them together again in a uniquely #TraderJoes way with our Hot Cocoa Hedgehog. Heat ",
+   "thumbnail": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/939964208_1854580929073614_8351927097486099527_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MzU5ODYyMDcwNzM4ODQ0ODE4NTQ1ODA5MjU3NDAyODE%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEwODAuc2RyLnZpZGVvX3VzZXJfdXBsb2FkZWRfdGh1bWJuYWlsLkMzLl9BIn0%3D&_nc_ohc=xQuyF59JTYcQ7kNvwFoU4on&_nc_oc=AdoUZj-tTtBRjLmIYT-y22WzDX2SHeoIZ9tObJLf7fXgi2NXVp0WdSJeD8I4RVpirgY&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&_nc_gid=dMHM6l9Qj_JlD56hooGGaw&_nc_ss=72789&_nc_ct=FQQ1Ciw8FQgVDCUEAAAA&oh=00_AQXC7r0HYiDxG6GKy10GEEDwNduk7OZwWU1_lmjFL47bkQ&oe=6B1CC24C",
+   "datum": "2026-12-02",
+   "likes": 8831,
+   "comments": 76,
+   "views": 224609,
+   "followers": 4015989,
+   "format": "Rezept-Tutorial",
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "rel_engagement": 6.337,
+   "eng_follower": 0.2218
+  },
+  {
+   "handle": "walmart",
+   "name": "Walmart",
+   "land": "US",
+   "url": "https://www.instagram.com/reel/DgGEqxjSL3i/",
+   "caption": "hey exclamation point these deals are really worth it period who knew question mark",
+   "thumbnail": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/927757481_18659073517002995_8935908313762438163_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDAzNjkzNDY0NzU5MzYxNDgxODE4NjU5MDczNTExMDAyOTk1.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjExNzAuc2RyLnZpZGVvX3VzZXJfc2VsZWN0ZWRfdGh1bWJuYWlsLkMzLl9BIn0%3D&_nc_ohc=QjEpJHj31V0Q7kNvwHA6a2E&_nc_oc=AdrWHmSpKNaO7C6EgYaGOsdEZC4lv3ccUsfCdEd_YpjMbkXqFrdvquVidv-0Yfd2AGU&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&_nc_gid=DwMwb-MZII9Z3oJhO6Z01g&_nc_ss=72789&_nc_ct=FQQ1Ciw8FQgVDiUEAAAA&oh=00_AQUdhFOt3O_pjvJR2YYQJU3bRCthZsHfFEt4h71jVloC5g&oe=6B1CAFE0",
+   "datum": "2026-11-23",
+   "likes": 2558,
+   "comments": 45,
+   "views": 203659,
+   "followers": 4140626,
+   "format": "Spar-Tipp",
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "rel_engagement": 6.197,
+   "eng_follower": 0.0629
+  }
+ ],
+ "pruefung": [
+  {
+   "handle": "tesco",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "sainsburys",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "aldiuk",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "lidlgb",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "marksandspencer",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "amazonfresh",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "wholefoods",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "traderjoes",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "walmart",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "albertheijn",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "carrefourfrance",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "coop_ch",
+   "ok": false,
+   "grund": "nicht gefunden (found=false)"
+  },
+  {
+   "handle": "migros",
+   "ok": true,
+   "grund": "ok (verified)"
+  }
+ ],
+ "n_reels": 128
+}
