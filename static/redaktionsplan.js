@@ -136,6 +136,14 @@
   + '@media(max-width:600px){.rp-panel{left:0;right:0;bottom:0;width:100%;border-radius:18px 18px 0 0;max-height:86vh}}'
   + '@media(prefers-reduced-motion:reduce){.rp-day,.rp-agd,.rp-back,.rp-wd{transition:none}.rp-ghost{transform:none}}'
   /* Feed-Vorschau rechts neben dem Plan */
+  + '.rp-fold{align-self:start}.rp-fold>summary{list-style:none;display:flex;align-items:center;gap:12px;cursor:pointer;min-height:44px;border-radius:12px;margin:-6px;padding:6px;transition:background .15s}'
+  + '.rp-fold>summary::-webkit-details-marker{display:none}.rp-fold>summary h3{margin:0;padding:0}.rp-fold>summary:hover{background:rgba(255,255,255,.6)}'
+  + '.rp-fold>summary:focus-visible{outline:2px solid #2A60FF;outline-offset:2px}'
+  + '.rp-fold .cv{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;font-weight:700;line-height:1;padding-bottom:2px;transition:transform .2s}'
+  + '.rp-fold[open] .cv{transform:rotate(90deg);background:#2A60FF;color:#fff}'
+  + '.rp-fold>summary .sm{margin-left:auto;font-size:13.5px;color:#6E6A60;white-space:nowrap}.rp-fold[open]>summary{margin-bottom:8px}'
+  + '.rp-fold>summary.over{background:#E9EEFF;box-shadow:inset 0 0 0 2px #2A60FF}'
+  + '@media(prefers-reduced-motion:reduce){.rp-fold .cv,.rp-fold>summary{transition:none}}'
   + '.rp-split{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}'
   + '.rp-feedcol{position:sticky;top:84px;align-self:start}'
   + '@media(max-width:1180px){.rp-split{grid-template-columns:minmax(0,1fr)}.rp-feedcol{position:static;max-width:430px;width:100%;margin:6px auto 0}}'
@@ -447,6 +455,7 @@
       + '<div class="rp-chips" style="display:none" aria-hidden="true">'+Object.keys(CH).map(function(c){return '<button class="rp-chip rp-'+c+(V.off[c]?' off':'')+'" data-rpc="'+c+'"><i></i>'+esc(CH[c])+' '+cnt(c)+'</button>'}).join('')+'</div></div>'
       + (V.v==='liste'?table():V.v==='woche'?week():V.v==='tag'?dayView():narrow()?agenda():grid());
     var b=$('rpback');
+    var bn=$('rpbackn'), bl0=D.entries.filter(function(e){return !e.d}).length; if(bn)bn.textContent=bl0?bl0+(bl0===1?' Karte':' Karten'):'alles eingeplant';
     if(b){var bl=D.entries.filter(function(e){return !e.d});b.innerHTML=bl.length?bl.map(function(e){return chip(e,true)}).join(''):'<p class="sub2" style="margin:0">Alles eingeplant.</p>'}
     if(V.sel)show(V.sel);
     feed();
@@ -601,6 +610,8 @@
     var st=document.createElement('style'); st.textContent=CSS; document.head.appendChild(st);
     var p=document.createElement('aside');p.id='rppanel';p.className='rp-panel';p.setAttribute('aria-live','polite');
     p.innerHTML='<button class="x" id="rpx" aria-label="Schließen">×</button><div id="rppc"></div>';document.body.appendChild(p);
+    ['back','lg'].forEach(function(k){var d=$('rpfold-'+k);if(!d)return;if(V.acc['fold-'+k])d.open=true;
+      d.addEventListener('toggle',function(){V.acc['fold-'+k]=d.open;try{localStorage.setItem(AKEY,JSON.stringify(V.acc))}catch(e){}})});
     var on=document.querySelector('.tab2.on'); dock(on?on.getAttribute('data-s'):'s0');
     load(false);
   }

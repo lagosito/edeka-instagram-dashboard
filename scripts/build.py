@@ -2602,16 +2602,16 @@ TEMPLATE = """<!DOCTYPE html>
             <aside class="rp-feedcol" id="rpfeed" aria-label="Feed-Vorschau @edeka.berlin"></aside>
           </div>
         </div>
-        <div class="card span3">
-          <h3>Noch ohne Termin</h3>
-          <p class="hint">Karten hierher ziehen, um sie aus dem Kalender zu nehmen, oder von hier auf einen Tag.</p>
+        <details class="card span3 rp-fold" id="rpfold-back">
+          <summary data-rpdrop="none"><span class="cv" aria-hidden="true">›</span><h3>Noch ohne Termin</h3><span class="sm" id="rpbackn"></span></summary>
+          <p class="hint">Karten hierher ziehen, um sie aus dem Kalender zu nehmen, oder von hier auf einen Tag. Auch zugeklappt kann man eine Karte auf diese Zeile ziehen.</p>
           <div class="rp-back" id="rpback" data-rpdrop="none"></div>
-        </div>
-        <div class="card span3">
-          <h3>Kanäle</h3>
+        </details>
+        <details class="card span3 rp-fold" id="rpfold-lg">
+          <summary><span class="cv" aria-hidden="true">›</span><h3>Kanäle &amp; Botschaften</h3><span class="sm">Farben und Legende</span></summary>
           <div class="rp-lg" id="rplg"></div>
           <p class="hint" style="margin-top:14px">Gestreift = Format, Termin oder Laufzeit noch offen. Änderungen hier werden im eigenen Browser gespeichert; „Änderungen kopieren“ gibt den Stand zum Übernehmen für alle aus. Quelle: Playpoint, Instagram-Redaktionsplanung EDEKA Berlin (aktualisiert), Stand 27.11.2026. Der frühere Vorschlag aus dem Deck liegt als Sicherung in data/redaktionsplan_vorschlag_2026-11-26.json.</p>
-        </div>
+        </details>
       </div></div>
     </div>
 
