@@ -402,9 +402,9 @@
   function planTile(e){
     var b=BO[e.bo], c=b?b.c:'#B8B3A7', im=PI[e.id];
     return '<button class="ig-t plan'+(e.st==='z'?' offen':'')+(im?' has':'')+(V.sel===e.id?' sel':'')+'" style="--b:'+c+'" data-rpi="'+esc(e.id)+'" data-rpswap="'+esc(e.id)+'" title="Geplant: '+esc(fmt(e.d)+(e.t?' '+e.t:'')+' · '+e.ti)+'">'
-      +(im?'<img src="'+im+'" alt="">':'')+'<span class="ig-dt">'+esc(fmt(e.d))+(e.t?' '+esc(e.t):'')+'</span>'
+      +(im?'<img src="'+im+'" alt="">':'')+'<span class="ig-dt">'+esc(fmt(e.d))+'</span>'
       +(e.ch==='reel'?ICO.reel:e.ch==='karussell'?ICO.carousel:'')
-      +'<span class="ig-pl"><span>'+esc(e.ti)+'</span><small>'+esc(FEEDCH[e.ch])+(b?' · '+esc(b.n):'')+'</small></span></button>';
+      +'<span class="ig-pl"><span>'+esc(e.ti)+'</span><small>'+(e.t?esc(e.t)+' · ':'')+esc(FEEDCH[e.ch])+(b?' · '+esc(b.n):'')+'</small></span></button>';
   }
   function feed(){
     var el=$('rpfeed'); if(!el||!D)return;
