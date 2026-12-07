@@ -20,11 +20,11 @@
   + '.rp-grid{display:grid;grid-template-columns:84px repeat(7,minmax(0,1fr));gap:4px}'
   + '.rp-hd{font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:#6E6A60;font-weight:600;padding:4px 6px}'
   + '.rp-kw{font-size:12.5px;color:#6E6A60;padding:8px 6px}.rp-kw b{display:block;color:#16150F;font-size:15px}'
-  + '.rp-day{background:#fff;border-radius:10px;min-height:140px;padding:7px;display:flex;flex-direction:column;gap:4px;min-width:0;transition:background .15s}'
+  + '.rp-day{background:#fff;border-radius:10px;min-height:140px;padding:7px;display:flex;flex-direction:column;gap:4px;min-width:0;overflow:hidden;transition:background .15s}'
   + '.rp-day.out{background:rgba(255,255,255,.5)}.rp-day.out .rp-n{opacity:.45}'
   + '.rp-day.over,.rp-agd.over,.rp-back.over{background:#E9EEFF;box-shadow:inset 0 0 0 2px #2A60FF}'
   + '.rp-n{font-size:13px;font-weight:700;display:flex;justify-content:space-between;gap:4px}.rp-n small{color:#2A60FF;font-weight:600}'
-  + '.rp-ev{display:block;width:100%;text-align:left;border:0;border-radius:7px;padding:4px 6px;font:600 12px/1.25 "Inter Tight",Inter,sans-serif;background:var(--c);color:var(--t);cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}'
+  + '.rp-ev{display:block;width:100%;max-width:100%;overflow:hidden;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto;text-align:left;border:0;border-radius:7px;padding:4px 6px;font:600 12px/1.25 "Inter Tight",Inter,sans-serif;background:var(--c);color:var(--t);cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}'
   + '.rp-grid .rp-ev{touch-action:none}.rp-ag .rp-ev,.rp-back .rp-ev{touch-action:pan-y}'
   + '.rp-ev span{opacity:.75;margin-right:4px}'
   + '.rp-ev.offen{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 32%,#fff) 0 6px,color-mix(in srgb,var(--c) 14%,#fff) 6px 12px);color:#16150F;box-shadow:inset 3px 0 0 var(--c)}'
@@ -156,7 +156,7 @@
   + '.ig-t.plan .ic{color:#16150F;filter:none;opacity:.55}.ig-t.plan.has .ic{color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55));opacity:1}'
   + '.ig-dt{position:absolute;top:6px;left:6px;max-width:calc(100% - 34px);overflow:hidden;text-overflow:ellipsis;font-size:10.5px;font-weight:700;background:#2A60FF;color:#fff;border-radius:999px;padding:1px 7px;white-space:nowrap}'
   + '.ig-pl{position:absolute;left:0;right:0;bottom:0;padding:22px 7px 7px;font-size:11.5px;line-height:1.22;font-weight:700}'
-  + '.ig-pl span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.ig-pl small{display:block;font-size:10px;font-weight:600;opacity:.7;margin-top:2px}'
+  + '.ig-pl{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}.ig-pl span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.ig-pl small{display:block;font-size:10px;font-weight:600;opacity:.7;margin-top:2px}'
   + '.ig-t.plan.has .ig-pl{background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff}'
   + '.ig-t.over{box-shadow:inset 0 0 0 3px #2A60FF;filter:brightness(.93)}.ig-t.sel{box-shadow:inset 0 0 0 3px #16150F}.ig-t.lift{opacity:.3}'
   + '.ig-t:focus-visible{outline:3px solid #2A60FF;outline-offset:-3px}'
@@ -309,10 +309,10 @@
     var h='<div class="rp-arw">'+ws.map(function(x){return '<button data-rparw="'+x.von+'" class="'+(x.von===m?'on':'')+'">KW '+x.kw+' · '+dm(x.von)+'</button>'}).join('')+'</div>';
     if(!w)return h+'<p class="sub2" style="margin:0">Für KW '+kw(m)+' liegt noch keine Artikelplanung vor. Sie wird donnerstags für die übernächste Woche gepflegt.</p>';
     var soc=w.arts.filter(function(a){return a.k.indexOf('social')>-1}), done=soc.filter(function(a){return artUse(m,a.n).length}).length;
-    h+='<p class="rp-bosh"><b>KW '+w.kw+' · '+dm(w.von)+'–'+dm(add(w.von,6))+'</b> · '+soc.length+' Artikel für Social Media Berlin, nach Priorität · '+done+' davon schon einer Karte zugeordnet</p><ol class="rp-arl">';
+    h+='<p class="rp-bosh"><b>KW '+w.kw+' · '+dm(w.von)+'–'+dm(add(w.von,6))+'</b> · '+soc.length+' Artikel für Social Media Berlin, nach Priorität · '+done+' davon schon in einem Post eingeplant</p><ol class="rp-arl">';
     w.arts.forEach(function(a){var u=artUse(m,a.n), sc=a.k.indexOf('social')>-1;
       h+='<li><span class="pr">'+a.p+'</span><span>'+esc(a.n)+'<span class="kn">'+a.k.map(function(k){return ARK[k]}).join(' · ')+'</span></span>'
-        +(sc?(u.length?'<span class="ok" title="'+esc(u.map(function(x){return fmt(x.d)+' '+CH[x.ch]}).join(', '))+'">✓ '+esc(fmt(u[0].d))+(u.length>1?' +'+(u.length-1):'')+'</span>':'<span class="no">offen</span>'):'')+'</li>'});
+        +(sc?(u.length?'<span class="ok" title="'+esc(u.map(function(x){return fmt(x.d)+' '+CH[x.ch]}).join(', '))+'">✓ '+esc(fmt(u[0].d))+(u.length>1?' +'+(u.length-1):'')+'</span>':'<span class="no" title="Noch keine Karte im Plan zeigt diesen Artikel">noch ohne Post</span>'):'')+'</li>'});
     return h+'</ol><p class="sub2" style="margin:10px 0 0">Artikel einer Karte zuordnen: Karte öffnen, „Bearbeiten“, Feld „Artikel der Woche“. Quelle: '+esc(D.artQuelle||'Artikelplanung EDEKA Minden-Hannover')+'.</p>';
   }
   function sumArt(){var m=artPick(), w=artWeek(m);return w?'KW '+w.kw+': '+w.arts.slice(0,3).map(function(a){return esc(a.n)}).join(', ')+(w.arts.length>3?' +'+(w.arts.length-3):''):'noch keine Planung für KW '+kw(m)}
