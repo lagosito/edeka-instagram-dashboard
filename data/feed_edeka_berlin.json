@@ -1,6 +1,6 @@
 {
  "handle": "edeka.berlin",
- "follower": 28061,
+ "follower": 28023,
  "stand": "2026-12-08",
  "posts": [
   {
@@ -10,8 +10,8 @@
    "kind": "reel",
    "pin": true,
    "img": "img/feed/DfrGSaHBOEk.jpg",
-   "likes": 16722,
-   "kommentare": 38995
+   "likes": 16728,
+   "kommentare": 39017
   },
   {
    "code": "DffQZkhx8hZ",
@@ -24,13 +24,33 @@
    "kommentare": 281
   },
   {
+   "code": "DgrodpXu2LK",
+   "url": "https://www.instagram.com/p/DgrodpXu2LK/",
+   "ts": "2026-12-08T09:01:03Z",
+   "kind": "reel",
+   "pin": false,
+   "img": "img/feed/DgrodpXu2LK.jpg",
+   "likes": 17,
+   "kommentare": 1
+  },
+  {
+   "code": "DgriM3AKeGz",
+   "url": "https://www.instagram.com/p/DgriM3AKeGz/",
+   "ts": "2026-12-08T08:07:33Z",
+   "kind": "reel",
+   "pin": false,
+   "img": "img/feed/DgriM3AKeGz.jpg",
+   "likes": 0,
+   "kommentare": 0
+  },
+  {
    "code": "DgpYYWmisDl",
    "url": "https://www.instagram.com/p/DgpYYWmisDl/",
    "ts": "2026-12-07T12:01:41Z",
    "kind": "carousel",
    "pin": false,
    "img": "img/feed/DgpYYWmisDl.jpg",
-   "likes": 4,
+   "likes": 6,
    "kommentare": 0
   },
   {
@@ -40,8 +60,8 @@
    "kind": "reel",
    "pin": false,
    "img": "img/feed/DgpDr-xg6sP.jpg",
-   "likes": 9,
-   "kommentare": 3
+   "likes": 11,
+   "kommentare": 4
   },
   {
    "code": "DgnV3rTiI2M",
@@ -80,7 +100,7 @@
    "kind": "photo",
    "pin": false,
    "img": "img/feed/DghcJeQihoL.jpg",
-   "likes": 1050,
+   "likes": 1177,
    "kommentare": 0
   },
   {
@@ -101,26 +121,6 @@
    "pin": false,
    "img": "img/feed/DgewhwUxH6i.jpg",
    "likes": 60,
-   "kommentare": 1
-  },
-  {
-   "code": "DgcgS3uDjM2",
-   "url": "https://www.instagram.com/p/DgcgS3uDjM2/",
-   "ts": "2026-12-02T12:00:38Z",
-   "kind": "photo",
-   "pin": false,
-   "img": "img/feed/DgcgS3uDjM2.jpg",
-   "likes": 15,
-   "kommentare": 1
-  },
-  {
-   "code": "DgZm5m8OtpU",
-   "url": "https://www.instagram.com/p/DgZm5m8OtpU/",
-   "ts": "2026-12-01T09:01:53Z",
-   "kind": "reel",
-   "pin": false,
-   "img": "img/feed/DgZm5m8OtpU.jpg",
-   "likes": 61,
    "kommentare": 1
   }
  ]
