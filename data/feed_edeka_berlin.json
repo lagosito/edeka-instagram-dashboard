@@ -1,7 +1,7 @@
 {
  "handle": "edeka.berlin",
  "follower": 28023,
- "stand": "2026-12-08",
+ "stand": "2026-12-09",
  "posts": [
   {
    "code": "DfrGSaHBOEk",
@@ -10,8 +10,8 @@
    "kind": "reel",
    "pin": true,
    "img": "img/feed/DfrGSaHBOEk.jpg",
-   "likes": 16728,
-   "kommentare": 39017
+   "likes": 16739,
+   "kommentare": 39040
   },
   {
    "code": "DffQZkhx8hZ",
@@ -20,7 +20,7 @@
    "kind": "reel",
    "pin": true,
    "img": "img/feed/DffQZkhx8hZ.jpg",
-   "likes": 1533,
+   "likes": 1532,
    "kommentare": 281
   },
   {
@@ -30,8 +30,8 @@
    "kind": "reel",
    "pin": false,
    "img": "img/feed/DgrodpXu2LK.jpg",
-   "likes": 17,
-   "kommentare": 1
+   "likes": 40,
+   "kommentare": 3
   },
   {
    "code": "DgriM3AKeGz",
@@ -40,7 +40,7 @@
    "kind": "reel",
    "pin": false,
    "img": "img/feed/DgriM3AKeGz.jpg",
-   "likes": 0,
+   "likes": 2,
    "kommentare": 0
   },
   {
@@ -50,7 +50,7 @@
    "kind": "carousel",
    "pin": false,
    "img": "img/feed/DgpYYWmisDl.jpg",
-   "likes": 6,
+   "likes": 8,
    "kommentare": 0
   },
   {
@@ -60,7 +60,7 @@
    "kind": "reel",
    "pin": false,
    "img": "img/feed/DgpDr-xg6sP.jpg",
-   "likes": 11,
+   "likes": 13,
    "kommentare": 4
   },
   {
@@ -70,7 +70,7 @@
    "kind": "carousel",
    "pin": false,
    "img": "img/feed/DgnV3rTiI2M.jpg",
-   "likes": 16,
+   "likes": 17,
    "kommentare": 0
   },
   {
@@ -100,7 +100,7 @@
    "kind": "photo",
    "pin": false,
    "img": "img/feed/DghcJeQihoL.jpg",
-   "likes": 1177,
+   "likes": 1324,
    "kommentare": 0
   },
   {
