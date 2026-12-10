@@ -24,6 +24,22 @@ on:
         description: 'Kommentare der Top-Posts (04) mitlaufen lassen'
         type: boolean
         default: false
+      social_lektion:
+        description: 'Social-Plan: Wochencheck mit Lektion jetzt erzeugen'
+        type: boolean
+        default: false
+      social_stimme:
+        description: 'Social-Plan: Markenstimme neu aufbauen'
+        type: boolean
+        default: false
+      social_monatsplan:
+        description: 'Social-Plan: Monatsvorschlag erzeugen fuer (YYYY-MM, leer = nicht)'
+        type: string
+        default: ''
+      social_uebernehmen:
+        description: 'Social-Plan: Vorschlag in den Redaktionsplan uebernehmen fuer (YYYY-MM, leer = nicht)'
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -77,6 +93,44 @@ jobs:
           TREG_TOKEN: ${{ secrets.TREG_TOKEN }}
           ORCAROUTER_API_KEY: ${{ secrets.ORCAROUTER_API_KEY }}
         run: python3 scripts/scrape_comments.py
+
+      - name: 'Social-Plan: Analyse (taeglich, ohne LLM)'
+        run: python3 scripts/social_plan.py analyse
+
+      - name: 'Social-Plan: Wochencheck mit Lektion (montags oder auf Wunsch)'
+        if: github.event.schedule == '0 5 * * 1' || inputs.social_lektion == true
+        continue-on-error: true
+        env:
+          ORCAROUTER_API_KEY: ${{ secrets.ORCAROUTER_API_KEY }}
+        run: python3 scripts/social_plan.py lektion
+
+      - name: 'Social-Plan: Markenstimme (auf Wunsch, sonst einmalig wenn noch keine da ist)'
+        if: inputs.social_stimme == true || (github.event_name == 'schedule' && hashFiles('data/social/stimme.json') == '')
+        continue-on-error: true
+        env:
+          ORCAROUTER_API_KEY: ${{ secrets.ORCAROUTER_API_KEY }}
+        run: python3 scripts/social_plan.py stimme
+
+      - name: 'Social-Plan: Monatsvorschlag (am 20. fuer den Folgemonat oder auf Wunsch)'
+        if: github.event.schedule == '0 4 * * *' || inputs.social_monatsplan != ''
+        continue-on-error: true
+        env:
+          ORCAROUTER_API_KEY: ${{ secrets.ORCAROUTER_API_KEY }}
+          MONAT: ${{ inputs.social_monatsplan }}
+        run: |
+          if [ -n "$MONAT" ]; then
+            python3 scripts/social_plan.py monatsplan "$MONAT"
+          elif [ "$(TZ=Europe/Berlin date +%d)" = "20" ]; then
+            python3 scripts/social_plan.py monatsplan
+          else
+            echo "Heute kein Planungstag"
+          fi
+
+      - name: 'Social-Plan: Vorschlag in den Redaktionsplan uebernehmen (nur auf Wunsch)'
+        if: inputs.social_uebernehmen != ''
+        env:
+          MONAT: ${{ inputs.social_uebernehmen }}
+        run: python3 scripts/social_plan.py uebernehmen "$MONAT"
 
       - name: Dashboard bauen
         run: python3 scripts/build.py

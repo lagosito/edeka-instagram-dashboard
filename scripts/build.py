@@ -2579,6 +2579,7 @@ TEMPLATE = """<!DOCTYPE html>
         <span class="tab2" data-s="s5" onclick="sec('s5',this)">05 Details<small class="tabd">Alle Erkenntnisse &amp; Risiken</small></span>
         {S3_TAB}
         <span class="tab2" data-s="s7" onclick="sec('s7',this)">Redaktionsplan<small class="tabd">Kalender Dezember &amp; Januar</small></span>
+        <span class="tab2" data-s="s8" onclick="sec('s8',this)">Social-Plan<small class="tabd">Was wirkt · Woche · Monatsvorschlag</small></span>
         </div>
       </div>
       <span class="meta">{META_TEXT}</span>
@@ -2824,6 +2825,11 @@ TEMPLATE = """<!DOCTYPE html>
       <div class="rp-slot" data-for="s7"></div>
     </div>
 
+    <!-- 08 SOCIAL-PLAN (static/socialplan.js, Daten: data/social/) -->
+    <div id="s8" class="sec" style="display:none">
+      <div class="grid" id="sp"><div class="card span6"><p class="sub2">Social-Plan wird geladen …</p></div></div>
+    </div>
+
     <!-- 05 INSIGHTS -->
     <div id="s5" class="sec" style="display:none">
       <div class="grid">
@@ -2900,6 +2906,7 @@ TEMPLATE = """<!DOCTYPE html>
 <script>{JS}</script>
 <script src="static/render.js"></script>
 <script src="static/redaktionsplan.js"></script>
+<script src="static/socialplan.js"></script>
 </body></html>"""
 
 
@@ -3091,7 +3098,7 @@ json.dump(DASH, open(os.path.join(DATA, 'dashboard.json'), 'w'), ensure_ascii=Fa
 
 # Cache-Busting: Skript-URL mit Inhalts-Hash, damit Browser nie ein altes Skript mit neuen Daten mischen
 import hashlib as _hl
-for _js in ('static/render.js', 'static/redaktionsplan.js'):
+for _js in ('static/render.js', 'static/redaktionsplan.js', 'static/socialplan.js'):
     _fp = os.path.join(SITE, _js)
     if os.path.exists(_fp):
         _v = _hl.sha1(open(_fp, 'rb').read()).hexdigest()[:10]

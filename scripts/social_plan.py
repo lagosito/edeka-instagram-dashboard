@@ -1,0 +1,517 @@
+#!/usr/bin/env python3
+"""Social-Plan für @edeka.berlin: Analyse, Wochenlektion, Markenstimme, Monatsvorschlag.
+
+Aufruf:
+  python3 scripts/social_plan.py analyse              # täglich, ohne LLM
+  python3 scripts/social_plan.py lektion              # montags, LLM
+  python3 scripts/social_plan.py stimme               # auf Wunsch, LLM
+  python3 scripts/social_plan.py monatsplan [YYYY-MM] # am 20. für den Folgemonat oder auf Wunsch, LLM
+  python3 scripts/social_plan.py uebernehmen YYYY-MM  # nur auf Wunsch: Vorschlag in data/redaktionsplan.json
+
+Ausgabe: data/social/  (analyse.json, formate.json, einstellungen.json, woche_aktuell.json,
+         wochen/<Montag>.json, stimme.json, vorschlag_<YYYY-MM>.json, vorschlag_aktuell.json)
+
+Methode: jedes Konto wird gegen den Median seiner eigenen Beiträge gemessen. Ab 2x = stark, bis 0,5x = schwach.
+Von anderen Konten wird nur die Mechanik übernommen, nie Inhalt oder Bilder.
+LLM: über orcarouter (ORCAROUTER_API_KEY), Modell SOCIAL_MODEL, Ersatz SOCIAL_MODEL_FALLBACK.
+"""
+import json, os, re, statistics, subprocess, sys
+from datetime import date, datetime, timedelta, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import social_kennzahlen as K  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, 'data')
+SOC = os.path.join(DATA, 'social')
+KONTO = 'edeka.berlin'
+MODELL = os.environ.get('SOCIAL_MODEL', 'anthropic/claude-sonnet-5.5')
+ERSATZ = os.environ.get('SOCIAL_MODEL_FALLBACK', 'openai/gpt-4o-mini')
+KANAELE = ['reel', 'karussell', 'story', 'tiktok', 'whatsapp', 'aktion']
+BOTSCHAFTEN = {
+    'frequenz': 'Frequenz: Social bringt Menschen in den Markt',
+    'app': 'App: Jeder Inhalt führt in die EDEKA App',
+    'frische': 'Frische: Frische, die man im Feed sieht',
+    'region': 'Regionalität: Herkunft als Beweis für Qualität',
+}
+FORMAT_DE = {'reel': 'Reel', 'carousel': 'Karussell', 'photo': 'Einzelbild', 'video': 'Video'}
+
+
+# ---------------------------------------------------------------- Hilfen
+def lade(pfad, leer=None):
+    p = pfad if os.path.isabs(pfad) else os.path.join(DATA, pfad)
+    if not os.path.exists(p):
+        return leer
+    with open(p, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def schreibe(name, obj):
+    p = os.path.join(SOC, name)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, 'w', encoding='utf-8') as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+    print('geschrieben:', os.path.relpath(p, ROOT))
+
+
+def heute():
+    return date.today()
+
+
+def jetzt():
+    return datetime.now().isoformat(timespec='minutes')
+
+
+def montag(d):
+    return d - timedelta(days=d.weekday())
+
+
+def x(v):
+    return ('%.1fx' % v).replace('.', ',') if v is not None else '–'
+
+
+def urteil(m):
+    if m is None:
+        return 'unbekannt'
+    if m >= 10:
+        return 'prüfen'
+    return ('stark' if m >= 2 else 'schwach' if m <= 0.5 else 'über normal' if m >= 1.5
+            else 'normal' if m >= 0.9 else 'unter normal')
+
+
+def botschaft_auto(thema, caption):
+    """Grobe automatische Zuordnung, im Dashboard als automatisch gekennzeichnet."""
+    c = (caption or '').lower()
+    if re.search(r'\bapp\b', c):
+        return 'app'
+    if thema == 'Region/Lieferant' or re.search(r'region|aus der umgebung|brandenburg|erzeuger|landwirt', c):
+        return 'region'
+    if thema in ('Rezept/Food', 'Gesund/Bio/Protein') or re.search(r'frisch|obst|gemüse|theke', c):
+        return 'frische'
+    if thema in ('Event/Aktion', 'Gewinnspiel', 'Angebot/Preis') or re.search(r'markt|filiale|vorbei', c):
+        return 'frequenz'
+    return None
+
+
+# ---------------------------------------------------------------- Einstellungen
+def einstellungen():
+    e = lade(os.path.join(SOC, 'einstellungen.json'))
+    if e:
+        return e
+    # Rhythmus aus dem bestehenden Plan ableiten (Einträge je Kanal pro Woche)
+    rp = lade('redaktionsplan.json', {'entries': []})
+    tage = sorted(x['d'] for x in rp['entries'] if x.get('d'))
+    wochen = max(1, ((date.fromisoformat(tage[-1]) - date.fromisoformat(tage[0])).days + 1) / 7) if tage else 1
+    rh = {k: round(sum(1 for x in rp['entries'] if x.get('ch') == k) / wochen, 1) for k in KANAELE}
+    e = {
+        'rhythmus_pro_woche': rh,
+        'rhythmus_quelle': 'abgeleitet aus data/redaktionsplan.json (%s bis %s)' % (tage[0], tage[-1]) if tage else 'leer',
+        'tiktok_pro_woche': 2,
+        'tiktok_hinweis': 'Annahme, bitte bestätigen oder anpassen',
+        'planungstag': 20,
+        'referenzkonten': [],
+        'eigene_termine': [],
+        'verworfene_lektionen': [],
+        'aktualisiert': jetzt(),
+    }
+    schreibe('einstellungen.json', e)
+    return e
+
+
+# ---------------------------------------------------------------- Analyse (täglich, ohne LLM)
+def analyse():
+    seit90 = (heute() - timedelta(days=90)).isoformat()
+    posts = K.konto_posts(ROOT, KONTO, seit90)
+    kz = K.auswerten(posts, 'Likes + Kommentare (öffentlich); bei Gewinnspielen nur Likes')
+    med = kz['median']
+    feed = lade('feed_edeka_berlin.json', {})
+    stand = feed.get('stand') or heute().isoformat()
+    bis = date.fromisoformat(stand[:10])
+    von = bis - timedelta(days=6)
+
+    def img(code):
+        p = 'img/feed/%s.jpg' % code
+        return p if os.path.exists(os.path.join(ROOT, p)) else None
+
+    woche = []
+    for p in sorted(posts, key=lambda p: p['datum'] or '', reverse=True):
+        d = (p['datum'] or '')[:10]
+        if d and von.isoformat() <= d <= bis.isoformat():
+            woche.append({'url': p['url'], 'img': img(p['code']), 'datum': p['datum'],
+                          'format': FORMAT_DE.get(p['format'], p['format'] or 'Beitrag'), 'thema': p['thema'],
+                          'wert': p['wert'], 'multiple': p['multiple'], 'urteil': urteil(p['multiple']),
+                          'gewinnspiel': p['gewinnspiel'],
+                          'pruefen': (p['multiple'] or 0) >= 10,
+                          'caption_anfang': (p['caption'] or '').strip().split('\n')[0][:110]})
+
+    # Botschaften-Abdeckung (automatische Zuordnung)
+    bo = {k: {'beitraege': 0, 'werte': []} for k in BOTSCHAFTEN}
+    ohne = 0
+    for p in posts:
+        b = botschaft_auto(p['thema'], p['caption'])
+        if b:
+            bo[b]['beitraege'] += 1
+            if p['wert'] is not None:
+                bo[b]['werte'].append(p['wert'])
+        else:
+            ohne += 1
+    botsch = [{'botschaft': k, 'beitraege': v['beitraege'],
+               'multiple': round(statistics.median(v['werte']) / med, 2) if (v['werte'] and med) else None}
+              for k, v in bo.items()]
+
+    # Formate aus den eigenen Daten: Format x Thema, mindestens 1,5x über mindestens 2 Beiträge
+    combos = {}
+    for p in posts:
+        if p['format'] and p['wert'] is not None and not p['gewinnspiel'] and (p['multiple'] or 0) < 10:
+            combos.setdefault((p['format'], p['thema']), []).append(p)
+    belegt = []
+    for (f, t), ps in combos.items():
+        mm = statistics.median([q['wert'] for q in ps]) / med if med else None
+        if len(ps) >= 2 and mm and mm >= 1.5:
+            belegt.append({'id': 'eigen-%s-%s' % (f, re.sub(r'\W+', '-', t.lower())),
+                           'name': '%s · %s' % (FORMAT_DE.get(f, f), t), 'multiple': round(mm, 2),
+                           'beitraege': len(ps), 'belege': [q['url'] for q in ps][:4]})
+
+    # Andere EDEKA-Konten: Ausreißer gegen ihren eigenen Median (letzte 30 Tage)
+    seit30 = (heute() - timedelta(days=30)).isoformat()
+    ref = []
+    for r in K.referenz(ROOT, 'alle', seit30):
+        for t in r['ausreisser'][:2]:
+            if t['gewinnspiel'] or t['multiple'] >= 10:
+                continue
+            ref.append({'gruppe': 'EDEKA-Konten', 'handle': r['handle'], 'url': t['url'],
+                        'format': FORMAT_DE.get(t['format'], t['format']), 'thema': t['thema'],
+                        'multiple': t['multiple'], 'caption_anfang': t['caption_anfang'],
+                        'messung': 'gegen den eigenen Median des Kontos'})
+    ref.sort(key=lambda r: -r['multiple'])
+    ref = ref[:10]
+    for t in (lade('retailers.json', {}) or {}).get('top', [])[:4]:
+        if t.get('uebertragbar'):
+            ref.append({'gruppe': 'International', 'handle': t.get('handle'), 'url': t.get('url'),
+                        'format': t.get('format'), 'thema': t.get('format'), 'multiple': None,
+                        'caption_anfang': (t.get('caption') or '').split('\n')[0][:110],
+                        'messung': 'Händler-Benchmark (Reichweite im Verhältnis zu Followern)'})
+    for t in (lade('trends.json', {}) or {}).get('top', [])[:4]:
+        if t.get('uebertragbar'):
+            ref.append({'gruppe': 'Trend', 'handle': t.get('creator'), 'url': t.get('url'),
+                        'format': t.get('format'), 'thema': t.get('format'), 'multiple': None,
+                        'caption_anfang': (t.get('caption') or '').split('\n')[0][:110],
+                        'messung': 'Trend-Monitor (Reichweite im Verhältnis zu Followern)'})
+
+    # Kernsatz ohne LLM: das stärkste belastbare Muster
+    kern = 'Ein normaler Beitrag von @edeka.berlin holt %s Interaktionen.' % (('%g' % med) if med else '–')
+    kandid = [g for g in kz['je_format'] if g['belastbar'] and g['multiple'] and g['multiple'] >= 1.5]
+    if kandid:
+        g = kandid[0]
+        kern = '%s holen bei @edeka.berlin %s so viel wie ein normaler Beitrag.' % (
+            {'reel': 'Reels', 'carousel': 'Karussells', 'photo': 'Einzelbilder'}.get(g['gruppe'], g['gruppe']), x(g['multiple']))
+
+    out = {
+        'stand': stand, 'erstellt': jetzt(), 'konto': KONTO, 'follower': feed.get('follower'),
+        'basis': kz['basis'], 'normal': med, 'beitraege': kz['mit_wert'], 'fruehes_signal': kz['fruehes_signal'],
+        'kernsatz': kern,
+        'woche': {'von': von.isoformat(), 'bis': bis.isoformat(), 'posts': woche},
+        'wirkt': {'format': [g | {'gruppe': FORMAT_DE.get(g['gruppe'], g['gruppe'])} for g in kz['je_format']], 'thema': kz['je_thema'], 'tageszeit': kz['je_tageszeit'],
+                  'wochentag': kz['je_wochentag'], 'caption': [c for c in kz['caption_muster'] if c['belastbar']],
+                  'mix': kz['format_mix'], 'immer_gleiche_tageszeit': kz['immer_gleiche_tageszeit']},
+        'botschaften': botsch, 'ohne_botschaft': ohne,
+        'pruefen': [a for a in kz['ausreisser'] if a.get('pruefen')][:5],
+        'referenz': ref,
+        'formate_belegt': belegt,
+    }
+    schreibe('analyse.json', out)
+    formate_pflegen(belegt)
+    einstellungen()
+    return out
+
+
+def formate_pflegen(belegt):
+    f = lade(os.path.join(SOC, 'formate.json'), {'formate': []})
+    ids = {x['id']: x for x in f['formate']}
+    for b in belegt:
+        if b['id'] in ids:
+            ids[b['id']].update({'multiple': b['multiple'], 'belege': b['belege'], 'beitraege': b['beitraege']})
+        else:
+            f['formate'].append({'id': b['id'], 'regal': 'bewaehrt', 'name': b['name'], 'herkunft': 'eigene Daten',
+                                 'multiple': b['multiple'], 'beitraege': b['beitraege'], 'belege': b['belege'],
+                                 'status': 'belegt', 'getestet': []})
+    # Startformate aus dem Playpoint-Vorschlag, solange es weniger als drei belegte gibt
+    if sum(1 for x in f['formate'] if x['regal'] == 'bewaehrt') < 3:
+        for fn in sorted(os.listdir(DATA)):
+            if fn.startswith('redaktionsplan_vorschlag_'):
+                for e in (lade(fn, {}) or {}).get('entries', []):
+                    i = 'start-' + re.sub(r'\W+', '-', e['ti'].lower()).strip('-')
+                    if 'Wochenformate' in (e.get('src') or '') and i not in ids and i not in [x['id'] for x in f['formate']]:
+                        f['formate'].append({'id': i, 'regal': 'testen', 'name': e['ti'], 'herkunft': e.get('src'),
+                                             'kanal': e.get('ch'), 'beschreibung': e.get('de'),
+                                             'status': 'startformat', 'getestet': []})
+    f['aktualisiert'] = jetzt()
+    schreibe('formate.json', f)
+
+
+# ---------------------------------------------------------------- LLM
+def api_key():
+    k = os.environ.get('ORCAROUTER_API_KEY')
+    if k:
+        return k
+    p = os.path.expanduser('~/.hermes/CREDENTIALS_MASTER.env')
+    if os.path.exists(p):
+        for line in open(p):
+            if line.startswith('ORCAROUTER_API_KEY='):
+                return line.split('=', 1)[1].strip().strip('"').strip("'")
+    raise SystemExit('ORCAROUTER_API_KEY fehlt')
+
+
+def llm(system, nutzer, max_tokens=12000):
+    """JSON-Antwort vom Modell; bei Fehler einmal das Ersatzmodell."""
+    if os.environ.get('SOCIAL_LLM_ATTRAPPE'):  # nur für lokale Tests
+        return json.load(open(os.environ['SOCIAL_LLM_ATTRAPPE'], encoding='utf-8'))
+    key = api_key()
+    letzter = ''
+    for modell in (MODELL, ERSATZ):
+        payload = json.dumps({'model': modell, 'temperature': 0.4, 'max_tokens': max_tokens,
+                              'messages': [{'role': 'system', 'content': system},
+                                           {'role': 'user', 'content': nutzer}]})
+        for _ in range(2):
+            p = subprocess.run(['curl', '-s', '-m', '300', 'https://api.orcarouter.ai/v1/chat/completions',
+                                '-H', 'Authorization: Bearer ' + key, '-H', 'Content-Type: application/json',
+                                '--data-binary', '@-'], input=payload, capture_output=True, text=True, timeout=320)
+            try:
+                c = json.loads(p.stdout)['choices'][0]['message']['content'].strip()
+                c = re.sub(r'^```(json)?|```$', '', c, flags=re.M).strip()
+                c = c[c.find('{'):c.rfind('}') + 1]
+                j = json.loads(c)
+                j['_modell'] = modell
+                return j
+            except Exception as e:
+                letzter = '%s: %s %s' % (modell, e, p.stdout[:200])
+    raise SystemExit('LLM ohne gültige Antwort: ' + letzter)
+
+
+GRUNDREGELN = """Du arbeitest für make happen GmbH am Social-Media-Auftritt von @edeka.berlin (EDEKA Berlin), zusammen mit der Agentur Playpoint.
+Regeln:
+- Jedes Konto wird nur gegen seinen eigenen Median gemessen. Ab 2x ist ein Beitrag stark. Absolute Zahlen zwischen Konten nie vergleichen.
+- Von anderen Konten nur die Mechanik übernehmen (Hook-Struktur, Aufbau, Schnittrhythmus, Call to Action, Serien-Signatur), nie Inhalt, Bilder oder Texte.
+- Jedes Asset zahlt auf genau eine Botschaft 2027 ein: frequenz (Social bringt Menschen in den Markt), app (jeder Inhalt führt in die EDEKA App), frische (Frische, die man im Feed sieht), region (Herkunft als Beweis für Qualität).
+- Nichts erfinden: keine Preise, Rabatte, Gewinne, Daten, Lieferanten oder Zitate ohne Quelle in den Daten. Fehlt etwas, schreibe [klären: ...].
+- Produktion ist hybrid: Frische, Obst & Gemüse, Theke, Lieferanten und Markt-Team werden echt gedreht oder fotografiert; Szenen mit Figuren, POV- und Kampagnenfilme als KI-Video (Seedance 2.5 in Dreamina) mit dynamischer Kamera; Feed-Statics und Karussells als Design 1080x1350, Stories 1080x1920.
+- Texte auf Deutsch, in der Stimme von EDEKA Berlin. Keine Gedankenstriche (Em-Dash).
+- Antworte ausschließlich mit einem JSON-Objekt, ohne Markdown."""
+
+
+# ---------------------------------------------------------------- Lektion (montags)
+def lektion():
+    a = lade(os.path.join(SOC, 'analyse.json')) or analyse()
+    e = einstellungen()
+    roh = {p.get('code'): p.get('caption', '') for b in lade('posts_raw.json', []) for p in b.get('posts', [])}
+    ref = []
+    for r in a['referenz']:
+        code = (r['url'] or '').rstrip('/').split('/')[-1]
+        ref.append(r | {'caption': (roh.get(code) or r.get('caption_anfang') or '')[:600]})
+    kom = lade('comments.json', {}) or {}
+    eingabe = {
+        'woche': a['woche'], 'normal': a['normal'], 'basis': a['basis'], 'wirkt_format': a['wirkt']['format'],
+        'botschaften': a['botschaften'], 'referenz': ref,
+        'kommentare': {'themen': kom.get('themen'), 'offene_fragen': kom.get('offene_fragen')},
+        'verworfene_lektionen': e.get('verworfene_lektionen', []),
+        'formate_bekannt': [f['name'] for f in (lade(os.path.join(SOC, 'formate.json'), {'formate': []})['formate'])],
+    }
+    aufgabe = """Schreibe den Wochencheck. Erst die eigene Woche von @edeka.berlin, dann was andere zeigen.
+JSON-Schema:
+{"kernsatz": "ein Satz mit der Zahl, die ihn belegt",
+ "eigen": [{"url": "...", "warum": "wahrscheinlichster Grund in einem Satz, nur wenn die Daten ihn tragen"}],
+ "mechaniken": [{"url": "...", "handle": "...", "mechanik": "was genau sich übernehmen lässt, ein Satz", "botschaft": "frequenz|app|frische|region"}],
+ "erkenntnisse": [{"text": "...", "botschaft": "frequenz|app|frische|region"}],
+ "post_ideen_aus_kommentaren": ["..."],
+ "nominiert": {"name": "...", "quelle_url": "...", "rezept": [["Slide/Sekunde", "was passiert"]], "warum": "..."} oder null}
+Höchstens 5 Erkenntnisse, höchstens ein nominiertes Format, nur wenn ein Beitrag mindestens 2x seines eigenen Medians erreicht hat. Bei 'eigen' nur Beiträge mit urteil stark oder schwach."""
+    j = llm(GRUNDREGELN, aufgabe + '\n\nDATEN:\n' + json.dumps(eingabe, ensure_ascii=False))
+    w = montag(heute()).isoformat()
+    j.update({'woche': w, 'erstellt': jetzt()})
+    schreibe('wochen/%s.json' % w, j)
+    schreibe('woche_aktuell.json', j)
+    if j.get('nominiert'):
+        f = lade(os.path.join(SOC, 'formate.json'), {'formate': []})
+        n = j['nominiert']
+        i = 'kandidat-' + re.sub(r'\W+', '-', n['name'].lower()).strip('-')
+        if i not in [x['id'] for x in f['formate']]:
+            f['formate'].append({'id': i, 'regal': 'testen', 'name': n['name'], 'herkunft': 'Wochencheck ' + w,
+                                 'quelle': n.get('quelle_url'), 'rezept': n.get('rezept'), 'warum': n.get('warum'),
+                                 'status': 'kandidat', 'getestet': []})
+            f['aktualisiert'] = jetzt()
+            schreibe('formate.json', f)
+
+
+# ---------------------------------------------------------------- Markenstimme
+def stimme():
+    caps = [p.get('caption', '') for b in lade('posts_raw.json', []) if b.get('handle') == KONTO for p in b.get('posts', [])]
+    caps = [c for c in caps if c]
+    rp = lade('redaktionsplan.json', {}) or {}
+    a = lade(os.path.join(SOC, 'analyse.json')) or {}
+    aufgabe = """Baue den Leitfaden der Markenstimme von @edeka.berlin aus den echten Captions. Jede Regel braucht ein echtes Beispiel.
+Beispiele werden wörtlich aus den Captions zitiert. Was keinen Beleg hat, kurz halten und [klären] markieren. Kampagnenregeln sind bindend.
+JSON-Schema:
+{"zusammenfassung": "ein Absatz", "klingt_so": ["..."], "klingt_nie": ["..."], "woerter_ja": ["..."], "woerter_nein": ["..."],
+ "anrede": "...", "emoji_hashtags": "...", "berlin_bezug": "...",
+ "muster": [{"stueck": "Caption Feed|Caption Reel|Hook on screen|Story-Text|TikTok-Text|App-Call-to-Action", "struktur": "...", "beispiele": ["wörtlich"]}],
+ "kampagnenregeln": [{"kampagne": "...", "regel": "..."}],
+ "belege": ["welche Caption-Muster über dem Median liegen, mit Zahl"]}"""
+    eingabe = {'captions': caps, 'kampagnen': rp.get('campaigns'), 'caption_muster': (a.get('wirkt') or {}).get('caption')}
+    j = llm(GRUNDREGELN, aufgabe + '\n\nDATEN:\n' + json.dumps(eingabe, ensure_ascii=False))
+    j.update({'erstellt': jetzt(), 'quelle': '%d Captions von @%s' % (len(caps), KONTO), 'status': 'entwurf'})
+    schreibe('stimme.json', j)
+
+
+# ---------------------------------------------------------------- Monatsvorschlag
+def monatsgrenzen(m):
+    j, mo = map(int, m.split('-'))
+    a = date(j, mo, 1)
+    b = (date(j + (mo // 12), mo % 12 + 1, 1) - timedelta(days=1))
+    return a, b
+
+
+def momente(m):
+    p = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'social_momente.py'), m, '--vorlauf', '1'],
+                       capture_output=True, text=True)
+    try:
+        return json.loads(p.stdout)
+    except Exception:
+        return []
+
+
+def monatsplan(m=None):
+    if not m:
+        n = heute().replace(day=1) + timedelta(days=32)
+        m = n.strftime('%Y-%m')
+    a_, b_ = monatsgrenzen(m)
+    rp = lade('redaktionsplan.json', {'entries': [], 'campaigns': []})
+    vorhanden = [e for e in rp['entries'] if e.get('d') and a_.isoformat() <= e['d'] <= b_.isoformat()]
+    kamp = [c for c in rp.get('campaigns', []) if not (c.get('b', '') < a_.isoformat() or c.get('a', '') > b_.isoformat())]
+    art = lade('artikelplanung.json', {}) or {}
+    artikel = {k: v for k, v in (art.get('weeks') or {}).items()
+               if a_.isoformat() <= (v.get('von') or '') <= b_.isoformat()}
+    e = einstellungen()
+    a = lade(os.path.join(SOC, 'analyse.json')) or analyse()
+    wochen = []
+    wd = os.path.join(SOC, 'wochen')
+    if os.path.isdir(wd):
+        for fn in sorted(os.listdir(wd))[-4:]:
+            wochen.append(lade(os.path.join(wd, fn)))
+    wochenzahl = round(((b_ - a_).days + 1) / 7, 1)
+    ziel = {k: round(v * wochenzahl) for k, v in e['rhythmus_pro_woche'].items()}
+    ziel['tiktok'] = max(ziel.get('tiktok', 0), round(e.get('tiktok_pro_woche', 0) * wochenzahl))
+    ist = {k: sum(1 for x in vorhanden if x.get('ch') == k) for k in KANAELE}
+    luecke = {k: max(0, ziel.get(k, 0) - ist.get(k, 0)) for k in KANAELE}
+
+    eingabe = {
+        'monat': m, 'von': a_.isoformat(), 'bis': b_.isoformat(),
+        'bereits_geplant_unveraendert_lassen': [{k: x.get(k) for k in ('id', 'd', 't', 'ch', 'ti', 'de', 'bo', 'src')} for x in vorhanden],
+        'kampagnen': kamp, 'artikel_der_woche': artikel,
+        'anlaesse': momente(m), 'eigene_termine': e.get('eigene_termine', []),
+        'zu_planen_je_kanal': luecke,
+        'analyse': {k: a.get(k) for k in ('normal', 'basis', 'kernsatz', 'wirkt', 'botschaften', 'formate_belegt')},
+        'formate': lade(os.path.join(SOC, 'formate.json'), {'formate': []})['formate'],
+        'wochenlektionen': wochen,
+        'stimme': lade(os.path.join(SOC, 'stimme.json')),
+        'verworfene_lektionen': e.get('verworfene_lektionen', []),
+    }
+    rahmen_aufgabe = """Lege den Rahmen des Monats für @edeka.berlin fest, bevor einzelne Assets geplant werden.
+Was bereits geplant ist (Playpoint/EDEKA), bleibt unverändert. Entscheide für jeden Anlass, ob er ein Asset bekommt (nur mit echtem EDEKA-Bezug).
+Feiertage in Berlin: Märkte zu, also Einkauf am Vortag als Anlass. Anlässe mit Datum "nachschlagen" nur mit [klären: Datum].
+Jeder Kandidat im Regal testen wird diesen Monat getestet oder mit Grund verworfen. Die stärkste Wochenlektion wird mindestens einmal angewendet.
+JSON-Schema:
+{"ziel": "2 bis 3 Sätze", "aenderung": "ein Satz: was sich gegenüber dem Vormonat ändert und warum",
+ "wochen": [{"montag": "YYYY-MM-DD", "schwerpunkt": "ein Satz", "anlaesse": ["..."], "testformate": ["..."], "lektion": "..." }],
+ "anlaesse": [{"datum": "...", "name": "...", "plan": "Woche vom <Montag>: <Idee> oder verworfen: Grund"}],
+ "drehtage": [{"datum": "YYYY-MM-DD", "was": "..."}],
+ "formate_entscheidung": [{"format": "...", "entscheidung": "testen in Woche vom <Montag>|verworfen: Grund"}]}"""
+    rahmen = llm(GRUNDREGELN, rahmen_aufgabe + '\n\nDATEN:\n' + json.dumps(eingabe, ensure_ascii=False))
+
+    woche_aufgabe = """Plane die Assets EINER Woche für @edeka.berlin innerhalb des Monatsrahmens. Bereits Geplantes nicht wiederholen.
+Plane genau so viele neue Assets je Kanal wie in zu_planen angegeben, nur an Tagen zwischen von und bis.
+Möglichst alle vier Botschaften in der Woche. TikTok nie als Kopie eines Reels: eigener Einstieg und Schnitt.
+Artikel der Woche mit Kanal social bekommen Präsenz. Kampagnenregeln gelten für jeden Text. Uhrzeiten nur nach belastbaren Daten, sonst zwei Slots im Wechsel.
+Stories knapp: Titel, Beschreibung, ein kurzer Story-Text als caption, kein Skript.
+JSON-Schema:
+{"entries": [{"d": "YYYY-MM-DD", "t": "HH:MM oder leer", "ch": "reel|karussell|story|tiktok|whatsapp|aktion",
+   "ti": "Titel", "de": "ein bis zwei Sätze", "bo": "frequenz|app|frische|region", "ar": "Artikel oder null",
+   "format": "Name des Formats", "regal": "bewaehrt|testen",
+   "hook": "höchstens 8 Wörter", "caption": "fertige Caption",
+   "skript": [["0-2s", "Bild. On screen: Text"]], "slides": [["1", "was drauf steht und welches Bild"]],
+   "produktion": {"weg": "dreh|ki-video|design", "notiz": "Shotlist, Seedance-Prompt-Idee mit Rollen der Referenzbilder, oder Design-Hinweis"},
+   "warum": "ein Satz mit Zahl aus den Daten oder der Wochenlektion",
+   "klaeren": ["..."]}]}"""
+    gesamt = []
+    tag = montag(a_)
+    while tag <= b_:
+        von, bis = max(tag, a_), min(tag + timedelta(days=6), b_)
+        anteil = ((bis - von).days + 1) / 7
+        ist_w = {k: sum(1 for x in vorhanden if x.get('ch') == k and von.isoformat() <= x['d'] <= bis.isoformat()) for k in KANAELE}
+        soll_w = {k: round(v * anteil) for k, v in e['rhythmus_pro_woche'].items()}
+        soll_w['tiktok'] = max(soll_w.get('tiktok', 0), round(e.get('tiktok_pro_woche', 0) * anteil))
+        zu = {k: max(0, soll_w.get(k, 0) - ist_w.get(k, 0)) for k in KANAELE}
+        if sum(zu.values()):
+            w_in = {'von': von.isoformat(), 'bis': bis.isoformat(), 'zu_planen': zu,
+                    'rahmen': rahmen, 'woche_im_rahmen': next((w for w in rahmen.get('wochen', []) if w.get('montag') == tag.isoformat()), None),
+                    'bereits_geplant_diese_woche': [{k: x.get(k) for k in ('d', 't', 'ch', 'ti', 'bo')} for x in vorhanden if von.isoformat() <= x['d'] <= bis.isoformat()],
+                    'schon_vorgeschlagen_im_monat': [{k: x.get(k) for k in ('d', 'ch', 'ti', 'bo', 'format')} for x in gesamt],
+                    'artikel_der_woche': artikel, 'kampagnen': kamp, 'analyse': eingabe['analyse'],
+                    'formate': eingabe['formate'], 'wochenlektionen': wochen[-2:], 'stimme': eingabe['stimme']}
+            wj = llm(GRUNDREGELN, woche_aufgabe + '\n\nDATEN:\n' + json.dumps(w_in, ensure_ascii=False))
+            gesamt.extend(wj.get('entries', []))
+        tag += timedelta(days=7)
+    j = rahmen | {'entries': gesamt}
+
+    # Prüfen und in Dashboard-Form bringen
+    ents, verworfen = [], []
+    for i, x_ in enumerate(j.get('entries', []), 1):
+        ok = (x_.get('ch') in KANAELE and x_.get('bo') in BOTSCHAFTEN and isinstance(x_.get('d'), str)
+              and a_.isoformat() <= x_['d'] <= b_.isoformat())
+        if not ok:
+            verworfen.append(x_)
+            continue
+        kl = [k for k in (x_.get('klaeren') or []) if k]
+        if re.search(r'\[klären', json.dumps(x_, ensure_ascii=False)):
+            kl = kl or ['siehe Text']
+        x_['caption'] = re.sub(r'\s*\u2014\s*', ', ', x_.get('caption') or '')
+        ents.append(x_ | {'id': 'm%s-%d' % (m.replace('-', ''), i), 't': x_.get('t') or '', 'o': x_['d'],
+                          'src': 'make happen · Monatsvorschlag %s' % m, 'st': 'z' if kl else 'g', 'klaeren': kl})
+    out = {'monat': m, 'erstellt': jetzt(), 'modell': j.get('_modell'), 'status': 'vorschlag',
+           'ziel': j.get('ziel'), 'aenderung': j.get('aenderung'),
+           'soll_je_kanal': ziel, 'bereits_geplant_je_kanal': ist, 'bereits_geplant': [x['id'] for x in vorhanden],
+           'wochen': j.get('wochen', []), 'entries': ents, 'anlaesse': j.get('anlaesse', []), 'drehtage': j.get('drehtage', []),
+           'formate_entscheidung': j.get('formate_entscheidung', []), 'verworfen_bei_pruefung': len(verworfen)}
+    schreibe('vorschlag_%s.json' % m, out)
+    schreibe('vorschlag_aktuell.json', out)
+
+
+# ---------------------------------------------------------------- Übernahme (nur auf Wunsch)
+FELDER = ('id', 'd', 't', 'ch', 'ti', 'de', 'src', 'st', 'o', 'bo', 'ar')
+
+
+def uebernehmen(m):
+    v = lade(os.path.join(SOC, 'vorschlag_%s.json' % m))
+    if not v:
+        raise SystemExit('Kein Vorschlag für %s' % m)
+    rp = lade('redaktionsplan.json', {'entries': []})
+    ids = {e['id'] for e in rp['entries']}
+    neu = [{k: e.get(k) for k in FELDER if e.get(k) is not None} for e in v['entries'] if e['id'] not in ids]
+    rp['entries'].extend(neu)
+    rp['updated'] = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+    with open(os.path.join(DATA, 'redaktionsplan.json'), 'w', encoding='utf-8') as f:
+        json.dump(rp, f, ensure_ascii=False, indent=1)
+    v['status'] = 'uebernommen'
+    v['uebernommen_am'] = jetzt()
+    schreibe('vorschlag_%s.json' % m, v)
+    if (lade(os.path.join(SOC, 'vorschlag_aktuell.json')) or {}).get('monat') == m:
+        schreibe('vorschlag_aktuell.json', v)
+    print('übernommen: %d Karten in data/redaktionsplan.json' % len(neu))
+
+
+if __name__ == '__main__':
+    cmd = sys.argv[1] if len(sys.argv) > 1 else 'analyse'
+    arg = sys.argv[2] if len(sys.argv) > 2 else None
+    if arg and not re.fullmatch(r'\d{4}-(0[1-9]|1[0-2])', arg):
+        raise SystemExit('Monat bitte als YYYY-MM angeben')
+    {'analyse': lambda: analyse(), 'lektion': lambda: lektion(), 'stimme': lambda: stimme(),
+     'monatsplan': lambda: monatsplan(arg), 'uebernehmen': lambda: uebernehmen(arg)}[cmd]()
