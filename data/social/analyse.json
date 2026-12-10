@@ -1,6 +1,6 @@
 {
  "stand": "2026-12-10",
- "erstellt": "2026-12-10T15:07",
+ "erstellt": "2026-12-10T19:23",
  "konto": "edeka.berlin",
  "follower": 27983,
  "basis": "Likes + Kommentare (öffentlich); bei Gewinnspielen nur Likes",
@@ -23,7 +23,7 @@
     "urteil": "schwach",
     "gewinnspiel": false,
     "pruefen": false,
-    "caption_anfang": "Du willst bares Geld beim Einkauf sparen? 🛒🤑"
+    "caption_anfang": ""
    },
    {
     "url": "https://www.instagram.com/p/DgrodpXu2LK/",
@@ -49,7 +49,7 @@
     "urteil": "schwach",
     "gewinnspiel": false,
     "pruefen": false,
-    "caption_anfang": "Immer über die aktuellen Angebote informiert bleiben? Mit unserem Message-Service landen die besten Schnäppche"
+    "caption_anfang": ""
    },
    {
     "url": "https://www.instagram.com/p/DgpYYWmisDl/",
@@ -75,7 +75,7 @@
     "urteil": "normal",
     "gewinnspiel": false,
     "pruefen": false,
-    "caption_anfang": "Pausiere das Video oder mach einen Screenshot: welche Leckerei solltest du diese Weihnachten probieren? 🎄🔮✨"
+    "caption_anfang": ""
    },
    {
     "url": "https://www.instagram.com/p/DgnV3rTiI2M/",
@@ -304,30 +304,16 @@
   "caption": [
    {
     "gruppe": "1-5 Hashtags",
-    "beitraege": 8,
-    "median": 17.5,
-    "multiple": 0.97,
-    "belastbar": true
-   },
-   {
-    "gruppe": "mittel",
     "beitraege": 6,
-    "median": 13.0,
-    "multiple": 0.72,
+    "median": 32.5,
+    "multiple": 1.81,
     "belastbar": true
    },
    {
     "gruppe": "4+ Emoji",
-    "beitraege": 9,
-    "median": 13,
-    "multiple": 0.72,
-    "belastbar": true
-   },
-   {
-    "gruppe": "Einstieg mit Frage",
-    "beitraege": 5,
-    "median": 11,
-    "multiple": 0.61,
+    "beitraege": 6,
+    "median": 13.5,
+    "multiple": 0.75,
     "belastbar": true
    }
   ],
@@ -342,18 +328,18 @@
  "botschaften": [
   {
    "botschaft": "frequenz",
-   "beitraege": 9,
-   "multiple": 0.78
+   "beitraege": 12,
+   "multiple": 0.72
   },
   {
    "botschaft": "app",
-   "beitraege": 3,
+   "beitraege": 1,
    "multiple": 0.56
   },
   {
    "botschaft": "frische",
-   "beitraege": 12,
-   "multiple": 0.44
+   "beitraege": 11,
+   "multiple": 0.53
   },
   {
    "botschaft": "region",

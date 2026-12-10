@@ -1,6 +1,6 @@
 {
  "handle": "edeka.berlin",
- "follower": 27983,
+ "follower": 27851,
  "stand": "2026-12-10",
  "posts": [
   {
@@ -10,17 +10,17 @@
    "kind": "photo",
    "pin": true,
    "img": "img/feed/DgkqIrTCmo3.jpg",
-   "likes": 10,
+   "likes": 11,
    "kommentare": 0
   },
   {
-   "code": "Dgt_sBECH2J",
-   "url": "https://www.instagram.com/p/Dgt_sBECH2J/",
-   "ts": "2026-12-09T07:02:04Z",
-   "kind": "photo",
+   "code": "DgxcIjxAvj6",
+   "url": "https://www.instagram.com/p/DgxcIjxAvj6/",
+   "ts": "2026-12-10T15:08:25Z",
+   "kind": "reel",
    "pin": false,
-   "img": "img/feed/Dgt_sBECH2J.jpg",
-   "likes": 3,
+   "img": "img/feed/DgxcIjxAvj6.jpg",
+   "likes": 33,
    "kommentare": 0
   },
   {
@@ -30,18 +30,8 @@
    "kind": "reel",
    "pin": false,
    "img": "img/feed/DgrodpXu2LK.jpg",
-   "likes": 45,
+   "likes": 49,
    "kommentare": 3
-  },
-  {
-   "code": "DgriM3AKeGz",
-   "url": "https://www.instagram.com/p/DgriM3AKeGz/",
-   "ts": "2026-12-08T08:07:33Z",
-   "kind": "reel",
-   "pin": false,
-   "img": "img/feed/DgriM3AKeGz.jpg",
-   "likes": 4,
-   "kommentare": 0
   },
   {
    "code": "DgpYYWmisDl",
@@ -50,18 +40,8 @@
    "kind": "carousel",
    "pin": false,
    "img": "img/feed/DgpYYWmisDl.jpg",
-   "likes": 8,
+   "likes": 9,
    "kommentare": 0
-  },
-  {
-   "code": "DgpDr-xg6sP",
-   "url": "https://www.instagram.com/p/DgpDr-xg6sP/",
-   "ts": "2026-12-07T09:02:11Z",
-   "kind": "reel",
-   "pin": false,
-   "img": "img/feed/DgpDr-xg6sP.jpg",
-   "likes": 14,
-   "kommentare": 4
   },
   {
    "code": "DgnV3rTiI2M",
@@ -90,17 +70,7 @@
    "kind": "photo",
    "pin": false,
    "img": "img/feed/DghcJeQihoL.jpg",
-   "likes": 1560,
-   "kommentare": 0
-  },
-  {
-   "code": "Dge-dKDm6sX",
-   "url": "https://www.instagram.com/p/Dge-dKDm6sX/",
-   "ts": "2026-12-03T11:02:40Z",
-   "kind": "carousel",
-   "pin": false,
-   "img": "img/feed/Dge-dKDm6sX.jpg",
-   "likes": 13,
+   "likes": 1720,
    "kommentare": 0
   },
   {
@@ -121,7 +91,37 @@
    "pin": false,
    "img": "img/feed/DgcgS3uDjM2.jpg",
    "likes": 15,
+   "kommentare": 2
+  },
+  {
+   "code": "DgZm5m8OtpU",
+   "url": "https://www.instagram.com/p/DgZm5m8OtpU/",
+   "ts": "2026-12-01T09:01:53Z",
+   "kind": "reel",
+   "pin": false,
+   "img": "img/feed/DgZm5m8OtpU.jpg",
+   "likes": 63,
    "kommentare": 1
+  },
+  {
+   "code": "DgM8p1jhSbH",
+   "url": "https://www.instagram.com/p/DgM8p1jhSbH/",
+   "ts": "2026-11-26T11:01:28Z",
+   "kind": "reel",
+   "pin": false,
+   "img": "img/feed/DgM8p1jhSbH.jpg",
+   "likes": 61,
+   "kommentare": 0
+  },
+  {
+   "code": "DgKKI2WpZ3s",
+   "url": "https://www.instagram.com/p/DgKKI2WpZ3s/",
+   "ts": "2026-11-25T09:01:27Z",
+   "kind": "reel",
+   "pin": false,
+   "img": "img/feed/DgKKI2WpZ3s.jpg",
+   "likes": 151,
+   "kommentare": 13
   }
  ]
 }

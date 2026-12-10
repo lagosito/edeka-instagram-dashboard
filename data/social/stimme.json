@@ -1,0 +1,119 @@
+{
+ "zusammenfassung": "Die Stimme von @edeka.berlin ist die einer Person, nicht die einer Filiale: kurze Zeilen, direkte Du-Ansprache, ein trockener Witz auf Augenhöhe und immer ein konkreter nächster Schritt. In den Captions stehen drei Register nebeneinander: Produkt und Frische (Obst und Gemüse, Honest Ice Cream, Mühlen Mixe, Vorbestellshop), Menschen und Markt (Rico und Lea bei HYROX, Paul und Steve im E-Center Schnelle) und Berlin als Ort mit Lokalstolz (Hertha, Texas-Style mitten in Berlin). Auffällig ist die Ökonomie: die stärkste Gruppe arbeitet mit 1 bis 5 Hashtags (Multiple 1.81), die emojilastige Gruppe liegt bei 0.75. Kein Muster in den Daten erreicht die 2x-Schwelle, deshalb beschreibt dieser Leitfaden den Ist-Stand und bestätigt keine Erfolgsrezepte. Alles, was nicht wörtlich in den Captions steht, ist als [klären] markiert.",
+ "klingt_so": [
+  "Kurze Hauptsätze mit Namen und Aktion: „Ganz auf den Boden, Rico 😤 Lea zeigt, wie Sandbag Lunges richtig gehen.“",
+  "Trockener Kommentar statt Werbeversprechen: „„Easy.“ Bis Wiederholung fünf 🫠“",
+  "Frage als Einstieg, die in zwei Zeilen beantwortet wird: „Team Vanille 🤍 oder Karamell 🤎?“",
+  "Bewusster Kontrast als Pointe: „Texas-Style mitten in Berlin 🤠“",
+  "Wettbewerbsgestus auf Augenhöhe: „Wer hat den besseren Plan? 💛“",
+  "Aufforderung mit klarem Verb: „Hol dir den Vitamin-Kick für die kalten Tage! 🍋❄️“"
+ ],
+ "klingt_nie": [
+  "Floskel-Eröffnungen wie „Wir bei EDEKA freuen uns“ oder „Liebe Kundinnen und Kunden“ [klären: in keiner Caption belegt]",
+  "Preisvergleich und das Wort „billig“ [klären: bindend für Weihnachten, wird aber durch die Caption „zu unschlagbaren Preisen“ im Obst-Post gebrochen]",
+  "Ironie über die eigene Marke oder über Kundinnen und Kunden [klären: kein Beleg in den Daten]",
+  "Dauer-Tonalität in Großbuchstaben über die ganze Caption [klären: Caps nur als Ausnahme im Hook, siehe „CASTING AUFRUF!“]"
+ ],
+ "woerter_ja": [
+  "Frische, frisch: „frisches Obst und knackiges Gemüse in bester Qualität“",
+  "knackig: „knackiges Gemüse“",
+  "leckere: „Lecker, vegan und super einfach zubereitet!“",
+  "NEU BEI UNS / Jetzt neu bei uns: „🍨 NEU BEI UNS: HONEST ICE CREAM! 🍨“, „🛒 Jetzt neu bei uns im Markt!“",
+  "Jetzt: „Jetzt App 📱 herunterladen - Link in der BIO!“, „Jetzt bequem online vorbestellen für die Festtage und bei uns abholen!“",
+  "bei uns, bei uns im Markt: „Entdecke jetzt Honest Ice Cream bei uns im Markt“",
+  "Probier es aus: „Eine neue Art Cola zu genießen. Probier es aus! 🥤“",
+  "gönn dir: „gönn dir deinen Lieblingsmoment! 🍦💛“",
+  "Hol dir: „Hol dir den Vitamin-Kick“"
+ ],
+ "woerter_nein": [
+  "billig [klären: bindend über die Weihnachtsregel, nicht in den Captions]",
+  "Schnäppchen, Geiz ist geil, Kampfpreis [klären: kein Beleg in den Daten]",
+  "Namen von Wettbewerbern [klären: kein Beleg, Jahresstart vergleicht nur Kategorien wie Discounter-Eigenmarken]",
+  "Superlative ohne Beleg wie „der beste Markt Berlins“ [klären: kein Beleg in den Daten]"
+ ],
+ "anrede": "Durchgehend Du, nie Sie. Belegt: „Halte die Augen offen und lass dir den Überraschungscoupon am Adventssonntag nicht entgehen“, „Du bist EDEKA Azubi und hast Lust, bei unserem nächsten Dreh dabei zu sein?“, „Überzeuge dich selbst bei deinem nächsten Einkauf“, „gönn dir deinen Lieblingsmoment!“ Ausnahme ist das kollektive ihr, wenn eine Gruppe angesprochen wird: „mit den Mühlen Mixen zaubert ihr im Handumdrehen eine leckere, pflanzliche Mahlzeit!“ Keine Anrede an ein anonymes Publikum, immer eine Person oder ein Duo. [klären: ob Sie in Service- und Beschwerdekommunikation erlaubt ist]",
+ "emoji_hashtags": "Emoji sind Satzzeichen, nicht Dekoration: sie schließen eine Zeile ab oder ersetzen ein Wort („Jetzt App 📱 herunterladen“, „Team Vanille 🤍 oder Karamell 🤎?“). Bei Produktposts werden sie dicht gesetzt und bilden eine eigene Kette („🍊 ... 🍋❄️ ... 🍇🥬💥 ... 🍍🍌“). Genau diese dichte Gruppe liegt mit Multiple 0.75 unter dem eigenen Median, die Gruppe mit 1 bis 5 Hashtags mit 1.81 darüber. Ableitung für die Produktion: 1 bis 5 thematische Hashtags pro Beitrag, keine Hashtag-Wüste, Emoji sparsam in der Hook-Zeile und maximal ein Block am Ende. Belegt sind Serien-Hashtags als Signatur: #edekaberlin und #hyrox stehen in jedem Reel der Sportserie, #NeuBeiUns markiert Listenposts. Kein Beitrag in den Daten erreicht 2x, die Regel ist also eine begründete Setzung, keine Messung. [klären: ob 4+ Emoji und 1-5 Hashtags sich überschneiden]",
+ "berlin_bezug": "Berlin wird über Menschen und Orte gezeigt, nicht über das Wort Berlin allein. Personen als Anker: „Ganz auf den Boden, Rico 😤 Lea zeigt, wie Sandbag Lunges richtig gehen.“ Ortsbezug über konkrete Märkte: „Texas-Style mitten in Berlin 🤠 Paul und Steve zeigen euch die Highlights im neuen E-Center Schnelle, inklusive der neuen Backstube.“ Lokalstolz über Berliner Sport und Verein: „4-4-2 gegen Frischeabteilung, Backwaren, Bedientheke, Kasse 📋 Der Trainer erklärt seine Spieltaktik, wir unsere Markt-Taktik.“ mit #hertha03, sowie die HYROX-Serie mit #edekaberlin. Der Berlin-Bezug ist damit immer ein Beweis (echter Markt, echtes Team, echter Verein), nie eine Behauptung. [klären: welche weiteren Berliner Partner und Märkte freigegeben sind]",
+ "muster": [
+  {
+   "stueck": "Caption Feed",
+   "struktur": "Vier Blöcke: Hook in Zeile 1 mit Emoji, ein Absatz Nutzen oder Geschichte, ein Absatz mit nächstem Schritt, Hashtag-Block. Zwischen den Blöcken eine Leerzeile. Bei Aktionen kommt eine faktenharte Zeile mit Sternchenhinweis dazu.",
+   "beispiele": [
+    "🍊 Hol dir den Vitamin-Kick für die kalten Tage! 🍋❄️",
+    "🍨 NEU BEI UNS: HONEST ICE CREAM! 🍨",
+    "Ob gemütlich auf dem Sofa, beim Familienabend oder einfach als süße Auszeit zwischendurch – Eis schmeckt zu jeder Jahreszeit! ❤️🍦❄️",
+    "📍 Gültig vom 07.12.2026 bis 12.12.2026. Nur solange der Vorrat reicht und nur in teilnehmenden Märkten!"
+   ]
+  },
+  {
+   "stueck": "Caption Reel",
+   "struktur": "Zwei bis drei Zeilen, keine Erklärung des Formats. Erst die Situation oder ein Zitat, dann Figur plus Handlung, dann Hashtags der Serie. Pointe in der letzten Zeile vor den Hashtags.",
+   "beispiele": [
+    "Ganz auf den Boden, Rico 😤 Lea zeigt, wie Sandbag Lunges richtig gehen.\n\n#hyrox #sandbaglunges #edekaberlin",
+    "Erst mal ein Gefühl dafür kriegen 😤 Rico vs. Schlitten, Lea zeigt, wie's geht.\n\n#hyrox #sledpush #edekaberlin",
+    "„Easy.“ Bis Wiederholung fünf 🫠\n\n#hyrox #wallballs #edekaberlin"
+   ]
+  },
+  {
+   "stueck": "Hook on screen",
+   "struktur": "Die Daten enthalten keine On-Screen-Texte, deshalb nur die Mechanik aus der ersten Caption-Zeile: Ausruf in Caps, Frage mit zwei Optionen oder Zitat in Anführungszeichen, jeweils unter acht Wörtern. [klären: tatsächliche On-Screen-Texte der Reels]",
+   "beispiele": [
+    "CASTING AUFRUF! Werde das Gesicht unserer nächsten Social Media-Kampagne. 🎬💛",
+    "Team Vanille 🤍 oder Karamell 🤎?",
+    "„Easy.“ Bis Wiederholung fünf 🫠"
+   ]
+  },
+  {
+   "stueck": "Story-Text",
+   "struktur": "[klären: keine Story-Texte in den Daten. Vorgabe aus der Produktion: 1080x1920, ein Gedanke pro Frame, CTA am letzten Frame in die App.]",
+   "beispiele": [
+    "[klären: kein Beleg in den Captions]"
+   ]
+  },
+  {
+   "stueck": "TikTok-Text",
+   "struktur": "[klären: kein eigener TikTok-Text in den Daten. Die HYROX-Serie ist die einzige Form, die die Mechanik liefert: Zitat oder Situation plus Name plus Hashtags, kein Erklärtext.]",
+   "beispiele": [
+    "„Easy.“ Bis Wiederholung fünf 🫠\n\n#hyrox #wallballs #edekaberlin"
+   ]
+  },
+  {
+   "stueck": "App-Call-to-Action",
+   "struktur": "Ein Satz, ein Verb, ein Kanal. Entweder App mit Verweis in die BIO oder Vorbestellshop mit Direktlink, danach Hashtags. Nie zwei Ziele in einem CTA.",
+   "beispiele": [
+    "Jetzt App 📱 herunterladen - Link in der BIO!",
+    "👉 Jetzt vorbestellen: https://bedientheke.minden.edeka.de/home",
+    "Entdecke jetzt Honest Ice Cream bei uns im Markt und gönn dir deinen Lieblingsmoment! 🍦💛"
+   ]
+  }
+ ],
+ "kampagnenregeln": [
+  {
+   "kampagne": "Black Week (23.11. bis 30.11.2026)",
+   "regel": "Bindend: Claim „Preisstörung! Preise abgestürzt!“, Farbe #16150F. Diese Phase ist Vorlauf: Begeisterung wecken und auf die folgenden Phasen vorbereiten, noch keine Auflösung der Preislogik."
+  },
+  {
+   "kampagne": "Weihnachten (01.12. bis 27.12.2026)",
+   "regel": "Bindend: kein Preisvergleich, kein „billig“. Die Kampagne behauptet keinen Preis, sie zeigt Wert. Claim „Die besten Geschenke sitzen bereits am Tisch.“, Signatur „Glaubst du nicht? Überzeug dich selbst.“, Farbe #9E1B1B. Die Caption „zu unschlagbaren Preisen“ im Obst-Post widerspricht dieser Regel und wird nicht weiterverwendet. [klären: Freigabe der bestehenden Caption]"
+  },
+  {
+   "kampagne": "Teaser Jahresstart (28.12. bis 31.12.2026)",
+   "regel": "Bindend: nur anteasern, noch nichts auflösen. Claim „Günstiger woanders?“, Farbe #C99700, Ankündigung „Neues Jahr, neue Regeln. Ab nächster Woche wird abgerechnet!“. Keine Zahlen, keine Vergleiche in dieser Phase."
+  },
+  {
+   "kampagne": "Jahresstart 2027 (01.01. bis 31.01.2027)",
+   "regel": "Bindend: verglichen wird nur der Regalpreis. App-Preis und Aktionen sind der Bonus, nie das Argument. Claim „Günstiger woanders? Glauben wir nicht.“, Signatur „Glaubst du nicht? Rechne nach.“, Farbe #D62D20. Zusätzlich der gesunde Start über Obst und Gemüse, Protein und Bio. [klären: Quellenangabe für die 99 Prozent Preisgleichheit mit Discounter-Eigenmarken fehlt in den Daten]"
+  }
+ ],
+ "belege": [
+  "1-5 Hashtags: 6 Beiträge, Median 32.5, Multiple 1.81. Über dem eigenen Median, aber unter der 2x-Schwelle, also nach Definition nicht stark.",
+  "4+ Emoji: 6 Beiträge, Median 13.5, Multiple 0.75. Unter dem eigenen Median, damit der schwächere der beiden belegten Mustertypen.",
+  "Kein Muster in den Daten erreicht 2x. Es gibt in dieser Auswertung also keinen bestätigt starken Beitrag, nur eine Richtung: weniger Emoji, wenige Hashtags.",
+  "Verglichen wird ausschließlich gegen den eigenen Median von @edeka.berlin. Absolute Zahlen zwischen Konten sind kein Beleg und werden nicht gegenübergestellt.",
+  "[klären: Zuordnung der 12 Captions zu den beiden Mustergruppen liegt nicht vor, nötig für die Prüfung, ob 4+ Emoji und 1-5 Hashtags sich überschneiden.]"
+ ],
+ "_modell": "anthropic/claude-sonnet-5.5",
+ "erstellt": "2026-12-10T19:24",
+ "quelle": "12 Captions von @edeka.berlin",
+ "status": "entwurf"
+}
