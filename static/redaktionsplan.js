@@ -179,6 +179,7 @@
   var BOK = ['frequenz','app','frische','region'];
   /* Feed-Vorschau: welche Kanäle im Instagram-Raster landen, echte Beiträge aus data/feed_edeka_berlin.json */
   var FEEDCH = {reel:'Reel',karussell:'Karussell',aktion:'Aktion'};
+  var PB = {}; /* gemeinsame Vorschaubilder aus img/plan/ (data/social/plan_bilder.json) */
   var FD = null, IMGK = 'edeka-rp-img', PI = (function(){try{return JSON.parse(localStorage.getItem('edeka-rp-img'))||{}}catch(e){return {}}})(), FMSG = '';
   var ICO = {
     reel:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M9 3l3 5.5M15 3l3 5.5" /><path d="M10 12v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>',
@@ -408,7 +409,7 @@
       +(p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':'')+ic+'</a>';
   }
   function planTile(e){
-    var b=BO[e.bo], c=b?b.c:'#B8B3A7', im=PI[e.id];
+    var b=BO[e.bo], c=b?b.c:'#B8B3A7', im=PI[e.id]||PB[e.id];
     return '<button class="ig-t plan'+(e.st==='z'?' offen':'')+(im?' has':'')+(V.sel===e.id?' sel':'')+'" style="--b:'+c+'" data-rpi="'+esc(e.id)+'" data-rpswap="'+esc(e.id)+'" title="Geplant: '+esc(fmt(e.d)+(e.t?' '+e.t:'')+' · '+e.ti)+'">'
       +(im?'<img src="'+im+'" alt="">':'')+'<span class="ig-dt">'+esc(fmt(e.d))+'</span>'
       +(e.ch==='reel'?ICO.reel:e.ch==='karussell'?ICO.carousel:'')
@@ -426,7 +427,7 @@
       +'<div class="ig-tabs" aria-hidden="true"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 9.5v5l4-2.5z" fill="currentColor"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></span></div>'
       +'<div class="ig-g">'+pins.map(realTile).join('')+plan.map(planTile).join('')+rest.map(realTile).join('')+'</div>'
       +'<div class="ig-lg"><span><i style="background:#E9EEFF;box-shadow:inset 0 0 0 2px #2A60FF"></i>geplant (farbig = Botschaft)</span><span><i style="background:#8A8577"></i>schon online</span></div>'
-      +'<p class="ig-hint">'+(FMSG?'<span class="ig-msg">'+esc(FMSG)+'</span><br>':'')+'Kacheln aufeinander ziehen tauscht die Termine. <b>Bild auf eine geplante Kachel ziehen</b> (oder Kachel öffnen → Vorschaubild) zeigt den Look. Bilder bleiben nur in diesem Browser. Zeigt Reels, Karussells und Aktionen ab heute; Stories erscheinen nicht im Raster.</p></div>';
+      +'<p class="ig-hint">'+(FMSG?'<span class="ig-msg">'+esc(FMSG)+'</span><br>':'')+'Kacheln aufeinander ziehen tauscht die Termine. <b>Bild auf eine geplante Kachel ziehen</b> (oder Kachel öffnen → Vorschaubild) zeigt den Look. Gezogene Bilder bleiben nur in diesem Browser; Bilder im Ordner img/plan/ (Dateiname = Karten-ID) sehen alle. Zeigt Reels, Karussells und Aktionen ab heute; Stories erscheinen nicht im Raster.</p></div>';
   }
   function shrink(file,cb){
     var r=new FileReader();
@@ -602,6 +603,7 @@
       if(new Date().toISOString().slice(0,7)==='2027-01')V.m='2027-01';
       V.day=clamp(today()); V.wk=mon(V.day);
       side(); render();
+      fetch('data/social/plan_bilder.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(b){if(b&&b.bilder){PB=b.bilder;feed()}}).catch(function(){});
       fetch('data/feed_edeka_berlin.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(f){if(f&&f.posts){FD=f;feed()}}).catch(function(){});
       fetch('data/artikelplanung.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(a){if(a&&a.weeks){ART=a.weeks;D.artQuelle=a.quelle;render()}}).catch(function(){});
     }).catch(function(){var r=$('rp');if(r)r.innerHTML='<p class="sub2">Redaktionsplan konnte nicht geladen werden (data/redaktionsplan.json).</p>'});

@@ -220,9 +220,22 @@ def analyse():
         'formate_belegt': belegt,
     }
     schreibe('analyse.json', out)
+    plan_bilder()
     formate_pflegen(belegt)
     einstellungen()
     return out
+
+
+def plan_bilder():
+    """Vorschaubilder geplanter Posts für alle: img/plan/<Karten-ID>.jpg|png|webp."""
+    d = os.path.join(ROOT, 'img', 'plan')
+    bilder = {}
+    if os.path.isdir(d):
+        for fn in sorted(os.listdir(d)):
+            stem, ext = os.path.splitext(fn)
+            if ext.lower() in ('.jpg', '.jpeg', '.png', '.webp'):
+                bilder[stem] = 'img/plan/' + fn
+    schreibe('plan_bilder.json', {'bilder': bilder, 'hinweis': 'Dateiname = ID der Karte im Redaktionsplan oder im Monatsvorschlag', 'erstellt': jetzt()})
 
 
 def formate_pflegen(belegt):
