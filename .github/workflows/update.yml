@@ -28,6 +28,10 @@ on:
         description: 'Social-Plan: Wochencheck mit Lektion jetzt erzeugen'
         type: boolean
         default: false
+      social_ideen:
+        description: 'Social-Plan: Ideen-Werkstatt jetzt neu erzeugen'
+        type: boolean
+        default: false
       social_stimme:
         description: 'Social-Plan: Markenstimme neu aufbauen'
         type: boolean
@@ -103,6 +107,13 @@ jobs:
         env:
           ORCAROUTER_API_KEY: ${{ secrets.ORCAROUTER_API_KEY }}
         run: python3 scripts/social_plan.py lektion
+
+      - name: 'Social-Plan: Ideen-Werkstatt (montags oder auf Wunsch)'
+        if: github.event.schedule == '0 5 * * 1' || inputs.social_ideen == true
+        continue-on-error: true
+        env:
+          ORCAROUTER_API_KEY: ${{ secrets.ORCAROUTER_API_KEY }}
+        run: python3 scripts/social_plan.py ideen
 
       - name: 'Social-Plan: Markenstimme (auf Wunsch, sonst einmalig wenn noch keine da ist)'
         if: inputs.social_stimme == true || (github.event_name == 'schedule' && hashFiles('data/social/stimme.json') == '')

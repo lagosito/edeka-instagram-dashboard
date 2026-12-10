@@ -45,6 +45,13 @@
   + '#sp .sp-feed .ig-t.vor.has .ig-pl{background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff}'
   + '#sp .sp-feed .ig-t.vor .ig-dt{background:#16150F}'
   + '@media(max-width:1100px){#sp .sp-split{grid-template-columns:1fr}#sp .sp-feed{position:static;max-height:none}}'
+  + '#sp .sp-fl{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}#sp .sp-fl button{font:inherit;font-size:13px;font-weight:600;border:0;border-radius:999px;padding:7px 13px;background:#fff;color:#3E3B33;cursor:pointer;min-height:36px}'
+  + '#sp .sp-fl button.on{background:#16150F;color:#fff}#sp .sp-fl button:focus-visible{outline:3px solid #2A60FF;outline-offset:2px}'
+  + '#sp .sp-ideen{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}'
+  + '#sp .sp-idee{background:#fff;border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:7px;font-size:13.5px;line-height:1.45;color:#3E3B33;border-top:4px solid var(--b)}'
+  + '#sp .sp-idee b.t{font-size:15.5px;color:#16150F;line-height:1.3}#sp .sp-idee .hk{color:#16150F;font-weight:600}'
+  + '#sp .sp-idee .mt{display:flex;flex-wrap:wrap;gap:6px;align-items:center}'
+  + '#sp .sp-kz{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}#sp .sp-kz span{background:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px}#sp .sp-kz b{color:#16150F}'
   + '#sp ul.sp-l{margin:0;padding-left:18px;font-size:14px;line-height:1.55;color:#3E3B33}'
   + '@media(max-width:900px){#sp .sp-stats{grid-template-columns:1fr 1fr}#sp .sp-cols{grid-template-columns:1fr}#sp .sp-bar{grid-template-columns:110px minmax(0,1fr) 80px}'
   + '#sp details.sp-e>summary{grid-template-columns:70px minmax(0,1fr) auto}#sp details.sp-e>summary .ch{display:none}#sp .sp-big{font-size:26px}}';
@@ -52,7 +59,7 @@
   var BO = {frequenz:['Frequenz','#E8590C'],app:['App','#7048E8'],frische:['Frische','#0CA678'],region:['Regionalität','#8B5E34']};
   var WEG = {dreh:'Echter Dreh / Foto','ki-video':'KI-Video (Seedance 2.5)',design:'Design'};
   var WT = ['So','Mo','Di','Mi','Do','Fr','Sa'];
-  var FEED=null, RP=null, PB={}, IMCH={reel:1,karussell:1,aktion:1};
+  var KZ=null, FEED=null, RP=null, PB={}, IMCH={reel:1,karussell:1,aktion:1};
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function xs(v){return v==null?'–':(Math.round(v*10)/10).toLocaleString('de-DE')+'x'}
@@ -109,6 +116,8 @@
       +refs.slice(0,12).map(function(r){return '<div class="sp-ref"><div class="hd"><b>@'+esc(r.handle)+'</b><span class="sp-chip'+(r.multiple?' blue':'')+'">'+(r.multiple?xs(r.multiple)+' ihr Normal':esc(r.gruppe))+'</span></div>'
         +'<span>'+esc(r.caption_anfang||'')+'</span>'+(mech[r.url]?'<span class="sp-mech">'+esc(mech[r.url])+'</span>':'')
         +'<span class="sub2">'+esc(r.format||'')+' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">ansehen</a></span></div>'}).join('')+'</div></div>';
+    // Ideen-Werkstatt
+    h+='<div class="card span6" id="spideen"></div>';
     // 5. Monatsvorschlag
     h+='<div class="card span6" id="spplan">'+plan(v)+'</div>';
     // 6. Stimme
@@ -116,6 +125,7 @@
       +'<p>'+esc(st.zusammenfassung)+'</p><div class="sp-cols"><div><h4>Klingt so</h4><ul class="sp-l">'+(st.klingt_so||[]).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div><div><h4>Klingt nie so</h4><ul class="sp-l">'+(st.klingt_nie||[]).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div></div>'
       +'<h4>Muster mit echten Beispielen</h4>'+(st.muster||[]).map(function(m){return '<div class="sp-f"><b>'+esc(m.stueck)+'</b>'+esc(m.struktur)+'<small>'+(m.beispiele||[]).map(function(b){return '<br>„'+esc(b)+'“'}).join('')+'</small></div>'}).join('')+'</details>'}
     el.innerHTML=h;
+    ideenRender();
   }
 
   /* So sieht der Feed mit dem Vorschlag aus: angeheftet, Vorschlag (gestrichelt), schon geplant, schon online */
@@ -135,6 +145,25 @@
       +'<div class="ig-lg"><span><i style="outline:2px dashed #16150F;outline-offset:-2px;background:#fff"></i>Vorschlag</span><span><i style="background:#E9EEFF;box-shadow:inset 0 0 0 2px #2A60FF"></i>schon geplant</span><span><i style="background:#8A8577"></i>schon online</span></div>'
       +'<p class="ig-hint">Reels, Feed-Posts und Aktionen; Stories und TikTok erscheinen nicht im Raster. Bild für eine Kachel: Datei mit der Karten-ID in img/plan/ legen.</p></div></aside>';
   }
+
+  var ID=null, IDF='alle';
+  function ideenRender(){
+    var el=document.getElementById('spideen'); if(!el)return;
+    var kz=(ID&&ID.konzepte)||(KZ&&KZ.konzepte)||[], list=(ID&&ID.ideen)||[], kn={}; kz.forEach(function(k){kn[k.id]=k.name});
+    var h='<h3>Ideen-Werkstatt</h3><p class="hint">Ideen aus unseren Konzepten, kombiniert mit dem, was bei @edeka.berlin wirkt, was andere zeigen und was in den Kommentaren gefragt wird. Neue Ideen jeden Montag; die besten fließen in den Monatsvorschlag.</p>'
+      +'<div class="sp-kz">'+kz.map(function(k){return '<span><b>'+esc(k.name)+'</b> · '+esc(k.quelle||'')+'</span>'}).join('')+'</div>';
+    if(!list.length){el.innerHTML=h+'<div class="sp-empty">Die ersten Ideen entstehen beim nächsten Montagslauf.</div>';return}
+    var f=['alle'].concat(Object.keys(BO));
+    h+='<div class="sp-fl" role="group" aria-label="Nach Botschaft filtern">'+f.map(function(k){var n=k==='alle'?list.length:list.filter(function(i){return i.botschaft===k}).length;return '<button type="button" data-idf="'+k+'" class="'+(IDF===k?'on':'')+'" aria-pressed="'+(IDF===k)+'">'+(k==='alle'?'Alle':BO[k][0])+' '+n+'</button>'}).join('')+'</div>';
+    h+='<div class="sp-ideen">'+list.filter(function(i){return IDF==='alle'||i.botschaft===IDF}).map(function(i){var b=BO[i.botschaft]||['','#B8B3A7'];
+      return '<div class="sp-idee" style="--b:'+b[1]+'"><div class="mt">'+tag(i.kanal)+bo(i.botschaft)+'<span class="sp-chip">'+esc(kn[i.konzept]||i.konzept||'')+'</span></div>'
+        +'<b class="t">'+esc(i.titel)+'</b>'+(i.hook?'<span class="hk">„'+esc(i.hook)+'“</span>':'')+'<span>'+esc(i.mechanik)+'</span>'
+        +(i.warum?'<span class="sub2">Warum: '+esc(i.warum)+'</span>':'')
+        +'<span class="sub2">'+esc(i.wann||'')+(i.produktion?' · '+esc(WEG[i.produktion]||i.produktion):'')+(i.aufwand?' · Aufwand '+esc(i.aufwand):'')+'</span>'
+        +((i.klaeren&&i.klaeren.length)?'<span class="sp-st2 z" style="align-self:flex-start">Zu klären: '+i.klaeren.map(esc).join(' · ')+'</span>':'')+'</div>'}).join('')+'</div>';
+    el.innerHTML=h;
+  }
+  document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-idf]');if(!b)return;IDF=b.getAttribute('data-idf');ideenRender()});
 
   function plan(v){
     if(!v)return '<h3>Monatsvorschlag</h3><div class="sp-empty">Der nächste Vorschlag entsteht am 20. für den Folgemonat. Bereits Geplantes von Playpoint und EDEKA bleibt dabei unverändert.</div>';
@@ -170,8 +199,8 @@
   function start(){
     if(!document.getElementById('sp'))return;
     var s=document.createElement('style'); s.textContent=CSS; document.head.appendChild(s);
-    Promise.all(['data/social/analyse.json','data/social/woche_aktuell.json','data/social/formate.json','data/social/vorschlag_aktuell.json','data/social/stimme.json','data/feed_edeka_berlin.json','data/redaktionsplan.json','data/social/plan_bilder.json'].map(get))
-      .then(function(r){FEED=r[5];RP=r[6];PB=(r[7]&&r[7].bilder)||{};render(r[0],r[1],r[2],r[3],r[4])});
+    Promise.all(['data/social/analyse.json','data/social/woche_aktuell.json','data/social/formate.json','data/social/vorschlag_aktuell.json','data/social/stimme.json','data/feed_edeka_berlin.json','data/redaktionsplan.json','data/social/plan_bilder.json','data/social/ideen.json','data/social/konzepte.json'].map(get))
+      .then(function(r){FEED=r[5];RP=r[6];PB=(r[7]&&r[7].bilder)||{};ID=r[8];KZ=r[9];render(r[0],r[1],r[2],r[3],r[4])});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
