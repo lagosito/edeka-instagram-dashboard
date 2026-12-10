@@ -1,0 +1,47 @@
+{
+ "hinweis": "Kampagnen-Konzepte für @edeka.berlin. Aus diesen Konzepten und den Daten erzeugt scripts/social_plan.py ideen jede Woche neue Ideen. Konzepte hier ergänzen oder ändern; Kampagnen aus data/redaktionsplan.json kommen automatisch dazu.",
+ "konzepte": [
+  {
+   "id": "preisschreck",
+   "name": "Preisschreck",
+   "kurz": "Die EDEKA App als Figur, die hohe Preise erschreckt.",
+   "quelle": "Playpoint",
+   "start": "KW 50 2026"
+  },
+  {
+   "id": "wrapped",
+   "name": "EDEKA Wrapped",
+   "kurz": "Das Jahr im Stil von Spotify Wrapped, auf Social gebracht.",
+   "quelle": "make happen",
+   "start": "KW 50 2026"
+  },
+  {
+   "id": "gutscheine",
+   "name": "100 Gutscheine à 100 €",
+   "kurz": "EDEKA verschenkt 100 Gutscheine über je 100 € an Kundinnen und Kunden. Mechanik für Verteilung und Bewerbung noch offen.",
+   "quelle": "EDEKA",
+   "start": "[klären]"
+  },
+  {
+   "id": "jonahmohma",
+   "name": "Creator Jonahmohma",
+   "kurz": "Zusammenarbeit mit dem Berliner Comedy-Creator Jonahmohma für @edeka.berlin.",
+   "quelle": "Content-Machine-Proposal",
+   "start": "[klären]"
+  },
+  {
+   "id": "frischetheke",
+   "name": "Frischetheke",
+   "kurz": "Die Frischetheke als zentrales Unterscheidungsmerkmal von EDEKA Berlin.",
+   "quelle": "Content-Machine-Proposal",
+   "start": "laufend"
+  },
+  {
+   "id": "artikel",
+   "name": "Artikel der Woche",
+   "kurz": "Promo-Videos zu den Artikeln der Woche, mit App-Preis.",
+   "quelle": "make happen",
+   "start": "KW 50 2026"
+  }
+ ]
+}
