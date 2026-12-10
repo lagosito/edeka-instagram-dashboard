@@ -39763,5 +39763,101 @@
   "thema": "Angebot/Preis",
   "confidence": 0.8,
   "v": 2
+ },
+ {
+  "id": "https://www.instagram.com/p/DgvRBg-J9WE/",
+  "thema": "Event/Aktion",
+  "confidence": 0.9,
+  "v": 2
+ },
+ {
+  "id": "https://www.instagram.com/p/DgvLWxUBBjI/",
+  "thema": "Angebot/Preis",
+  "confidence": 0.8,
+  "v": 2
+ },
+ {
+  "id": "https://www.instagram.com/p/DgvR6MUJKRx/",
+  "thema": "Gewinnspiel",
+  "confidence": 0.9,
+  "v": 2
+ },
+ {
+  "id": "https://www.instagram.com/p/DgvVbrvNrQ_/",
+  "thema": "Angebot/Preis",
+  "confidence": 0.9,
+  "v": 2
+ },
+ {
+  "id": "https://www.instagram.com/p/DgvbyKXRbfi/",
+  "thema": "Sonstiges",
+  "confidence": 0.5,
+  "v": 2
+ },
+ {
+  "id": "https://www.instagram.com/p/DgvNwl4tb7A/",
+  "thema": "Rezept/Food",
+  "confidence": 0.7,
+  "v": 2
+ },
+ {
+  "id": "https://www.instagram.com/p/DgvVZ6aqA-N/",
+  "thema": "Angebot/Preis",
+  "confidence": 0.9,
+  "v": 2
+ },
+ {
+  "id": "https://www.instagram.com/p/DgvLIosCk5Q/",
+  "thema": "Angebot/Preis",
+  "confidence": 0.8,
+  "v": 2
+ },
+ {
+  "id": "https://www.instagram.com/p/DgvR0UODSuB/",
+  "thema": "Humor/Team/Azubi",
+  "confidence": 0.8,
+  "v": 2
+ },
+ {
+  "id": "https://www.instagram.com/p/DgvMJXiCEA4/",
+  "thema": "Sonstiges",
+  "confidence": 0.6,
+  "v": 2
+ },
+ {
+  "id": "https://www.instagram.com/p/Dgt8eqwlzpI/",
+  "thema": "Gesund/Bio/Protein",
+  "confidence": 0.9,
+  "v": 2
+ },
+ {
+  "id": "https://www.instagram.com/p/DgwWpk2oRxw/",
+  "thema": "Sonstiges",
+  "confidence": 0.6,
+  "v": 2
+ },
+ {
+  "id": "https://www.instagram.com/p/DgvOeIvjtF0/",
+  "thema": "Sonstiges",
+  "confidence": 0.5,
+  "v": 2
+ },
+ {
+  "id": "https://www.instagram.com/p/Dgu-TvWOdVB/",
+  "thema": "Rezept/Food",
+  "confidence": 0.9,
+  "v": 2
+ },
+ {
+  "id": "https://www.instagram.com/p/DgvQDztxhke/",
+  "thema": "Gewinnspiel",
+  "confidence": 0.9,
+  "v": 2
+ },
+ {
+  "id": "https://www.instagram.com/p/DgvLzT5CN0I/",
+  "thema": "Event/Aktion",
+  "confidence": 0.7,
+  "v": 2
  }
 ]
