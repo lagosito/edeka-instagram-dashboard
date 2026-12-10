@@ -42,6 +42,7 @@ check_neu('trends.json', 'n_relevant', ['stand', 'kosten_usd', 'top', 'formate']
 check_neu('comments.json', 'n_kommentare',
           ['stand', 'kosten_usd', 'ton', 'themen', 'posts', 'fazit', 'aktionen'])
 check_neu('retailers.json', 'n_reels', ['stand', 'kosten_usd', 'konten', 'formate', 'top'])
+check_neu('social/analyse.json', 'beitraege', ['stand', 'kernsatz', 'woche', 'wirkt', 'referenz'])
 
 
 def old_dash():

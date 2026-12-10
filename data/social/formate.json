@@ -1,0 +1,80 @@
+{
+ "formate": [
+  {
+   "id": "eigen-reel-sonstiges",
+   "regal": "bewaehrt",
+   "name": "Reel · Sonstiges",
+   "herkunft": "eigene Daten",
+   "multiple": 2.67,
+   "beitraege": 3,
+   "belege": [
+    "https://www.instagram.com/p/DgpDr-xg6sP/",
+    "https://www.instagram.com/p/DgewhwUxH6i/",
+    "https://www.instagram.com/p/DgrodpXu2LK/"
+   ],
+   "status": "belegt",
+   "getestet": []
+  },
+  {
+   "id": "start-handzettel-in-15-sek",
+   "regal": "testen",
+   "name": "Handzettel in 15 Sek.",
+   "herkunft": "Playpoint · Wochenformate",
+   "kanal": "story",
+   "beschreibung": "Schneller Rundblick zu den Angeboten der Woche.",
+   "status": "startformat",
+   "getestet": []
+  },
+  {
+   "id": "start-top-5-der-woche",
+   "regal": "testen",
+   "name": "Top 5 der Woche",
+   "herkunft": "Playpoint · Wochenformate",
+   "kanal": "karussell",
+   "beschreibung": "Fünf starke Wochenangebote.",
+   "status": "startformat",
+   "getestet": []
+  },
+  {
+   "id": "start-deal-duell",
+   "regal": "testen",
+   "name": "Deal-Duell",
+   "herkunft": "Playpoint · Wochenformate",
+   "kanal": "story",
+   "beschreibung": "Community entscheidet zwischen zwei Angeboten.",
+   "status": "startformat",
+   "getestet": []
+  },
+  {
+   "id": "start-gut-gespart-ins-wochenende",
+   "regal": "testen",
+   "name": "Gut gespart ins Wochenende",
+   "herkunft": "Playpoint · Wochenformate",
+   "kanal": "story",
+   "beschreibung": "Highlights von Donnerstag bis Samstag.",
+   "status": "startformat",
+   "getestet": []
+  },
+  {
+   "id": "start-super-samstag",
+   "regal": "testen",
+   "name": "Super-Samstag",
+   "herkunft": "Playpoint · Wochenformate",
+   "kanal": "story",
+   "beschreibung": "Ein großes Samstagsangebot als kurzer Clip.",
+   "status": "startformat",
+   "getestet": []
+  },
+  {
+   "id": "start-10-euro-rezept",
+   "regal": "testen",
+   "name": "10-Euro-Rezept",
+   "herkunft": "Playpoint · Wochenformate",
+   "kanal": "karussell",
+   "beschreibung": "Kleines Budget, fertiges Gericht, Preis transparent.",
+   "status": "startformat",
+   "getestet": []
+  }
+ ],
+ "aktualisiert": "2026-12-10T08:11"
+}
