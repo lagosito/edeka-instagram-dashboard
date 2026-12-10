@@ -32,6 +32,10 @@ on:
         description: 'Social-Plan: Ideen-Werkstatt jetzt neu erzeugen'
         type: boolean
         default: false
+      social_ideen_fokus:
+        description: 'Ideen-Werkstatt: Fokus (optional, z. B. Mehr App-Downloads)'
+        type: string
+        default: ''
       social_stimme:
         description: 'Social-Plan: Markenstimme neu aufbauen'
         type: boolean
@@ -113,6 +117,7 @@ jobs:
         continue-on-error: true
         env:
           ORCAROUTER_API_KEY: ${{ secrets.ORCAROUTER_API_KEY }}
+          FOKUS: ${{ inputs.social_ideen_fokus }}
         run: python3 scripts/social_plan.py ideen
 
       - name: 'Social-Plan: Markenstimme (auf Wunsch, sonst einmalig wenn noch keine da ist)'

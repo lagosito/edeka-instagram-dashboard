@@ -356,48 +356,125 @@ Höchstens 5 Erkenntnisse, höchstens ein nominiertes Format, nur wenn ein Beitr
             schreibe('formate.json', f)
 
 
-# ---------------------------------------------------------------- Ideen-Werkstatt (montags oder auf Wunsch)
-def ideen():
+# ---------------------------------------------------------------- Ideen-Werkstatt (pro Woche)
+IDEEN_PRO_WOCHE = 8
+FOKUS_VORLAGEN = [
+    'Mehr App-Downloads: jede Idee führt in die EDEKA App',
+    'Mechaniken, um die 100 Gutscheine à 100 € zu verteilen',
+    'Frischetheke und Team im Markt zeigen',
+    'Region und Lieferanten aus Berlin und Brandenburg',
+    'Berlin-Humor mit Jonahmohma',
+    'Artikel der Woche als Reels',
+]
+
+
+def woche_key(d):
+    j, w, _ = d.isocalendar()
+    return '%d-W%02d' % (j, w)
+
+
+def woche_grenzen(key):
+    j, w = key.split('-W')
+    mo = date.fromisocalendar(int(j), int(w), 1)
+    return mo, mo + timedelta(days=6)
+
+
+def naechste_woche():
+    return woche_key(heute() + timedelta(days=7))
+
+
+def ideen_laden():
+    d = lade(os.path.join(SOC, 'ideen.json'), {}) or {}
+    if 'wochen' not in d:  # altes Format (eine Liste) übernehmen
+        d = {'wochen': {}, 'konzepte': d.get('konzepte', [])}
+    d['fokus_vorlagen'] = FOKUS_VORLAGEN
+    return d
+
+
+def ideen(woche=None, fokus=''):
+    woche = woche or naechste_woche()
+    von, bis = woche_grenzen(woche)
     k = lade(os.path.join(SOC, 'konzepte.json'), {'konzepte': []})
     rp = lade('redaktionsplan.json', {'entries': [], 'campaigns': []})
-    von, bis = heute(), heute() + timedelta(days=42)
     kamp = [c for c in rp.get('campaigns', []) if not (c.get('b', '') < von.isoformat() or c.get('a', '') > bis.isoformat())]
-    art = lade('artikelplanung.json', {}) or {}
-    artikel = {kw: v for kw, v in (art.get('weeks') or {}).items() if von.isoformat() <= (v.get('von') or '') <= bis.isoformat()}
+    art = (lade('artikelplanung.json', {}) or {}).get('weeks', {}).get(woche)
+    grenze = (bis + timedelta(days=14)).isoformat()
     mom = []
-    for m in sorted({von.strftime('%Y-%m'), bis.strftime('%Y-%m')}):
-        mom.extend(x for x in momente(m) if x not in mom)
+    for m in sorted({von.strftime('%Y-%m'), (bis + timedelta(days=14)).strftime('%Y-%m')}):
+        mom += [x for x in momente(m) if x['datum'][:1].isdigit() and von.isoformat() <= x['datum'] <= grenze and x not in mom]
     a = lade(os.path.join(SOC, 'analyse.json')) or analyse()
     kom = lade('comments.json', {}) or {}
-    alt = lade(os.path.join(SOC, 'ideen.json'), {}) or {}
-    eingabe = {
-        'zeitraum': {'von': von.isoformat(), 'bis': bis.isoformat()},
-        'konzepte': k['konzepte'], 'kampagnen': kamp, 'artikel_der_woche': artikel, 'anlaesse': mom,
-        'was_wirkt': {x: a.get(x) for x in ('normal', 'kernsatz', 'wirkt', 'botschaften', 'formate_belegt')},
-        'andere_konten': a.get('referenz'), 'kommentare': {'themen': kom.get('themen'), 'offene_fragen': kom.get('offene_fragen'), 'aktionen': kom.get('aktionen')},
-        'wochenlektion': lade(os.path.join(SOC, 'woche_aktuell.json')),
-        'stimme': lade(os.path.join(SOC, 'stimme.json')),
-        'schon_vorgeschlagen': [i.get('titel') for i in alt.get('ideen', [])],
-        'schon_geplant': [e.get('ti') for e in rp['entries'] if e.get('d') and von.isoformat() <= e['d'] <= bis.isoformat()],
-    }
-    aufgabe = """Entwickle Ideen für @edeka.berlin für die nächsten sechs Wochen. Jede Idee setzt eines der Konzepte oder eine laufende Kampagne um und zahlt auf genau eine Botschaft ein.
-Erfinde keine neuen Kampagnen. Kombiniere Konzepte mit dem, was die Daten zeigen: was bei @edeka.berlin wirkt, Mechaniken anderer Konten, Fragen aus den Kommentaren, Anlässe, Artikel der Woche.
-Pro Botschaft mindestens zwei Ideen, insgesamt 10 bis 14. Für Konzepte mit offener Mechanik (z. B. Verteilung von Gutscheinen) mindestens drei unterschiedliche Mechaniken.
-Keine Wiederholung von schon_vorgeschlagen oder schon_geplant. Kampagnenregeln gelten.
+    alle = ideen_laden()
+    w = alle['wochen'].get(woche, {'ideen': []})
+    fix = [i for i in w['ideen'] if i.get('status') == 'fixiert']
+    weg = [i.get('titel') for i in w['ideen'] if i.get('status') == 'verworfen'] + w.get('verworfen_titel', [])
+    offen_alt = [i.get('titel') for i in w['ideen'] if i.get('status', 'offen') == 'offen']
+    n = max(0, IDEEN_PRO_WOCHE - len(fix))
+    if n:
+        eingabe = {
+            'woche': woche, 'von': von.isoformat(), 'bis': bis.isoformat(), 'fokus': fokus or None,
+            'konzepte': k['konzepte'], 'kampagnen': kamp, 'artikel_der_woche': art, 'anlaesse': mom,
+            'schon_geplant_diese_woche': [{x: e.get(x) for x in ('d', 'ch', 'ti', 'bo')} for e in rp['entries'] if e.get('d') and von.isoformat() <= e['d'] <= bis.isoformat()],
+            'fixierte_ideen_behalten': fix, 'nicht_wiederholen': weg + offen_alt,
+            'was_wirkt': {x: a.get(x) for x in ('normal', 'kernsatz', 'wirkt', 'botschaften')},
+            'andere_konten': a.get('referenz'), 'kommentare': {'themen': kom.get('themen'), 'aktionen': kom.get('aktionen')},
+            'wochenlektion': lade(os.path.join(SOC, 'woche_aktuell.json')), 'stimme': lade(os.path.join(SOC, 'stimme.json')),
+        }
+        aufgabe = ("""Entwickle genau %d neue Ideen für @edeka.berlin für die Woche von bis bis. Die fixierten Ideen bleiben, ergänze sie so, dass die Woche insgesamt alle vier Botschaften abdeckt.
+Jede Idee setzt ein Konzept oder eine laufende Kampagne um. Erfinde keine neuen Kampagnen. Ergänze, was schon geplant ist, statt es zu doppeln.
+Wenn ein Fokus angegeben ist, richte die neuen Ideen danach aus. Nichts aus nicht_wiederholen wiederholen. Kampagnenregeln gelten.
 Bei Gewinnspielen und Gutscheinen die Teilnahmebedingungen nie erfinden: [klären: Teilnahmebedingungen].
 JSON-Schema:
 {"ideen": [{"titel": "kurz", "konzept": "id aus konzepte oder Kampagnenname", "botschaft": "frequenz|app|frische|region",
-  "kanal": "reel|karussell|story|tiktok|whatsapp|aktion", "format": "...", "hook": "höchstens 8 Wörter",
-  "mechanik": "2 bis 3 Sätze: wie es funktioniert", "warum": "ein Satz mit Bezug auf Daten, Lektion oder Kommentar",
-  "wann": "KW oder Anlass", "produktion": "dreh|ki-video|design", "aufwand": "klein|mittel|groß", "klaeren": ["..."]}]}"""
-    j = llm(GRUNDREGELN, aufgabe + '\n\nDATEN:\n' + json.dumps(eingabe, ensure_ascii=False))
-    liste = []
-    for n, i in enumerate(j.get('ideen', []), 1):
-        if i.get('botschaft') in BOTSCHAFTEN and i.get('kanal') in KANAELE and i.get('titel'):
-            liste.append(i | {'id': 'idee-%s-%d' % (heute().strftime('%Y%m%d'), n)})
-    out = {'erstellt': jetzt(), 'modell': j.get('_modell'), 'zeitraum': eingabe['zeitraum'],
-           'konzepte': k['konzepte'], 'kampagnen': [c.get('n') for c in kamp], 'ideen': liste}
-    schreibe('ideen.json', out)
+  "kanal": "reel|karussell|story|tiktok|whatsapp|aktion", "tag": "YYYY-MM-DD in der Woche", "hook": "höchstens 8 Wörter",
+  "mechanik": "2 bis 3 Sätze", "caption": "Caption-Entwurf, kurz", "warum": "ein Satz mit Bezug auf Daten, Lektion oder Kommentar",
+  "produktion": "dreh|ki-video|design", "aufwand": "klein|mittel|groß", "klaeren": ["..."]}]}""" % n)
+        j = llm(GRUNDREGELN, aufgabe + '\n\nDATEN:\n' + json.dumps(eingabe, ensure_ascii=False))
+        neu_liste, modell = j.get('ideen', []), j.get('_modell')
+    else:
+        neu_liste, modell = [], None
+    stamp = datetime.now().strftime('%Y%m%d%H%M')
+    gut = [i for i in neu_liste if i.get('botschaft') in BOTSCHAFTEN and i.get('kanal') in KANAELE and i.get('titel')][:n]
+    for z, i in enumerate(gut, 1):
+        i.update({'id': 'idee-%s-%d' % (stamp, z), 'status': 'offen'})
+    alle['wochen'][woche] = {'von': von.isoformat(), 'bis': bis.isoformat(), 'erstellt': jetzt(), 'modell': modell,
+                             'fokus': fokus or '', 'ideen': fix + gut,
+                             'verworfen_titel': (weg + offen_alt)[-40:]}
+    alle['konzepte'] = k['konzepte']
+    schreibe('ideen.json', alle)
+
+
+def ideen_status(woche, fixiert=(), verworfen=(), offen=()):
+    alle = ideen_laden()
+    w = alle['wochen'].get(woche)
+    if not w:
+        raise SystemExit('Keine Ideen für ' + woche)
+    for i in w['ideen']:
+        if i['id'] in fixiert:
+            i['status'] = 'fixiert'
+        elif i['id'] in verworfen:
+            i['status'] = 'verworfen'
+        elif i['id'] in offen:
+            i['status'] = 'offen'
+    schreibe('ideen.json', alle)
+
+
+def ideen_auftrag():
+    """Auftrag aus dem Dashboard (GitHub-Issue, Text in AUFTRAG): Status setzen und neue Ideen erzeugen."""
+    t = os.environ.get('AUFTRAG', '')
+    m = re.search(r'```json\s*(\{.*?\})\s*```', t, re.S)
+    if not m:
+        raise SystemExit('Kein Auftrag gefunden')
+    a = json.loads(m.group(1))
+    woche = a.get('woche', '')
+    if not re.fullmatch(r'\d{4}-W\d{2}', woche):
+        raise SystemExit('Woche ungültig')
+    ok = lambda xs: [x for x in (xs or []) if isinstance(x, str) and re.fullmatch(r'idee-[\w-]{1,40}', x)][:30]
+    fokus = str(a.get('fokus') or '')[:300]
+    if any(a.get(x) for x in ('fixiert', 'verworfen', 'offen')) and woche in ideen_laden()['wochen']:
+        ideen_status(woche, ok(a.get('fixiert')), ok(a.get('verworfen')), ok(a.get('offen')))
+    if a.get('neu'):
+        ideen(woche, fokus)
 
 
 # ---------------------------------------------------------------- Markenstimme
@@ -470,7 +547,7 @@ def monatsplan(m=None):
         'analyse': {k: a.get(k) for k in ('normal', 'basis', 'kernsatz', 'wirkt', 'botschaften', 'formate_belegt')},
         'formate': lade(os.path.join(SOC, 'formate.json'), {'formate': []})['formate'],
         'wochenlektionen': wochen,
-        'ideen_aus_der_werkstatt': (lade(os.path.join(SOC, 'ideen.json'), {}) or {}).get('ideen', []),
+        'ideen_aus_der_werkstatt': [i for w in ideen_laden()['wochen'].values() for i in w['ideen'] if i.get('status') != 'verworfen' and a_.isoformat() <= (i.get('tag') or w['von']) <= b_.isoformat()],
         'stimme': lade(os.path.join(SOC, 'stimme.json')),
         'verworfene_lektionen': e.get('verworfene_lektionen', []),
     }
@@ -570,7 +647,7 @@ def uebernehmen(m):
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'analyse'
     arg = sys.argv[2] if len(sys.argv) > 2 else None
-    if arg and not re.fullmatch(r'\d{4}-(0[1-9]|1[0-2])', arg):
+    if cmd in ('monatsplan', 'uebernehmen') and arg and not re.fullmatch(r'\d{4}-(0[1-9]|1[0-2])', arg):
         raise SystemExit('Monat bitte als YYYY-MM angeben')
-    {'analyse': lambda: analyse(), 'lektion': lambda: lektion(), 'stimme': lambda: stimme(), 'ideen': lambda: ideen(),
+    {'analyse': lambda: analyse(), 'lektion': lambda: lektion(), 'stimme': lambda: stimme(), 'ideen': lambda: ideen(os.environ.get('WOCHE') or None, os.environ.get('FOKUS', '')), 'ideen-auftrag': lambda: ideen_auftrag(),
      'monatsplan': lambda: monatsplan(arg), 'uebernehmen': lambda: uebernehmen(arg)}[cmd]()
