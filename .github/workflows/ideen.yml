@@ -1,0 +1,53 @@
+# Ideen-Werkstatt: Aufträge aus dem Dashboard (Knöpfe „Neue Ideen“ und „Auswahl speichern“).
+# Das Dashboard öffnet ein vorausgefülltes Issue mit dem Titel „Ideen: …“; dieser Lauf setzt
+# fixiert/verworfen, erzeugt bei Bedarf neue Ideen, schreibt data/social/ideen.json und schließt das Issue.
+# Nur Aufträge von Personen mit Schreibrechten am Repo werden ausgeführt.
+name: Ideen-Werkstatt
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: ideen-werkstatt
+  cancel-in-progress: false
+
+jobs:
+  auftrag:
+    if: startsWith(github.event.issue.title, 'Ideen:') && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Auftrag ausführen
+        env:
+          AUFTRAG: ${{ github.event.issue.body }}
+          ORCAROUTER_API_KEY: ${{ secrets.ORCAROUTER_API_KEY }}
+        run: python3 scripts/social_plan.py ideen-auftrag
+
+      - name: Speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/social/ideen.json
+          if git diff --cached --quiet; then echo "Keine Änderung"; exit 0; fi
+          git commit -m "Ideen-Werkstatt: Auftrag #${{ github.event.issue.number }}"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+
+      - name: Issue schließen
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NR: ${{ github.event.issue.number }}
+          OK: ${{ job.status }}
+        run: |
+          if [ "$OK" = "success" ]; then MSG="Erledigt. Das Dashboard zeigt die Ideen in etwa zwei Minuten."; else MSG="Hat nicht geklappt, Details im Lauf unter Actions."; fi
+          gh issue close "$NR" --repo "$GITHUB_REPOSITORY" --comment "$MSG"

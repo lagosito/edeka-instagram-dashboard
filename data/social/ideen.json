@@ -1,0 +1,213 @@
+{
+ "wochen": {
+  "2026-W51": {
+   "von": "2026-12-14",
+   "bis": "2026-12-20",
+   "erstellt": "2026-12-10T15:30",
+   "modell": "Claude (im Chat erstellt)",
+   "fokus": "",
+   "ideen": [
+    {
+     "titel": "Platz frei am Tisch",
+     "konzept": "gutscheine",
+     "botschaft": "frequenz",
+     "kanal": "aktion",
+     "tag": "2026-12-15",
+     "hook": "Wer fehlt dieses Jahr an deinem Tisch?",
+     "mechanik": "Follower nominieren in den Kommentaren eine Person, die an ihrem Festtisch fehlt oder die sie einladen möchten. Aus den Nominierungen verlost EDEKA Berlin Gutscheine über 100 €, damit dieser Platz nicht leer bleibt. Greift die Kampagnenidee „Der Preis eines Festes ist, wer fehlt“ direkt auf.",
+     "caption": "Die besten Geschenke sitzen bereits am Tisch. Und wer fehlt bei dir dieses Jahr? Schreib es uns in die Kommentare, wir wollen helfen, dass kein Platz leer bleibt.\n[klären: Teilnahmebedingungen, Anzahl Gutscheine in dieser Runde]",
+     "warum": "Setzt die Weihnachtsidee 1:1 um und erzeugt Kommentare; Gewinnspiel-Posts holen bei anderen EDEKA-Konten viel Interaktion.",
+     "produktion": "design",
+     "aufwand": "klein",
+     "klaeren": [
+      "Teilnahmebedingungen",
+      "Anzahl Gutscheine pro Runde",
+      "Verhältnis zum laufenden Weihnachtsgewinnspiel (Schluss 20.12.)"
+     ],
+     "id": "idee-202612101530-1",
+     "status": "offen"
+    },
+    {
+     "titel": "Gutschein hinterm Türchen",
+     "konzept": "gutscheine",
+     "botschaft": "app",
+     "kanal": "story",
+     "tag": "2026-12-17",
+     "hook": "Heute hinter dem Türchen: 100 €",
+     "mechanik": "An einem Tag versteckt sich im App-Adventskalender einer der 100-€-Gutscheine. Die Story an diesem Morgen kündigt nur an, dass heute etwas Besonderes hinter dem Türchen liegt, und führt per Link in die App. Wer die App noch nicht hat, muss sie dafür laden.",
+     "caption": "Heute lohnt sich das Türchen doppelt. Schau in der EDEKA App nach.\n[klären: Tag, Gewinnmechanik in der App]",
+     "warum": "Die Adventskalender-Stories laufen ohnehin jeden Tag; ein besonderer Tag zieht neue Leute in die App (Botschaft App liegt erst bei 0,6x).",
+     "produktion": "design",
+     "aufwand": "klein",
+     "klaeren": [
+      "Ist ein Gutschein im App-Adventskalender technisch möglich?",
+      "Teilnahmebedingungen"
+     ],
+     "id": "idee-202612101530-2",
+     "status": "offen"
+    },
+    {
+     "titel": "Die App erschreckt den Festtagsstress",
+     "konzept": "preisschreck",
+     "botschaft": "app",
+     "kanal": "reel",
+     "tag": "2026-12-16",
+     "hook": "Festtagsliste zu lang? Die App hilft.",
+     "mechanik": "KI-Video mit der EDEKA App als Preisschreck-Figur: Eine Familie steht gestresst vor einer endlosen Einkaufsliste, die App-Figur taucht auf, sortiert die Liste und zeigt das Türchen des Tages. Kein Preisvergleich, der Wert liegt im Entlasten.",
+     "caption": "Weniger Stress, mehr Zeit am Tisch. Deine Einkaufsliste und das heutige Türchen warten in der EDEKA App.",
+     "warum": "Reels holen bei @edeka.berlin 1,8x so viel wie ein normaler Beitrag; Preisschreck startet laut Konzept in KW 50.",
+     "produktion": "ki-video",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Look der Preisschreck-Figur von Playpoint"
+     ],
+     "id": "idee-202612101530-3",
+     "status": "offen"
+    },
+    {
+     "titel": "Dein Festtagsbraten wartet schon",
+     "konzept": "frischetheke",
+     "botschaft": "frische",
+     "kanal": "reel",
+     "tag": "2026-12-15",
+     "hook": "Dein Braten wartet schon an der Theke",
+     "mechanik": "Echter Dreh an der Frischetheke: Das Team zeigt in 15 Sekunden, wie Vorbestellen funktioniert (Code scannen, vorbestellen, abholen) und wie der Braten bei der Abholung aussieht. Knüpft an den bestehenden Vorbestell-Post an, diesmal mit Menschen statt Grafik.",
+     "caption": "Vorbestellen, abholen, genießen. Unsere Frischetheke bereitet deinen Festtagsbraten vor, damit du am Tisch sitzen kannst statt in der Schlange zu stehen.\n[klären: letzter Vorbestelltermin]",
+     "warum": "Der Vorbestell-Post fiel mit sehr hohem Wert auf (prüfen, ob beworben); Frische-Posts liegen bisher bei 0,4x, mit Menschen und Bewegung im Reel soll das steigen.",
+     "produktion": "dreh",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Letzter Vorbestelltermin",
+      "Wer aus dem Team spielt mit"
+     ],
+     "id": "idee-202612101530-4",
+     "status": "offen"
+    },
+    {
+     "titel": "Clementinen schälen in einem Stück",
+     "konzept": "artikel",
+     "botschaft": "frische",
+     "kanal": "tiktok",
+     "tag": "2026-12-18",
+     "hook": "Schaffst du es in einem Stück?",
+     "mechanik": "TikTok-Challenge mit der Clementinen-Kiste (Artikel der Woche): Hände schälen Clementinen in einem Stück, Nahaufnahme, ASMR-Ton. Aufforderung, es nachzumachen. Eigener TikTok-Schnitt, nicht das Reel.",
+     "caption": "Clementinen-Saison! Wer schafft es in einem Stück? Zeig's uns.",
+     "warum": "Clementinen 2,3 kg Kiste ist Artikel der Woche mit Kanal Social; einfache Mitmach-Mechanik passt zu TikTok.",
+     "produktion": "dreh",
+     "aufwand": "klein",
+     "klaeren": [],
+     "id": "idee-202612101530-5",
+     "status": "offen"
+    },
+    {
+     "titel": "Kaffee für die Gäste",
+     "konzept": "artikel",
+     "botschaft": "frequenz",
+     "kanal": "karussell",
+     "tag": "2026-12-17",
+     "hook": "Drei Kaffees, drei Festtagsmomente",
+     "mechanik": "Karussell mit den Artikeln der Woche rund um den Festtagskaffee (Melitta, Lavazza, Bärenmarke Milch, C&W Festtagstorte): jede Slide ein Moment am Tisch, letzte Slide „diese Woche bei EDEKA Berlin“. Zeigt Wert statt Preis, passend zur Weihnachtsregel.",
+     "caption": "Kaffee, Kuchen, alle am Tisch. Was darf bei euch nicht fehlen?",
+     "warum": "Bündelt vier Artikel der Woche in einem Beitrag; Ergänzung zu „App-Angebote KW 51“ ohne Preisvergleich.",
+     "produktion": "design",
+     "aufwand": "klein",
+     "klaeren": [
+      "Abstimmung mit dem geplanten App-Angebote-Post am 17.12."
+     ],
+     "id": "idee-202612101530-6",
+     "status": "offen"
+    },
+    {
+     "titel": "Weihnachten aus Brandenburg",
+     "konzept": "frischetheke",
+     "botschaft": "region",
+     "kanal": "reel",
+     "tag": "2026-12-16",
+     "hook": "Von hier. Für deinen Festtisch.",
+     "mechanik": "Kurzes Porträt eines Lieferanten aus der Region, dessen Ware jetzt für die Festtage in den Markt kommt: Hof, Hände, Produkt, dann das Produkt in der Theke. Abschluss mit dem Gesicht des Erzeugers.",
+     "caption": "Unser Festtagstisch fängt in Brandenburg an. Danke an [klären: Lieferant] für alles, was ihr dieses Jahr gebracht habt.",
+     "warum": "Regional-Posts liegen bei 2,5x (frühes Signal, 2 Beiträge); kommen bisher selten vor.",
+     "produktion": "dreh",
+     "aufwand": "groß",
+     "klaeren": [
+      "Welcher Lieferant, Drehgenehmigung"
+     ],
+     "id": "idee-202612101530-7",
+     "status": "offen"
+    },
+    {
+     "titel": "Berliner beim Festtagseinkauf",
+     "konzept": "jonahmohma",
+     "botschaft": "region",
+     "kanal": "tiktok",
+     "tag": "2026-12-19",
+     "hook": "Wenn Berliner Weihnachten einkaufen",
+     "mechanik": "Comedy-Sketch mit Jonahmohma: typische Berliner Typen beim letzten Einkauf vor Weihnachten (der Planer, der Last-Minute-Typ, die Oma mit Liste), gedreht im Markt. Endet am Kassenband mit „Die besten Geschenke sitzen bereits am Tisch“.",
+     "caption": "Welcher Typ bist du beim Weihnachtseinkauf? 🎄",
+     "warum": "Humor-Beiträge mit Wiedererkennung (z. B. „Ausweis vergessen? Kein Problem!“ bei @edekalippstadt mit 9,6x ihres Normalwerts) funktionieren bei anderen EDEKA-Konten stark.",
+     "produktion": "dreh",
+     "aufwand": "groß",
+     "klaeren": [
+      "Kooperation mit Jonahmohma bestätigt?",
+      "Drehtermin vor dem 19.12."
+     ],
+     "id": "idee-202612101530-8",
+     "status": "offen"
+    }
+   ],
+   "verworfen_titel": []
+  }
+ },
+ "konzepte": [
+  {
+   "id": "preisschreck",
+   "name": "Preisschreck",
+   "kurz": "Die EDEKA App als Figur, die hohe Preise erschreckt.",
+   "quelle": "Playpoint",
+   "start": "KW 50 2026"
+  },
+  {
+   "id": "wrapped",
+   "name": "EDEKA Wrapped",
+   "kurz": "Das Jahr im Stil von Spotify Wrapped, auf Social gebracht.",
+   "quelle": "make happen",
+   "start": "KW 50 2026"
+  },
+  {
+   "id": "gutscheine",
+   "name": "100 Gutscheine à 100 €",
+   "kurz": "EDEKA verschenkt 100 Gutscheine über je 100 € an Kundinnen und Kunden. Mechanik für Verteilung und Bewerbung noch offen.",
+   "quelle": "EDEKA",
+   "start": "[klären]"
+  },
+  {
+   "id": "jonahmohma",
+   "name": "Creator Jonahmohma",
+   "kurz": "Zusammenarbeit mit dem Berliner Comedy-Creator Jonahmohma für @edeka.berlin.",
+   "quelle": "Content-Machine-Proposal",
+   "start": "[klären]"
+  },
+  {
+   "id": "frischetheke",
+   "name": "Frischetheke",
+   "kurz": "Die Frischetheke als zentrales Unterscheidungsmerkmal von EDEKA Berlin.",
+   "quelle": "Content-Machine-Proposal",
+   "start": "laufend"
+  },
+  {
+   "id": "artikel",
+   "name": "Artikel der Woche",
+   "kurz": "Promo-Videos zu den Artikeln der Woche, mit App-Preis.",
+   "quelle": "make happen",
+   "start": "KW 50 2026"
+  }
+ ],
+ "fokus_vorlagen": [
+  "Mehr App-Downloads: jede Idee führt in die EDEKA App",
+  "Mechaniken, um die 100 Gutscheine à 100 € zu verteilen",
+  "Frischetheke und Team im Markt zeigen",
+  "Region und Lieferanten aus Berlin und Brandenburg",
+  "Berlin-Humor mit Jonahmohma",
+  "Artikel der Woche als Reels"
+ ]
+}
