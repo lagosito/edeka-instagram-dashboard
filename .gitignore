@@ -5,3 +5,7 @@
 # Python-Zwischendateien
 __pycache__/
 *.pyc
+
+# lokale Claude-Skills (gehören nicht ins Dashboard-Repo)
+.claude/
+.DS_Store
