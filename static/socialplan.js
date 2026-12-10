@@ -58,6 +58,18 @@
   + '#sp .sp-ib{display:flex;gap:8px;margin-top:4px}#sp .sp-ib button{font:inherit;font-size:13px;font-weight:600;border:0;border-radius:999px;padding:8px 14px;background:#F2F0EB;cursor:pointer;min-height:38px}#sp .sp-ib button.on{background:#16150F;color:#fff}'
   + '#sp .sp-idee.fixiert{box-shadow:inset 0 0 0 2px #16150F}#sp .sp-idee.verworfen{opacity:.45}#sp .sp-idee .cap{white-space:pre-wrap;background:#F2F0EB;border-radius:8px;padding:8px 10px;margin-top:6px}'
   + '#sp .sp-act button:focus-visible,#sp .sp-ib button:focus-visible,#sp .sp-wnav button:focus-visible{outline:3px solid #2A60FF;outline-offset:2px}'
+  + '#sp .sp-wbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}'
+  + '#sp .sp-pri,#sp .sp-sec{font:inherit;font-weight:600;font-size:14px;border:0;border-radius:999px;padding:11px 18px;cursor:pointer;min-height:44px}#sp .sp-pri{background:#2A60FF;color:#fff}#sp .sp-sec{background:#fff;color:#16150F}'
+  + '#sp .sp-pri:focus-visible,#sp .sp-sec:focus-visible{outline:3px solid #2A60FF;outline-offset:2px}'
+  + '#sp .rp-ev.sp-ich{cursor:pointer;background:#fff;color:#16150F;box-shadow:inset 0 0 0 2px var(--c);outline:2px dashed var(--c);outline-offset:-2px}'
+  + '#sp .rp-ev.sp-ich.fixiert{background:var(--c);color:var(--t);outline:0}#sp .rp-ev.sp-ich.verworfen{opacity:.4;text-decoration:line-through}'
+  + '#sp .rp-ev.sp-ich.sel{box-shadow:inset 0 0 0 2px var(--c),0 0 0 3px #16150F}#sp .rp-ev.sp-ich:focus-visible{outline:3px solid #2A60FF;outline-offset:2px}'
+  + '#sp .rp-ev.sp-gepl{opacity:.45;cursor:default}'
+  + '#sp .sp-ohne{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}'
+  + '#sp .sp-idet{background:#fff;border-radius:12px;padding:14px 16px;margin-top:12px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.5;border-top:4px solid var(--b)}'
+  + '#sp .sp-idet b.t{font-size:18px;color:#16150F}#sp .sp-idet .hk{font-weight:600}#sp .sp-idet p{margin:0}#sp .sp-idet i{font-style:normal;color:#6E6A60;font-size:12.5px;display:block}#sp .sp-idet .mt{display:flex;flex-wrap:wrap;gap:6px;align-items:center}'
+  + '#sp .sp-idet .cap{white-space:pre-wrap;background:#F2F0EB;border-radius:8px;padding:8px 10px}'
+  + '#sp details.sp-fokus{margin:14px 0 0}#sp details.sp-fokus summary{cursor:pointer;margin:0 0 8px}'
   + '#sp ul.sp-l{margin:0;padding-left:18px;font-size:14px;line-height:1.55;color:#3E3B33}'
   + '@media(max-width:900px){#sp .sp-stats{grid-template-columns:1fr 1fr}#sp .sp-cols{grid-template-columns:1fr}#sp .sp-bar{grid-template-columns:110px minmax(0,1fr) 80px}'
   + '#sp details.sp-e>summary{grid-template-columns:70px minmax(0,1fr) auto}#sp details.sp-e>summary .ch{display:none}#sp .sp-big{font-size:26px}}';
@@ -172,40 +184,61 @@
     var url=REPO+'/issues/new?title='+encodeURIComponent('Ideen: KW '+kw+(neu?' neu erzeugen':' Auswahl speichern'))+'&body='+encodeURIComponent(txt);
     var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
   }
+  var ISELID=null, ART=null, DNW=['Mo','Di','Mi','Do','Fr','Sa','So'], CHN={reel:'Instagram Reel',karussell:'Instagram Feed',story:'Instagram Story',tiktok:'TikTok',whatsapp:'WhatsApp',aktion:'Gewinnspiel / Aktion'};
+  function rpbo(k){var b=BO[k];return b?'<span class="rp-bo" style="--b:'+b[1]+'"><i></i>'+esc(b[0])+'</span>':''}
+  function dmy(d){return d.slice(8)+'.'+d.slice(5,7)+'.'}
   function ideenRender(){
     var el=document.getElementById('spideen'); if(!el)return;
     var kz=(ID&&ID.konzepte&&ID.konzepte.length?ID.konzepte:(KZ&&KZ.konzepte)||[]), kn={}; kz.forEach(function(k){kn[k.id]=k.name});
     if(!IW){var n=new Date();n.setDate(n.getDate()+7);IW=wkey(n)}
-    var w=(ID&&ID.wochen&&ID.wochen[IW])||null, list=w?w.ideen:[], mo=wmon(IW), so=new Date(mo);so.setDate(mo.getDate()+6);
-    var kw=+IW.split('-W')[1], heute=wkey(new Date());
-    var vor=(ID&&ID.fokus_vorlagen)||['Mehr App-Downloads: jede Idee führt in die EDEKA App','Mechaniken, um die 100 Gutscheine à 100 € zu verteilen','Frischetheke und Team im Markt zeigen','Region und Lieferanten aus Berlin und Brandenburg','Berlin-Humor mit Jonahmohma','Artikel der Woche als Reels'];
+    var w=(ID&&ID.wochen&&ID.wochen[IW])||null, list=w?w.ideen:[], mo=wmon(IW), tage=[];
+    for(var j=0;j<7;j++){var x=new Date(mo);x.setDate(mo.getDate()+j);tage.push(iso(x))}
+    var kw=+IW.split('-W')[1], heute=wkey(new Date()), td=iso(new Date());
+    var vor=(ID&&ID.fokus_vorlagen)||[];
     var nf=list.filter(function(i){return istat(i)==='fixiert'}).length, nv=list.filter(function(i){return istat(i)==='verworfen'}).length;
     var dirty=list.some(function(i){return ISEL[i.id]&&ISEL[i.id]!==(i.status||'offen')});
-    var h='<h3>Ideen-Werkstatt</h3><p class="hint">Ideen aus unseren Konzepten, kombiniert mit dem, was bei @edeka.berlin wirkt, was andere zeigen und was in den Kommentaren gefragt wird. Gute Ideen fixieren, schwache verwerfen, dann neue erzeugen: Fixierte bleiben, der Rest wird ersetzt.</p>'
-      +'<div class="sp-wnav"><button type="button" data-iw="-1" aria-label="Woche zurück">‹</button><b>KW '+kw+' · '+mo.getDate()+'.'+(mo.getMonth()+1)+'. bis '+so.getDate()+'.'+(so.getMonth()+1)+'.</b><span class="sub2">'+(IW===heute?'diese Woche':IW===wshift(heute,1)?'nächste Woche':'')+'</span><button type="button" data-iw="1" aria-label="Woche vor">›</button></div>'
-      +'<div class="sp-fokus"><label for="spfok"><b>Fokus für neue Ideen</b> <span class="sub2">(optional)</span></label><div class="sp-fl">'+vor.map(function(v){return '<button type="button" data-ifv="'+esc(v)+'" class="'+(IFOK===v?'on':'')+'">'+esc(v.split(':')[0])+'</button>'}).join('')+'</div>'
-      +'<input id="spfok" type="text" maxlength="300" placeholder="Eigener Fokus, z. B. „Silvester-Party mit Rotkäppchen“" value="'+esc(IFOK)+'"></div>'
-      +'<div class="sp-act"><button type="button" class="pri" data-ia="neu">Neue Ideen für KW '+kw+'</button>'+(dirty?'<button type="button" data-ia="save">Auswahl speichern</button>':'')
-      +'<span class="sub2">'+(list.length?nf+' fixiert · '+nv+' verworfen · ':'')+'öffnet GitHub, dort auf „Create“ klicken; ca. 2 Min.</span></div>';
-    if(!list.length){el.innerHTML=h+'<div class="sp-empty">Für diese Woche gibt es noch keine Ideen. Mit „Neue Ideen“ entstehen sie jetzt; sonst automatisch am Montag davor.</div>';return}
-    var f=['alle'].concat(Object.keys(BO));
-    h+='<div class="sp-fl" role="group" aria-label="Nach Botschaft filtern">'+f.map(function(k){var n=k==='alle'?list.length:list.filter(function(i){return i.botschaft===k}).length;return '<button type="button" data-idf="'+k+'" class="'+(IDF===k?'on':'')+'" aria-pressed="'+(IDF===k)+'">'+(k==='alle'?'Alle':BO[k][0])+' '+n+'</button>'}).join('')+'</div>';
-    var ord={fixiert:0,offen:1,verworfen:2};
-    h+='<div class="sp-ideen">'+list.filter(function(i){return IDF==='alle'||i.botschaft===IDF}).sort(function(a,b){return ord[istat(a)]-ord[istat(b)]}).map(function(i){var b=BO[i.botschaft]||['','#B8B3A7'],st=istat(i);
-      return '<div class="sp-idee '+st+'" style="--b:'+b[1]+'"><div class="mt">'+tag(i.kanal)+bo(i.botschaft)+'<span class="sp-chip">'+esc(kn[i.konzept]||i.konzept||'')+'</span>'+(i.tag?'<span class="sub2">'+esc(dt(i.tag))+'</span>':'')+'</div>'
-        +'<b class="t">'+esc(i.titel)+'</b>'+(i.hook?'<span class="hk">„'+esc(i.hook)+'“</span>':'')+'<span>'+esc(i.mechanik)+'</span>'
-        +(i.caption?'<details><summary class="sub2" style="cursor:pointer">Caption-Entwurf</summary><div class="cap">'+esc(i.caption)+'</div></details>':'')
-        +(i.warum?'<span class="sub2">Warum: '+esc(i.warum)+'</span>':'')
-        +'<span class="sub2">'+(i.produktion?esc(WEG[i.produktion]||i.produktion):'')+(i.aufwand?' · Aufwand '+esc(i.aufwand):'')+'</span>'
-        +((i.klaeren&&i.klaeren.length)?'<span class="sp-st2 z" style="align-self:flex-start">Zu klären: '+i.klaeren.map(esc).join(' · ')+'</span>':'')
-        +'<div class="sp-ib"><button type="button" data-is="'+esc(i.id)+'" data-to="'+(st==='fixiert'?'offen':'fixiert')+'" class="'+(st==='fixiert'?'on':'')+'" aria-pressed="'+(st==='fixiert')+'">'+(st==='fixiert'?'✓ Fixiert':'Fixieren')+'</button>'
-        +'<button type="button" data-is="'+esc(i.id)+'" data-to="'+(st==='verworfen'?'offen':'verworfen')+'">'+(st==='verworfen'?'Zurückholen':'Verwerfen')+'</button></div></div>'}).join('')+'</div>';
-    if(w.fokus)h+='<p class="sub2" style="margin:10px 0 0">Erzeugt mit Fokus: '+esc(w.fokus)+(w.modell?' · '+esc(w.modell):'')+'</p>';
+    var gepl=((RP&&RP.entries)||[]).filter(function(e){return e.d&&e.d>=tage[0]&&e.d<=tage[6]});
+    var aw=ART&&ART.weeks&&ART.weeks[IW];
+    var h='<h3>Ideen-Werkstatt</h3><p class="hint">Ideen aus unseren Konzepten, kombiniert mit dem, was bei @edeka.berlin wirkt, was andere zeigen und was in den Kommentaren gefragt wird. Gestrichelt = Idee, ausgegraut = schon im Redaktionsplan. Idee anklicken, fixieren oder verwerfen, dann neue erzeugen: Fixierte bleiben.</p>'
+      +'<div class="sp-wbar"><div class="rp-nav"><button type="button" data-iw="-1" aria-label="Vorige Woche">←</button><b aria-live="polite">KW '+kw+' · '+dmy(tage[0])+'–'+dmy(tage[6])+'</b><button type="button" data-iw="1" aria-label="Nächste Woche">→</button>'
+      +(IW!==wshift(heute,1)?'<button type="button" data-iw="0">Nächste Woche</button>':'')+'</div>'
+      +'<button type="button" class="sp-pri" data-ia="neu">Neue Ideen für KW '+kw+'</button>'+(dirty?'<button type="button" class="sp-sec" data-ia="save">Auswahl speichern</button>':'')+'</div>'
+      +'<p class="rp-wnote"><b>KW '+kw+'</b> · '+dmy(tage[0])+'–'+dmy(tage[6])+tage[6].slice(0,4)+(IW===heute?' · diese Woche':IW===wshift(heute,1)?' · nächste Woche':'')+(list.length?' · '+list.length+' Ideen, '+nf+' fixiert, '+nv+' verworfen':'')+'</p>'
+      +(aw?'<p class="rp-ars"><b>Artikel KW '+aw.kw+':</b>'+aw.arts.filter(function(a){return a.k.indexOf('social')>-1}).map(function(a){return a.p+' '+esc(a.n)}).join(' · ')+'</p>':'');
+    var ohne=list.filter(function(i){return !i.tag||tage.indexOf(i.tag)<0});
+    h+='<div class="rp-wk">';
+    tage.forEach(function(d,j){
+      var ids=list.filter(function(i){return i.tag===d}), pl=gepl.filter(function(e){return e.d===d});
+      h+='<div class="rp-wd'+(j>4?' we':'')+(d===td?' today':'')+'"><div class="rp-wh"><small>'+DNW[j]+'</small><b>'+dmy(d)+'</b></div>'
+        +ids.map(ichip).join('')
+        +pl.map(function(e){return '<div class="rp-ev rp-'+esc(e.ch)+' sp-gepl" title="Schon im Redaktionsplan">'+rpbo(e.bo)+'<em>'+(e.t?esc(e.t)+' · ':'')+esc(CHN[e.ch]||e.ch)+'</em>'+esc(e.ti)+'</div>'}).join('')
+        +((ids.length||pl.length)?'':'<span class="rp-wn">nichts geplant</span>')+'</div>';
+    });
+    h+='</div>';
+    if(ohne.length)h+='<p class="rp-wnote" style="margin-top:12px"><b>Ohne Tag</b></p><div class="sp-ohne">'+ohne.map(ichip).join('')+'</div>';
+    if(!list.length)h+='<div class="sp-empty" style="margin-top:12px">Für KW '+kw+' gibt es noch keine Ideen. „Neue Ideen“ erzeugt sie jetzt, sonst entstehen sie automatisch am Montag davor.</div>';
+    var sel=list.filter(function(i){return i.id===ISELID})[0];
+    if(sel){var st=istat(sel);
+      h+='<div class="sp-idet" style="--b:'+(BO[sel.botschaft]||['','#B8B3A7'])[1]+'"><div class="mt">'+tag(sel.kanal)+bo(sel.botschaft)+'<span class="sp-chip">'+esc(kn[sel.konzept]||sel.konzept||'')+'</span>'+(sel.tag?'<span class="sub2">'+esc(dt(sel.tag))+'</span>':'')+'</div>'
+        +'<b class="t">'+esc(sel.titel)+'</b>'+(sel.hook?'<span class="hk">„'+esc(sel.hook)+'“</span>':'')+'<p>'+esc(sel.mechanik)+'</p>'
+        +(sel.caption?'<div><i>Caption-Entwurf</i><div class="cap">'+esc(sel.caption)+'</div></div>':'')
+        +(sel.warum?'<div><i>Warum</i>'+esc(sel.warum)+'</div>':'')
+        +'<div><i>Produktion</i>'+esc(WEG[sel.produktion]||sel.produktion||'–')+(sel.aufwand?' · Aufwand '+esc(sel.aufwand):'')+'</div>'
+        +((sel.klaeren&&sel.klaeren.length)?'<span class="sp-st2 z" style="align-self:flex-start">Zu klären: '+sel.klaeren.map(esc).join(' · ')+'</span>':'')
+        +'<div class="sp-ib"><button type="button" data-is="'+esc(sel.id)+'" data-to="'+(st==='fixiert'?'offen':'fixiert')+'" class="'+(st==='fixiert'?'on':'')+'" aria-pressed="'+(st==='fixiert')+'">'+(st==='fixiert'?'✓ Fixiert':'Fixieren')+'</button>'
+        +'<button type="button" data-is="'+esc(sel.id)+'" data-to="'+(st==='verworfen'?'offen':'verworfen')+'">'+(st==='verworfen'?'Zurückholen':'Verwerfen')+'</button></div></div>'}
+    h+='<details class="sp-fokus"'+(IFOK?' open':'')+'><summary><b>Fokus für neue Ideen</b> <span class="sub2">(optional)</span></summary><div class="sp-fl">'+vor.map(function(v){return '<button type="button" data-ifv="'+esc(v)+'" class="'+(IFOK===v?'on':'')+'">'+esc(v.split(':')[0])+'</button>'}).join('')+'</div>'
+      +'<input id="spfok" type="text" maxlength="300" placeholder="Eigener Fokus, z. B. „Silvester-Party mit Rotkäppchen“" value="'+esc(IFOK)+'" aria-label="Eigener Fokus"></details>'
+      +'<p class="sub2" style="margin:10px 0 0">„Neue Ideen“ und „Auswahl speichern“ öffnen GitHub; dort auf „Create“ klicken, nach ca. 2 Min. stehen die Ideen hier.'+(w&&w.modell?' Zuletzt erzeugt mit '+esc(w.modell)+(w.fokus?', Fokus: '+esc(w.fokus):'')+'.':'')+'</p>';
     el.innerHTML=h;
   }
-  document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-idf],[data-iw],[data-ifv],[data-ia],[data-is]');if(!t||!document.getElementById('spideen')||!document.getElementById('spideen').contains(t))return;
+  function ichip(i){var st=istat(i);
+    return '<button type="button" class="rp-ev rp-'+esc(i.kanal)+' sp-ich '+st+(ISELID===i.id?' sel':'')+'" data-isel="'+esc(i.id)+'" aria-pressed="'+(ISELID===i.id)+'">'+rpbo(i.botschaft)
+      +'<em>'+(st==='fixiert'?'✓ fixiert · ':st==='verworfen'?'verworfen · ':'Idee · ')+esc(CHN[i.kanal]||i.kanal)+'</em>'+esc(i.titel)+(i.hook?'<small>„'+esc(i.hook)+'“</small>':'')+'</button>'}
+  document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-idf],[data-iw],[data-ifv],[data-ia],[data-is],[data-isel]');if(!t||!document.getElementById('spideen')||!document.getElementById('spideen').contains(t))return;
     if(t.hasAttribute('data-idf'))IDF=t.getAttribute('data-idf');
-    else if(t.hasAttribute('data-iw'))IW=wshift(IW,+t.getAttribute('data-iw'));
+    else if(t.hasAttribute('data-iw')){var st=+t.getAttribute('data-iw');IW=st===0?wshift(wkey(new Date()),1):wshift(IW,st);ISELID=null}
+    else if(t.hasAttribute('data-isel')){var id=t.getAttribute('data-isel');ISELID=ISELID===id?null:id}
     else if(t.hasAttribute('data-ifv')){var v=t.getAttribute('data-ifv');IFOK=IFOK===v?'':v}
     else if(t.hasAttribute('data-is')){ISEL[t.getAttribute('data-is')]=t.getAttribute('data-to');isave()}
     else if(t.hasAttribute('data-ia')){var fi=document.getElementById('spfok');if(fi)IFOK=fi.value.trim();auftrag(t.getAttribute('data-ia')==='neu');return}
@@ -246,8 +279,8 @@
   function start(){
     if(!document.getElementById('sp'))return;
     var s=document.createElement('style'); s.textContent=CSS; document.head.appendChild(s);
-    Promise.all(['data/social/analyse.json','data/social/woche_aktuell.json','data/social/formate.json','data/social/vorschlag_aktuell.json','data/social/stimme.json','data/feed_edeka_berlin.json','data/redaktionsplan.json','data/social/plan_bilder.json','data/social/ideen.json','data/social/konzepte.json'].map(get))
-      .then(function(r){FEED=r[5];RP=r[6];PB=(r[7]&&r[7].bilder)||{};ID=r[8];KZ=r[9];render(r[0],r[1],r[2],r[3],r[4])});
+    Promise.all(['data/social/analyse.json','data/social/woche_aktuell.json','data/social/formate.json','data/social/vorschlag_aktuell.json','data/social/stimme.json','data/feed_edeka_berlin.json','data/redaktionsplan.json','data/social/plan_bilder.json','data/social/ideen.json','data/social/konzepte.json','data/artikelplanung.json'].map(get))
+      .then(function(r){FEED=r[5];RP=r[6];PB=(r[7]&&r[7].bilder)||{};ID=r[8];KZ=r[9];ART=r[10];render(r[0],r[1],r[2],r[3],r[4])});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
