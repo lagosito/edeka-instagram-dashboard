@@ -39,6 +39,12 @@
   + '#sp .sp-bo{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;white-space:nowrap}#sp .sp-bo i{width:9px;height:9px;border-radius:50%;background:var(--b)}'
   + '#sp .sp-st2{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#E9EEFF;color:#2A60FF;white-space:nowrap}#sp .sp-st2.z{background:#FDE4DE;color:#A3301B}'
   + '#sp .sp-empty{background:#fff;border-radius:12px;padding:16px;color:#6E6A60;font-size:14px}'
+  + '#sp .sp-split{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}'
+  + '#sp .sp-feed{background:#fff;border-radius:14px;padding:14px 0 6px;position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto}'
+  + '#sp .sp-feed .ig-t.vor{background:color-mix(in srgb,var(--b) 10%,#fff);outline:2px dashed var(--b);outline-offset:-4px;cursor:default}'
+  + '#sp .sp-feed .ig-t.vor.has .ig-pl{background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff}'
+  + '#sp .sp-feed .ig-t.vor .ig-dt{background:#16150F}'
+  + '@media(max-width:1100px){#sp .sp-split{grid-template-columns:1fr}#sp .sp-feed{position:static;max-height:none}}'
   + '#sp ul.sp-l{margin:0;padding-left:18px;font-size:14px;line-height:1.55;color:#3E3B33}'
   + '@media(max-width:900px){#sp .sp-stats{grid-template-columns:1fr 1fr}#sp .sp-cols{grid-template-columns:1fr}#sp .sp-bar{grid-template-columns:110px minmax(0,1fr) 80px}'
   + '#sp details.sp-e>summary{grid-template-columns:70px minmax(0,1fr) auto}#sp details.sp-e>summary .ch{display:none}#sp .sp-big{font-size:26px}}';
@@ -46,6 +52,7 @@
   var BO = {frequenz:['Frequenz','#E8590C'],app:['App','#7048E8'],frische:['Frische','#0CA678'],region:['Regionalität','#8B5E34']};
   var WEG = {dreh:'Echter Dreh / Foto','ki-video':'KI-Video (Seedance 2.5)',design:'Design'};
   var WT = ['So','Mo','Di','Mi','Do','Fr','Sa'];
+  var FEED=null, RP=null, PB={}, IMCH={reel:1,karussell:1,aktion:1};
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function xs(v){return v==null?'–':(Math.round(v*10)/10).toLocaleString('de-DE')+'x'}
@@ -111,6 +118,24 @@
     el.innerHTML=h;
   }
 
+  /* So sieht der Feed mit dem Vorschlag aus: angeheftet, Vorschlag (gestrichelt), schon geplant, schon online */
+  function feedGrid(v){
+    if(!FEED||!FEED.posts)return '';
+    var heute=new Date(); heute.setHours(0,0,0,0); var td=heute.getFullYear()+'-'+String(heute.getMonth()+1).padStart(2,'0')+'-'+String(heute.getDate()).padStart(2,'0');
+    var vor=(v.entries||[]).filter(function(e){return IMCH[e.ch]}).map(function(e){return {e:e,vor:true}});
+    var gepl=((RP&&RP.entries)||[]).filter(function(e){return e.d&&e.d>=td&&IMCH[e.ch]&&(v.entries||[]).every(function(x){return x.id!==e.id})}).map(function(e){return {e:e,vor:false}});
+    var plan=vor.concat(gepl).sort(function(a,b){return (b.e.d+(b.e.t||'')).localeCompare(a.e.d+(a.e.t||''))});
+    var pins=FEED.posts.filter(function(p){return p.pin}), rest=FEED.posts.filter(function(p){return !p.pin}).sort(function(a,b){return (b.ts||'').localeCompare(a.ts||'')});
+    function real(p){return '<a class="ig-t real" href="'+esc(p.url)+'" target="_blank" rel="noopener">'+(p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':'')+'</a>'}
+    function pl(x){var e=x.e,b=BO[e.bo],im=PB[e.id];
+      return '<div class="ig-t '+(x.vor?'vor':'plan')+(im?' has':'')+'" style="--b:'+(b?b[1]:'#B8B3A7')+'" title="'+esc(dt(e.d)+' · '+e.ti)+'">'+(im?'<img src="'+esc(im)+'" alt="">':'')
+        +'<span class="ig-dt">'+esc(dt(e.d))+'</span><span class="ig-pl"><span>'+esc(e.ti)+'</span><small>'+(x.vor?'Vorschlag':'geplant')+(b?' · '+b[0]:'')+'</small></span></div>'}
+    return '<aside class="sp-feed" aria-label="Feed-Vorschau mit Vorschlag"><div class="ig"><div class="ig-top"><span>So sieht der Feed aus</span><small>@'+esc(FEED.handle||'edeka.berlin')+'</small></div>'
+      +'<div class="ig-g">'+pins.map(real).join('')+plan.map(pl).join('')+rest.map(real).join('')+'</div>'
+      +'<div class="ig-lg"><span><i style="outline:2px dashed #16150F;outline-offset:-2px;background:#fff"></i>Vorschlag</span><span><i style="background:#E9EEFF;box-shadow:inset 0 0 0 2px #2A60FF"></i>schon geplant</span><span><i style="background:#8A8577"></i>schon online</span></div>'
+      +'<p class="ig-hint">Reels, Feed-Posts und Aktionen; Stories und TikTok erscheinen nicht im Raster. Bild für eine Kachel: Datei mit der Karten-ID in img/plan/ legen.</p></div></aside>';
+  }
+
   function plan(v){
     if(!v)return '<h3>Monatsvorschlag</h3><div class="sp-empty">Der nächste Vorschlag entsteht am 20. für den Folgemonat. Bereits Geplantes von Playpoint und EDEKA bleibt dabei unverändert.</div>';
     var m=v.monat.split('-'), mn=new Date(+m[0],+m[1]-1,1).toLocaleDateString('de-DE',{month:'long',year:'numeric'});
@@ -118,6 +143,7 @@
     var h='<h3>Monatsvorschlag '+esc(mn)+'</h3><p class="hint">'+(v.status==='uebernommen'?'Im Redaktionsplan übernommen.':'Vorschlag, noch nicht im Redaktionsplan.')+' '+e.length+' neue Assets zusätzlich zu '+(v.bereits_geplant||[]).length+' bereits geplanten. Karte anklicken für Caption, Skript und Produktion.</p>'
       +(v.ziel?'<p style="font-size:17px;line-height:1.45;margin:0 0 10px">'+esc(v.ziel)+'</p>':'')
       +'<div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:6px">'+Object.keys(BO).map(function(k){return bo(k)+' <b style="font-size:13px">'+(byBo[k]||0)+'</b>'}).join('')+'</div>';
+    h+='<div class="sp-split"><div>';
     var wk={}; e.forEach(function(x){var d=new Date(x.d+'T12:00:00'), mo=new Date(d); mo.setDate(d.getDate()-((d.getDay()+6)%7)); var k=mo.toISOString().slice(0,10);(wk[k]=wk[k]||[]).push(x)});
     Object.keys(wk).sort().forEach(function(k){
       var sch=(v.wochen||[]).filter(function(w){return w.montag===k})[0];
@@ -135,6 +161,7 @@
           +((x.klaeren&&x.klaeren.length)?'<div><i>Zu klären</i>'+x.klaeren.map(esc).join(' · ')+'</div>':'')
           +'</div></details>'});
     });
+    h+='</div>'+feedGrid(v)+'</div>';
     if((v.drehtage||[]).length)h+='<h4>Drehtage</h4><ul class="sp-l">'+v.drehtage.map(function(d){return '<li><b>'+esc(dt(d.datum))+'</b> '+esc(d.was)+'</li>'}).join('')+'</ul>';
     if((v.anlaesse||[]).length)h+='<details><summary class="sub2" style="cursor:pointer;margin-top:12px">Geprüfte Anlässe ('+v.anlaesse.length+')</summary><ul class="sp-l">'+v.anlaesse.map(function(a){return '<li>'+esc(a.datum)+' '+esc(a.name)+': '+esc(a.plan)+'</li>'}).join('')+'</ul></details>';
     return h;
@@ -143,8 +170,8 @@
   function start(){
     if(!document.getElementById('sp'))return;
     var s=document.createElement('style'); s.textContent=CSS; document.head.appendChild(s);
-    Promise.all(['data/social/analyse.json','data/social/woche_aktuell.json','data/social/formate.json','data/social/vorschlag_aktuell.json','data/social/stimme.json'].map(get))
-      .then(function(r){render(r[0],r[1],r[2],r[3],r[4])});
+    Promise.all(['data/social/analyse.json','data/social/woche_aktuell.json','data/social/formate.json','data/social/vorschlag_aktuell.json','data/social/stimme.json','data/feed_edeka_berlin.json','data/redaktionsplan.json','data/social/plan_bilder.json'].map(get))
+      .then(function(r){FEED=r[5];RP=r[6];PB=(r[7]&&r[7].bilder)||{};render(r[0],r[1],r[2],r[3],r[4])});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
