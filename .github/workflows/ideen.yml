@@ -2,11 +2,19 @@
 # Das Dashboard öffnet ein vorausgefülltes Issue mit dem Titel „Ideen: …“; dieser Lauf setzt
 # fixiert/verworfen, erzeugt bei Bedarf neue Ideen, schreibt data/social/ideen.json und schließt das Issue.
 # Nur Aufträge von Personen mit Schreibrechten am Repo werden ausgeführt.
+# Zweiter Weg (Standard seit 11.12.2026): der Knopf ruft edeka-ideen.vercel.app/api/ideen auf, das startet
+# diesen Lauf per workflow_dispatch mit dem Auftrag als JSON (Input "auftrag"); das Dashboard wartet auf ideen.json.
 name: Ideen-Werkstatt
 
 on:
   issues:
     types: [opened]
+  workflow_dispatch:
+    inputs:
+      auftrag:
+        description: 'Auftrag als JSON {woche, fokus, fixiert, verworfen, offen, neu}'
+        type: string
+        required: true
 
 permissions:
   contents: write
@@ -18,7 +26,7 @@ concurrency:
 
 jobs:
   auftrag:
-    if: startsWith(github.event.issue.title, 'Ideen:') && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+    if: github.event_name == 'workflow_dispatch' || (startsWith(github.event.issue.title, 'Ideen:') && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,7 +37,7 @@ jobs:
 
       - name: Auftrag ausführen
         env:
-          AUFTRAG: ${{ github.event.issue.body }}
+          AUFTRAG: ${{ github.event_name == 'workflow_dispatch' && format('```json {0} ```', inputs.auftrag) || github.event.issue.body }}
           ORCAROUTER_API_KEY: ${{ secrets.ORCAROUTER_API_KEY }}
         run: python3 scripts/social_plan.py ideen-auftrag
 
@@ -39,11 +47,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/social/ideen.json
           if git diff --cached --quiet; then echo "Keine Änderung"; exit 0; fi
-          git commit -m "Ideen-Werkstatt: Auftrag #${{ github.event.issue.number }}"
+          git commit -m "Ideen-Werkstatt: Auftrag ${{ github.event.issue.number && format('#{0}', github.event.issue.number) || 'aus dem Dashboard' }}"
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
 
       - name: Issue schließen
-        if: always()
+        if: always() && github.event_name == 'issues'
         env:
           GH_TOKEN: ${{ github.token }}
           NR: ${{ github.event.issue.number }}

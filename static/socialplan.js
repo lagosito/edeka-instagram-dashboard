@@ -174,15 +174,44 @@
   function wshift(key,n){var m=wmon(key);m.setDate(m.getDate()+7*n);return wkey(m)}
   function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
   function istat(i){return ISEL[i.id]||i.status||'offen'}
-  function auftrag(neu){
+  /* Knopf -> edeka-ideen.vercel.app/api/ideen startet .github/workflows/ideen.yml; das Dashboard wartet hier auf ideen.json.
+     Klappt der Dienst nicht, bleibt der alte Weg über ein GitHub-Issue als Ersatz. */
+  var API='https://edeka-ideen.vercel.app/api/ideen', IBUSY=null;
+  function auftragBody(neu){
     var w=(ID&&ID.wochen&&ID.wochen[IW])||{ideen:[]}, fx=[],vw=[],of=[];
     w.ideen.forEach(function(i){var s=ISEL[i.id];if(!s||s===i.status)return;(s==='fixiert'?fx:s==='verworfen'?vw:of).push(i.id)});
-    var body={woche:IW,fokus:IFOK,fixiert:fx,verworfen:vw,offen:of,neu:!!neu};
-    var kw=+IW.split('-W')[1];
+    return {woche:IW,fokus:IFOK,fixiert:fx,verworfen:vw,offen:of,neu:!!neu};
+  }
+  function auftragGithub(body){
+    var neu=body.neu, kw=+body.woche.split('-W')[1];
     var txt='Auftrag aus dem Dashboard (Ideen-Werkstatt). Einfach unten auf „Create“ klicken; nach etwa zwei Minuten stehen die Ideen im Dashboard.\n\n'
-      +(neu?'Neue Ideen für KW '+kw+(IFOK?', Fokus: '+IFOK:'')+'. Fixierte Ideen bleiben.':'Auswahl für KW '+kw+' speichern.')+'\n\n```json\n'+JSON.stringify(body)+'\n```';
+      +(neu?'Neue Ideen für KW '+kw+(body.fokus?', Fokus: '+body.fokus:'')+'. Fixierte Ideen bleiben.':'Auswahl für KW '+kw+' speichern.')+'\n\n```json\n'+JSON.stringify(body)+'\n```';
     var url=REPO+'/issues/new?title='+encodeURIComponent('Ideen: KW '+kw+(neu?' neu erzeugen':' Auswahl speichern'))+'&body='+encodeURIComponent(txt);
     var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  }
+  function auftrag(neu){
+    if(IBUSY)return;
+    var body=auftragBody(neu), wk=body.woche, vorher=JSON.stringify((ID&&ID.wochen&&ID.wochen[wk])||null);
+    IBUSY={woche:wk,neu:!!neu,t0:Date.now(),msg:neu?'Neue Ideen werden erzeugt, das dauert etwa 2–3 Minuten. Du kannst die Seite offen lassen.':'Auswahl wird gespeichert …',fehler:''};
+    ideenRender();
+    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){if(r.status!==202)throw new Error('status '+r.status);warte(wk,vorher,body)})
+      .catch(function(){IBUSY=null;ideenRender();auftragGithub(body)});
+  }
+  function warte(wk,vorher,body){
+    if(!IBUSY)return;
+    if(Date.now()-IBUSY.t0>9*60*1000){IBUSY.fehler='Das dauert länger als üblich. Lade die Seite in ein paar Minuten neu.';IBUSY.msg='';ideenRender();setTimeout(function(){IBUSY=null;ideenRender()},15000);return}
+    setTimeout(function(){
+      fetch('data/social/ideen.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+        var jetzt=JSON.stringify((j&&j.wochen&&j.wochen[wk])||null);
+        if(j&&jetzt!==vorher){
+          ID=j;
+          var w=j.wochen[wk]||{ideen:[]};w.ideen.forEach(function(i){if(ISEL[i.id]&&ISEL[i.id]===(i.status||'offen'))delete ISEL[i.id]});
+          if(body.neu)w.ideen.forEach(function(i){if(ISEL[i.id]&&!i.status)delete ISEL[i.id]});
+          isave();IBUSY=null;ideenRender();
+        }else{var s=Math.round((Date.now()-IBUSY.t0)/1000);IBUSY.msg=(IBUSY.neu?'Neue Ideen werden erzeugt':'Auswahl wird gespeichert')+' … ('+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' Min.)';ideenRender();warte(wk,vorher,body)}
+      }).catch(function(){warte(wk,vorher,body)});
+    },15000);
   }
   var ISELID=null, ART=null, DNW=['Mo','Di','Mi','Do','Fr','Sa','So'], CHN={reel:'Instagram Reel',karussell:'Instagram Feed',story:'Instagram Story',tiktok:'TikTok',whatsapp:'WhatsApp',aktion:'Gewinnspiel / Aktion'};
   function rpbo(k){var b=BO[k];return b?'<span class="rp-bo" style="--b:'+b[1]+'"><i></i>'+esc(b[0])+'</span>':''}
@@ -202,9 +231,10 @@
     var h='<h3>Ideen-Werkstatt</h3><p class="hint">Ideen aus unseren Konzepten, kombiniert mit dem, was bei @edeka.berlin wirkt, was andere zeigen und was in den Kommentaren gefragt wird. Gestrichelt = Idee, ausgegraut = schon im Redaktionsplan. Idee anklicken, fixieren oder verwerfen, dann neue erzeugen: Fixierte bleiben.</p>'
       +'<div class="sp-wbar"><div class="rp-nav"><button type="button" data-iw="-1" aria-label="Vorige Woche">←</button><b aria-live="polite">KW '+kw+' · '+dmy(tage[0])+'–'+dmy(tage[6])+'</b><button type="button" data-iw="1" aria-label="Nächste Woche">→</button>'
       +(IW!==wshift(heute,1)?'<button type="button" data-iw="0">Nächste Woche</button>':'')+'</div>'
-      +'<button type="button" class="sp-pri" data-ia="neu">Neue Ideen für KW '+kw+'</button>'+(dirty?'<button type="button" class="sp-sec" data-ia="save">Auswahl speichern</button>':'')+'</div>'
+      +(IBUSY?'<button type="button" class="sp-pri" disabled aria-busy="true">'+(IBUSY.neu?'Ideen werden erzeugt …':'Wird gespeichert …')+'</button>':'<button type="button" class="sp-pri" data-ia="neu">Neue Ideen für KW '+kw+'</button>'+(dirty?'<button type="button" class="sp-sec" data-ia="save">Auswahl speichern</button>':''))+'</div>'
+      +(IBUSY&&(IBUSY.msg||IBUSY.fehler)?'<p class="rp-wnote" role="status" aria-live="polite" style="color:'+(IBUSY.fehler?'#B42318':'#2A60FF')+'"><b>'+esc(IBUSY.fehler||IBUSY.msg)+'</b>'+(IBUSY.woche!==IW?' (KW '+(+IBUSY.woche.split('-W')[1])+')':'')+'</p>':'')
       +'<p class="rp-wnote"><b>KW '+kw+'</b> · '+dmy(tage[0])+'–'+dmy(tage[6])+tage[6].slice(0,4)+(IW===heute?' · diese Woche':IW===wshift(heute,1)?' · nächste Woche':'')+(list.length?' · '+list.length+' Ideen, '+nf+' fixiert, '+nv+' verworfen':'')+'</p>'
-      +(aw?'<p class="rp-ars"><b>Artikel KW '+aw.kw+':</b>'+aw.arts.filter(function(a){return a.k.indexOf('social')>-1}).map(function(a){return a.p+' '+esc(a.n)}).join(' · ')+'</p>':'');
+      +(aw?'<p class="rp-ars"><b>Artikel KW '+aw.kw+':</b>'+aw.arts.filter(function(a){return a.k.indexOf('social')>-1}).map(function(a){return a.p+' '+esc(a.n)}).join(' · ')+(aw.hz?' · <a href="'+esc(aw.hz)+'" target="_blank" rel="noopener">Handzettel (PDF)</a>':'')+'</p>':'');
     var ohne=list.filter(function(i){return !i.tag||tage.indexOf(i.tag)<0});
     h+='<div class="rp-wk">';
     tage.forEach(function(d,j){
@@ -229,7 +259,7 @@
         +'<button type="button" data-is="'+esc(sel.id)+'" data-to="'+(st==='verworfen'?'offen':'verworfen')+'">'+(st==='verworfen'?'Zurückholen':'Verwerfen')+'</button></div></div>'}
     h+='<details class="sp-fokus"'+(IFOK?' open':'')+'><summary><b>Fokus für neue Ideen</b> <span class="sub2">(optional)</span></summary><div class="sp-fl">'+vor.map(function(v){return '<button type="button" data-ifv="'+esc(v)+'" class="'+(IFOK===v?'on':'')+'">'+esc(v.split(':')[0])+'</button>'}).join('')+'</div>'
       +'<input id="spfok" type="text" maxlength="300" placeholder="Eigener Fokus, z. B. „Silvester-Party mit Rotkäppchen“" value="'+esc(IFOK)+'" aria-label="Eigener Fokus"></details>'
-      +'<p class="sub2" style="margin:10px 0 0">„Neue Ideen“ und „Auswahl speichern“ öffnen GitHub; dort auf „Create“ klicken, nach ca. 2 Min. stehen die Ideen hier.'+(w&&w.modell?' Zuletzt erzeugt mit '+esc(w.modell)+(w.fokus?', Fokus: '+esc(w.fokus):'')+'.':'')+'</p>';
+      +'<p class="sub2" style="margin:10px 0 0">„Neue Ideen“ erzeugt die Ideen direkt hier, nach ca. 2–3 Min. sind sie da. Fixierte Ideen bleiben.'+(w&&w.modell?' Zuletzt erzeugt mit '+esc(w.modell)+(w.fokus?', Fokus: '+esc(w.fokus):'')+'.':'')+'</p>';
     el.innerHTML=h;
   }
   function ichip(i){var st=istat(i);
