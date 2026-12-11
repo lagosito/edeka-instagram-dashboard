@@ -234,7 +234,7 @@
       +(IBUSY?'<button type="button" class="sp-pri" disabled aria-busy="true">'+(IBUSY.neu?'Ideen werden erzeugt …':'Wird gespeichert …')+'</button>':'<button type="button" class="sp-pri" data-ia="neu">Neue Ideen für KW '+kw+'</button>'+(dirty?'<button type="button" class="sp-sec" data-ia="save">Auswahl speichern</button>':''))+'</div>'
       +(IBUSY&&(IBUSY.msg||IBUSY.fehler)?'<p class="rp-wnote" role="status" aria-live="polite" style="color:'+(IBUSY.fehler?'#B42318':'#2A60FF')+'"><b>'+esc(IBUSY.fehler||IBUSY.msg)+'</b>'+(IBUSY.woche!==IW?' (KW '+(+IBUSY.woche.split('-W')[1])+')':'')+'</p>':'')
       +'<p class="rp-wnote"><b>KW '+kw+'</b> · '+dmy(tage[0])+'–'+dmy(tage[6])+tage[6].slice(0,4)+(IW===heute?' · diese Woche':IW===wshift(heute,1)?' · nächste Woche':'')+(list.length?' · '+list.length+' Ideen, '+nf+' fixiert, '+nv+' verworfen':'')+'</p>'
-      +(aw?'<p class="rp-ars"><b>Artikel KW '+aw.kw+':</b>'+aw.arts.filter(function(a){return a.k.indexOf('social')>-1}).map(function(a){return a.p+' '+esc(a.n)}).join(' · ')+(aw.hz?' · <a href="'+esc(aw.hz)+'" target="_blank" rel="noopener">Handzettel (PDF)</a>':'')+'</p>':'');
+      +(aw?'<p class="rp-ars"><b>Artikel KW '+aw.kw+':</b>'+aw.arts.filter(function(a){return a.k.indexOf('social')>-1}).map(function(a){return a.p+' '+esc(a.n)}).join(' · ')+(aw.hz?' · Handzettel: '+(typeof aw.hz==='string'?[{t:'PDF',u:aw.hz}]:aw.hz).map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a>'}).join(' · '):'')+'</p>':'');
     var ohne=list.filter(function(i){return !i.tag||tage.indexOf(i.tag)<0});
     h+='<div class="rp-wk">';
     tage.forEach(function(d,j){
