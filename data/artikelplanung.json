@@ -168,7 +168,92 @@
      ]
     }
    ]
+  },
+  "2026-W52": {
+   "kw": 52,
+   "von": "2026-12-21",
+   "arts": [
+    {
+     "p": 1,
+     "n": "Kerrygold Butter oder extra 250g",
+     "k": [
+      "social",
+      "radio",
+      "web"
+     ]
+    },
+    {
+     "p": 2,
+     "n": "Rinderrouladen, Rinderschmorbraten oder Rindergulasch (Bedientheke)",
+     "k": [
+      "social",
+      "radio",
+      "web"
+     ]
+    },
+    {
+     "p": 3,
+     "n": "Coca-Cola, Fanta oder Sprite 1,25l",
+     "k": [
+      "social",
+      "web"
+     ]
+    },
+    {
+     "p": 4,
+     "n": "Kühne Rotkohl 680/700g Glas",
+     "k": [
+      "social",
+      "web"
+     ]
+    },
+    {
+     "p": 5,
+     "n": "Langnese Cremissimo oder Soft & Crunchy",
+     "k": [
+      "social",
+      "web"
+     ]
+    },
+    {
+     "p": 6,
+     "n": "Albi Fruchtsäfte oder Nektare 1l",
+     "k": [
+      "social",
+      "web"
+     ]
+    },
+    {
+     "p": 7,
+     "n": "EDEKA Herzstücke Avocado „Hass“ oder Mango",
+     "k": [
+      "social"
+     ]
+    },
+    {
+     "p": 8,
+     "n": "Freixenet Carta oder Legero alkoholfrei 0,75l",
+     "k": [
+      "social",
+      "web"
+     ]
+    },
+    {
+     "p": 9,
+     "n": "Leerdammer Käse",
+     "k": [
+      "social"
+     ]
+    },
+    {
+     "p": 10,
+     "n": "Milka Weihnachts-Sortiment (−25 % mit der App)",
+     "k": [
+      "social"
+     ]
+    }
+   ]
   }
  },
- "quelle": "Artikelplanung EDEKA Minden-Hannover (online extern), Stand 06.12.2026"
+ "quelle": "Artikelplanung EDEKA Minden-Hannover (online extern), Stand 10.12.2026"
 }
