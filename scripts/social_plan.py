@@ -437,8 +437,11 @@ JSON-Schema:
     gut = [i for i in neu_liste if i.get('botschaft') in BOTSCHAFTEN and i.get('kanal') in KANAELE and i.get('titel')][:n]
     for z, i in enumerate(gut, 1):
         i.update({'id': 'idee-%s-%d' % (stamp, z), 'status': 'offen'})
+    # Nichts geht verloren: ersetzte (offene und verworfene) Ideen wandern ins Archiv der Woche und lassen sich zurückholen.
+    ersetzt = [dict(i, status=i.get('status', 'offen'), archiviert=jetzt()) for i in w['ideen'] if i.get('status') != 'fixiert'] if gut else []
+    archiv = (ersetzt + [i for i in w.get('archiv', []) if i.get('id') not in {x.get('id') for x in ersetzt}])[:80]
     alle['wochen'][woche] = {'von': von.isoformat(), 'bis': bis.isoformat(), 'erstellt': jetzt(), 'modell': modell,
-                             'fokus': fokus or '', 'ideen': fix + gut,
+                             'fokus': fokus or '', 'ideen': fix + gut if gut else w['ideen'], 'archiv': archiv,
                              'verworfen_titel': (weg + offen_alt)[-40:]}
     alle['konzepte'] = k['konzepte']
     schreibe('ideen.json', alle)
@@ -449,6 +452,13 @@ def ideen_status(woche, fixiert=(), verworfen=(), offen=()):
     w = alle['wochen'].get(woche)
     if not w:
         raise SystemExit('Keine Ideen für ' + woche)
+    # Aus dem Archiv zurückgeholte Ideen (fixiert oder wieder offen) kommen zurück in die Woche.
+    zurueck = [i for i in w.get('archiv', []) if i['id'] in fixiert or i['id'] in offen]
+    if zurueck:
+        w['archiv'] = [i for i in w['archiv'] if i not in zurueck]
+        for i in zurueck:
+            i.pop('archiviert', None)
+        w['ideen'] += zurueck
     for i in w['ideen']:
         if i['id'] in fixiert:
             i['status'] = 'fixiert'

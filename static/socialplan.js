@@ -63,7 +63,7 @@
   + '#sp .sp-pri:focus-visible,#sp .sp-sec:focus-visible{outline:3px solid #2A60FF;outline-offset:2px}'
   + '#sp .rp-ev.sp-ich{cursor:pointer;background:#fff;color:#16150F;box-shadow:inset 0 0 0 2px var(--c);outline:2px dashed var(--c);outline-offset:-2px}'
   + '#sp .rp-ev.sp-ich.fixiert{background:var(--c);color:var(--t);outline:0}#sp .rp-ev.sp-ich.verworfen{opacity:.4;text-decoration:line-through}'
-  + '#sp .rp-ev.sp-ich.sel{box-shadow:inset 0 0 0 2px var(--c),0 0 0 3px #16150F}#sp .rp-ev.sp-ich:focus-visible{outline:3px solid #2A60FF;outline-offset:2px}'
+  + '#sp .rp-ev.sp-ich.archiv{opacity:.6;outline-style:dotted}#sp .sp-arch{margin-top:14px}#sp .sp-arch summary{cursor:pointer}#sp .sp-arch .sp-ohne{margin-top:8px}#sp .rp-ev.sp-ich.sel{box-shadow:inset 0 0 0 2px var(--c),0 0 0 3px #16150F}#sp .rp-ev.sp-ich:focus-visible{outline:3px solid #2A60FF;outline-offset:2px}'
   + '#sp .rp-ev.sp-gepl{opacity:.45;cursor:default}'
   + '#sp .sp-ohne{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}'
   + '#sp .sp-idet{background:#fff;border-radius:12px;padding:14px 16px;margin-top:12px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.5;border-top:4px solid var(--b)}'
@@ -173,13 +173,14 @@
   function wmon(key){var p=key.split('-W'),j=+p[0],w=+p[1],f=new Date(j,0,4),m=new Date(f);m.setDate(f.getDate()-((f.getDay()+6)%7)+(w-1)*7);return m}
   function wshift(key,n){var m=wmon(key);m.setDate(m.getDate()+7*n);return wkey(m)}
   function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-  function istat(i){return ISEL[i.id]||i.status||'offen'}
+  function istat(i){return ISEL[i.id]||(i._arch?'archiv':(i.status||'offen'))}
+  function arch(w){return ((w&&w.archiv)||[]).map(function(i){var x={};for(var k in i)x[k]=i[k];x._arch=true;return x})}
   /* Knopf -> edeka-ideen.vercel.app/api/ideen startet .github/workflows/ideen.yml; das Dashboard wartet hier auf ideen.json.
      Klappt der Dienst nicht, bleibt der alte Weg über ein GitHub-Issue als Ersatz. */
-  var API='https://edeka-ideen.vercel.app/api/ideen', IBUSY=null;
+  var API='https://edeka-ideen.vercel.app/api/ideen', IBUSY=null, IFEHLER='';
   function auftragBody(neu){
     var w=(ID&&ID.wochen&&ID.wochen[IW])||{ideen:[]}, fx=[],vw=[],of=[];
-    w.ideen.forEach(function(i){var s=ISEL[i.id];if(!s||s===i.status)return;(s==='fixiert'?fx:s==='verworfen'?vw:of).push(i.id)});
+    w.ideen.concat(arch(w)).forEach(function(i){var s=ISEL[i.id],b=i._arch?'archiv':(i.status||'offen');if(!s||s===b)return;(s==='fixiert'?fx:s==='verworfen'?vw:of).push(i.id)});
     return {woche:IW,fokus:IFOK,fixiert:fx,verworfen:vw,offen:of,neu:!!neu};
   }
   function auftragGithub(body){
@@ -189,14 +190,17 @@
     var url=REPO+'/issues/new?title='+encodeURIComponent('Ideen: KW '+kw+(neu?' neu erzeugen':' Auswahl speichern'))+'&body='+encodeURIComponent(txt);
     var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
   }
-  function auftrag(neu){
+  /* Fixieren/Verwerfen speichert automatisch (4 s nach dem letzten Klick) für alle, nicht nur in diesem Browser. */
+  var ITIMER=null;
+  function autoSave(){clearTimeout(ITIMER);ITIMER=setTimeout(function(){if(IBUSY){autoSave();return}var b=auftragBody(false);if(b.fixiert.length||b.verworfen.length||b.offen.length)auftrag(false,true)},4000)}
+  function auftrag(neu,auto){
     if(IBUSY)return;
     var body=auftragBody(neu), wk=body.woche, vorher=JSON.stringify((ID&&ID.wochen&&ID.wochen[wk])||null);
     IBUSY={woche:wk,neu:!!neu,t0:Date.now(),msg:neu?'Neue Ideen werden erzeugt, das dauert etwa 2–3 Minuten. Du kannst die Seite offen lassen.':'Auswahl wird gespeichert …',fehler:''};
     ideenRender();
     fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
       .then(function(r){if(r.status!==202)throw new Error('status '+r.status);warte(wk,vorher,body)})
-      .catch(function(){IBUSY=null;ideenRender();auftragGithub(body)});
+      .catch(function(){IBUSY=null;if(auto){IFEHLER='Automatisch speichern hat nicht geklappt. Bitte „Auswahl speichern“ klicken.';ideenRender();return}ideenRender();auftragGithub(body)});
   }
   function warte(wk,vorher,body){
     if(!IBUSY)return;
@@ -208,7 +212,8 @@
           ID=j;
           var w=j.wochen[wk]||{ideen:[]};w.ideen.forEach(function(i){if(ISEL[i.id]&&ISEL[i.id]===(i.status||'offen'))delete ISEL[i.id]});
           if(body.neu)w.ideen.forEach(function(i){if(ISEL[i.id]&&!i.status)delete ISEL[i.id]});
-          isave();IBUSY=null;ideenRender();
+          (w.archiv||[]).forEach(function(i){if(ISEL[i.id]==='archiv')delete ISEL[i.id]});
+          isave();IBUSY=null;IFEHLER='';ideenRender();autoSave();
         }else{var s=Math.round((Date.now()-IBUSY.t0)/1000);IBUSY.msg=(IBUSY.neu?'Neue Ideen werden erzeugt':'Auswahl wird gespeichert')+' … ('+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' Min.)';ideenRender();warte(wk,vorher,body)}
       }).catch(function(){warte(wk,vorher,body)});
     },15000);
@@ -225,14 +230,14 @@
     var kw=+IW.split('-W')[1], heute=wkey(new Date()), td=iso(new Date());
     var vor=(ID&&ID.fokus_vorlagen)||[];
     var nf=list.filter(function(i){return istat(i)==='fixiert'}).length, nv=list.filter(function(i){return istat(i)==='verworfen'}).length;
-    var dirty=list.some(function(i){return ISEL[i.id]&&ISEL[i.id]!==(i.status||'offen')});
+    var ar=arch(w), dirty=list.some(function(i){return ISEL[i.id]&&ISEL[i.id]!==(i.status||'offen')})||ar.some(function(i){return ISEL[i.id]&&ISEL[i.id]!=='archiv'});
     var gepl=((RP&&RP.entries)||[]).filter(function(e){return e.d&&e.d>=tage[0]&&e.d<=tage[6]});
     var aw=ART&&ART.weeks&&ART.weeks[IW];
     var h='<h3>Ideen-Werkstatt</h3><p class="hint">Ideen aus unseren Konzepten, kombiniert mit dem, was bei @edeka.berlin wirkt, was andere zeigen und was in den Kommentaren gefragt wird. Gestrichelt = Idee, ausgegraut = schon im Redaktionsplan. Idee anklicken, fixieren oder verwerfen, dann neue erzeugen: Fixierte bleiben.</p>'
       +'<div class="sp-wbar"><div class="rp-nav"><button type="button" data-iw="-1" aria-label="Vorige Woche">←</button><b aria-live="polite">KW '+kw+' · '+dmy(tage[0])+'–'+dmy(tage[6])+'</b><button type="button" data-iw="1" aria-label="Nächste Woche">→</button>'
       +(IW!==wshift(heute,1)?'<button type="button" data-iw="0">Nächste Woche</button>':'')+'</div>'
       +(IBUSY?'<button type="button" class="sp-pri" disabled aria-busy="true">'+(IBUSY.neu?'Ideen werden erzeugt …':'Wird gespeichert …')+'</button>':'<button type="button" class="sp-pri" data-ia="neu">Neue Ideen für KW '+kw+'</button>'+(dirty?'<button type="button" class="sp-sec" data-ia="save">Auswahl speichern</button>':''))+'</div>'
-      +(IBUSY&&(IBUSY.msg||IBUSY.fehler)?'<p class="rp-wnote" role="status" aria-live="polite" style="color:'+(IBUSY.fehler?'#B42318':'#2A60FF')+'"><b>'+esc(IBUSY.fehler||IBUSY.msg)+'</b>'+(IBUSY.woche!==IW?' (KW '+(+IBUSY.woche.split('-W')[1])+')':'')+'</p>':'')
+      +(!IBUSY&&IFEHLER?'<p class="rp-wnote" role="status" style="color:#B42318"><b>'+esc(IFEHLER)+'</b></p>':'')+(IBUSY&&(IBUSY.msg||IBUSY.fehler)?'<p class="rp-wnote" role="status" aria-live="polite" style="color:'+(IBUSY.fehler?'#B42318':'#2A60FF')+'"><b>'+esc(IBUSY.fehler||IBUSY.msg)+'</b>'+(IBUSY.woche!==IW?' (KW '+(+IBUSY.woche.split('-W')[1])+')':'')+'</p>':'')
       +'<p class="rp-wnote"><b>KW '+kw+'</b> · '+dmy(tage[0])+'–'+dmy(tage[6])+tage[6].slice(0,4)+(IW===heute?' · diese Woche':IW===wshift(heute,1)?' · nächste Woche':'')+(list.length?' · '+list.length+' Ideen, '+nf+' fixiert, '+nv+' verworfen':'')+'</p>'
       +(aw?'<p class="rp-ars"><b>Artikel KW '+aw.kw+':</b>'+aw.arts.filter(function(a){return a.k.indexOf('social')>-1}).map(function(a){return a.p+' '+esc(a.n)}).join(' · ')+(aw.hz?' · Handzettel: '+(typeof aw.hz==='string'?[{t:'PDF',u:aw.hz}]:aw.hz).map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a>'}).join(' · '):'')+'</p>':'');
     var ohne=list.filter(function(i){return !i.tag||tage.indexOf(i.tag)<0});
@@ -247,7 +252,8 @@
     h+='</div>';
     if(ohne.length)h+='<p class="rp-wnote" style="margin-top:12px"><b>Ohne Tag</b></p><div class="sp-ohne">'+ohne.map(ichip).join('')+'</div>';
     if(!list.length)h+='<div class="sp-empty" style="margin-top:12px">Für KW '+kw+' gibt es noch keine Ideen. „Neue Ideen“ erzeugt sie jetzt, sonst entstehen sie automatisch am Montag davor.</div>';
-    var sel=list.filter(function(i){return i.id===ISELID})[0];
+    if(ar.length)h+='<details class="sp-arch"'+(ar.some(function(i){return i.id===ISELID})?' open':'')+'><summary><b>Frühere Ideen dieser Woche ('+ar.length+')</b> <span class="sub2">bei „Neue Ideen“ ersetzt, nichts geht verloren. Anklicken, dann fixieren oder zurück in die Woche holen.</span></summary><div class="sp-ohne">'+ar.map(ichip).join('')+'</div></details>';
+    var sel=list.concat(ar).filter(function(i){return i.id===ISELID})[0];
     if(sel){var st=istat(sel);
       h+='<div class="sp-idet" style="--b:'+(BO[sel.botschaft]||['','#B8B3A7'])[1]+'"><div class="mt">'+tag(sel.kanal)+bo(sel.botschaft)+'<span class="sp-chip">'+esc(kn[sel.konzept]||sel.konzept||'')+'</span>'+(sel.tag?'<span class="sub2">'+esc(dt(sel.tag))+'</span>':'')+'</div>'
         +'<b class="t">'+esc(sel.titel)+'</b>'+(sel.hook?'<span class="hk">„'+esc(sel.hook)+'“</span>':'')+'<p>'+esc(sel.mechanik)+'</p>'
@@ -256,7 +262,7 @@
         +'<div><i>Produktion</i>'+esc(WEG[sel.produktion]||sel.produktion||'–')+(sel.aufwand?' · Aufwand '+esc(sel.aufwand):'')+'</div>'
         +((sel.klaeren&&sel.klaeren.length)?'<span class="sp-st2 z" style="align-self:flex-start">Zu klären: '+sel.klaeren.map(esc).join(' · ')+'</span>':'')
         +'<div class="sp-ib"><button type="button" data-is="'+esc(sel.id)+'" data-to="'+(st==='fixiert'?'offen':'fixiert')+'" class="'+(st==='fixiert'?'on':'')+'" aria-pressed="'+(st==='fixiert')+'">'+(st==='fixiert'?'✓ Fixiert':'Fixieren')+'</button>'
-        +'<button type="button" data-is="'+esc(sel.id)+'" data-to="'+(st==='verworfen'?'offen':'verworfen')+'">'+(st==='verworfen'?'Zurückholen':'Verwerfen')+'</button></div></div>'}
+        +(sel._arch?(st!=='offen'?'<button type="button" data-is="'+esc(sel.id)+'" data-to="offen">Zurück in die Woche</button>':'<button type="button" data-is="'+esc(sel.id)+'" data-to="archiv">Im Archiv lassen</button>'):'<button type="button" data-is="'+esc(sel.id)+'" data-to="'+(st==='verworfen'?'offen':'verworfen')+'">'+(st==='verworfen'?'Zurückholen':'Verwerfen')+'</button>')+'</div></div>'}
     h+='<details class="sp-fokus"'+(IFOK?' open':'')+'><summary><b>Fokus für neue Ideen</b> <span class="sub2">(optional)</span></summary><div class="sp-fl">'+vor.map(function(v){return '<button type="button" data-ifv="'+esc(v)+'" class="'+(IFOK===v?'on':'')+'">'+esc(v.split(':')[0])+'</button>'}).join('')+'</div>'
       +'<input id="spfok" type="text" maxlength="300" placeholder="Eigener Fokus, z. B. „Silvester-Party mit Rotkäppchen“" value="'+esc(IFOK)+'" aria-label="Eigener Fokus"></details>'
       +'<p class="sub2" style="margin:10px 0 0">„Neue Ideen“ erzeugt die Ideen direkt hier, nach ca. 2–3 Min. sind sie da. Fixierte Ideen bleiben.'+(w&&w.modell?' Zuletzt erzeugt mit '+esc(w.modell)+(w.fokus?', Fokus: '+esc(w.fokus):'')+'.':'')+'</p>';
@@ -264,13 +270,13 @@
   }
   function ichip(i){var st=istat(i);
     return '<button type="button" class="rp-ev rp-'+esc(i.kanal)+' sp-ich '+st+(ISELID===i.id?' sel':'')+'" data-isel="'+esc(i.id)+'" aria-pressed="'+(ISELID===i.id)+'">'+rpbo(i.botschaft)
-      +'<em>'+(st==='fixiert'?'✓ fixiert · ':st==='verworfen'?'verworfen · ':'Idee · ')+esc(CHN[i.kanal]||i.kanal)+'</em>'+esc(i.titel)+(i.hook?'<small>„'+esc(i.hook)+'“</small>':'')+'</button>'}
+      +'<em>'+(st==='fixiert'?'✓ fixiert · ':st==='verworfen'?'verworfen · ':st==='archiv'?'früher · ':i._arch?'kommt zurück · ':'Idee · ')+esc(CHN[i.kanal]||i.kanal)+'</em>'+esc(i.titel)+(i.hook?'<small>„'+esc(i.hook)+'“</small>':'')+'</button>'}
   document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-idf],[data-iw],[data-ifv],[data-ia],[data-is],[data-isel]');if(!t||!document.getElementById('spideen')||!document.getElementById('spideen').contains(t))return;
     if(t.hasAttribute('data-idf'))IDF=t.getAttribute('data-idf');
     else if(t.hasAttribute('data-iw')){var st=+t.getAttribute('data-iw');IW=st===0?wshift(wkey(new Date()),1):wshift(IW,st);ISELID=null}
     else if(t.hasAttribute('data-isel')){var id=t.getAttribute('data-isel');ISELID=ISELID===id?null:id}
     else if(t.hasAttribute('data-ifv')){var v=t.getAttribute('data-ifv');IFOK=IFOK===v?'':v}
-    else if(t.hasAttribute('data-is')){ISEL[t.getAttribute('data-is')]=t.getAttribute('data-to');isave()}
+    else if(t.hasAttribute('data-is')){ISEL[t.getAttribute('data-is')]=t.getAttribute('data-to');isave();autoSave()}
     else if(t.hasAttribute('data-ia')){var fi=document.getElementById('spfok');if(fi)IFOK=fi.value.trim();auftrag(t.getAttribute('data-ia')==='neu');return}
     ideenRender()});
   document.addEventListener('input',function(ev){if(ev.target&&ev.target.id==='spfok')IFOK=ev.target.value});
