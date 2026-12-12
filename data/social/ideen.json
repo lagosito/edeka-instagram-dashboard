@@ -3,137 +3,823 @@
   "2026-W51": {
    "von": "2026-12-14",
    "bis": "2026-12-20",
-   "erstellt": "2026-12-10T15:30",
-   "modell": "Claude (im Chat erstellt)",
+   "erstellt": "2026-12-11T15:25",
+   "modell": "anthropic/claude-sonnet-5.5",
    "fokus": "",
    "ideen": [
     {
-     "titel": "Platz frei am Tisch",
+     "titel": "Theke zum Abholen",
+     "konzept": "frischetheke",
+     "botschaft": "frische",
+     "kanal": "reel",
+     "tag": "2026-12-14",
+     "hook": "Vorbestellt, abgeholt, ohne Schlange",
+     "mechanik": "Der Film begleitet eine Vorbestellung von der Übergabe am Tresen zurück zum Packen am Morgen: Team packt, Kundin holt, Tüte steht auf dem Tresen. Eine Einstellung zeigt die leere Schlange daneben. Am Ende ein CTA in den Vorbestellshop, kein zweites Ziel.",
+     "caption": "Vorbestellt, abgeholt, fertig. Wer vorher bestellt, wartet an der Theke nicht. Jetzt für die Festtage vorbestellen und bei uns abholen. #edekaberlin #frischetheke",
+     "warum": "Reels liegen bei 1,83x im eigenen Median und sind das stärkste Format, der Abholservice bringt zusätzlich Menschen in den Markt.",
+     "produktion": "dreh",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Vorbestellshop-Link für die Berliner Märkte",
+      "welche Thekenartikel vorbestellbar sind"
+     ],
+     "id": "idee-202612111525-1",
+     "status": "offen"
+    },
+    {
+     "titel": "Die Wurst hat einen Namen",
+     "konzept": "frischetheke",
+     "botschaft": "region",
+     "kanal": "reel",
+     "tag": "2026-12-15",
+     "hook": "Hinter der Wurst steht ein Mensch",
+     "mechanik": "Drei Thekenprodukte, zu jedem ein Gesicht und ein Ort, eingeblendet als Karte mit Entfernung zu Berlin. Kein Preis, kein Vergleich, nur Produkt, Person und Weg. Letzte Einstellung ist das Etikett an der Theke, das den Namen trägt.",
+     "caption": "Die Wurst an unserer Theke hat einen Namen. Und einen Hof. Frag uns danach, wir erzählen es dir. #edekaberlin #frischetheke #ausderregion",
+     "warum": "Region/Lieferant erreicht 2,5x, aber nur bei einem Beitrag, deshalb als Test angelegt und nicht als gesichertes Muster.",
+     "produktion": "dreh",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Freigabe der Lieferantennamen und Höfe",
+      "belegte Entfernungsangaben"
+     ],
+     "id": "idee-202612111525-2",
+     "status": "offen"
+    },
+    {
+     "titel": "Zehn Minuten, dann steht der Plan",
+     "konzept": "Weihnachten",
+     "botschaft": "app",
+     "kanal": "reel",
+     "tag": "2026-12-16",
+     "hook": "Zehn Minuten, dann steht der Plan",
+     "mechanik": "KI-Film mit dynamischer Kamera durch eine Liste, die sich füllt: erst die Gäste, dann die Gänge, dann der Markt. Am Ende hält eine Person die Liste und geht los. Ein CTA, App herunterladen, Link in der BIO.",
+     "caption": "Erst die Gäste, dann der Einkauf. Was auf die Liste kommt, steht in zehn Minuten. Jetzt App 📱 herunterladen, Link in der BIO. #edekaberlin #edekaapp",
+     "warum": "App-Beiträge liegen bei 0,56x, der Hebel ist also nicht das Thema App, sondern die Situation davor, in der eine Planung gebraucht wird.",
+     "produktion": "ki-video",
+     "aufwand": "mittel",
+     "klaeren": [
+      "welche App-Funktionen (Einkaufsliste) belegt und freigegeben sind",
+      "Freigabe für KI-Film mit App-Bezug"
+     ],
+     "id": "idee-202612111525-3",
+     "status": "offen"
+    },
+    {
+     "titel": "Was in den Wagen liegt",
+     "konzept": "Weihnachten",
+     "botschaft": "frequenz",
+     "kanal": "reel",
+     "tag": "2026-12-17",
+     "hook": "Was liegt heute in deinem Wagen",
+     "mechanik": "Das Team fragt am Ausgang, was heute im Wagen liegt, und schneidet die Antworten zu einer schnellen Montage aus Wagen, Händen und Stimmen. Keine Preise, keine Produktversprechen, nur das, was die Leute selbst sagen. Untertitel, damit es ohne Ton läuft.",
+     "caption": "Jeder Wagen erzählt ein anderes Fest. Was liegt bei dir drin? #edekaberlin #weihnachten",
+     "warum": "Humor/Team liegt bei 2,5x und ist nach dem Gewinnspiel der zweitstärkste belastbare Themenblock, und der Beitrag zeigt Menschen statt Regale.",
+     "produktion": "dreh",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Einwilligungen der gefilmten Kundinnen und Kunden",
+      "welche Märkte am 17.12. für einen Dreh offen sind"
+     ],
+     "id": "idee-202612111525-4",
+     "status": "offen"
+    },
+    {
+     "titel": "Um fünf kommt der LKW",
+     "konzept": "frischetheke",
+     "botschaft": "frische",
+     "kanal": "reel",
+     "tag": "2026-12-18",
+     "hook": "Um fünf kommt der LKW",
+     "mechanik": "Eine Einstellung pro Station: Rampe, Kühlung, Regal, Theke, am Ende ein Griff in die Kiste. Jede Station trägt eine Uhrzeit im Bild, damit Frische an Zeit hängt und nicht an einem Wort. Der CTA führt in den Markt.",
+     "caption": "Zwischen fünf und acht passiert das meiste. Danach sieht man nur noch das Ergebnis. #edekaberlin #frische",
+     "warum": "Frische liegt bei 0,53x, weil sie in bisherigen Posts als Behauptung im Text stand, hier wird sie als Uhrzeit und Ablauf sichtbar.",
+     "produktion": "dreh",
+     "aufwand": "klein",
+     "klaeren": [
+      "Drehfreigabe im Lager und in der Kühlung",
+      "tatsächliche Lieferzeiten je Markt"
+     ],
+     "id": "idee-202612111525-5",
+     "status": "offen"
+    },
+    {
+     "titel": "Wichteln mit vierzig Kollegen",
+     "konzept": "Weihnachten",
+     "botschaft": "frequenz",
+     "kanal": "tiktok",
+     "tag": "2026-12-19",
+     "hook": "Wichteln, aber mit vierzig Kollegen",
+     "mechanik": "Kurze Szenen aus dem Markt: Geschenk auspacken zwischen Kasse und Backstube, Reaktionen im O-Ton, Schwenk über den Markt. Kein Skript, keine Pointe über Kundinnen und Kunden. Der letzte Schnitt zeigt alle mit ihren Geschenken vor dem Regal.",
+     "caption": "Vierzig Leute, ein Tisch. Die besten Geschenke kommen aus der eigenen Abteilung. #edekaberlin #team",
+     "warum": "Humor/Team liegt bei 2,5x, und die TikTok-Mechanik aus den anderen Häusern ist genau das: Situation plus Name, kein Erklärtext.",
+     "produktion": "dreh",
+     "aufwand": "mittel",
+     "klaeren": [
+      "ob ein Wichteln im Markt stattfindet und gedreht werden darf",
+      "Einwilligungen des Teams"
+     ],
+     "id": "idee-202612111525-6",
+     "status": "offen"
+    },
+    {
+     "titel": "Rate, wie weit der Käse reist",
+     "konzept": "Weihnachten",
+     "botschaft": "region",
+     "kanal": "karussell",
+     "tag": "2026-12-20",
+     "hook": "Wie weit reist der Käse bis Berlin",
+     "mechanik": "Fünf Karten, je ein Thekenprodukt mit Herkunft und eine Zahl zum Raten. Die Auflösung steht auf der letzten Karte und nicht in der Caption, damit die Leute im Karussell bleiben. In den Kommentaren wird die nächste Runde angekündigt.",
+     "caption": "Rate mit: Wie weit fährt das, was heute an der Theke liegt? Auflösung auf der letzten Karte. #edekaberlin #frischetheke #ausderregion",
+     "warum": "Karussells liegen bei 0,72x, deshalb wird die Format-Schwäche mit einer Ratespiel-Interaktion aufgefangen, die auf die 34 Kommentare zu Markt und Service einzahlt.",
+     "produktion": "design",
+     "aufwand": "klein",
+     "klaeren": [
+      "belegte Herkunfts- und Entfernungsangaben je Produkt"
+     ],
+     "id": "idee-202612111525-7",
+     "status": "offen"
+    },
+    {
+     "titel": "Drei Fragen, die jede Theke kennt",
+     "konzept": "frischetheke",
+     "botschaft": "frische",
+     "kanal": "story",
+     "tag": "2026-12-17",
+     "hook": "Drei Fragen, die jede Theke kennt",
+     "mechanik": "Drei Frames, je eine echte Kundenfrage und eine kurze Antwort aus dem Markt, gefilmt an der Theke. Letzter Frame mit Verweis auf die Theke und die Öffnungszeiten der Festwoche.",
+     "caption": "Frag uns, wie lange das in den Kühlschrank kann. Wir sagen es dir für jedes Stück. #edekaberlin",
+     "warum": "Die Kommentarauswertung empfiehlt, häufige Fragen direkt zu beantworten, Markt und Service ist mit 34 Kommentaren der dritte Block.",
+     "produktion": "dreh",
+     "aufwand": "klein",
+     "klaeren": [
+      "welche konkreten Kundenfragen in den Kommentaren stehen",
+      "Öffnungszeiten der Festwoche"
+     ],
+     "id": "idee-202612111525-8",
+     "status": "offen"
+    }
+   ],
+   "archiv": [
+    {
+     "titel": "Gutschein-Ankündigung",
+     "konzept": "gutscheine",
+     "botschaft": "frequenz",
+     "kanal": "reel",
+     "tag": "2026-12-14",
+     "hook": "Etwas kommt unter den Baum",
+     "mechanik": "Der Reel kündigt die 100 Gutscheine à 100 € an, ohne Verteilmechanik oder Regeln zu nennen. Gezeigt wird nur der Moment, in dem die ersten Gutscheine im Markt ankommen. Die Auflösung folgt erst, wenn Mechanik und Regeln freigegeben sind.",
+     "caption": "Wir halten noch bedeckt. Nur so viel: Es wird verschenkt. 🎁 Regeln folgen. #edekaberlin",
+     "warum": "Gewinnspiel ist die stärkste belastbare Themengruppe (4 Beiträge, 3,11x), und Reels tragen mit 1,83x das passende Format dazu.",
+     "produktion": "ki-video",
+     "aufwand": "klein",
+     "klaeren": [
+      "Verteilmechanik der 100 Gutscheine",
+      "Teilnahmebedingungen",
+      "Startdatum der Aktion",
+      "Freigabe des Gutscheinwerts in der Kommunikation"
+     ],
+     "id": "idee-202612110859-1",
+     "status": "offen",
+     "archiviert": "2026-12-11T15:25"
+    },
+    {
+     "titel": "Theke vor der Öffnung",
+     "konzept": "frischetheke",
+     "botschaft": "frische",
+     "kanal": "reel",
+     "tag": "2026-12-15",
+     "hook": "Sechs Uhr, die Theke wacht auf",
+     "mechanik": "Echter Dreh vor Ladenöffnung: Aufschnitt ansetzen, Kräuter schneiden, Theke bestücken, die Kamera bleibt auf den Händen. Kein Sprecher, ein Satz on screen am Ende mit Theke und Uhrzeit.",
+     "caption": "Bevor der erste Kunde klingelt, steht die Theke längst. 💛 #edekaberlin #frischetheke",
+     "warum": "Reel liegt bei 1,83x, Frische mit 0,53x unter Median, deshalb Frische über Handgriffe und Menschen statt Produktstillleben.",
+     "produktion": "dreh",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Freigabe Markt und Team für Dreh vor der Öffnung",
+      "Drehzeit und Licht im Markt"
+     ],
+     "id": "idee-202612110859-2",
+     "status": "offen",
+     "archiviert": "2026-12-11T15:25"
+    },
+    {
+     "titel": "App-Preis KW 51",
+     "konzept": "artikel",
+     "botschaft": "app",
+     "kanal": "story",
+     "tag": "2026-12-15",
+     "hook": "Der App-Preis liegt einen Tipp entfernt",
+     "mechanik": "Drei Frames: Artikel der Woche mit App-Preis, dann der Griff in die Kiste, letzter Frame mit Verweis in die App. Nur der App-Preis, kein Vergleich, keine Aktionslyrik.",
+     "caption": "Clementinen aus der Kiste, 2,3 Kilo für die Feiertage. Preis steht in der App. 📱 #edekaberlin",
+     "warum": "App ist mit einem Beitrag und 0,56x die dünnste Gruppe, deshalb als Story direkt am geplanten App-Karussell der Woche.",
+     "produktion": "design",
+     "aufwand": "klein",
+     "klaeren": [
+      "App-Preis und Gültigkeit KW 51",
+      "Freigabe der Preisnennung in der Story"
+     ],
+     "id": "idee-202612110859-3",
+     "status": "offen",
+     "archiviert": "2026-12-11T15:25"
+    },
+    {
+     "titel": "Fünf Fächer, eine Theke",
+     "konzept": "frischetheke",
+     "botschaft": "frische",
+     "kanal": "karussell",
+     "tag": "2026-12-16",
+     "hook": "Fünf Fächer, eine Theke",
+     "mechanik": "Fünf Slides, je ein Fach mit echtem Foto und einer Zeile, was dort liegt. Letzter Slide zeigt die Theke als Ganzes mit dem Zeitfenster für den Einkauf vor dem Fest.",
+     "caption": "Alles am Stück, nichts aus der Kühlpackung. 🧀 #edekaberlin #frischetheke",
+     "warum": "Karussell liegt bei 0,72x, deshalb trägt hier der Inhalt aus echten Thekenfotos, und die Serie hält die Frische-Botschaft sichtbar.",
+     "produktion": "design",
+     "aufwand": "klein",
+     "klaeren": [
+      "freigegebenes Thekensortiment",
+      "ob Wurst, Käse und Fisch in einem Karussell gezeigt werden dürfen"
+     ],
+     "id": "idee-202612110859-4",
+     "status": "offen",
+     "archiviert": "2026-12-11T15:25"
+    },
+    {
+     "titel": "Der Hof hinter dem Fest",
+     "konzept": "wn",
+     "botschaft": "region",
+     "kanal": "reel",
+     "tag": "2026-12-17",
+     "hook": "Der Hof, der unser Fest beliefert",
+     "mechanik": "Dreh beim Lieferanten und an der Theke, ein Schnitt zwischen Feld oder Halle und dem Markt. Ein Satz on screen nennt den Betrieb, kein Kilometerversprechen, kein Preis.",
+     "caption": "Von dort bis in die Theke, ohne Zwischenstopp. 💛 #edekaberlin #regional",
+     "warum": "Region ist mit 2,5x die stärkste Gruppe nach Gewinnspiel, aber nur 2 Beiträge, deshalb als echter Dreh statt als Behauptung.",
+     "produktion": "dreh",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Freigabe Lieferant und Betrieb",
+      "Drehgenehmigung und Anfahrt",
+      "welche Produkte dieser Betrieb liefert"
+     ],
+     "id": "idee-202612110859-5",
+     "status": "offen",
+     "archiviert": "2026-12-11T15:25"
+    },
+    {
+     "titel": "Etikett statt Behauptung",
+     "konzept": "wn",
+     "botschaft": "region",
+     "kanal": "karussell",
+     "tag": "2026-12-18",
+     "hook": "Was draufsteht, kommt von hier",
+     "mechanik": "Vier Slides mit echten Fotos von Herkunftsangaben im Markt, je Slide eine Zeile zur Region. Letzter Slide nennt die Region ohne Superlativ und verweist auf den nächsten Einkauf.",
+     "caption": "Herkunft ist kein Gefühl, sie steht auf der Verpackung. 🔎 #edekaberlin #regional",
+     "warum": "Region trägt 2,5x bei nur zwei Beiträgen, deshalb Herkunft als Beweis im Bild und nicht als Behauptung im Text.",
+     "produktion": "design",
+     "aufwand": "klein",
+     "klaeren": [
+      "freigegebene Produkte und Etiketten",
+      "Quelle für die Herkunftsangaben",
+      "ob Region hier Berlin oder Brandenburg meint"
+     ],
+     "id": "idee-202612110859-6",
+     "status": "offen",
+     "archiviert": "2026-12-11T15:25"
+    },
+    {
+     "titel": "Jonahmohma als Aushilfe",
+     "konzept": "jonahmohma",
+     "botschaft": "frequenz",
+     "kanal": "reel",
+     "tag": "2026-12-19",
+     "hook": "Jonahmohma räumt Regale, freiwillig",
+     "mechanik": "Eine Schicht als Aushilfe: Kartons, Regal, Theke, Kasse, immer mit ihm als Figur und dem Team im Bild. Pointe in der letzten Zeile, kein Erklärtext, Serie mit eigenem Hashtag.",
+     "caption": "Er hat freiwillig die Frühschicht genommen. Wir haben es schriftlich. 😅 #edekaberlin",
+     "warum": "Humor/Team/Azubi liegt bei 2,5x in drei Beiträgen, und Reels tragen mit 1,83x, also Figur plus Team statt Produkt.",
+     "produktion": "dreh",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Freigabe Jonahmohma und Drehtag",
+      "Einverständnis von Team und Markt",
+      "Honorar und Nutzungsrechte"
+     ],
+     "id": "idee-202612110859-7",
+     "status": "offen",
+     "archiviert": "2026-12-11T15:25"
+    },
+    {
+     "titel": "Der Preisschreck kommt zur Bescherung",
+     "konzept": "preisschreck",
+     "botschaft": "app",
+     "kanal": "reel",
+     "tag": "2026-12-20",
+     "hook": "Der Preisschreck kommt zur Bescherung",
+     "mechanik": "KI-Video: der Preisschreck springt aus dem Geschenkpapier, will den gedeckten Tisch erschrecken und findet nichts zum Erschrecken. Letzter Frame führt in die App, ohne Zahlen oder Vergleiche.",
+     "caption": "Er hat es wieder versucht. 🎄 Jetzt App 📱 herunterladen, Link in der BIO. #edekaberlin",
+     "warum": "App ist mit 0,56x die schwächste Gruppe und bekommt hier das stärkste Format, 1,83x für Reels, ohne Preisvergleich.",
+     "produktion": "ki-video",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Freigabe der Preisschreck-Figur für Weihnachten",
+      "Inhalt der App am 20.12.",
+      "dass keine Preisaussage im Video entsteht"
+     ],
+     "id": "idee-202612110859-8",
+     "status": "offen",
+     "archiviert": "2026-12-11T15:25"
+    },
+    {
+     "titel": "Der letzte Sonntag vor dem Fest",
+     "konzept": "Weihnachten",
+     "botschaft": "frequenz",
+     "kanal": "reel",
+     "tag": "2026-12-20",
+     "hook": "Der letzte Sonntag vor dem Fest",
+     "mechanik": "KI-Video mit dynamischer Kamera durch eine Wohnung bis zum gedeckten Tisch, Figuren nur von hinten oder angeschnitten. Claim als letzter Frame, danach die Signatur.",
+     "caption": "Vier Kerzen sind genug. Die besten Geschenke sitzen bereits am Tisch. #edekaberlin #weihnachten",
+     "warum": "Der 4. Advent ist der letzte Anlass vor Heiligabend und die Kampagne läuft bis 27.12., der Tag schließt die Woche ab.",
+     "produktion": "ki-video",
+     "aufwand": "mittel",
+     "klaeren": [
+      "KI-Freigabe für Figuren ohne erkennbare echte Personen",
+      "Freigabe des Claims im Bild",
+      "Grading nach Markenfarbe #9E1B1B"
+     ],
+     "id": "idee-202612110856-8",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "Die Gutscheine kommen in die Märkte",
      "konzept": "gutscheine",
      "botschaft": "frequenz",
      "kanal": "aktion",
-     "tag": "2026-12-15",
-     "hook": "Wer fehlt dieses Jahr an deinem Tisch?",
-     "mechanik": "Follower nominieren in den Kommentaren eine Person, die an ihrem Festtisch fehlt oder die sie einladen möchten. Aus den Nominierungen verlost EDEKA Berlin Gutscheine über 100 €, damit dieser Platz nicht leer bleibt. Greift die Kampagnenidee „Der Preis eines Festes ist, wer fehlt“ direkt auf.",
-     "caption": "Die besten Geschenke sitzen bereits am Tisch. Und wer fehlt bei dir dieses Jahr? Schreib es uns in die Kommentare, wir wollen helfen, dass kein Platz leer bleibt.\n[klären: Teilnahmebedingungen, Anzahl Gutscheine in dieser Runde]",
-     "warum": "Setzt die Weihnachtsidee 1:1 um und erzeugt Kommentare; Gewinnspiel-Posts holen bei anderen EDEKA-Konten viel Interaktion.",
+     "tag": "2026-12-19",
+     "hook": "Die Gutscheine kommen in die Märkte",
+     "mechanik": "Ein Bild, eine Zeile, ein Hinweis auf die Teilnahme, mehr nicht. Die Bedingungen stehen nicht im Beitrag, sie werden verlinkt. Bewusst keine Zahl im Hook.",
+     "caption": "Die Gutscheine sind unterwegs in die Märkte. Wie du dazukommst, steht im Link. #edekaberlin",
+     "warum": "Gewinnspiele liegen mit 3,11x über dem Median und sind der belastbarste Themencluster, deshalb trägt die Aktion die Woche.",
      "produktion": "design",
      "aufwand": "klein",
      "klaeren": [
       "Teilnahmebedingungen",
-      "Anzahl Gutscheine pro Runde",
-      "Verhältnis zum laufenden Weihnachtsgewinnspiel (Schluss 20.12.)"
+      "Verteilmechanik der 100 Gutscheine",
+      "Start und Ende der Aktion",
+      "ob die Aktion am 20.12. mit dem Weihnachtsgewinnspiel zusammenfällt"
      ],
-     "id": "idee-202612101530-1",
-     "status": "offen"
+     "id": "idee-202612110856-7",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
     },
     {
-     "titel": "Gutschein hinterm Türchen",
-     "konzept": "gutscheine",
+     "titel": "Der Tisch füllt sich",
+     "konzept": "Weihnachten",
+     "botschaft": "frische",
+     "kanal": "reel",
+     "tag": "2026-12-18",
+     "hook": "Was heute auf den Tisch kommt",
+     "mechanik": "Ein durchgehender Kameraweg vom Regal bis zum gedeckten Tisch, Artikel wandern mit, am Ende sitzen Menschen. Claim als letzter Frame, Signatur darunter.",
+     "caption": "Alles liegt bereit. Die besten Geschenke sitzen bereits am Tisch. #edekaberlin #weihnachten",
+     "warum": "Freitag ist mit 43,6x der auffälligste Tag im Datensatz, wenn auch nur mit zwei Beiträgen, der größte Dreh gehört dorthin.",
+     "produktion": "dreh",
+     "aufwand": "groß",
+     "klaeren": [
+      "Drehgenehmigung im Markt",
+      "welche Personen am Tisch sitzen dürfen",
+      "Freigabe des Claims im Bild",
+      "Auswahl der Artikel aus KW 51"
+     ],
+     "id": "idee-202612110856-6",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "Jonahmohma antwortet",
+     "konzept": "jonahmohma",
+     "botschaft": "frequenz",
+     "kanal": "reel",
+     "tag": "2026-12-17",
+     "hook": "Er liest, was ihr schreibt",
+     "mechanik": "Der Creator liest drei echte Kommentare vor, zwei Lobe und eine Beschwerde, und antwortet direkt aus dem Markt. Ein Schnitt pro Antwort, der letzte Take ist eine Frage an die Community.",
+     "caption": "Ihr schreibt, er antwortet. Diesmal ohne Ausweichen. #edekaberlin",
+     "warum": "113 Kommentare loben den Content und 34 betreffen Markt und Service, die Auswertung empfiehlt genau diese Fragen aufzugreifen.",
+     "produktion": "dreh",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Freigabe und Termin von Jonahmohma",
+      "welche Kommentare verwendet werden dürfen",
+      "Freigabe des Drehorts",
+      "Haltung zu einer Beschwerde im Video"
+     ],
+     "id": "idee-202612110856-5",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "Eine Frage an den Hof",
+     "konzept": "Weihnachten",
+     "botschaft": "region",
+     "kanal": "reel",
+     "tag": "2026-12-16",
+     "hook": "Eine Frage, eine Antwort",
+     "mechanik": "Ein Lieferant bekommt eine einzige Frage und antwortet im O-Ton. Schnitt auf das Produkt im Regal, Kamera bleibt dynamisch aus der Hand.",
+     "caption": "Wir haben eine Frage gestellt. Ein Satz hat gereicht. Glaubst du nicht? Überzeug dich selbst. #edekaberlin #regional",
+     "warum": "Region trägt 2,5x, ist aber nur mit einem Beitrag belegt, der O-Ton liefert den Beweis ohne erfundene Angaben.",
+     "produktion": "dreh",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Freigabe und Termin des Lieferanten",
+      "welche Frage gestellt wird",
+      "Herkunftsangabe des gezeigten Produkts"
+     ],
+     "id": "idee-202612110856-4",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "Regalblick KW 51",
+     "konzept": "artikel",
      "botschaft": "app",
      "kanal": "story",
-     "tag": "2026-12-17",
-     "hook": "Heute hinter dem Türchen: 100 €",
-     "mechanik": "An einem Tag versteckt sich im App-Adventskalender einer der 100-€-Gutscheine. Die Story an diesem Morgen kündigt nur an, dass heute etwas Besonderes hinter dem Türchen liegt, und führt per Link in die App. Wer die App noch nicht hat, muss sie dafür laden.",
-     "caption": "Heute lohnt sich das Türchen doppelt. Schau in der EDEKA App nach.\n[klären: Tag, Gewinnmechanik in der App]",
-     "warum": "Die Adventskalender-Stories laufen ohnehin jeden Tag; ein besonderer Tag zieht neue Leute in die App (Botschaft App liegt erst bei 0,6x).",
+     "tag": "2026-12-15",
+     "hook": "Was diese Woche ins Regal kommt",
+     "mechanik": "Drei Frames, jeder nennt einen Artikel der Woche und schließt mit demselben nächsten Schritt in die App. Letzter Frame trägt nur den App-Hinweis, ein Ziel, ein Verb.",
+     "caption": "Diese Woche im Regal. Was fehlt, steht in der App. #edekaberlin",
+     "warum": "Die App-Storys laufen täglich als Türchen, ein Artikel-Frame daneben führt die Serie weiter, ohne das Türchen zu doppeln.",
      "produktion": "design",
      "aufwand": "klein",
      "klaeren": [
-      "Ist ein Gutschein im App-Adventskalender technisch möglich?",
-      "Teilnahmebedingungen"
+      "App-Preis der Artikel der Woche KW 51",
+      "welche drei Artikel gezeigt werden",
+      "Link zur App in der Story"
      ],
-     "id": "idee-202612101530-2",
-     "status": "offen"
+     "id": "idee-202612110856-3",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
     },
     {
-     "titel": "Die App erschreckt den Festtagsstress",
-     "konzept": "preisschreck",
-     "botschaft": "app",
-     "kanal": "reel",
-     "tag": "2026-12-16",
-     "hook": "Festtagsliste zu lang? Die App hilft.",
-     "mechanik": "KI-Video mit der EDEKA App als Preisschreck-Figur: Eine Familie steht gestresst vor einer endlosen Einkaufsliste, die App-Figur taucht auf, sortiert die Liste und zeigt das Türchen des Tages. Kein Preisvergleich, der Wert liegt im Entlasten.",
-     "caption": "Weniger Stress, mehr Zeit am Tisch. Deine Einkaufsliste und das heutige Türchen warten in der EDEKA App.",
-     "warum": "Reels holen bei @edeka.berlin 1,8x so viel wie ein normaler Beitrag; Preisschreck startet laut Konzept in KW 50.",
-     "produktion": "ki-video",
-     "aufwand": "mittel",
-     "klaeren": [
-      "Look der Preisschreck-Figur von Playpoint"
-     ],
-     "id": "idee-202612101530-3",
-     "status": "offen"
-    },
-    {
-     "titel": "Dein Festtagsbraten wartet schon",
+     "titel": "Theke im Endspurt",
      "konzept": "frischetheke",
      "botschaft": "frische",
      "kanal": "reel",
      "tag": "2026-12-15",
-     "hook": "Dein Braten wartet schon an der Theke",
-     "mechanik": "Echter Dreh an der Frischetheke: Das Team zeigt in 15 Sekunden, wie Vorbestellen funktioniert (Code scannen, vorbestellen, abholen) und wie der Braten bei der Abholung aussieht. Knüpft an den bestehenden Vorbestell-Post an, diesmal mit Menschen statt Grafik.",
-     "caption": "Vorbestellen, abholen, genießen. Unsere Frischetheke bereitet deinen Festtagsbraten vor, damit du am Tisch sitzen kannst statt in der Schlange zu stehen.\n[klären: letzter Vorbestelltermin]",
-     "warum": "Der Vorbestell-Post fiel mit sehr hohem Wert auf (prüfen, ob beworben); Frische-Posts liegen bisher bei 0,4x, mit Menschen und Bewegung im Reel soll das steigen.",
+     "hook": "Drei Hände, eine Theke",
+     "mechanik": "Drei Einstellungen, je eine Person, je ein Handgriff, die Kamera bleibt aus der Hand auf der Bewegung. Kein Voiceover, nur Marktatmosphäre und am Ende ein Blick in die Kamera.",
+     "caption": "Letzte Woche vor dem Fest, die Theke läuft warm. Drei Hände, ein Handgriff, kein Theater. #edekaberlin #frischetheke",
+     "warum": "Menschen und Team liegen mit 2,5x über dem eigenen Median, reine Angebotsposts mit 0,42 darunter, deshalb erzählt die Theke über Personen statt über Preise.",
      "produktion": "dreh",
      "aufwand": "mittel",
      "klaeren": [
-      "Letzter Vorbestelltermin",
-      "Wer aus dem Team spielt mit"
+      "Freigabe der abgebildeten Kolleginnen und Kollegen",
+      "welche Thekenartikel KW 51 im Bild sein dürfen",
+      "Drehfenster vor Ladenöffnung"
      ],
-     "id": "idee-202612101530-4",
-     "status": "offen"
+     "id": "idee-202612110856-2",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
     },
     {
-     "titel": "Clementinen schälen in einem Stück",
-     "konzept": "artikel",
-     "botschaft": "frische",
-     "kanal": "tiktok",
-     "tag": "2026-12-18",
-     "hook": "Schaffst du es in einem Stück?",
-     "mechanik": "TikTok-Challenge mit der Clementinen-Kiste (Artikel der Woche): Hände schälen Clementinen in einem Stück, Nahaufnahme, ASMR-Ton. Aufforderung, es nachzumachen. Eigener TikTok-Schnitt, nicht das Reel.",
-     "caption": "Clementinen-Saison! Wer schafft es in einem Stück? Zeig's uns.",
-     "warum": "Clementinen 2,3 kg Kiste ist Artikel der Woche mit Kanal Social; einfache Mitmach-Mechanik passt zu TikTok.",
-     "produktion": "dreh",
-     "aufwand": "klein",
-     "klaeren": [],
-     "id": "idee-202612101530-5",
-     "status": "offen"
-    },
-    {
-     "titel": "Kaffee für die Gäste",
-     "konzept": "artikel",
-     "botschaft": "frequenz",
+     "titel": "Jede Kiste hat eine Adresse",
+     "konzept": "Weihnachten",
+     "botschaft": "region",
      "kanal": "karussell",
-     "tag": "2026-12-17",
-     "hook": "Drei Kaffees, drei Festtagsmomente",
-     "mechanik": "Karussell mit den Artikeln der Woche rund um den Festtagskaffee (Melitta, Lavazza, Bärenmarke Milch, C&W Festtagstorte): jede Slide ein Moment am Tisch, letzte Slide „diese Woche bei EDEKA Berlin“. Zeigt Wert statt Preis, passend zur Weihnachtsregel.",
-     "caption": "Kaffee, Kuchen, alle am Tisch. Was darf bei euch nicht fehlen?",
-     "warum": "Bündelt vier Artikel der Woche in einem Beitrag; Ergänzung zu „App-Angebote KW 51“ ohne Preisvergleich.",
+     "tag": "2026-12-14",
+     "hook": "Herkunft, die man lesen kann",
+     "mechanik": "Sechs Slides, auf jedem steht ein Artikel der Woche mit seiner Herkunftsangabe groß im Bild, sonst nichts. Slide sechs trägt den Claim, die Signatur steht darunter. Keine Preise, keine Vergleiche.",
+     "caption": "Auf der Kiste steht, woher sie kommt. Das ist der ganze Trick. Die besten Geschenke sitzen bereits am Tisch. #edekaberlin #weihnachten",
+     "warum": "Region und Lieferant liegen bei 2,5x, beruhen aber nur auf einem Beitrag, deshalb zeigt der Karussell Herkunft als Beweis und nicht als Behauptung.",
+     "produktion": "design",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Herkunftsangaben der Artikel der Woche KW 51",
+      "Freigabe der Hof- und Lieferantennamen",
+      "ob Etiketten im Bild lesbar sein dürfen"
+     ],
+     "id": "idee-202612110856-1",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "Der Preisschreck klingelt nicht",
+     "konzept": "preisschreck",
+     "botschaft": "app",
+     "kanal": "story",
+     "tag": "2026-12-20",
+     "hook": "Der Preisschreck klingelt nicht",
+     "mechanik": "Drei Frames: Türklingel, die Figur davor, niemand macht auf. Letzter Frame ist der App-Screen, der die Tür öffnet, ohne eine Preisaussage zu treffen.",
+     "caption": "Der Preisschreck steht vor der Tür. Wir machen nicht auf. 🚪 Öffne stattdessen die App. #edekaberlin",
+     "warum": "Die App liegt mit 0.56 unter dem Median, ein Figurenformat gibt ihr einen Grund, der ohne Preisfrage funktioniert.",
      "produktion": "design",
      "aufwand": "klein",
      "klaeren": [
-      "Abstimmung mit dem geplanten App-Angebote-Post am 17.12."
+      "[klären: Freigabe Preisschreck in der Weihnachtsphase, da kein Preisvergleich erlaubt ist]",
+      "[klären: ob die Figur als 3D-Asset vorliegt]"
      ],
-     "id": "idee-202612101530-6",
-     "status": "offen"
+     "id": "idee-202612110849-8",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
     },
     {
-     "titel": "Weihnachten aus Brandenburg",
+     "titel": "Vier Kollegen, vier Herkünfte",
      "konzept": "frischetheke",
+     "botschaft": "region",
+     "kanal": "karussell",
+     "tag": "2026-12-19",
+     "hook": "Vier Kollegen, vier Herkünfte",
+     "mechanik": "Vier Slides, je eine Kollegin oder ein Kollege mit einem Produkt und dem Ort, aus dem es kommt. Foto im Markt, Text in der Stimme des Teams, letzter Slide zeigt das Regal.",
+     "caption": "Vier Kollegen, vier Sachen, die aus der Region kommen. 🧡 Wer von uns hat deinen Favoriten? #edekaberlin",
+     "warum": "Region liegt mit 2.5 über dem Median, Frische mit 0.53, deshalb kommt die Herkunft über Menschen statt über eine Produktaufnahme.",
+     "produktion": "design",
+     "aufwand": "mittel",
+     "klaeren": [
+      "[klären: Herkunftsangaben der gezeigten Produkte inklusive Quelle]",
+      "[klären: Freigabe der Kolleginnen und Kollegen für Fotos]"
+     ],
+     "id": "idee-202612110849-7",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "100 Gutscheine, je 100 Euro",
+     "konzept": "gutscheine",
+     "botschaft": "frequenz",
+     "kanal": "aktion",
+     "tag": "2026-12-18",
+     "hook": "100 Gutscheine, je 100 Euro",
+     "mechanik": "Aufruf auf Feed und Story, die Verteilung läuft über die noch offene Mechanik. Gewinn ist ein Geschenk, kein Rabatt, die Auflösung kommt nach Weihnachten.",
+     "caption": "100 Gutscheine, je 100 Euro. 🎁 Wie du mitmachst, steht in den Teilnahmebedingungen. #edekaberlin",
+     "warum": "Gewinnspiel ist mit 3.11x das belastbar stärkste Thema, die Botschaft frequenz liegt aber bei 0.72 und braucht deshalb einen echten Anlass.",
+     "produktion": "design",
+     "aufwand": "mittel",
+     "klaeren": [
+      "[klären: Teilnahmebedingungen]",
+      "[klären: Mechanik der Verteilung der 100 Gutscheine]",
+      "[klären: Start und Laufzeit der Aktion]"
+     ],
+     "id": "idee-202612110849-6",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "Artikel-Abstimmung",
+     "konzept": "artikel",
+     "botschaft": "frische",
+     "kanal": "story",
+     "tag": "2026-12-17",
+     "hook": "Welcher Artikel kommt heute mit?",
+     "mechanik": "Drei Frames: Frage, Umfrage-Sticker mit vier Artikeln der Woche, Auflösung mit dem meistgewählten Artikel. Am letzten Frame der Verweis in die App.",
+     "caption": "Zehn Artikel, zehn Möglichkeiten. Stimm ab, wir zeigen dir den Rest. #edekaberlin",
+     "warum": "Interaktive Posts sind eine der drei Maßnahmen aus den Kommentaren, und die Story liefert die Abstimmung ohne zusätzlichen Dreh.",
+     "produktion": "design",
+     "aufwand": "klein",
+     "klaeren": [
+      "[klären: welche vier Artikel in die Umfrage gehen]"
+     ],
+     "id": "idee-202612110849-5",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "2026 in Tellern",
+     "konzept": "wrapped",
+     "botschaft": "app",
+     "kanal": "reel",
+     "tag": "2026-12-17",
+     "hook": "Dein Jahr in vier Tellern",
+     "mechanik": "Wrapped-Optik mit vier Tellern als Jahresrückblick des Marktes, harte Schnitte auf den Beat, letzte Karte führt in die App. Nur Markt-Ebene, keine persönlichen Daten.",
+     "caption": "Dein Jahr in vier Tellern. 🍽️ Was war 2026 dein Ding? Die ganze Auswahl findest du in der App. #edekaberlin",
+     "warum": "Reels holen 1.83x, die App-Botschaft liegt dagegen bei 0.56, deshalb braucht sie ein Format, das auch ohne App-Bezug trägt.",
+     "produktion": "ki-video",
+     "aufwand": "groß",
+     "klaeren": [
+      "[klären: Datenbasis für die vier Jahresteller]",
+      "[klären: rechtliche Freigabe der Wrapped-Anspielung]"
+     ],
+     "id": "idee-202612110849-4",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "Jonahmohma rät Berlin",
+     "konzept": "jonahmohma",
      "botschaft": "region",
      "kanal": "reel",
      "tag": "2026-12-16",
-     "hook": "Von hier. Für deinen Festtisch.",
-     "mechanik": "Kurzes Porträt eines Lieferanten aus der Region, dessen Ware jetzt für die Festtage in den Markt kommt: Hof, Hände, Produkt, dann das Produkt in der Theke. Abschluss mit dem Gesicht des Erzeugers.",
-     "caption": "Unser Festtagstisch fängt in Brandenburg an. Danke an [klären: Lieferant] für alles, was ihr dieses Jahr gebracht habt.",
-     "warum": "Regional-Posts liegen bei 2,5x (frühes Signal, 2 Beiträge); kommen bisher selten vor.",
+     "hook": "Was essen Berliner an Weihnachten?",
+     "mechanik": "Jonahmohma rät drei Berliner Festtags-Klassiker, die Auflösung kommt jeweils am Regal. Am Ende zeigt das Team, was wirklich in den Körben landet. Zwei Takes pro Rate, Pointe vor den Hashtags.",
+     "caption": "Was essen Berliner an Weihnachten? Jonahmohma rät, unser Team weiß es. 🎄 Verrätst du uns deins? #edekaberlin",
+     "warum": "Humor und Team liegen mit 2.5 über dem eigenen Median, Region ebenfalls mit 2.5, ein Comedy-Creator trägt hier beide Botschaften in einem Reel.",
+     "produktion": "dreh",
+     "aufwand": "mittel",
+     "klaeren": [
+      "[klären: Freigabe und Konditionen der Kooperation Jonahmohma]",
+      "[klären: Drehort und Drehtag im Markt]"
+     ],
+     "id": "idee-202612110849-3",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "Dienstag an der Theke",
+     "konzept": "frischetheke",
+     "botschaft": "frische",
+     "kanal": "reel",
+     "tag": "2026-12-15",
+     "hook": "Dienstag, 17 Uhr, Theke voll",
+     "mechanik": "Ruhige Kamera über das Thekendisplay, eine Kollegin zeigt zwei Handgriffe, danach nimmt eine Kundin mit. Kein Script, O-Ton, ein Schnitt pro Handgriff.",
+     "caption": "Dienstag, 17 Uhr. Die Theke ist voll und keiner hetzt. 🧡 Schau rein, bevor die letzten Stücke weg sind. #edekaberlin #frischetheke",
+     "warum": "Frische liegt in den Daten bei 0.53, Humor und Team bei 2.5, deshalb zeigt der Reel Menschen an der Theke statt Ware im Studio.",
+     "produktion": "dreh",
+     "aufwand": "mittel",
+     "klaeren": [
+      "[klären: Drehfreigabe Markt und Team]",
+      "[klären: welche Thekenartikel in KW 51 geführt werden]"
+     ],
+     "id": "idee-202612110849-2",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "Zehn Artikel, ein Fest",
+     "konzept": "artikel",
+     "botschaft": "frische",
+     "kanal": "karussell",
+     "tag": "2026-12-14",
+     "hook": "Zehn Artikel, ein Fest",
+     "mechanik": "Jeder Slide zeigt einen Artikel der Woche mit dem Anlass, zu dem er auf den Tisch kommt, ohne Preisvergleich. Reihenfolge nach Einkauf: erst Theke und Beilagen, dann Nachtisch. Slide 10 fasst die App-Preise zusammen und führt in die App.",
+     "caption": "Zehn Sachen, die diese Woche auf keinen Tisch fehlen. 🎄 Vom Festtagskuchen bis zur Clementinenkiste. Welche kommt bei dir zuerst in den Korb? #edekaberlin",
+     "warum": "Fünf der zehn Artikel sind Social-pflichtig, ein Karussell bündelt sie statt zehn Einzelposts, und Einzelbild liegt mit 0.61 unter dem Karussell mit 0.72.",
+     "produktion": "design",
+     "aufwand": "mittel",
+     "klaeren": [
+      "[klären: Freigabe der App-Preise für KW 51]",
+      "[klären: ob Markenlogos der Artikel im Design gezeigt werden dürfen]"
+     ],
+     "id": "idee-202612110849-1",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "Vier Kerzen, vier Märkte",
+     "konzept": "wn",
+     "botschaft": "region",
+     "kanal": "karussell",
+     "tag": "2026-12-20",
+     "hook": "Vier Kerzen, vier Märkte, ein Team",
+     "mechanik": "Vier Karten zum vierten Advent, jede zeigt einen Markt mit einem Menschen und einer Kerze. Kein Preis, keine Aktion, nur Ort und Gesicht. Letzte Karte wünscht einen ruhigen Advent und verweist auf die Öffnungszeiten in der App.",
+     "caption": "Vier Kerzen, vier Märkte, ein Team. Schönen vierten Advent. #edekaberlin #advent",
+     "warum": "Berlin wird im Kanal über echte Märkte und Teams gezeigt, und Region braucht neben dem Lieferanten-Reel einen zweiten, belastbaren Beleg.",
+     "produktion": "dreh",
+     "aufwand": "klein",
+     "klaeren": [
+      "welche vier Märkte und Personen freigegeben sind",
+      "Öffnungszeiten für die Feiertage"
+     ],
+     "id": "idee-202612110846-8",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "Vier Schritte bis zur Theke",
+     "konzept": "frischetheke",
+     "botschaft": "frische",
+     "kanal": "karussell",
+     "tag": "2026-12-19",
+     "hook": "Vier Schritte bis zur Theke ohne Schlange",
+     "mechanik": "Vier Karten erklären den Weg von der App-Vorbestellung bis zur Abholung an der Theke. Jede Karte ein Schritt, ein Verb, ein Bild aus dem Markt. Karte vier ist der Merkzettel für den 23.12.",
+     "caption": "Bestell heute, hol am 23. Was du brauchst, steht auf Karte vier. #edekaberlin #vorbestellung",
+     "warum": "Karussells holen 0,72x, taugen aber als Merkzettel, und die Theke ist das Merkmal, das der Kanal noch nicht ausgespielt hat.",
+     "produktion": "design",
+     "aufwand": "mittel",
+     "klaeren": [
+      "welche Artikel vorbestellbar sind",
+      "Abholfenster in KW 52",
+      "Freigabe der Thekenfotos"
+     ],
+     "id": "idee-202612110846-7",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "Wo dein Festessen herkommt",
+     "konzept": "wn",
+     "botschaft": "region",
+     "kanal": "reel",
+     "tag": "2026-12-18",
+     "hook": "Wo dein Festessen herkommt, siehst du hier",
+     "mechanik": "Ein Weg in drei Schnitten: Hof oder Manufaktur, Anlieferung, Theke in Berlin. Kein Sprecher, nur Ortsschild, Hände und Wetter. Der Kampagnenclaim steht als Schlusskarte, ohne Preis und ohne Vergleich.",
+     "caption": "Die besten Geschenke sitzen bereits am Tisch. Glaubst du nicht? Überzeug dich selbst. #edekaberlin #regional",
+     "warum": "Region und Lieferant liegen mit 2,5x über dem Median, gestützt auf nur einen Beitrag, also der günstigste Hebel für einen sauberen Test.",
      "produktion": "dreh",
      "aufwand": "groß",
      "klaeren": [
-      "Welcher Lieferant, Drehgenehmigung"
+      "welcher Lieferant oder Hof freigegeben ist",
+      "Drehgenehmigung und Anfahrtsweg",
+      "ob der Kampagnenclaim auf Social als Schlusskarte erlaubt ist"
      ],
-     "id": "idee-202612101530-7",
-     "status": "offen"
+     "id": "idee-202612110846-6",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "Die Torte, die keiner mehr selbst backt",
+     "konzept": "artikel",
+     "botschaft": "app",
+     "kanal": "story",
+     "tag": "2026-12-17",
+     "hook": "Die Torte, die keiner mehr selbst backt",
+     "mechanik": "Drei Frames zu den C&W Festtagstorten: im Regal, angeschnitten, am gedeckten Tisch. Danach der App-Preis als ruhige Zeile, ohne Vergleich. Letzter Frame mit Link in die App.",
+     "caption": "Festtagstorte statt Backstress. Preis steht in der App. #edekaberlin #artikelderwoche",
+     "warum": "Die Story hängt sich an das Karussell mit den App-Angeboten an, ohne es zu wiederholen, und Produktposts aus dem Alltag sind hier noch dünn.",
+     "produktion": "design",
+     "aufwand": "klein",
+     "klaeren": [
+      "Freigabe der Preisnennung in der Weihnachtsphase",
+      "App-Preis für KW 51"
+     ],
+     "id": "idee-202612110846-5",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "100 Gutscheine, eine Frage",
+     "konzept": "gutscheine",
+     "botschaft": "frequenz",
+     "kanal": "aktion",
+     "tag": "2026-12-16",
+     "hook": "100 Gutscheine. 100 Euro. Eine Frage.",
+     "mechanik": "Ankündigung der Gutschein-Aktion als eigener Post mit einer klaren Aufgabe und genau einem Teilnahmeschritt. Die Antwort entscheidet über die Teilnahme, nicht der Zufall. Alle Bedingungen stehen als Sternchenzeile im Post.",
+     "caption": "100 Gutscheine über je 100 Euro. Wie du mitmachst, steht unten. [klären: Teilnahmebedingungen] #edekaberlin",
+     "warum": "Gewinnspiele liegen mit 3,11x deutlich über dem eigenen Median, und die Mechanik ist im Konzept schon beschlossen.",
+     "produktion": "design",
+     "aufwand": "klein",
+     "klaeren": [
+      "Teilnahmebedingungen",
+      "Zeitraum der Aktion",
+      "ob parallel zum Teilnahmeschluss am 20.12. ein zweites Gewinnspiel läuft"
+     ],
+     "id": "idee-202612110846-4",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "Jonahmohma an der Theke",
+     "konzept": "jonahmohma",
+     "botschaft": "frische",
+     "kanal": "reel",
+     "tag": "2026-12-16",
+     "hook": "Ein Comedian. Eine Theke. Ein Versprechen.",
+     "mechanik": "Jonahmohma steht an der Frischetheke und lässt sich erklären, was heute hinter der Scheibe liegt. Die Pointe kommt vom Team, nicht aus dem Skript. Ende mit dem Hinweis auf Vorbestellung über die App.",
+     "caption": "Er kam für eine Pointe, geblieben ist er für die Theke. #edekaberlin #frischetheke",
+     "warum": "Humor und Team liegen mit 2,5x über dem eigenen Median, und der Creator bringt genau dieses Register mit.",
+     "produktion": "dreh",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Freigabe Jonahmohma und Honorar",
+      "Drehtermin und Drehort im Markt",
+      "welche Thekenartikel gezeigt werden dürfen"
+     ],
+     "id": "idee-202612110846-3",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "Der Preisschreck schläft noch",
+     "konzept": "preisschreck",
+     "botschaft": "app",
+     "kanal": "story",
+     "tag": "2026-12-15",
+     "hook": "Der Preisschreck schläft noch. Noch.",
+     "mechanik": "Drei Frames: die App-Figur döst zwischen Adventskalender und Theke, wacht kurz auf, legt sich wieder hin. Kein Preis, kein Vergleich, nur die Andeutung, dass im Januar etwas passiert. Letzter Frame mit Verweis in die App.",
+     "caption": "Er schläft. Bis Januar. #edekaberlin",
+     "warum": "Die Botschaft app läuft bisher mit einem Beitrag bei 0,56x, und die Kommentare verlangen interaktive Posts, also trägt die Figur die Serie weiter.",
+     "produktion": "design",
+     "aufwand": "klein",
+     "klaeren": [
+      "ob der Preisschreck in der Weihnachtsphase ohne Preisbezug gezeigt werden darf",
+      "Freigabe des Teaser-Motivs vor dem 28.12."
+     ],
+     "id": "idee-202612110846-2",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "EDEKA Wrapped 2026",
+     "konzept": "wrapped",
+     "botschaft": "frequenz",
+     "kanal": "reel",
+     "tag": "2026-12-15",
+     "hook": "Dein Jahr mit uns in 40 Sekunden",
+     "mechanik": "Rückblick auf das Kanaljahr in Wrapped-Logik, sortiert in Karten: HYROX-Serie, Hertha, E-Center Schnelle, Frischetheke. Jede Karte ein Moment mit Gesicht, kein Ranking und keine erfundene Zahl. Letzte Karte führt in die App.",
+     "caption": "Dein Jahr mit uns, in Karten sortiert. Was war dein Lieblingsmoment? #edekaberlin #wrapped",
+     "warum": "Reels holen 1,83x, und ein Rückblick liefert Gesichter statt Angebote, also genau das, was in der stärksten Formatgruppe funktioniert.",
+     "produktion": "ki-video",
+     "aufwand": "mittel",
+     "klaeren": [
+      "welche Kennzahlen aus dem Kanaljahr freigegeben sind",
+      "Freigabe der gezeigten Personen und Märkte"
+     ],
+     "id": "idee-202612110846-1",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
     },
     {
      "titel": "Berliner beim Festtagseinkauf",
@@ -152,10 +838,187 @@
       "Drehtermin vor dem 19.12."
      ],
      "id": "idee-202612101530-8",
-     "status": "offen"
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "Weihnachten aus Brandenburg",
+     "konzept": "frischetheke",
+     "botschaft": "region",
+     "kanal": "reel",
+     "tag": "2026-12-16",
+     "hook": "Von hier. Für deinen Festtisch.",
+     "mechanik": "Kurzes Porträt eines Lieferanten aus der Region, dessen Ware jetzt für die Festtage in den Markt kommt: Hof, Hände, Produkt, dann das Produkt in der Theke. Abschluss mit dem Gesicht des Erzeugers.",
+     "caption": "Unser Festtagstisch fängt in Brandenburg an. Danke an [klären: Lieferant] für alles, was ihr dieses Jahr gebracht habt.",
+     "warum": "Regional-Posts liegen bei 2,5x (frühes Signal, 2 Beiträge); kommen bisher selten vor.",
+     "produktion": "dreh",
+     "aufwand": "groß",
+     "klaeren": [
+      "Welcher Lieferant, Drehgenehmigung"
+     ],
+     "id": "idee-202612101530-7",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "Kaffee für die Gäste",
+     "konzept": "artikel",
+     "botschaft": "frequenz",
+     "kanal": "karussell",
+     "tag": "2026-12-17",
+     "hook": "Drei Kaffees, drei Festtagsmomente",
+     "mechanik": "Karussell mit den Artikeln der Woche rund um den Festtagskaffee (Melitta, Lavazza, Bärenmarke Milch, C&W Festtagstorte): jede Slide ein Moment am Tisch, letzte Slide „diese Woche bei EDEKA Berlin“. Zeigt Wert statt Preis, passend zur Weihnachtsregel.",
+     "caption": "Kaffee, Kuchen, alle am Tisch. Was darf bei euch nicht fehlen?",
+     "warum": "Bündelt vier Artikel der Woche in einem Beitrag; Ergänzung zu „App-Angebote KW 51“ ohne Preisvergleich.",
+     "produktion": "design",
+     "aufwand": "klein",
+     "klaeren": [
+      "Abstimmung mit dem geplanten App-Angebote-Post am 17.12."
+     ],
+     "id": "idee-202612101530-6",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "Clementinen schälen in einem Stück",
+     "konzept": "artikel",
+     "botschaft": "frische",
+     "kanal": "tiktok",
+     "tag": "2026-12-18",
+     "hook": "Schaffst du es in einem Stück?",
+     "mechanik": "TikTok-Challenge mit der Clementinen-Kiste (Artikel der Woche): Hände schälen Clementinen in einem Stück, Nahaufnahme, ASMR-Ton. Aufforderung, es nachzumachen. Eigener TikTok-Schnitt, nicht das Reel.",
+     "caption": "Clementinen-Saison! Wer schafft es in einem Stück? Zeig's uns.",
+     "warum": "Clementinen 2,3 kg Kiste ist Artikel der Woche mit Kanal Social; einfache Mitmach-Mechanik passt zu TikTok.",
+     "produktion": "dreh",
+     "aufwand": "klein",
+     "klaeren": [],
+     "id": "idee-202612101530-5",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "Dein Festtagsbraten wartet schon",
+     "konzept": "frischetheke",
+     "botschaft": "frische",
+     "kanal": "reel",
+     "tag": "2026-12-15",
+     "hook": "Dein Braten wartet schon an der Theke",
+     "mechanik": "Echter Dreh an der Frischetheke: Das Team zeigt in 15 Sekunden, wie Vorbestellen funktioniert (Code scannen, vorbestellen, abholen) und wie der Braten bei der Abholung aussieht. Knüpft an den bestehenden Vorbestell-Post an, diesmal mit Menschen statt Grafik.",
+     "caption": "Vorbestellen, abholen, genießen. Unsere Frischetheke bereitet deinen Festtagsbraten vor, damit du am Tisch sitzen kannst statt in der Schlange zu stehen.\n[klären: letzter Vorbestelltermin]",
+     "warum": "Der Vorbestell-Post fiel mit sehr hohem Wert auf (prüfen, ob beworben); Frische-Posts liegen bisher bei 0,4x, mit Menschen und Bewegung im Reel soll das steigen.",
+     "produktion": "dreh",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Letzter Vorbestelltermin",
+      "Wer aus dem Team spielt mit"
+     ],
+     "id": "idee-202612101530-4",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "Die App erschreckt den Festtagsstress",
+     "konzept": "preisschreck",
+     "botschaft": "app",
+     "kanal": "reel",
+     "tag": "2026-12-16",
+     "hook": "Festtagsliste zu lang? Die App hilft.",
+     "mechanik": "KI-Video mit der EDEKA App als Preisschreck-Figur: Eine Familie steht gestresst vor einer endlosen Einkaufsliste, die App-Figur taucht auf, sortiert die Liste und zeigt das Türchen des Tages. Kein Preisvergleich, der Wert liegt im Entlasten.",
+     "caption": "Weniger Stress, mehr Zeit am Tisch. Deine Einkaufsliste und das heutige Türchen warten in der EDEKA App.",
+     "warum": "Reels holen bei @edeka.berlin 1,8x so viel wie ein normaler Beitrag; Preisschreck startet laut Konzept in KW 50.",
+     "produktion": "ki-video",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Look der Preisschreck-Figur von Playpoint"
+     ],
+     "id": "idee-202612101530-3",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "Gutschein hinterm Türchen",
+     "konzept": "gutscheine",
+     "botschaft": "app",
+     "kanal": "story",
+     "tag": "2026-12-17",
+     "hook": "Heute hinter dem Türchen: 100 €",
+     "mechanik": "An einem Tag versteckt sich im App-Adventskalender einer der 100-€-Gutscheine. Die Story an diesem Morgen kündigt nur an, dass heute etwas Besonderes hinter dem Türchen liegt, und führt per Link in die App. Wer die App noch nicht hat, muss sie dafür laden.",
+     "caption": "Heute lohnt sich das Türchen doppelt. Schau in der EDEKA App nach.\n[klären: Tag, Gewinnmechanik in der App]",
+     "warum": "Die Adventskalender-Stories laufen ohnehin jeden Tag; ein besonderer Tag zieht neue Leute in die App (Botschaft App liegt erst bei 0,6x).",
+     "produktion": "design",
+     "aufwand": "klein",
+     "klaeren": [
+      "Ist ein Gutschein im App-Adventskalender technisch möglich?",
+      "Teilnahmebedingungen"
+     ],
+     "id": "idee-202612101530-2",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
+    },
+    {
+     "titel": "Platz frei am Tisch",
+     "konzept": "gutscheine",
+     "botschaft": "frequenz",
+     "kanal": "aktion",
+     "tag": "2026-12-15",
+     "hook": "Wer fehlt dieses Jahr an deinem Tisch?",
+     "mechanik": "Follower nominieren in den Kommentaren eine Person, die an ihrem Festtisch fehlt oder die sie einladen möchten. Aus den Nominierungen verlost EDEKA Berlin Gutscheine über 100 €, damit dieser Platz nicht leer bleibt. Greift die Kampagnenidee „Der Preis eines Festes ist, wer fehlt“ direkt auf.",
+     "caption": "Die besten Geschenke sitzen bereits am Tisch. Und wer fehlt bei dir dieses Jahr? Schreib es uns in die Kommentare, wir wollen helfen, dass kein Platz leer bleibt.\n[klären: Teilnahmebedingungen, Anzahl Gutscheine in dieser Runde]",
+     "warum": "Setzt die Weihnachtsidee 1:1 um und erzeugt Kommentare; Gewinnspiel-Posts holen bei anderen EDEKA-Konten viel Interaktion.",
+     "produktion": "design",
+     "aufwand": "klein",
+     "klaeren": [
+      "Teilnahmebedingungen",
+      "Anzahl Gutscheine pro Runde",
+      "Verhältnis zum laufenden Weihnachtsgewinnspiel (Schluss 20.12.)"
+     ],
+     "id": "idee-202612101530-1",
+     "status": "offen",
+     "archiviert": "aus Verlauf"
     }
    ],
-   "verworfen_titel": []
+   "verworfen_titel": [
+    "Platz frei am Tisch",
+    "Gutschein hinterm Türchen",
+    "Die App erschreckt den Festtagsstress",
+    "Dein Festtagsbraten wartet schon",
+    "Clementinen schälen in einem Stück",
+    "Kaffee für die Gäste",
+    "Weihnachten aus Brandenburg",
+    "Berliner beim Festtagseinkauf",
+    "EDEKA Wrapped 2026",
+    "Der Preisschreck schläft noch",
+    "Jonahmohma an der Theke",
+    "100 Gutscheine, eine Frage",
+    "Die Torte, die keiner mehr selbst backt",
+    "Wo dein Festessen herkommt",
+    "Vier Schritte bis zur Theke",
+    "Vier Kerzen, vier Märkte",
+    "Zehn Artikel, ein Fest",
+    "Dienstag an der Theke",
+    "Jonahmohma rät Berlin",
+    "2026 in Tellern",
+    "Artikel-Abstimmung",
+    "100 Gutscheine, je 100 Euro",
+    "Vier Kollegen, vier Herkünfte",
+    "Der Preisschreck klingelt nicht",
+    "Jede Kiste hat eine Adresse",
+    "Theke im Endspurt",
+    "Regalblick KW 51",
+    "Eine Frage an den Hof",
+    "Jonahmohma antwortet",
+    "Der Tisch füllt sich",
+    "Die Gutscheine kommen in die Märkte",
+    "Der letzte Sonntag vor dem Fest",
+    "Gutschein-Ankündigung",
+    "Theke vor der Öffnung",
+    "App-Preis KW 51",
+    "Fünf Fächer, eine Theke",
+    "Der Hof hinter dem Fest",
+    "Etikett statt Behauptung",
+    "Jonahmohma als Aushilfe",
+    "Der Preisschreck kommt zur Bescherung"
+   ]
   }
  },
  "konzepte": [

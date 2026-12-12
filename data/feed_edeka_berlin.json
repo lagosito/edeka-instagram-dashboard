@@ -1,6 +1,6 @@
 {
  "handle": "edeka.berlin",
- "follower": 27851,
+ "follower": 27789,
  "stand": "2026-12-11",
  "posts": [
   {
@@ -10,7 +10,17 @@
    "kind": "photo",
    "pin": true,
    "img": "img/feed/DgkqIrTCmo3.jpg",
-   "likes": 11,
+   "likes": 12,
+   "kommentare": 0
+  },
+  {
+   "code": "Dg0N0wBJHxy",
+   "url": "https://www.instagram.com/p/Dg0N0wBJHxy/",
+   "ts": "2026-12-11T17:01:38Z",
+   "kind": "reel",
+   "pin": false,
+   "img": "img/feed/Dg0N0wBJHxy.jpg",
+   "likes": 3,
    "kommentare": 0
   },
   {
@@ -20,8 +30,8 @@
    "kind": "reel",
    "pin": false,
    "img": "img/feed/DgxcIjxAvj6.jpg",
-   "likes": 46,
-   "kommentare": 0
+   "likes": 67,
+   "kommentare": 2
   },
   {
    "code": "DgrodpXu2LK",
@@ -30,7 +40,7 @@
    "kind": "reel",
    "pin": false,
    "img": "img/feed/DgrodpXu2LK.jpg",
-   "likes": 49,
+   "likes": 51,
    "kommentare": 3
   },
   {
@@ -70,7 +80,7 @@
    "kind": "photo",
    "pin": false,
    "img": "img/feed/DghcJeQihoL.jpg",
-   "likes": 1784,
+   "likes": 1953,
    "kommentare": 0
   },
   {
@@ -80,7 +90,7 @@
    "kind": "reel",
    "pin": false,
    "img": "img/feed/DgewhwUxH6i.jpg",
-   "likes": 60,
+   "likes": 62,
    "kommentare": 1
   },
   {
@@ -90,7 +100,7 @@
    "kind": "photo",
    "pin": false,
    "img": "img/feed/DgcgS3uDjM2.jpg",
-   "likes": 15,
+   "likes": 16,
    "kommentare": 2
   },
   {
@@ -100,7 +110,7 @@
    "kind": "reel",
    "pin": false,
    "img": "img/feed/DgZm5m8OtpU.jpg",
-   "likes": 64,
+   "likes": 65,
    "kommentare": 1
   },
   {
@@ -112,16 +122,6 @@
    "img": "img/feed/DgM8p1jhSbH.jpg",
    "likes": 61,
    "kommentare": 0
-  },
-  {
-   "code": "DgKKI2WpZ3s",
-   "url": "https://www.instagram.com/p/DgKKI2WpZ3s/",
-   "ts": "2026-11-25T09:01:27Z",
-   "kind": "reel",
-   "pin": false,
-   "img": "img/feed/DgKKI2WpZ3s.jpg",
-   "likes": 151,
-   "kommentare": 13
   }
  ]
 }
