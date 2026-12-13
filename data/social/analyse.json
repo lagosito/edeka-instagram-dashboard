@@ -1,16 +1,16 @@
 {
- "stand": "2026-12-12",
- "erstellt": "2026-12-12T19:26",
+ "stand": "2026-12-13",
+ "erstellt": "2026-12-13T18:58",
  "konto": "edeka.berlin",
- "follower": 27789,
+ "follower": 27777,
  "basis": "Likes + Kommentare (öffentlich); bei Gewinnspielen nur Likes",
  "normal": 33,
  "beitraege": 47,
  "fruehes_signal": false,
  "kernsatz": "Reels holen bei @edeka.berlin 1,9x so viel wie ein normaler Beitrag.",
  "woche": {
-  "von": "2026-12-06",
-  "bis": "2026-12-12",
+  "von": "2026-12-07",
+  "bis": "2026-12-13",
   "posts": [
    {
     "url": "https://www.instagram.com/p/Dg0N0wBJHxy/",
@@ -18,8 +18,8 @@
     "datum": "2026-12-11T17:01:38Z",
     "format": "Reel",
     "thema": "Angebot/Preis",
-    "wert": 4,
-    "multiple": 0.12,
+    "wert": 6,
+    "multiple": 0.18,
     "urteil": "schwach",
     "gewinnspiel": false,
     "pruefen": false,
@@ -31,8 +31,8 @@
     "datum": "2026-12-10T15:08:25Z",
     "format": "Reel",
     "thema": "Sonstiges",
-    "wert": 68,
-    "multiple": 2.06,
+    "wert": 71,
+    "multiple": 2.15,
     "urteil": "stark",
     "gewinnspiel": true,
     "pruefen": false,
@@ -102,19 +102,6 @@
     "gewinnspiel": false,
     "pruefen": false,
     "caption_anfang": ""
-   },
-   {
-    "url": "https://www.instagram.com/p/DgnV3rTiI2M/",
-    "img": "img/feed/DgnV3rTiI2M.jpg",
-    "datum": "2026-12-06T17:01:13Z",
-    "format": "Karussell",
-    "thema": "Rezept/Food",
-    "wert": 17,
-    "multiple": 0.52,
-    "urteil": "unter normal",
-    "gewinnspiel": false,
-    "pruefen": false,
-    "caption_anfang": "Team Vanille 🤍 oder Karamell 🤎?"
    }
   ]
  },
@@ -218,8 +205,8 @@
    {
     "gruppe": "nachmittags (14-17)",
     "beitraege": 1,
-    "median": 68,
-    "multiple": 2.06,
+    "median": 71,
+    "multiple": 2.15,
     "belastbar": false
    },
    {
@@ -342,7 +329,7 @@
   {
    "botschaft": "app",
    "beitraege": 2,
-   "multiple": 0.24
+   "multiple": 0.27
   },
   {
    "botschaft": "frische",
@@ -395,8 +382,8 @@
    "datum": "2026-12-04T10:00:41Z",
    "format": "photo",
    "thema": "Angebot/Preis",
-   "wert": 2002,
-   "multiple": 60.67,
+   "wert": 2229,
+   "multiple": 67.55,
    "quelle": "aktuell",
    "caption_anfang": "Jetzt bequem online vorbestellen für die Festtage und bei uns abholen! 🛒✨",
    "pruefen": "extrem (>= 10x): prüfen, ob beworben oder Gewinnspiel, bevor daraus ein Format wird"
@@ -416,62 +403,22 @@
  "referenz": [
   {
    "gruppe": "EDEKA-Konten",
-   "handle": "edeka_gabriel",
-   "url": "https://www.instagram.com/p/DgajTWlgnHt/",
+   "handle": "edekavogt",
+   "url": "https://www.instagram.com/p/Df42apuNP1H/",
    "format": "Reel",
-   "thema": "Angebot/Preis",
+   "thema": "Event/Aktion",
    "multiple": 9.75,
-   "caption_anfang": "Du kaufst im Angebot ein – und verpasst trotzdem den günstigeren Preis? 👀",
+   "caption_anfang": "DANKE, WALLDÜRN! 👏🏼",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
    "gruppe": "EDEKA-Konten",
-   "handle": "edeka",
-   "url": "https://www.instagram.com/p/DgpghJxqGuv/",
-   "format": "Reel",
-   "thema": "Sonstiges",
-   "multiple": 8.98,
-   "caption_anfang": "",
-   "messung": "gegen den eigenen Median des Kontos"
-  },
-  {
-   "gruppe": "EDEKA-Konten",
-   "handle": "edeka_center_angerbogen",
-   "url": "https://www.instagram.com/p/Df0VYJGjYji/",
-   "format": null,
-   "thema": "Humor/Team/Azubi",
-   "multiple": 8.69,
-   "caption_anfang": "",
-   "messung": "gegen den eigenen Median des Kontos"
-  },
-  {
-   "gruppe": "EDEKA-Konten",
-   "handle": "edekaluening",
-   "url": "https://www.instagram.com/p/DfopqUxs47C/",
-   "format": "Reel",
-   "thema": "Event/Aktion",
-   "multiple": 8.49,
-   "caption_anfang": "🎉 ENDLICH IST ES SO WEIT! 🥰",
-   "messung": "gegen den eigenen Median des Kontos"
-  },
-  {
-   "gruppe": "EDEKA-Konten",
-   "handle": "edeka.sigmund",
-   "url": "https://www.instagram.com/p/DggAcjJmE8e/",
+   "handle": "dein.edeka.schubert",
+   "url": "https://www.instagram.com/p/DgwydJfm27F/",
    "format": "Karussell",
-   "thema": "Region/Lieferant",
-   "multiple": 8.26,
-   "caption_anfang": "Doppelte Neuigkeiten aus eurem E-Center in Riedlingen! 🌍🛒",
-   "messung": "gegen den eigenen Median des Kontos"
-  },
-  {
-   "gruppe": "EDEKA-Konten",
-   "handle": "edeka_center_angerbogen",
-   "url": "https://www.instagram.com/p/Dfz17teiicq/",
-   "format": null,
-   "thema": "Event/Aktion",
-   "multiple": 8.11,
-   "caption_anfang": "",
+   "thema": "Recruiting/Karriere",
+   "multiple": 8.25,
+   "caption_anfang": "Was macht unsere Unternehmenskultur im Alltag aus?",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
@@ -480,18 +427,18 @@
    "url": "https://www.instagram.com/p/DgSj3XGg91q/",
    "format": "Reel",
    "thema": "Humor/Team/Azubi",
-   "multiple": 7.98,
+   "multiple": 7.85,
    "caption_anfang": "nicht schon wieder ",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
    "gruppe": "EDEKA-Konten",
-   "handle": "edeka_doerflinger",
-   "url": "https://www.instagram.com/p/DgLEQhFo0ik/",
-   "format": "Reel",
-   "thema": "Event/Aktion",
-   "multiple": 7.52,
-   "caption_anfang": "Morgen ab 7 Uhr ist es endlich so weit! 🎉",
+   "handle": "edeka_center_angerbogen",
+   "url": "https://www.instagram.com/p/Df0VYJGjYji/",
+   "format": null,
+   "thema": "Humor/Team/Azubi",
+   "multiple": 7.71,
+   "caption_anfang": "",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
@@ -500,18 +447,58 @@
    "url": "https://www.instagram.com/p/DfzuFKdMJ38/",
    "format": null,
    "thema": "Rezept/Food",
-   "multiple": 7.44,
+   "multiple": 7.57,
    "caption_anfang": "",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
    "gruppe": "EDEKA-Konten",
-   "handle": "edeka.gunkel",
-   "url": "https://www.instagram.com/p/Dfz5VosxnVB/",
-   "format": "Reel",
+   "handle": "dein.edeka.schubert",
+   "url": "https://www.instagram.com/p/Df4_sPmANkI/",
+   "format": null,
+   "thema": "Recruiting/Karriere",
+   "multiple": 7.5,
+   "caption_anfang": "",
+   "messung": "gegen den eigenen Median des Kontos"
+  },
+  {
+   "gruppe": "EDEKA-Konten",
+   "handle": "ecenter_fabig_bueckeburg",
+   "url": "https://www.instagram.com/p/Dgw3_I9AcxA/",
+   "format": "Einzelbild",
+   "thema": "Humor/Team/Azubi",
+   "multiple": 7.43,
+   "caption_anfang": "🥩 Und auch unsere Fleischtheke hat es geschafft! 🏆",
+   "messung": "gegen den eigenen Median des Kontos"
+  },
+  {
+   "gruppe": "EDEKA-Konten",
+   "handle": "edeka.sigmund",
+   "url": "https://www.instagram.com/p/DggAcjJmE8e/",
+   "format": "Karussell",
    "thema": "Region/Lieferant",
    "multiple": 7.38,
-   "caption_anfang": "Ein zweiter EDEKA in Erbach? Ja, Ihr habt richtig gehört!👀💛 Da uns in den letzten Tagen so viele Nachrichten und Fragen ",
+   "caption_anfang": "",
+   "messung": "gegen den eigenen Median des Kontos"
+  },
+  {
+   "gruppe": "EDEKA-Konten",
+   "handle": "edeka_doerflinger",
+   "url": "https://www.instagram.com/p/DgLEQhFo0ik/",
+   "format": "Reel",
+   "thema": "Event/Aktion",
+   "multiple": 7.27,
+   "caption_anfang": "Morgen ab 7 Uhr ist es endlich so weit! 🎉",
+   "messung": "gegen den eigenen Median des Kontos"
+  },
+  {
+   "gruppe": "EDEKA-Konten",
+   "handle": "ecenter.lietz",
+   "url": "https://www.instagram.com/p/DfsOyxDiOBj/",
+   "format": null,
+   "thema": "nicht zugeordnet",
+   "multiple": 7.24,
+   "caption_anfang": "",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
