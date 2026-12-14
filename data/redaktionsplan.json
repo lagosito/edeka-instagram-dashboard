@@ -336,7 +336,9 @@
    "src": "Playpoint · Redaktionsplanung 27.11.2026",
    "st": "z",
    "o": "2026-12-17",
-   "bo": "app"
+   "bo": "app",
+   "fio": "https://f.io/p28DdtUn",
+   "fg": null
   },
   {
    "id": "p30",
@@ -617,7 +619,7 @@
   "2026-12-26",
   "2027-01-01"
  ],
- "updated": "2026-12-14T09:08:59.588Z",
+ "updated": "2026-12-14T10:41:27.894Z",
  "campaigns": [
   {
    "id": "bw",
