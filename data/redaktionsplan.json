@@ -2,7 +2,7 @@
  "entries": [
   {
    "id": "p1",
-   "d": "2026-11-30",
+   "d": "2026-12-01",
    "t": "08:00",
    "ch": "story",
    "ti": "App-Angebote KW 49",
@@ -26,7 +26,7 @@
   },
   {
    "id": "p3",
-   "d": "2026-12-01",
+   "d": "2026-11-30",
    "t": "14:00",
    "ch": "story",
    "ti": "Adventskalender-Türchen",
@@ -149,12 +149,13 @@
    "d": "2026-12-07",
    "t": "14:00",
    "ch": "story",
-   "ti": "Adventskalender-Türchen",
+   "ti": "Adventskalender-Türchena",
    "de": "Heutiges Türchen aus dem App-Adventskalender.",
    "src": "Playpoint · Redaktionsplanung 27.11.2026",
    "st": "g",
    "o": "2026-12-07",
-   "bo": "app"
+   "bo": "app",
+   "ar": null
   },
   {
    "id": "p14",
@@ -277,18 +278,6 @@
    "bo": "app"
   },
   {
-   "id": "p24",
-   "d": "2026-12-14",
-   "t": "10:00",
-   "ch": "reel",
-   "ti": "E center: Zusammenschnitt",
-   "de": "Veranstaltungs-Zusammenschnitt / Wein-Frage, Kommentare, Gutschein-Hinweis. Format im Plan noch offen (Reel / Story / Feed).",
-   "src": "Playpoint · Redaktionsplanung 27.11.2026",
-   "st": "z",
-   "o": "2026-12-14",
-   "bo": "frequenz"
-  },
-  {
    "id": "p25",
    "d": "2026-12-14",
    "t": "14:00",
@@ -318,11 +307,12 @@
    "t": "14:00",
    "ch": "story",
    "ti": "Adventskalender-Türchen",
-   "de": "Heutiges Türchen aus dem App-Adventskalender.",
+   "de": "Wine-Tasting mit Ask Toni recap",
    "src": "Playpoint · Redaktionsplanung 27.11.2026",
    "st": "g",
    "o": "2026-12-16",
-   "bo": "app"
+   "bo": "app",
+   "ar": null
   },
   {
    "id": "p28",
@@ -338,7 +328,7 @@
   },
   {
    "id": "p29",
-   "d": "2026-12-17",
+   "d": "2026-12-15",
    "t": "18:00",
    "ch": "karussell",
    "ti": "App-Angebote KW 51",
@@ -362,15 +352,16 @@
   },
   {
    "id": "p31",
-   "d": "2026-12-19",
+   "d": "2026-12-16",
    "t": "10:00",
    "ch": "reel",
-   "ti": "POV: Weihnachtsstress",
-   "de": "POV-Reel mit 50-Euro-Gutschein.",
+   "ti": "Wine-Tasting mit Ask Toni",
+   "de": "Wine-Tasting mit Ask Toni",
    "src": "Playpoint · Redaktionsplanung 27.11.2026",
    "st": "g",
    "o": "2026-12-19",
-   "bo": "frequenz"
+   "bo": "frequenz",
+   "ar": null
   },
   {
    "id": "p32",
@@ -398,7 +389,7 @@
   },
   {
    "id": "p34",
-   "d": "2026-12-20",
+   "d": "2026-12-17",
    "t": "18:00",
    "ch": "karussell",
    "ti": "App-Angebote KW 52",
@@ -626,7 +617,7 @@
   "2026-12-26",
   "2027-01-01"
  ],
- "updated": "2026-11-27T10:00:00.000Z",
+ "updated": "2026-12-14T09:08:59.588Z",
  "campaigns": [
   {
    "id": "bw",
