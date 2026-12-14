@@ -1,7 +1,9 @@
 /* Redaktionsplan / Social-Media-Kalender für @edeka.berlin
    Daten: data/redaktionsplan.json. Karten lassen sich verschieben (Maus, Touch mit langem Drücken),
    Texte bearbeiten, neu anlegen und löschen. Änderungen speichert diese statische Seite im Browser
-   (localStorage); „Änderungen kopieren“ gibt den Stand als JSON für data/redaktionsplan.json aus.
+   (localStorage) und schickt sie automatisch an edeka-ideen.vercel.app/api/plan; .github/workflows/plan.yml
+   schreibt data/redaktionsplan.json bzw. img/plan/<Karten-ID>.jpg für alle. Klappt das nicht, bleibt der Stand im
+   Browser und wird später erneut geschickt; „Änderungen kopieren“ gibt ihn zusätzlich als JSON aus.
    Der Kalender erscheint in „Übersicht“ und im Tab „Redaktionsplan“ (ein Exemplar, wird verschoben). */
 (function(){
   var CSS = ''
@@ -10,6 +12,11 @@
   + '.rp-seg{display:flex;gap:4px;background:#fff;border-radius:999px;padding:4px}'
   + '.rp-seg button,.rp-chip,.rp-btn{font:600 13.5px "Inter Tight",Inter,sans-serif;border:0;background:none;color:#3E3B33;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:38px}'
   + '.rp-seg button.on{background:#2A60FF;color:#fff}'
+  + '.rp-save{margin-left:auto;font:600 12.5px "Inter Tight",Inter,sans-serif;color:#6E6A60;padding:7px 12px;border-radius:999px;background:#fff;display:inline-flex;align-items:center;gap:6px}'
+  + '.rp-save:before{content:"";width:7px;height:7px;border-radius:50%;background:#B8B3A7}'
+  + '.rp-save.busy{color:#2A60FF}.rp-save.busy:before{background:#2A60FF;animation:rpblink 1s infinite}'
+  + '.rp-save.ok{color:#1A7F37}.rp-save.ok:before{background:#1A7F37}.rp-save.err{color:#B42318;white-space:normal}.rp-save.err:before{background:#B42318}'
+  + '@keyframes rpblink{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.rp-save.busy:before{animation:none}}'
   + '.rp-chip,.rp-btn{background:#fff;display:inline-flex;align-items:center;gap:7px}'
   + '.rp-chip.off{opacity:.4}.rp-btn:disabled{opacity:.4;cursor:default}'
   + '.rp-btn.pri{background:#2A60FF;color:#fff}.rp-btn.del{color:#A3301B}'
@@ -180,6 +187,7 @@
   /* Feed-Vorschau: welche Kanäle im Instagram-Raster landen, echte Beiträge aus data/feed_edeka_berlin.json */
   var FEEDCH = {reel:'Reel',karussell:'Karussell',aktion:'Aktion'};
   var PB = {}; /* gemeinsame Vorschaubilder aus img/plan/ (data/social/plan_bilder.json) */
+  var PBV = ''; /* Stand von plan_bilder.json, damit ersetzte Bilder nicht aus dem Cache kommen */
   var FD = null, IMGK = 'edeka-rp-img', PI = (function(){try{return JSON.parse(localStorage.getItem('edeka-rp-img'))||{}}catch(e){return {}}})(), FMSG = '';
   var ICO = {
     reel:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M9 3l3 5.5M15 3l3 5.5" /><path d="M10 12v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>',
@@ -216,8 +224,73 @@
   function evsOn(list,d){return list.filter(function(e){return e.d===d})}
   function narrow(){return window.matchMedia('(max-width:760px)').matches}
 
-  function store(){try{localStorage.setItem(KEY,JSON.stringify({base:BASE,entries:D.entries,updated:D.updated}))}catch(e){}}
-  function changed(){D.updated=new Date().toISOString();store();render();}
+  function store(){try{localStorage.setItem(KEY,JSON.stringify({base:BASE,entries:D.entries,weekNotes:D.weekNotes,holidays:D.holidays,updated:D.updated}))}catch(e){}}
+  function changed(){D.updated=new Date().toISOString();store();planSave();render();}
+
+  /* Für alle speichern: 3 s nach der letzten Änderung geht der Stand an api/plan; danach wartet das Dashboard,
+     bis data/redaktionsplan.json diesen Stand zeigt. Bis dahin bleibt er im Browser (geht also nicht verloren). */
+  var PAPI='https://edeka-ideen.vercel.app/api/plan', SV={t:null,busy:null,err:'',ok:0};
+  function post(body){return fetch(PAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(r.status!==202)throw new Error('status '+r.status)})}
+  function planSave(){clearTimeout(SV.t);SV.t=setTimeout(planSend,3000)}
+  function planSend(){
+    SV.t=null; if(SV.busy){planSave();return}
+    var stamp=D.updated;
+    SV.busy={t0:Date.now(),stamp:stamp}; SV.err=''; render();
+    post({art:'plan',plan:{entries:D.entries,weekNotes:D.weekNotes||{},holidays:D.holidays||{},updated:stamp}})
+      .then(planWait)
+      .catch(function(){SV.busy=null;SV.err='Speichern für alle hat gerade nicht geklappt. Deine Änderungen bleiben in diesem Browser, neuer Versuch in einer Minute.';render();clearTimeout(SV.t);SV.t=setTimeout(planSend,60000)});
+  }
+  function planWait(){
+    if(!SV.busy)return;
+    if(Date.now()-SV.busy.t0>8*60000){SV.busy=null;SV.err='Speichern dauert länger als üblich. Lade die Seite in ein paar Minuten neu.';render();return}
+    setTimeout(function(){
+      fetch('data/redaktionsplan.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+        if(!SV.busy)return;
+        if(j&&j.updated===SV.busy.stamp){
+          BASE=j.updated; SV.busy=null; SV.ok=Date.now(); setTimeout(render,20500);
+          if(D.updated===BASE){try{localStorage.removeItem(KEY)}catch(e){}}else{store();planSave()}
+          render();
+        }else planWait();
+      }).catch(planWait);
+    },10000);
+  }
+  window.addEventListener('beforeunload',function(ev){if(SV.t||SV.busy||IQ.length||IB){ev.preventDefault();ev.returnValue=''}});
+
+  /* Vorschaubilder für alle: nacheinander an api/plan (Art „bild“ bzw. „bild-weg“), dann auf plan_bilder.json warten. */
+  var IQ=[], IB=null;
+  function pbSrc(id){return PB[id]?PB[id]+(PBV?'?v='+encodeURIComponent(PBV):''):''}
+  function imgSrc(id){return PI[id]||pbSrc(id)}
+  function small(u,cb){
+    var im=new Image();
+    im.onload=function(){var S=[[540,720],[405,540],[300,400]],Q=[.72,.6,.5];
+      for(var i=0;i<S.length;i++)for(var j=0;j<Q.length;j++){var c=document.createElement('canvas');c.width=S[i][0];c.height=S[i][1];c.getContext('2d').drawImage(im,0,0,c.width,c.height);var d=c.toDataURL('image/jpeg',Q[j]);if(d.length<=56000){cb(d);return}}
+      cb(null)};
+    im.onerror=function(){cb(null)}; im.src=u;
+  }
+  function imgShare(id,has){IQ=IQ.filter(function(x){return x.id!==id});IQ.push({id:id,has:has});imgNext()}
+  function imgNext(){
+    if(IB||!IQ.length)return;
+    var job=IQ.shift(); IB={id:job.id,has:job.has,t0:Date.now(),v:PBV};
+    var fail=function(){IB=null;FMSG='Bild konnte gerade nicht für alle gespeichert werden; es bleibt in diesem Browser. Später erneut ziehen.';feed();imgNext()};
+    var go=function(b){post(b).then(function(){FMSG='Bild wird für alle gespeichert …';feed();imgWait()}).catch(fail)};
+    if(!job.has){go({art:'bild-weg',id:job.id});return}
+    if(!PI[job.id]){IB=null;imgNext();return}
+    small(PI[job.id],function(d){if(!d){fail();return}go({art:'bild',id:job.id,bild:d})});
+  }
+  function imgWait(){
+    if(!IB)return;
+    if(Date.now()-IB.t0>8*60000){IB=null;FMSG='';feed();imgNext();return}
+    setTimeout(function(){
+      fetch('data/social/plan_bilder.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(b){
+        if(!IB||!b||!b.bilder)return imgWait();
+        var da=!!b.bilder[IB.id], fertig=IB.has?(da&&b.erstellt!==IB.v):!da;
+        if(!fertig)return imgWait();
+        PB=b.bilder; PBV=b.erstellt||'';
+        if(IB.has){delete PI[IB.id];try{localStorage.setItem(IMGK,JSON.stringify(PI))}catch(e){}}
+        var id=IB.id; IB=null; FMSG=IQ.length?'Bild wird für alle gespeichert …':'Bild für alle gespeichert.'; feed(); if(V.sel===id)show(id); imgNext();
+      }).catch(imgWait);
+    },10000);
+  }
 
   function chip(e,big){
     return '<button class="rp-ev rp-'+e.ch+(e.st==='z'?' offen':'')+(moved(e)?' moved':'')+'" data-rpi="'+esc(e.id)+'" title="'+esc(e.ti)+'">'
@@ -374,7 +447,8 @@
   }
   function status(){
     var n=D.entries.filter(moved).length;
-    return '<div class="rp-status"><span>'+(V.msg?esc(V.msg):'Änderungen werden in diesem Browser gespeichert.')+'</span>'
+    var sm=saveText();
+    return '<div class="rp-status"><span'+(SV.err&&!SV.busy&&!SV.t?' style="color:#B42318"':'')+'>'+esc(sm)+'</span>'
       +(n?'<span><b>'+n+'</b> Karte'+(n>1?'n':'')+' verschoben</span>':'')
       +'<button class="rp-btn" data-rpa="new">+ Neue Karte</button>'
       +'<button class="rp-btn" data-rpa="undo"'+(V.undo.length?'':' disabled')+'>Rückgängig</button>'
@@ -382,6 +456,10 @@
       +(V.reset?'<button class="rp-btn del" data-rpa="resetok">Ja, auf Stand der Datei zurücksetzen</button><button class="rp-btn" data-rpa="resetno">Abbrechen</button>':'<button class="rp-btn" data-rpa="reset">Zurücksetzen</button>')
       +'</div>';
   }
+  function saveText(){return SV.busy||SV.t?'Wird für alle gespeichert …':SV.err?SV.err:V.msg?V.msg:(Date.now()-SV.ok<20000?'Für alle gespeichert.':'Änderungen werden automatisch für alle gespeichert.')}
+  /* Kleine Anzeige in der Leiste (die Bearbeiten-Leiste status() ist ausgeblendet) */
+  function saveTag(){var busy=SV.busy||SV.t, err=SV.err&&!busy, ok=!busy&&!err&&Date.now()-SV.ok<20000;
+    return '<span class="rp-save'+(busy?' busy':err?' err':ok?' ok':'')+'" role="status" aria-live="polite">'+esc(busy?'Wird für alle gespeichert …':err?SV.err:ok?'Für alle gespeichert':'Wird automatisch für alle gespeichert')+'</span>'}
   function acc(id,title,sum,body){
     if(!body)return '';
     var o=V.acc[id]===undefined?id==='ar':!!V.acc[id];
@@ -409,9 +487,9 @@
       +(p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':'')+ic+'</a>';
   }
   function planTile(e){
-    var b=BO[e.bo], c=b?b.c:'#B8B3A7', im=PI[e.id]||PB[e.id];
+    var b=BO[e.bo], c=b?b.c:'#B8B3A7', im=imgSrc(e.id);
     return '<button class="ig-t plan'+(e.st==='z'?' offen':'')+(im?' has':'')+(V.sel===e.id?' sel':'')+'" style="--b:'+c+'" data-rpi="'+esc(e.id)+'" data-rpswap="'+esc(e.id)+'" title="Geplant: '+esc(fmt(e.d)+(e.t?' '+e.t:'')+' · '+e.ti)+'">'
-      +(im?'<img src="'+im+'" alt="">':'')+'<span class="ig-dt">'+esc(fmt(e.d))+'</span>'
+      +(im?'<img src="'+esc(im)+'" alt="">':'')+'<span class="ig-dt">'+esc(fmt(e.d))+'</span>'
       +(e.ch==='reel'?ICO.reel:e.ch==='karussell'?ICO.carousel:'')
       +'<span class="ig-pl"><span>'+esc(e.ti)+'</span><small>'+(e.t?esc(e.t)+' · ':'')+esc(FEEDCH[e.ch])+(b?' · '+esc(b.n):'')+'</small></span></button>';
   }
@@ -427,7 +505,7 @@
       +'<div class="ig-tabs" aria-hidden="true"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 9.5v5l4-2.5z" fill="currentColor"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></span></div>'
       +'<div class="ig-g">'+pins.map(realTile).join('')+plan.map(planTile).join('')+rest.map(realTile).join('')+'</div>'
       +'<div class="ig-lg"><span><i style="background:#E9EEFF;box-shadow:inset 0 0 0 2px #2A60FF"></i>geplant (farbig = Botschaft)</span><span><i style="background:#8A8577"></i>schon online</span></div>'
-      +'<p class="ig-hint">'+(FMSG?'<span class="ig-msg">'+esc(FMSG)+'</span><br>':'')+'Kacheln aufeinander ziehen tauscht die Termine. <b>Bild auf eine geplante Kachel ziehen</b> (oder Kachel öffnen → Vorschaubild) zeigt den Look. Gezogene Bilder bleiben nur in diesem Browser; Bilder im Ordner img/plan/ (Dateiname = Karten-ID) sehen alle. Zeigt Reels, Karussells und Aktionen ab heute; Stories erscheinen nicht im Raster.</p></div>';
+      +'<p class="ig-hint">'+(FMSG?'<span class="ig-msg">'+esc(FMSG)+'</span><br>':'')+'Kacheln aufeinander ziehen tauscht die Termine. <b>Bild auf eine geplante Kachel ziehen</b> (oder Kachel öffnen → Vorschaubild) zeigt den Look. Bilder werden automatisch für alle gespeichert (das dauert etwa 1–2 Minuten). Zeigt Reels, Karussells und Aktionen ab heute; Stories erscheinen nicht im Raster.</p></div>';
   }
   function shrink(file,cb){
     var r=new FileReader();
@@ -437,6 +515,7 @@
   function setImg(id,url){
     var prev=PI[id]; if(url)PI[id]=url;else delete PI[id];
     try{localStorage.setItem(IMGK,JSON.stringify(PI));FMSG=''}catch(e){if(url){if(prev)PI[id]=prev;else delete PI[id]}FMSG='Speicher im Browser ist voll: erst andere Vorschaubilder entfernen.'}
+    if(url&&PI[id])imgShare(id,true);else if(!url&&PB[id])imgShare(id,false);
     feed(); if(V.sel===id)show(id);
   }
   function swap(a,b){
@@ -453,7 +532,7 @@
       /* + status()  Bearbeiten-Leiste vorerst ausgeblendet (06.12.2026) */
       + '<div class="rp-bar"><div class="rp-seg">'+[['monat','Monat'],['woche','Woche'],['tag','Tag'],['liste','Liste']].map(function(x){return '<button data-rpv="'+x[0]+'" class="'+(V.v===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'
       + (V.v==='woche'||V.v==='tag'?nav():'<div class="rp-seg">'+MONTHS.map(function(m){return '<button data-rpm="'+m.k+'" class="'+(V.m===m.k?'on':'')+'">'+m.n+'</button>'}).join('')+'</div>')
-      + '<div class="rp-chips" style="display:none" aria-hidden="true">'+Object.keys(CH).map(function(c){return '<button class="rp-chip rp-'+c+(V.off[c]?' off':'')+'" data-rpc="'+c+'"><i></i>'+esc(CH[c])+' '+cnt(c)+'</button>'}).join('')+'</div></div>'
+      + '<div class="rp-chips" style="display:none" aria-hidden="true">'+Object.keys(CH).map(function(c){return '<button class="rp-chip rp-'+c+(V.off[c]?' off':'')+'" data-rpc="'+c+'"><i></i>'+esc(CH[c])+' '+cnt(c)+'</button>'}).join('')+'</div>'+saveTag()+'</div>'
       + (V.v==='liste'?table():V.v==='woche'?week():V.v==='tag'?dayView():narrow()?agenda():grid());
     var b=$('rpback');
     var bn=$('rpbackn'), bl0=D.entries.filter(function(e){return !e.d}).length; if(bn)bn.textContent=bl0?bl0+(bl0===1?' Karte':' Karten'):'alles eingeplant';
@@ -472,7 +551,7 @@
       +'<label for="rpfbo">Botschaft</label><select id="rpfbo"><option value="">ohne Botschaft</option>'+BOK.map(function(k){return '<option value="'+k+'"'+(e.bo===k?' selected':'')+'>'+BO[k].n+'</option>'}).join('')+'</select>'
       +(function(){var w=e.d?artWeek(mon(e.d)):null;return '<label for="rpfar">Artikel der Woche</label><select id="rpfar"><option value="">kein Artikel</option>'+(w?w.arts.map(function(a){return '<option'+(e.ar===a.n?' selected':'')+'>'+esc(a.n)+'</option>'}).join(''):'')+(e.ar&&!(w&&w.arts.some(function(a){return a.n===e.ar}))?'<option selected>'+esc(e.ar)+'</option>':'')+'</select>'+(w?'':'<p class="sub2" style="margin:2px 0 0">'+(e.d?'Für diese Woche liegt keine Artikelplanung vor.':'Erst ein Datum setzen.')+'</p>')})()
       +'<label for="rpfsrc">Baustein</label><input id="rpfsrc" value="'+esc(e.src)+'">'
-      +(FEEDCH[e.ch]?'<label for="rpfimg">Vorschaubild für den Feed</label><div class="rp-row">'+(PI[e.id]?'<img src="'+PI[e.id]+'" alt="" style="width:54px;height:72px;object-fit:cover;border-radius:6px;flex:none">':'')+'<input id="rpfimg" type="file" accept="image/*" style="padding:8px 12px;flex:1 1 160px">'+(PI[e.id]?'<button class="rp-btn" data-rpa="imgdel">Bild entfernen</button>':'')+'</div>':'')
+      +(FEEDCH[e.ch]?'<label for="rpfimg">Vorschaubild für den Feed</label><div class="rp-row">'+(imgSrc(e.id)?'<img src="'+esc(imgSrc(e.id))+'" alt="" style="width:54px;height:72px;object-fit:cover;border-radius:6px;flex:none">':'')+'<input id="rpfimg" type="file" accept="image/*" style="padding:8px 12px;flex:1 1 160px">'+(imgSrc(e.id)?'<button class="rp-btn" data-rpa="imgdel">Bild entfernen</button>':'')+'</div>':'')
       +'<div class="rp-row" style="margin-top:12px"><button class="rp-btn pri" data-rpa="sv">Text speichern</button><span class="sub2" aria-live="polite">'+esc(msg||'')+'</span></div>'
       +'<label for="rpnd">Verschieben auf</label><div class="rp-row"><input type="date" id="rpnd" min="2026-11-30" max="2027-01-31" value="'+(e.d||'')+'"><button class="rp-btn" data-rpa="go">Übernehmen</button><button class="rp-btn" data-rpa="unplan">Ohne Termin</button></div>'
       +(e.d?'<div class="rp-row"><button class="rp-btn" data-rpa="dm">← Vortag</button><button class="rp-btn" data-rpa="dp">Folgetag →</button></div>':'')
@@ -508,7 +587,7 @@
       try{navigator.clipboard.writeText(txt).then(function(){V.msg='Stand kopiert: an make happen schicken, dann wird er für alle übernommen.';render()},function(){V.msg='Kopieren wurde vom Browser blockiert.';render()})}catch(err){V.msg='Kopieren wurde vom Browser blockiert.';render()}}
     else if(a==='reset'){V.reset=true;render()}
     else if(a==='resetno'){V.reset=false;render()}
-    else if(a==='resetok'){V.reset=false;try{localStorage.removeItem(KEY)}catch(e2){}closePanel();V.undo=[];load(true)}
+    else if(a==='resetok'){V.reset=false;clearTimeout(SV.t);SV.t=null;SV.err='';try{localStorage.removeItem(KEY)}catch(e2){}closePanel();V.undo=[];load(true)}
   }
 
   /* Ziehen: Maus und Stift sofort, Touch nach langem Drücken */
@@ -599,11 +678,14 @@
     fetch('data/redaktionsplan.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
       D=j; BASE=j.updated||null; D.entries.forEach(function(e){if(e.o===undefined)e.o=e.d});
       if(!forceFile){try{var s=JSON.parse(localStorage.getItem(KEY)||'null');
-        if(s&&s.entries){if(s.base===BASE){var fb={};D.entries.forEach(function(x){fb[x.id]=x.bo});s.entries.forEach(function(x){if(x.bo===undefined)x.bo=fb[x.id]||null});D.entries=s.entries;D.updated=s.updated}else{V.msg='Der Plan wurde zentral aktualisiert, lokale Änderungen wurden ersetzt.';localStorage.removeItem(KEY)}}}catch(e){}}
+        if(s&&s.entries&&s.updated===BASE){localStorage.removeItem(KEY)}
+        else if(s&&s.entries){if(s.base===BASE){var fb={};D.entries.forEach(function(x){fb[x.id]=x.bo});s.entries.forEach(function(x){if(x.bo===undefined)x.bo=fb[x.id]||null});D.entries=s.entries;if(s.weekNotes)D.weekNotes=s.weekNotes;if(s.holidays)D.holidays=s.holidays;D.updated=s.updated;planSave()}else{V.msg='Der Plan wurde zentral aktualisiert, lokale Änderungen wurden ersetzt.';localStorage.removeItem(KEY)}}}catch(e){}}
       if(new Date().toISOString().slice(0,7)==='2027-01')V.m='2027-01';
       V.day=clamp(today()); V.wk=mon(V.day);
       side(); render();
-      fetch('data/social/plan_bilder.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(b){if(b&&b.bilder){PB=b.bilder;feed()}}).catch(function(){});
+      fetch('data/social/plan_bilder.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(b){if(b&&b.bilder){PB=b.bilder;PBV=b.erstellt||'';feed()}
+        /* Bilder, die bisher nur in diesem Browser lagen, einmal für alle hochladen */
+        Object.keys(PI).forEach(function(id){if(byId(id))imgShare(id,true)})}).catch(function(){});
       fetch('data/feed_edeka_berlin.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(f){if(f&&f.posts){FD=f;feed()}}).catch(function(){});
       fetch('data/artikelplanung.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(a){if(a&&a.weeks){ART=a.weeks;D.artQuelle=a.quelle;render()}}).catch(function(){});
     }).catch(function(){var r=$('rp');if(r)r.innerHTML='<p class="sub2">Redaktionsplan konnte nicht geladen werden (data/redaktionsplan.json).</p>'});

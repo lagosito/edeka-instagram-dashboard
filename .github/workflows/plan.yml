@@ -1,0 +1,45 @@
+# Redaktionsplan: Änderungen aus dem Dashboard für alle speichern.
+# Das Dashboard ruft edeka-ideen.vercel.app/api/plan auf; das startet diesen Lauf per workflow_dispatch
+# mit dem Auftrag als JSON (Plan oder Vorschaubild). Das Dashboard wartet, bis die Datei neu ist.
+name: Redaktionsplan speichern
+
+on:
+  workflow_dispatch:
+    inputs:
+      auftrag:
+        description: 'Auftrag als JSON {art: plan|bild|bild-weg, ...}'
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+# Eigene Warteschlange für Plan und Bilder: GitHub hält pro Gruppe nur einen wartenden Lauf.
+# Das Dashboard schickt pro Gruppe immer erst den nächsten Auftrag, wenn der vorige fertig ist.
+concurrency:
+  group: redaktionsplan-${{ fromJSON(inputs.auftrag).art == 'plan' && 'plan' || 'bild' }}
+  cancel-in-progress: false
+
+jobs:
+  speichern:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Auftrag ausführen
+        env:
+          AUFTRAG: ${{ inputs.auftrag }}
+        run: python3 scripts/plan_speichern.py
+
+      - name: Speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data img
+          if git diff --cached --quiet; then echo "Keine Änderung"; exit 0; fi
+          git commit -m "Redaktionsplan: Änderung aus dem Dashboard"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 5; done
