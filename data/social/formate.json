@@ -73,7 +73,21 @@
    "beschreibung": "Kleines Budget, fertiges Gericht, Preis transparent.",
    "status": "startformat",
    "getestet": []
+  },
+  {
+   "id": "eigen-reel-gesund-bio-protein",
+   "regal": "bewaehrt",
+   "name": "Reel · Gesund/Bio/Protein",
+   "herkunft": "eigene Daten",
+   "multiple": 1.76,
+   "beitraege": 2,
+   "belege": [
+    "https://www.instagram.com/p/DgrodpXu2LK/",
+    "https://www.instagram.com/p/DgM8p1jhSbH/"
+   ],
+   "status": "belegt",
+   "getestet": []
   }
  ],
- "aktualisiert": "2026-12-13T18:58"
+ "aktualisiert": "2026-12-14T21:07"
 }
