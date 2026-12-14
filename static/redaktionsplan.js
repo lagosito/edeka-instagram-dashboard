@@ -12,6 +12,14 @@
   + '.rp-seg{display:flex;gap:4px;background:#fff;border-radius:999px;padding:4px}'
   + '.rp-seg button,.rp-chip,.rp-btn{font:600 13.5px "Inter Tight",Inter,sans-serif;border:0;background:none;color:#3E3B33;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:38px}'
   + '.rp-seg button.on{background:#2A60FF;color:#fff}'
+  + '.rp-fg{display:inline-flex;align-items:center;gap:4px;font:700 11px/1 "Inter Tight",Inter,sans-serif;font-style:normal;padding:3px 7px;border-radius:999px;margin:0 4px 2px 0;white-space:nowrap;vertical-align:middle}'
+  + '.rp-fg.offen{background:#E9EEFF;color:#2A60FF}.rp-fg.ok{background:#E3F4E8;color:#1A7F37}.rp-fg.aend{background:#FDE4DE;color:#A3301B}'
+  + '.rp-fgbox{background:#F7F6F2;border-radius:12px;padding:12px 14px;margin:12px 0 4px}.rp-fgbox h5{margin:0 0 8px;font:700 14px "Inter Tight",Inter,sans-serif;color:#16150F}'
+  + '.rp-fgbox .rp-btn{background:#fff}.rp-fgbox .rp-btn.pri{background:#1A7F37;color:#fff}.rp-fgbox .rp-btn.ae{color:#A3301B}'
+  + '.rp-fgv{display:inline-flex;align-items:center;gap:6px;font:600 14px "Inter Tight",Inter,sans-serif;color:#2A60FF;text-decoration:none;background:#fff;border-radius:999px;padding:9px 14px;min-height:38px;box-sizing:border-box}'
+  + '.rp-fgk{margin:6px 0 0;font-size:13.5px;color:#3E3B33;white-space:pre-wrap}'
+  + '.rp-fgl{display:flex;flex-direction:column;gap:6px}.rp-fgr{display:flex;gap:10px;align-items:center;width:100%;border:0;background:#fff;border-radius:10px;padding:10px 12px;text-align:left;cursor:pointer;font:500 13.5px "Inter Tight",Inter,sans-serif;color:#16150F}'
+  + '.rp-fgr small{color:#6E6A60;white-space:nowrap}.rp-fgr b{flex:1;font-weight:600}'
   + '.rp-save{margin-left:auto;font:600 12.5px "Inter Tight",Inter,sans-serif;color:#6E6A60;padding:7px 12px;border-radius:999px;background:#fff;display:inline-flex;align-items:center;gap:6px}'
   + '.rp-save:before{content:"";width:7px;height:7px;border-radius:50%;background:#B8B3A7}'
   + '.rp-save.busy{color:#2A60FF}.rp-save.busy:before{background:#2A60FF;animation:rpblink 1s infinite}'
@@ -292,9 +300,42 @@
     },10000);
   }
 
+  /* Video-Freigabe: e.fio = Frame.io-Link, e.fg = {s:'ok'|'aend', t:Zeitpunkt, k:Kommentar} */
+  var FGN={offen:'Zur Freigabe',ok:'Freigegeben',aend:'Änderung gewünscht'}, FGI={offen:'●',ok:'✓',aend:'✎'};
+  function fgOf(e){return e&&e.fio?((e.fg&&e.fg.s)||'offen'):null}
+  function fgBadge(e,lang){var f=fgOf(e);return f?'<em class="rp-fg '+f+'" title="Video: '+FGN[f]+'">'+FGI[f]+(lang?' '+FGN[f]:'')+'</em>':''}
+  function safeUrl(u){return /^https:\/\/[^\s"'<>]+$/.test(u||'')?u:''}
+  function fgWann(t){if(!t)return '';var d=new Date(t);return d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})+', '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr'}
+  function fgList(){
+    var l=D.entries.filter(fgOf), ord={offen:0,aend:1,ok:2};
+    if(!l.length)return '<p class="sub2" style="margin:0">Noch keine Videos zur Freigabe. make happen trägt den Frame.io-Link in der Karte ein, dann erscheint sie hier.</p>';
+    l.sort(function(a,b){return ord[fgOf(a)]-ord[fgOf(b)]||String(a.d||'9').localeCompare(String(b.d||'9'))});
+    return '<div class="rp-fgl">'+l.map(function(e){return '<button class="rp-fgr" data-rpi="'+esc(e.id)+'">'+fgBadge(e,true)+'<b>'+esc(e.ti)+'</b><small>'+(e.d?fmt(e.d):'ohne Termin')+'</small></button>'}).join('')+'</div>';
+  }
+  function sumFg(){
+    var n={offen:0,ok:0,aend:0}; D.entries.forEach(function(e){var f=fgOf(e);if(f)n[f]++});
+    var p=[]; if(n.offen)p.push(n.offen+' warten'); if(n.aend)p.push(n.aend+' mit Änderung'); if(n.ok)p.push(n.ok+' freigegeben');
+    return p.length?p.join(' · '):'noch keine Videos';
+  }
+  function fgBox(e){
+    var f=fgOf(e), u=safeUrl(e.fio), h='<div class="rp-fgbox"><h5>Video &amp; Freigabe</h5>';
+    if(f){
+      h+=(u?'<a class="rp-fgv" href="'+esc(u)+'" target="_blank" rel="noopener">▶ Video in Frame.io ansehen ↗</a>':'')
+        +'<p style="margin:10px 0 0">'+fgBadge(e,true)+(e.fg&&e.fg.t?'<span class="sub2">'+esc(fgWann(e.fg.t))+'</span>':'')+'</p>'
+        +(e.fg&&e.fg.k?'<p class="rp-fgk">„'+esc(e.fg.k)+'“</p>':'');
+      if(f==='offen')h+='<label for="rpfgk">Kommentar (bei Änderungswunsch bitte ausfüllen)</label><textarea id="rpfgk" rows="2" placeholder="z. B. Preis-Störer größer, Musik leiser"></textarea>'
+        +'<div class="rp-row" style="margin-top:8px"><button class="rp-btn pri" data-rpa="fgok">✓ Freigeben</button><button class="rp-btn ae" data-rpa="fgae">✎ Änderung gewünscht</button></div>';
+      else h+='<div class="rp-row" style="margin-top:8px"><button class="rp-btn" data-rpa="fgreset">Entscheidung zurücknehmen</button></div>';
+    }
+    h+='<label for="rpffio">Frame.io-Link'+(f?'':' (damit das Video hier freigegeben werden kann)')+'</label><div class="rp-row"><input id="rpffio" type="url" inputmode="url" placeholder="https://f.io/…" value="'+esc(e.fio||'')+'" style="flex:1 1 180px"><button class="rp-btn" data-rpa="fiosv">Link speichern</button></div>'
+      +(f?'<p class="sub2" style="margin:4px 0 0">Neuer Link = neue Version: die Freigabe beginnt dann von vorn.</p>':'');
+    if(V.fgm){h+='<p class="sub2" role="status" style="margin:8px 0 0;color:#16150F"><b>'+esc(V.fgm)+'</b></p>';V.fgm=''}
+    return h+'</div>';
+  }
+  function fgSet(patch,m){change(V.sel,patch);V.fgm=m;show(V.sel)}
   function chip(e,big){
     return '<button class="rp-ev rp-'+e.ch+(e.st==='z'?' offen':'')+(moved(e)?' moved':'')+'" data-rpi="'+esc(e.id)+'" title="'+esc(e.ti)+'">'
-      +bo(e)+(e.t&&!big?'<span>'+esc(e.t)+'</span>':'')+esc(e.ti)+(big?'<small>'+esc(e.de)+'</small>':'')+'</button>';
+      +fgBadge(e,big)+bo(e)+(e.t&&!big?'<span>'+esc(e.t)+'</span>':'')+esc(e.ti)+(big?'<small>'+esc(e.de)+'</small>':'')+'</button>';
   }
   function grid(){
     var first=V.m+'-01', d=add(first,-wd(first)), list=vis(), hol=D.holidays||[];
@@ -447,7 +488,7 @@
   }
   function status(){
     var n=D.entries.filter(moved).length;
-    var sm=saveText();
+    var sm=saveMsg();
     return '<div class="rp-status"><span'+(SV.err&&!SV.busy&&!SV.t?' style="color:#B42318"':'')+'>'+esc(sm)+'</span>'
       +(n?'<span><b>'+n+'</b> Karte'+(n>1?'n':'')+' verschoben</span>':'')
       +'<button class="rp-btn" data-rpa="new">+ Neue Karte</button>'
@@ -456,13 +497,13 @@
       +(V.reset?'<button class="rp-btn del" data-rpa="resetok">Ja, auf Stand der Datei zurücksetzen</button><button class="rp-btn" data-rpa="resetno">Abbrechen</button>':'<button class="rp-btn" data-rpa="reset">Zurücksetzen</button>')
       +'</div>';
   }
-  function saveText(){return SV.busy||SV.t?'Wird für alle gespeichert …':SV.err?SV.err:V.msg?V.msg:(Date.now()-SV.ok<20000?'Für alle gespeichert.':'Änderungen werden automatisch für alle gespeichert.')}
+  function saveMsg(){return SV.busy||SV.t?'Wird für alle gespeichert …':SV.err?SV.err:V.msg?V.msg:(Date.now()-SV.ok<20000?'Für alle gespeichert.':'Änderungen werden automatisch für alle gespeichert.')}
   /* Kleine Anzeige in der Leiste (die Bearbeiten-Leiste status() ist ausgeblendet) */
   function saveTag(){var busy=SV.busy||SV.t, err=SV.err&&!busy, ok=!busy&&!err&&Date.now()-SV.ok<20000;
     return '<span class="rp-save'+(busy?' busy':err?' err':ok?' ok':'')+'" role="status" aria-live="polite">'+esc(busy?'Wird für alle gespeichert …':err?SV.err:ok?'Für alle gespeichert':'Wird automatisch für alle gespeichert')+'</span>'}
   function acc(id,title,sum,body){
     if(!body)return '';
-    var o=V.acc[id]===undefined?id==='ar':!!V.acc[id];
+    var o=V.acc[id]===undefined?(id==='ar'||(id==='fg'&&D.entries.some(function(e){var f=fgOf(e);return f&&f!=='ok'}))):!!V.acc[id];
     return '<section class="rp-acc'+(o?' open':'')+'"><button class="rp-acch" data-rpacc="'+id+'" aria-expanded="'+o+'"><span class="cv" aria-hidden="true">›</span><b>'+title+'</b><span class="sm">'+sum+'</span></button>'+(o?'<div class="rp-accb">'+body+'</div>':'')+'</section>';
   }
   function sumNext(){
@@ -526,7 +567,8 @@
   function render(){
     var root=$('rp'); if(!root||!D)return;
     var cnt=function(c){return D.entries.filter(function(e){return e.ch===c&&inM(e)}).length};
-    root.innerHTML = acc('ka','Kampagnen',sumKa(),campaigns())
+    root.innerHTML = acc('fg','Video-Freigaben',sumFg(),fgList())
+      + acc('ka','Kampagnen',sumKa(),campaigns())
       + acc('bo','Botschaften',sumBo(),bos())
       + acc('ar','Artikel der Woche',sumArt(),articles())
       /* + status()  Bearbeiten-Leiste vorerst ausgeblendet (06.12.2026) */
@@ -545,6 +587,7 @@
     var opts=Object.keys(CH).map(function(c){return '<option value="'+c+'"'+(c===e.ch?' selected':'')+'>'+CH[c]+'</option>'}).join('');
     $('rppc').innerHTML='<span class="rp-tag rp-'+e.ch+'"><i></i>'+esc(CH[e.ch])+'</span> '+bo(e)+'<h4>'+esc(e.ti)+'</h4>'
       +'<div class="sub2"><b style="color:#16150F">'+fmt(e.d)+(e.d?' '+e.d.slice(0,4):'')+(e.t?' · '+esc(e.t)+' Uhr':'')+'</b>'+(e.d?' · KW '+kw(e.d):'')+(moved(e)?' · ursprünglich '+esc(fmt(e.o)):'')+'</div>'+(e.ar?'<span class="rp-ar">Artikel: '+esc(e.ar)+'</span>':'')+(kaOf(e.d)?'<p class="sub2" style="margin:8px 0 0">Kampagne: '+kaTag(e.d)+' „'+esc(kaOf(e.d).claim)+'“'+(kaOf(e.d).regel?'<br>'+esc(kaOf(e.d).regel):'')+'</p>':'')
+      +fgBox(e)
       +'<label for="rpfti">Titel</label><input id="rpfti" value="'+esc(e.ti)+'">'
       +'<label for="rpfde">Beschreibung</label><textarea id="rpfde" rows="3">'+esc(e.de)+'</textarea>'
       +'<div class="rp-row"><div><label for="rpfch">Kanal</label><select id="rpfch">'+opts+'</select></div><div><label for="rpft">Uhrzeit</label><input id="rpft" type="time" value="'+esc(e.t)+'"></div></div>'
@@ -582,6 +625,14 @@
     else if(a==='delok'){var i=D.entries.findIndex(function(x){return x.id===V.sel});if(i>-1){var r=Object.assign({},D.entries[i]);r._del=true;r._i=i;V.undo.push(r);D.entries.splice(i,1);closePanel();changed()}}
     else if(a==='new'){var id='n'+Date.now().toString(36);D.entries.push({id:id,d:null,t:'',ch:'reel',ti:'Neue Karte',de:'',src:'',st:'z',o:null,bo:null});V.undo.push({id:id,_new:true});changed();show(id,'Text eintragen, speichern und die Karte aus „Noch ohne Termin“ auf einen Tag ziehen.');var f=$('rpfti');if(f){f.focus();f.select()}}
     else if(a==='imgdel'){if(V.sel)setImg(V.sel,null)}
+    else if(a==='fiosv'){if(!e)return;var u=$('rpffio').value.trim();
+      if(u&&!safeUrl(u)){V.fgm='Bitte einen vollständigen Link (https://…) eintragen.';show(V.sel);return}
+      if(u===(e.fio||'')){V.fgm='Keine Änderung.';show(V.sel);return}
+      fgSet({fio:u||null,fg:null},u?'Link gespeichert: das Video wartet jetzt auf Freigabe.':'Link entfernt.')}
+    else if(a==='fgok'||a==='fgae'){if(!e)return;var k=($('rpfgk')&&$('rpfgk').value.trim())||'';
+      if(a==='fgae'&&!k){V.fgm='Bitte kurz schreiben, was geändert werden soll.';show(V.sel);var f2=$('rpfgk');if(f2)f2.focus();return}
+      fgSet({fg:{s:a==='fgok'?'ok':'aend',t:new Date().toISOString(),k:k.slice(0,1000)}},a==='fgok'?'Freigegeben, danke! Wird für alle gespeichert.':'Änderungswunsch gespeichert, make happen sieht ihn sofort.')}
+    else if(a==='fgreset'){if(e)fgSet({fg:null},'Entscheidung zurückgenommen.')}
     else if(a==='undo'){var p=V.undo.pop();if(p&&p._multi){p._multi.forEach(function(o){var t0=byId(o.id);if(t0)Object.assign(t0,o)});changed()}else if(p){if(p._new){D.entries=D.entries.filter(function(x){return x.id!==p.id});if(V.sel===p.id)closePanel()}else if(p._del){var i2=p._i;delete p._del;delete p._i;D.entries.splice(Math.min(i2,D.entries.length),0,p)}else{var t=byId(p.id);if(t)Object.assign(t,p)}changed()}}
     else if(a==='copy'){var txt=JSON.stringify({entries:D.entries,weekNotes:D.weekNotes,holidays:D.holidays,updated:D.updated},null,1);
       try{navigator.clipboard.writeText(txt).then(function(){V.msg='Stand kopiert: an make happen schicken, dann wird er für alle übernommen.';render()},function(){V.msg='Kopieren wurde vom Browser blockiert.';render()})}catch(err){V.msg='Kopieren wurde vom Browser blockiert.';render()}}
