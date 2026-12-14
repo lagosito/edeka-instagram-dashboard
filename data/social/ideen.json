@@ -1177,6 +1177,172 @@
     "Rate, wie weit der Käse reist",
     "Drei Fragen, die jede Theke kennt"
    ]
+  },
+  "2026-W52": {
+   "von": "2026-12-21",
+   "bis": "2026-12-27",
+   "erstellt": "2026-12-14T22:37",
+   "modell": "anthropic/claude-sonnet-5.5",
+   "fokus": "",
+   "ideen": [
+    {
+     "titel": "Rouladen-Theke: Wer schneidet für dein Fest?",
+     "konzept": "frischetheke",
+     "botschaft": "frische",
+     "kanal": "reel",
+     "tag": "2026-12-21",
+     "hook": "Rouladen für den Tisch. Frisch vom Tresen.",
+     "mechanik": "Echter Dreh an der Bedientheke: Nahaufnahme Fleisch, Hände beim Schneiden, Gegensatzpaar als Hook eingeblendet. Danach Häkchen-Liste, ein Produkt pro Zeile (Rouladen, Schmorbraten, Gulasch), maximal drei Wörter je Zeile. Endbild mit Marktstandort, Signatur der Kampagne am Schluss.",
+     "caption": "Rouladen, Schmorbraten oder Gulasch? 🥩 Das Theken-Team schneidet für dein Fest.\n\nGlaubst du nicht? Überzeug dich selbst.\n\n#edekaberlin #frischetheke",
+     "warum": "Reels liegen bei 1,89x, frische ist mit 0,53x trotz 13 Beiträgen schwach, weil der sichtbare Beweis fehlt; die Mechanik stammt vom 9,91x-Reel von edeka.hessenring.",
+     "produktion": "dreh",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Markt und Theken-Team für den Dreh",
+      "Freigabe Artikel Rinderrouladen (Artikel der Woche, Platz 2)"
+     ],
+     "id": "idee-202612142237-1",
+     "status": "offen"
+    },
+    {
+     "titel": "Wer sitzt bei dir am Tisch?",
+     "konzept": "wrapped",
+     "botschaft": "frequenz",
+     "kanal": "reel",
+     "tag": "2026-12-22",
+     "hook": "Dein Weihnachtstisch, gewrapped.",
+     "mechanik": "Wrapped-Optik als KI-Video (Seedance 2.5): eine Familie am Tisch, dynamische Kamera, eingeblendete Karten wie „Platz 1: Oma“, „Meistgegessen: Rotkohl“. Letzte Karte: „Kein Platz bleibt leer.“ Kein Preis, kein Vergleich, nur Wert.",
+     "caption": "Wer fehlt an deinem Tisch nie? 🎄 Genuss, damit kein Platz leer bleibt.\n\nGlaubst du nicht? Überzeug dich selbst.\n\n#edekaberlin",
+     "warum": "Humor/Team und Beteiligungsformate liegen bei etwa 2x, Preis-Themen bei 0,21x; die Weihnachtsregel verlangt Wert statt Preis.",
+     "produktion": "ki-video",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Wrapped-Designsprache und Kartentexte freigeben",
+      "Rotkohl-Nennung: Kühne Rotkohl ist Artikel der Woche"
+     ],
+     "id": "idee-202612142237-2",
+     "status": "offen"
+    },
+    {
+     "titel": "Herkunft am Tresen: Wer liefert dein Festessen?",
+     "konzept": "frischetheke",
+     "botschaft": "region",
+     "kanal": "karussell",
+     "tag": "2026-12-23",
+     "hook": "Woher kommt dein Festessen?",
+     "mechanik": "Karussell 1080x1350 mit je einem Slide pro Station: Gesicht vom Theken-Team, Herkunft, Begriff dazu. Slides im Dank-an-Menschen-Stil wie beim Auszeichnungs-Beitrag aus Bückeburg. Letzter Slide führt in die EDEKA App.",
+     "caption": "Herkunft ist unser Beweis. 📍 Frag am Tresen nach.\n\nJetzt App 📱 herunterladen - Link in der BIO!\n\n#edekaberlin",
+     "warum": "region ist mit 1,36x die stärkste Botschaft pro Beitrag und wird am seltensten bespielt; Produkt/Qualität hat 30 Kommentare.",
+     "produktion": "design",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Lieferant und Herkunft der Theken-Ware",
+      "Freigabe Fotos Team",
+      "Karussell liegt im Median unter Reel (0,39x), ggf. als Reel umsetzen"
+     ],
+     "id": "idee-202612142237-3",
+     "status": "offen"
+    },
+    {
+     "titel": "Letzter Einkaufstag: Das Team vor Ladenschluss",
+     "konzept": "jonahmohma",
+     "botschaft": "frequenz",
+     "kanal": "reel",
+     "tag": "2026-12-24",
+     "hook": "Heiligabend, 13 Uhr. Noch Butter da?",
+     "mechanik": "Comedy-Reel mit Jonahmohma im Markt: Eine Person, ein Ort, Pointe in den ersten zwei Sekunden, ein wiederkehrender Gag (Last-Minute-Einkaufsliste). Echter Dreh im Markt. Endbild mit Hinweis auf verkürzte Öffnungszeiten.",
+     "caption": "Last-Minute-Einkauf? Wir haben noch auf. 🛒\n\n#edekaberlin",
+     "warum": "Humor/Team liegt bei 2,0x, der Huber-Reel mit Pointe in zwei Sekunden bei 9,68x des eigenen Medians; Heiligabend ist letzter Einkaufstag.",
+     "produktion": "dreh",
+     "aufwand": "groß",
+     "klaeren": [
+      "Zusammenarbeit und Termin mit Jonahmohma, Start offen",
+      "Öffnungszeiten Heiligabend je Markt",
+      "Freigabe Dreh im Markt"
+     ],
+     "id": "idee-202612142237-4",
+     "status": "offen"
+    },
+    {
+     "titel": "Preisschreck hat Feiertagspause",
+     "konzept": "preisschreck",
+     "botschaft": "app",
+     "kanal": "tiktok",
+     "tag": "2026-12-25",
+     "hook": "Sogar der Preisschreck hat heute frei.",
+     "mechanik": "KI-Video (Seedance 2.5): Die App-Figur sitzt gemütlich am Festtisch, nichts erschreckt sie. Wiederkehrende Figur im gleichen Aufbau wie die Serie. Keine Preise, kein Vergleich, CTA in die App.",
+     "caption": "Feiertagsruhe. 🎄 Die App wartet schon auf dein nächstes Mal.\n\nJetzt App 📱 herunterladen - Link in der BIO!",
+     "warum": "App ist mit 0,32x die schwächste Botschaft; eine wiedererkennbare Figur nach der Migros-Mechanik gibt der App ein Gesicht.",
+     "produktion": "ki-video",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Figurendesign Preisschreck als Vorlage",
+      "Weihnachtsregel: kein Preis im Clip, Freigabe"
+     ],
+     "id": "idee-202612142237-5",
+     "status": "offen"
+    },
+    {
+     "titel": "Rezept für den 2. Feiertag: Reste mit Rotkohl",
+     "konzept": "artikel",
+     "botschaft": "app",
+     "kanal": "reel",
+     "tag": "2026-12-26",
+     "hook": "Reste vom Fest? Daraus wird Neues.",
+     "mechanik": "Echter Dreh: Rezept in drei Schritten mit Kühne Rotkohl und Rinderresten, Häkchen-Liste der Zutaten. Zutatenliste im Endbild mit CTA in die EDEKA App. Märkte sind zu, daher Rezept zum Nachkochen statt Marktbesuch.",
+     "caption": "Aus Resten wird Genuss. 🍽️ Zutaten in der EDEKA App.\n\nJetzt App 📱 herunterladen - Link in der BIO!\n\n#edekaberlin",
+     "warum": "Rezept/Food hat 10 Kommentare, die Mechanik mit Häkchen-Liste erreichte bei Hessenring 9,91x.",
+     "produktion": "dreh",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Rezept und Mengen",
+      "Zutaten in der App hinterlegt?"
+     ],
+     "id": "idee-202612142237-6",
+     "status": "offen"
+    },
+    {
+     "titel": "Silvester-Vorfreude: Sekt oder alkoholfrei?",
+     "konzept": "artikel",
+     "botschaft": "frequenz",
+     "kanal": "story",
+     "tag": "2026-12-27",
+     "hook": "Team Freixenet oder Team Legero?",
+     "mechanik": "Story-Reihe 1080x1920 mit Umfrage-Sticker, ein Gedanke pro Frame. Zeigt Freixenet Carta und Legero alkoholfrei als Auswahl, letzter Frame mit Hinweis auf den Einkauf vor Silvester. Kein Preis, kein Vergleich.",
+     "caption": "Team Sekt 🥂 oder Team alkoholfrei? Stimm ab.",
+     "warum": "Frage-Einstiege mit zwei Optionen passen zur Stimme, und der Wochenabschluss braucht einen Anlass für Silvester (Posten ab 21.12.).",
+     "produktion": "design",
+     "aufwand": "klein",
+     "klaeren": [
+      "Tonalität alkoholfrei und Alkohol, Jugendschutz-Hinweis prüfen",
+      "Bildfreigabe Produkte"
+     ],
+     "id": "idee-202612142237-7",
+     "status": "offen"
+    },
+    {
+     "titel": "Gewinn-Auslosung: Gesicht und Moment",
+     "konzept": "gutscheine",
+     "botschaft": "frequenz",
+     "kanal": "aktion",
+     "tag": "2026-12-23",
+     "hook": "Heute wird gelost. Wer ist dabei?",
+     "mechanik": "Ergänzt die geplante Auslosung vom 23.12. mit einem Story-Countdown und Live-Moment im Markt. Gewinner werden zu Gesichtern. Verbindung zu den 100 Gutscheinen nur, wenn Mechanik geklärt ist.",
+     "caption": "Heute wird gelost! 🎁\n\n[klären: Teilnahmebedingungen]",
+     "warum": "Gewinnspiele liegen bei 1,7x des Medians, der Beteiligungsaufruf bei 2,27x.",
+     "produktion": "design",
+     "aufwand": "klein",
+     "klaeren": [
+      "Teilnahmebedingungen",
+      "Ob die 100 Gutscheine à 100 € hier eingebunden werden, Start und Verteilung offen",
+      "Gewinnerauswahl und Datenschutz"
+     ],
+     "id": "idee-202612142237-8",
+     "status": "offen"
+    }
+   ],
+   "archiv": [],
+   "verworfen_titel": []
   }
  },
  "konzepte": [

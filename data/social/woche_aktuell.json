@@ -1,0 +1,112 @@
+{
+ "kernsatz": "Zwei Reels tragen die Woche: der Casting-Aufruf holt 75 Messwerte, also 2,27x des Medians von 33, der Angebots-Reel nur 7 (0,21x), während Reels insgesamt mit Median 62,5 bei 1,89x liegen und Einzelbild mit 16 bei 0,48x.",
+ "eigen": [
+  {
+   "url": "https://www.instagram.com/p/DgxcIjxAvj6/",
+   "warum": "Ein Beteiligungsaufruf mit klarer Rolle (Gesicht der Kampagne) statt Produkt, bei Gewinnspielen nur über Likes gemessen, reicht trotzdem für 75 und damit 2,27x des Medians."
+  },
+  {
+   "url": "https://www.instagram.com/p/Dg0N0wBJHxy/",
+   "warum": "Angebots-Reel ohne Preis oder Nutzen im Hook, nur mit der allgemeinen Zeile für Kochfans, landet mit 7 Messwerten bei 0,21x und damit unter einem Zehntel des Reel-Medians von 62,5."
+  }
+ ],
+ "mechaniken": [
+  {
+   "url": "https://www.instagram.com/p/Df5QrBNqebt/",
+   "handle": "edeka.hessenring",
+   "mechanik": "Hook als Gegensatzpaar in Sekunde eins, danach im Text eine Häkchen-Liste, ein Produkt pro Zeile, als Beweisliste statt als Fließtext.",
+   "botschaft": "frische"
+  },
+  {
+   "url": "https://www.instagram.com/p/Df42apuNP1H/",
+   "handle": "edekavogt",
+   "mechanik": "Dank an den Ort beim Namen nennen und im selben Clip den nächsten Termin mit Datum und Ort nachschieben, als feste Serien-Signatur.",
+   "botschaft": "region"
+  },
+  {
+   "url": "https://www.instagram.com/p/Df-EhIroX0t/",
+   "handle": "edeka_huber",
+   "mechanik": "Pointe in den ersten zwei Sekunden, eine Person, ein Ort, und der Chef als wiederkehrender Gag, der ohne Erklärung funktioniert.",
+   "botschaft": "frequenz"
+  },
+  {
+   "url": "https://www.instagram.com/p/DgwydJfm27F/",
+   "handle": "dein.edeka.schubert",
+   "mechanik": "Karussell mit Gesichtern aus mehreren Abteilungen und je einem Begriff pro Slide, der wörtlich aus dem Workshop kommt.",
+   "botschaft": "frequenz"
+  },
+  {
+   "url": "https://www.instagram.com/p/Dgw3_I9AcxA/",
+   "handle": "ecenter_fabig_bueckeburg",
+   "mechanik": "Auszeichnung als Beweis: Team vor der Theke, Urkunde im Bild, Dank an die Menschen statt an das Produkt.",
+   "botschaft": "frische"
+  },
+  {
+   "url": "https://www.instagram.com/reel/DgzW8V_Pt2-/",
+   "handle": "migros",
+   "mechanik": "Wiederkehrende Figur mit Spitznamen und identischem Aufbau, damit das Publikum die Serie nach zwei Sekunden erkennt.",
+   "botschaft": "frequenz"
+  }
+ ],
+ "erkenntnisse": [
+  {
+   "text": "Reels sind der Motor der Woche: 6 Beiträge, Median 62,5, das sind 1,89x, während Einzelbild auf 16 (0,48x) und Karussell auf 13 (0,39x) kommen.",
+   "botschaft": "frequenz"
+  },
+  {
+   "text": "region ist die stärkste Botschaft pro Beitrag (1,36x bei nur 2 Beiträgen) und wird am seltensten bespielt, hier liegt der günstigste Hebel.",
+   "botschaft": "region"
+  },
+  {
+   "text": "app ist mit 0,32x bei 2 Beiträgen die schwächste Botschaft, und von 246 Kommentaren zielen nur 1 auf die App und 2 auf den Preis.",
+   "botschaft": "app"
+  },
+  {
+   "text": "frische ist mit 13 Beiträgen die meistbespielte Botschaft, steht aber nur bei 0,53x, Menge ersetzt hier keinen sichtbaren Beweis.",
+   "botschaft": "frische"
+  },
+  {
+   "text": "Lob für Content (56) und Markt/Service (32) liegen vor Produkt/Qualität (30): die Leute reagieren auf Menschen und Abläufe, nicht auf Sortiment.",
+   "botschaft": "frequenz"
+  }
+ ],
+ "post_ideen_aus_kommentaren": [
+  "Fragt-uns-Reel: die 32 Markt/Service-Kommentare als Aufhänger, das Team antwortet vor der Kamera im Markt [klären: welche Märkte und welche konkreten Fragen]",
+  "Theken-Slide aus den 30 Produkt/Qualität-Kommentaren, Herkunft am Tresen zeigen und die Antwort in die EDEKA App weiterführen [klären: Lieferant und Freigabe]",
+  "10-Euro-Rezept aus den 10 Rezept/Idee-Kommentaren bauen, das Format ist im Konto bereits eingeführt [klären: Rezept und belegte Preise]"
+ ],
+ "nominiert": {
+  "name": "Kompetenz-Treffen",
+  "quelle_url": "https://www.instagram.com/p/Df5QrBNqebt/",
+  "rezept": [
+   [
+    "0 bis 2 s",
+    "Nahaufnahme vom Produkt auf dem Grill, Hook als Gegensatzpaar eingeblendet, kein Sprecher"
+   ],
+   [
+    "2 bis 5 s",
+    "Hände im Bild, Schnitt und Hitze hörbar, zwei harte Schnitte"
+   ],
+   [
+    "5 bis 9 s",
+    "Gastgeber und Team im Bild, kurzer O-Ton [klären: O-Ton und Freigabe]"
+   ],
+   [
+    "9 bis 14 s",
+    "Häkchen-Liste, pro Sekunde ein Produkt eingeblendet, maximal drei Wörter je Zeile"
+   ],
+   [
+    "14 bis 18 s",
+    "Gruppenmoment am Tisch, Genuss statt Erklärung"
+   ],
+   [
+    "18 bis 20 s",
+    "Endbild mit Standort und Hinweis in die EDEKA App"
+   ]
+  ],
+  "warum": "9,91x des eigenen Medians beim stärksten Referenzbeitrag, und die Mechanik ist ohne Inhalt übertragbar: Gegensatz-Hook in Sekunde eins, Häkchen-Liste als Beweis, Ausgang in die App."
+ },
+ "_modell": "anthropic/claude-sonnet-5.5",
+ "woche": "2026-12-14",
+ "erstellt": "2026-12-14T22:36"
+}

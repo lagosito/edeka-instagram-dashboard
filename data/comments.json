@@ -1,132 +1,146 @@
 {
- "stand": "2026-12-07 16:58",
- "n_posts": 19,
- "n_kommentare": 352,
- "kosten_usd": 0.028215,
+ "stand": "2026-12-14 22:34",
+ "n_posts": 17,
+ "n_kommentare": 246,
+ "kosten_usd": 0.026281,
  "ton": {
-  "positiv": 83,
-  "neutral": 11,
-  "negativ": 7
+  "positiv": 75,
+  "neutral": 8,
+  "negativ": 17
  },
  "n_ton": {
-  "positiv": 292,
-  "neutral": 37,
-  "negativ": 23
+  "positiv": 185,
+  "neutral": 19,
+  "negativ": 42
  },
  "themen": [
   {
    "thema": "Sonstiges",
-   "anzahl": 180
+   "anzahl": 115
   },
   {
    "thema": "Lob für Content",
-   "anzahl": 113
+   "anzahl": 56
   },
   {
    "thema": "Markt/Service",
-   "anzahl": 34
+   "anzahl": 32
   },
   {
    "thema": "Produkt/Qualität",
-   "anzahl": 13
+   "anzahl": 30
   },
   {
    "thema": "Rezept/Idee",
-   "anzahl": 6
+   "anzahl": 10
   },
   {
    "thema": "Preis",
-   "anzahl": 3
+   "anzahl": 2
   },
   {
    "thema": "App/Angebote",
-   "anzahl": 3
+   "anzahl": 1
   }
  ],
  "offene_fragen": 0,
  "beispiele": [
   {
-   "text": "Ich selbst bin kein Fußball Fan außer von meiner Tochter😅, aber meine Tochter. Diese wartet seit 8 Jahren darauf das ihr Vater sein leeres Versprechen einhält, einmal mit ihr ins S",
+   "text": "… deine Bühne ✌️🙃🥳",
    "ton": "negativ",
    "thema": "Sonstiges"
   },
   {
-   "text": "Und was soll das bringen??? Feuerwerkskörper wurden immer schon verkauft und werden auch wo anders verkauft.",
-   "ton": "negativ",
-   "thema": "Sonstiges"
-  },
-  {
-   "text": "Ist ja kein Wunder, wenn man schlechtes Feuerwerk viel zu teuer verkaufen möchte und es dann keiner kauft. Dann springt man auf die Umwelt- und Tierschiene auf, um gut dazu stehen.",
+   "text": "Alles was sich nicht scannen lässt, bekommt der Kunde umsonst mit🤷‍♀️😂",
    "ton": "negativ",
    "thema": "Preis"
   },
   {
-   "text": "Jetzt ist er fertig!",
+   "text": "Wenn ich in 3 Sekunden 1 scannbares Produkt rüberziehe würde ich den Ball ganz ganz flach halten und die Kassierer sind nirgendwo so langsam wie bei Edeka",
+   "ton": "negativ",
+   "thema": "Markt/Service"
+  },
+  {
+   "text": "Kann ich gebrauchen für die Weihnachtszeit",
    "ton": "neutral",
    "thema": "Sonstiges"
   },
   {
-   "text": "Habt ihr auch eine tierleidfreie Version?",
+   "text": "… bis jetzt war Edeka immer unser Laden",
    "ton": "neutral",
-   "thema": "Rezept/Idee"
+   "thema": "Markt/Service"
   },
   {
-   "text": "Was kann ich noch im RUSTIKALEN RUSTICO Brötchen bekommen?",
+   "text": "Drei mal Meister und der Statue vom Fuß gehört Uwe Seeler",
    "ton": "neutral",
+   "thema": "Sonstiges"
+  },
+  {
+   "text": "… du brauchst eine PS5, … dein Stuhl ist bestimmt wiede kaputt und ich könnte dann GTA zocken",
+   "ton": "positiv",
    "thema": "Produkt/Qualität"
   },
   {
-   "text": "Bester Mann theo ✌🏼♥️",
+   "text": "… … Das wäre ein tolles Weihnachtsgeschenk für die Kids... 😃 Ich drücke mir mal selbst die Daumen! 🙏🏻😉",
    "ton": "positiv",
-   "thema": "Lob für Content"
-  },
-  {
-   "text": "Theo bester man 🙌",
-   "ton": "positiv",
-   "thema": "Lob für Content"
+   "thema": "Sonstiges"
   }
  ],
  "posts": [
   {
-   "url": "https://www.instagram.com/p/DgZl12Ohh3N/",
-   "profil": "edeka.ziegler",
-   "n": 23,
+   "url": "https://www.instagram.com/p/DgpzZErIdgy/",
+   "profil": "edeka.fleck",
+   "n": 10,
+   "anteil_positiv": 100,
+   "anteil_negativ": 0
+  },
+  {
+   "url": "https://www.instagram.com/p/DgqIUdxmqg8/",
+   "profil": "edeka.harburg",
+   "n": 15,
    "anteil_positiv": 87,
    "anteil_negativ": 0
   },
   {
-   "url": "https://www.instagram.com/p/DgjzRIBScsu/",
-   "profil": "edeka_gebauer",
-   "n": 12,
+   "url": "https://www.instagram.com/p/Dg71mgPIzMC/",
+   "profil": "edeka.fleck",
+   "n": 3,
    "anteil_positiv": 100,
    "anteil_negativ": 0
   },
   {
-   "url": "https://www.instagram.com/p/DgXyi5ZRikW/",
-   "profil": "edeka.nordwest",
-   "n": 34,
-   "anteil_positiv": 91,
-   "anteil_negativ": 3
+   "url": "https://www.instagram.com/p/DguKealoNzW/",
+   "profil": "edeka_hayunga",
+   "n": 21,
+   "anteil_positiv": 90,
+   "anteil_negativ": 5
   },
   {
-   "url": "https://www.instagram.com/p/DgcE0l5SYX-/",
-   "profil": "edeka_gebauer",
-   "n": 7,
+   "url": "https://www.instagram.com/p/Dg14S5_u3zD/",
+   "profil": "edekasuedwest",
+   "n": 10,
    "anteil_positiv": 100,
    "anteil_negativ": 0
   },
   {
-   "url": "https://www.instagram.com/p/DgdDWYmi_WT/",
-   "profil": "edeka.schneidermarkt",
-   "n": 17,
-   "anteil_positiv": 94,
-   "anteil_negativ": 0
+   "url": "https://www.instagram.com/p/DgzrdA0hFxH/",
+   "profil": "edekafischer",
+   "n": 11,
+   "anteil_positiv": 27,
+   "anteil_negativ": 55
   },
   {
-   "url": "https://www.instagram.com/p/DgepqUpyAiE/",
-   "profil": "edeka_gebauer",
-   "n": 23,
-   "anteil_positiv": 96,
+   "url": "https://www.instagram.com/p/Dgc4YRrzanI/",
+   "profil": "edekaernst",
+   "n": 22,
+   "anteil_positiv": 95,
+   "anteil_negativ": 5
+  },
+  {
+   "url": "https://www.instagram.com/p/Dg4jAm7RvtO/",
+   "profil": "edekasuedbayern",
+   "n": 18,
+   "anteil_positiv": 83,
    "anteil_negativ": 0
   },
   {
@@ -137,65 +151,44 @@
    "anteil_negativ": 0
   },
   {
-   "url": "https://www.instagram.com/p/DgR4gCOKXq3/",
-   "profil": "edeka_warnowpark",
-   "n": 10,
-   "anteil_positiv": 100,
-   "anteil_negativ": 0
+   "url": "https://www.instagram.com/p/DgzUEZ2zAyf/",
+   "profil": "edeka_gashi",
+   "n": 22,
+   "anteil_positiv": 27,
+   "anteil_negativ": 68
   },
   {
-   "url": "https://www.instagram.com/p/Dgc4YRrzanI/",
-   "profil": "edekaernst",
-   "n": 30,
-   "anteil_positiv": 93,
-   "anteil_negativ": 7
-  },
-  {
-   "url": "https://www.instagram.com/p/DgSj3XGg91q/",
-   "profil": "edekakleinhessling",
-   "n": 5,
-   "anteil_positiv": 20,
-   "anteil_negativ": 40
-  },
-  {
-   "url": "https://www.instagram.com/p/Dgo8yjqyDHh/",
-   "profil": "edeka_gebauer",
-   "n": 8,
-   "anteil_positiv": 100,
-   "anteil_negativ": 0
-  },
-  {
-   "url": "https://www.instagram.com/p/DghZ1fboYGh/",
-   "profil": "edekakarriere",
-   "n": 12,
-   "anteil_positiv": 100,
-   "anteil_negativ": 0
-  },
-  {
-   "url": "https://www.instagram.com/p/DgHo7fUAt2C/",
-   "profil": "edekakarriere",
-   "n": 27,
-   "anteil_positiv": 78,
-   "anteil_negativ": 22
+   "url": "https://www.instagram.com/p/DgvDrA3o-3d/",
+   "profil": "edekawiele",
+   "n": 22,
+   "anteil_positiv": 64,
+   "anteil_negativ": 32
   },
   {
    "url": "https://www.instagram.com/p/DgZzNXIBqI8/",
    "profil": "ecenter.sulingen",
-   "n": 17,
-   "anteil_positiv": 47,
+   "n": 15,
+   "anteil_positiv": 40,
    "anteil_negativ": 53
   },
   {
-   "url": "https://www.instagram.com/p/DgUg-oTx8DC/",
-   "profil": "edekasuedbayern",
-   "n": 13,
-   "anteil_positiv": 100,
+   "url": "https://www.instagram.com/p/Dg4ZmVJSRxf/",
+   "profil": "edeka_gebauer",
+   "n": 9,
+   "anteil_positiv": 67,
+   "anteil_negativ": 22
+  },
+  {
+   "url": "https://www.instagram.com/p/Dgrr9OpOaJp/",
+   "profil": "edeka.minden.hannover",
+   "n": 16,
+   "anteil_positiv": 88,
    "anteil_negativ": 0
   },
   {
-   "url": "https://www.instagram.com/p/DfrGSaHBOEk/",
-   "profil": "edeka.berlin",
-   "n": 18,
+   "url": "https://www.instagram.com/p/Dg101hUyt4V/",
+   "profil": "edeka_gebauer",
+   "n": 14,
    "anteil_positiv": 100,
    "anteil_negativ": 0
   },
@@ -209,22 +202,15 @@
   {
    "url": "https://www.instagram.com/p/Df69VMWjHBo/",
    "profil": "edeka.fromm",
-   "n": 37,
-   "anteil_positiv": 57,
-   "anteil_negativ": 3
-  },
-  {
-   "url": "https://www.instagram.com/p/Debw2IKCuF8/",
-   "profil": "edeka_struve",
-   "n": 37,
-   "anteil_positiv": 73,
+   "n": 16,
+   "anteil_positiv": 88,
    "anteil_negativ": 0
   }
  ],
- "fazit": "Die Kommentare zu den EDEKA-Instagram-Posts sind überwiegend positiv, insbesondere das Lob für den Content. Einige negative Rückmeldungen konzentrieren sich auf Themen wie Preisgestaltung und Verkaufsstrategien. Insgesamt zeigt sich großes Interesse und Engagement der Community für diverse Themen und Unterstützung für die Marke.",
+ "fazit": "Die Mehrheit der Kommentare zu EDEKA-Instagram-Posts ist positiv, wobei Lob für den Content und die Produktqualität besonders häufig erwähnt wird. Negative Rückmeldungen beziehen sich hauptsächlich auf den Service und die Preise. Es gibt keine offenen Fragen, was auf ein hohes Engagement der Community hinweist.",
  "aktionen": [
-  "EDEKA sollte regelmäßig interaktive Posts erstellen, um das Engagement der Nutzer zu fördern.",
-  "Ein wöchentlicher Fokus auf Nachhaltigkeit und tierleidfreie Produkte könnte die positiven Reaktionen weiter steigern.",
-  "EDEKA könnte die häufigsten Fragen und Anliegen der Community in zukünftigen Posts gezielt ansprechen, um die Nutzerzufriedenheit zu erhöhen."
+  "EDEKA könnte gezielte Aktionen zur Verbesserung des Kassendienstes und der Scanning-Geschwindigkeit in den Märkten initiieren.",
+  "Eine Kampagne zur Preistransparenz könnte helfen, negative Kommentare zu den Preisen zu adressieren.",
+  "EDEKA sollte weiterhin hochwertigen Content erstellen, um das positive Feedback zu fördern und die Community zu engagieren."
  ]
 }

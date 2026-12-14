@@ -79,7 +79,7 @@
    "regal": "bewaehrt",
    "name": "Reel · Gesund/Bio/Protein",
    "herkunft": "eigene Daten",
-   "multiple": 1.76,
+   "multiple": 1.8,
    "beitraege": 2,
    "belege": [
     "https://www.instagram.com/p/DgrodpXu2LK/",
@@ -87,7 +87,43 @@
    ],
    "status": "belegt",
    "getestet": []
+  },
+  {
+   "id": "kandidat-kompetenz-treffen",
+   "regal": "testen",
+   "name": "Kompetenz-Treffen",
+   "herkunft": "Wochencheck 2026-12-14",
+   "quelle": "https://www.instagram.com/p/Df5QrBNqebt/",
+   "rezept": [
+    [
+     "0 bis 2 s",
+     "Nahaufnahme vom Produkt auf dem Grill, Hook als Gegensatzpaar eingeblendet, kein Sprecher"
+    ],
+    [
+     "2 bis 5 s",
+     "Hände im Bild, Schnitt und Hitze hörbar, zwei harte Schnitte"
+    ],
+    [
+     "5 bis 9 s",
+     "Gastgeber und Team im Bild, kurzer O-Ton [klären: O-Ton und Freigabe]"
+    ],
+    [
+     "9 bis 14 s",
+     "Häkchen-Liste, pro Sekunde ein Produkt eingeblendet, maximal drei Wörter je Zeile"
+    ],
+    [
+     "14 bis 18 s",
+     "Gruppenmoment am Tisch, Genuss statt Erklärung"
+    ],
+    [
+     "18 bis 20 s",
+     "Endbild mit Standort und Hinweis in die EDEKA App"
+    ]
+   ],
+   "warum": "9,91x des eigenen Medians beim stärksten Referenzbeitrag, und die Mechanik ist ohne Inhalt übertragbar: Gegensatz-Hook in Sekunde eins, Häkchen-Liste als Beweis, Ausgang in die App.",
+   "status": "kandidat",
+   "getestet": []
   }
  ],
- "aktualisiert": "2026-12-14T21:07"
+ "aktualisiert": "2026-12-14T22:36"
 }
