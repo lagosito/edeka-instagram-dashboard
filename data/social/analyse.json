@@ -1,16 +1,16 @@
 {
- "stand": "2026-12-14",
- "erstellt": "2026-12-16T00:10",
+ "stand": "2026-12-16",
+ "erstellt": "2026-12-16T15:12",
  "konto": "edeka.berlin",
- "follower": 27727,
+ "follower": 27710,
  "basis": "Likes + Kommentare (öffentlich); bei Gewinnspielen nur Likes",
  "normal": 33,
  "beitraege": 47,
  "fruehes_signal": false,
  "kernsatz": "Reels holen bei @edeka.berlin 1,9x so viel wie ein normaler Beitrag.",
  "woche": {
-  "von": "2026-12-08",
-  "bis": "2026-12-14",
+  "von": "2026-12-10",
+  "bis": "2026-12-16",
   "posts": [
    {
     "url": "https://www.instagram.com/p/Dg0N0wBJHxy/",
@@ -31,51 +31,12 @@
     "datum": "2026-12-10T15:08:25Z",
     "format": "Reel",
     "thema": "Sonstiges",
-    "wert": 76,
-    "multiple": 2.3,
+    "wert": 82,
+    "multiple": 2.48,
     "urteil": "stark",
     "gewinnspiel": true,
     "pruefen": false,
     "caption_anfang": "CASTING AUFRUF! Werde das Gesicht unserer nächsten Social Media-Kampagne. 🎬💛"
-   },
-   {
-    "url": "https://www.instagram.com/p/Dgt_sBECH2J/",
-    "img": null,
-    "datum": "2026-12-09",
-    "format": "Beitrag",
-    "thema": "Angebot/Preis",
-    "wert": null,
-    "multiple": null,
-    "urteil": "unbekannt",
-    "gewinnspiel": false,
-    "pruefen": false,
-    "caption_anfang": ""
-   },
-   {
-    "url": "https://www.instagram.com/p/DgrodpXu2LK/",
-    "img": "img/feed/DgrodpXu2LK.jpg",
-    "datum": "2026-12-08T09:01:03Z",
-    "format": "Reel",
-    "thema": "Gesund/Bio/Protein",
-    "wert": 58,
-    "multiple": 1.76,
-    "urteil": "über normal",
-    "gewinnspiel": false,
-    "pruefen": false,
-    "caption_anfang": "Ganz auf den Boden, Rico 😤 Lea zeigt, wie Sandbag Lunges richtig gehen."
-   },
-   {
-    "url": "https://www.instagram.com/p/DgriM3AKeGz/",
-    "img": null,
-    "datum": "2026-12-08",
-    "format": "Beitrag",
-    "thema": "Angebot/Preis",
-    "wert": null,
-    "multiple": null,
-    "urteil": "unbekannt",
-    "gewinnspiel": false,
-    "pruefen": false,
-    "caption_anfang": ""
    }
   ]
  },
@@ -179,8 +140,8 @@
    {
     "gruppe": "nachmittags (14-17)",
     "beitraege": 1,
-    "median": 76,
-    "multiple": 2.3,
+    "median": 82,
+    "multiple": 2.48,
     "belastbar": false
    },
    {
@@ -356,8 +317,8 @@
    "datum": "2026-12-04T10:00:41Z",
    "format": "photo",
    "thema": "Angebot/Preis",
-   "wert": 2650,
-   "multiple": 80.3,
+   "wert": 2878,
+   "multiple": 87.21,
    "quelle": "aktuell",
    "caption_anfang": "Jetzt bequem online vorbestellen für die Festtage und bei uns abholen! 🛒✨",
    "pruefen": "extrem (>= 10x): prüfen, ob beworben oder Gewinnspiel, bevor daraus ein Format wird"
@@ -387,6 +348,16 @@
   },
   {
    "gruppe": "EDEKA-Konten",
+   "handle": "edeka_huber",
+   "url": "https://www.instagram.com/p/Df-EhIroX0t/",
+   "format": "Reel",
+   "thema": "Humor/Team/Azubi",
+   "multiple": 9.68,
+   "caption_anfang": "Wenn man den Chef als perfekte Ausrede nutzt… 😂🤫",
+   "messung": "gegen den eigenen Median des Kontos"
+  },
+  {
+   "gruppe": "EDEKA-Konten",
    "handle": "edekawiewel",
    "url": "https://www.instagram.com/p/Df44nb7uB7I/",
    "format": "Reel",
@@ -397,12 +368,12 @@
   },
   {
    "gruppe": "EDEKA-Konten",
-   "handle": "edekakleinhessling",
-   "url": "https://www.instagram.com/p/DgSj3XGg91q/",
-   "format": "Reel",
+   "handle": "edekasuedwest",
+   "url": "https://www.instagram.com/p/Dg9vlMSoz42/",
+   "format": "Einzelbild",
    "thema": "Humor/Team/Azubi",
-   "multiple": 9.25,
-   "caption_anfang": "nicht schon wieder ",
+   "multiple": 8.7,
+   "caption_anfang": "Little-known Fact: Wer den Sandwurm bei uns reiten will, braucht nur ein bisschen Leergut. 😎 Kleiner Spaß …\r",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
@@ -417,21 +388,21 @@
   },
   {
    "gruppe": "EDEKA-Konten",
-   "handle": "edeka_paak_erfurt",
-   "url": "https://www.instagram.com/p/Df5BP4lDjl9/",
+   "handle": "ecenter_brawopark",
+   "url": "https://www.instagram.com/p/DgZ8CdWjfNz/",
    "format": null,
-   "thema": "Recruiting/Karriere",
-   "multiple": 7.89,
+   "thema": "nicht zugeordnet",
+   "multiple": 8.1,
    "caption_anfang": "",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
    "gruppe": "EDEKA-Konten",
-   "handle": "ecenter.lietz",
-   "url": "https://www.instagram.com/p/Df1-jGJihTs/",
+   "handle": "edeka_baur",
+   "url": "https://www.instagram.com/p/DgIQcewDpoW/",
    "format": null,
-   "thema": "Humor/Team/Azubi",
-   "multiple": 7.88,
+   "thema": "Event/Aktion",
+   "multiple": 7.74,
    "caption_anfang": "",
    "messung": "gegen den eigenen Median des Kontos"
   },
@@ -447,32 +418,22 @@
   },
   {
    "gruppe": "EDEKA-Konten",
+   "handle": "edekacramer",
+   "url": "https://www.instagram.com/p/DglJNK2hWuI/",
+   "format": "Einzelbild",
+   "thema": "Sonstiges",
+   "multiple": 7.67,
+   "caption_anfang": "Gemeinsam gut vorbereitet – unsere neue Vorsorgekiste! 📦🚒",
+   "messung": "gegen den eigenen Median des Kontos"
+  },
+  {
+   "gruppe": "EDEKA-Konten",
    "handle": "edeka",
    "url": "https://www.instagram.com/p/DfzuFKdMJ38/",
    "format": null,
    "thema": "Rezept/Food",
    "multiple": 7.62,
    "caption_anfang": "",
-   "messung": "gegen den eigenen Median des Kontos"
-  },
-  {
-   "gruppe": "EDEKA-Konten",
-   "handle": "dein.edeka.schubert",
-   "url": "https://www.instagram.com/p/Df4_sPmANkI/",
-   "format": null,
-   "thema": "Recruiting/Karriere",
-   "multiple": 7.5,
-   "caption_anfang": "",
-   "messung": "gegen den eigenen Median des Kontos"
-  },
-  {
-   "gruppe": "EDEKA-Konten",
-   "handle": "ecenter_borghorst",
-   "url": "https://www.instagram.com/p/DgZkh3vDEMb/",
-   "format": "Karussell",
-   "thema": "Humor/Team/Azubi",
-   "multiple": 7.5,
-   "caption_anfang": "Challenge: Schreibt das letzte Wort in die Kommentare 👇🏼",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
