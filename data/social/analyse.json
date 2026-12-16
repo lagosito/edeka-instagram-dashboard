@@ -1,6 +1,6 @@
 {
  "stand": "2026-12-14",
- "erstellt": "2026-12-14T22:36",
+ "erstellt": "2026-12-16T00:10",
  "konto": "edeka.berlin",
  "follower": 27727,
  "basis": "Likes + Kommentare (öffentlich); bei Gewinnspielen nur Likes",
@@ -31,8 +31,8 @@
     "datum": "2026-12-10T15:08:25Z",
     "format": "Reel",
     "thema": "Sonstiges",
-    "wert": 75,
-    "multiple": 2.27,
+    "wert": 76,
+    "multiple": 2.3,
     "urteil": "stark",
     "gewinnspiel": true,
     "pruefen": false,
@@ -179,8 +179,8 @@
    {
     "gruppe": "nachmittags (14-17)",
     "beitraege": 1,
-    "median": 75,
-    "multiple": 2.27,
+    "median": 76,
+    "multiple": 2.3,
     "belastbar": false
    },
    {
@@ -356,8 +356,8 @@
    "datum": "2026-12-04T10:00:41Z",
    "format": "photo",
    "thema": "Angebot/Preis",
-   "wert": 2631,
-   "multiple": 79.73,
+   "wert": 2650,
+   "multiple": 80.3,
    "quelle": "aktuell",
    "caption_anfang": "Jetzt bequem online vorbestellen für die Festtage und bei uns abholen! 🛒✨",
    "pruefen": "extrem (>= 10x): prüfen, ob beworben oder Gewinnspiel, bevor daraus ein Format wird"
@@ -387,32 +387,22 @@
   },
   {
    "gruppe": "EDEKA-Konten",
-   "handle": "edekavogt",
-   "url": "https://www.instagram.com/p/Df42apuNP1H/",
-   "format": "Reel",
-   "thema": "Event/Aktion",
-   "multiple": 9.81,
-   "caption_anfang": "DANKE, WALLDÜRN! 👏🏼",
-   "messung": "gegen den eigenen Median des Kontos"
-  },
-  {
-   "gruppe": "EDEKA-Konten",
-   "handle": "edeka_huber",
-   "url": "https://www.instagram.com/p/Df-EhIroX0t/",
+   "handle": "edekawiewel",
+   "url": "https://www.instagram.com/p/Df44nb7uB7I/",
    "format": "Reel",
    "thema": "Humor/Team/Azubi",
-   "multiple": 9.68,
-   "caption_anfang": "Wenn man den Chef als perfekte Ausrede nutzt… 😂🤫",
+   "multiple": 9.29,
+   "caption_anfang": "Schon mal was falsch zurückgestellt? 🫣",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
    "gruppe": "EDEKA-Konten",
-   "handle": "edeka",
-   "url": "https://www.instagram.com/p/DfzuFKdMJ38/",
-   "format": null,
-   "thema": "Rezept/Food",
-   "multiple": 8.53,
-   "caption_anfang": "",
+   "handle": "edekakleinhessling",
+   "url": "https://www.instagram.com/p/DgSj3XGg91q/",
+   "format": "Reel",
+   "thema": "Humor/Team/Azubi",
+   "multiple": 9.25,
+   "caption_anfang": "nicht schon wieder ",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
@@ -431,7 +421,17 @@
    "url": "https://www.instagram.com/p/Df5BP4lDjl9/",
    "format": null,
    "thema": "Recruiting/Karriere",
-   "multiple": 8.11,
+   "multiple": 7.89,
+   "caption_anfang": "",
+   "messung": "gegen den eigenen Median des Kontos"
+  },
+  {
+   "gruppe": "EDEKA-Konten",
+   "handle": "ecenter.lietz",
+   "url": "https://www.instagram.com/p/Df1-jGJihTs/",
+   "format": null,
+   "thema": "Humor/Team/Azubi",
+   "multiple": 7.88,
    "caption_anfang": "",
    "messung": "gegen den eigenen Median des Kontos"
   },
@@ -447,6 +447,16 @@
   },
   {
    "gruppe": "EDEKA-Konten",
+   "handle": "edeka",
+   "url": "https://www.instagram.com/p/DfzuFKdMJ38/",
+   "format": null,
+   "thema": "Rezept/Food",
+   "multiple": 7.62,
+   "caption_anfang": "",
+   "messung": "gegen den eigenen Median des Kontos"
+  },
+  {
+   "gruppe": "EDEKA-Konten",
    "handle": "dein.edeka.schubert",
    "url": "https://www.instagram.com/p/Df4_sPmANkI/",
    "format": null,
@@ -457,22 +467,12 @@
   },
   {
    "gruppe": "EDEKA-Konten",
-   "handle": "ecenter_fabig_bueckeburg",
-   "url": "https://www.instagram.com/p/Dgw3_I9AcxA/",
-   "format": "Einzelbild",
+   "handle": "ecenter_borghorst",
+   "url": "https://www.instagram.com/p/DgZkh3vDEMb/",
+   "format": "Karussell",
    "thema": "Humor/Team/Azubi",
-   "multiple": 7.43,
-   "caption_anfang": "🥩 Und auch unsere Fleischtheke hat es geschafft! 🏆",
-   "messung": "gegen den eigenen Median des Kontos"
-  },
-  {
-   "gruppe": "EDEKA-Konten",
-   "handle": "ecenter.lietz",
-   "url": "https://www.instagram.com/p/Df1-jGJihTs/",
-   "format": null,
-   "thema": "Humor/Team/Azubi",
-   "multiple": 7.41,
-   "caption_anfang": "",
+   "multiple": 7.5,
+   "caption_anfang": "Challenge: Schreibt das letzte Wort in die Kommentare 👇🏼",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
