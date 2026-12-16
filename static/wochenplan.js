@@ -24,11 +24,11 @@
   +'#wp .wp-hb{background:#F5F3EE;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.4}#wp .wp-hb b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}'
   +'#wp .wp-akt{margin-top:10px;background:#9E1B1B;color:#fff;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.4}#wp .wp-akt b{font-size:16px;display:block;margin-bottom:2px}'
   +'#wp .wp-mix{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12.5px;color:var(--mut)}#wp .wp-mix i,#wp .wp-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}'
-  +'#wp .wp-wk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:28px;row-gap:34px;margin-top:22px;align-items:start}'
+  +'#wp .wp-wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:14px;row-gap:28px;margin-top:20px;align-items:start}'
   +'#wp .wp-cell{display:flex;flex-direction:column;gap:14px;min-width:0}'
-  +'#wp .wp-sw{display:flex;align-items:center;gap:6px;max-width:250px;justify-content:center;margin-top:-2px}#wp .wp-sw button{border:0;background:none;cursor:pointer;padding:0;font:600 18px/1 inherit;color:#16150F;width:26px;height:26px;border-radius:50%}#wp .wp-sw button:disabled{opacity:.25;cursor:default}#wp .wp-sw button:not(.pt):not(:disabled):hover{background:#E7E4DC}'
+  +'#wp .wp-sw{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center;margin-top:-2px}#wp .wp-sw button{border:0;background:none;cursor:pointer;padding:0;font:600 18px/1 inherit;color:#16150F;width:26px;height:26px;border-radius:50%}#wp .wp-sw button:disabled{opacity:.25;cursor:default}#wp .wp-sw button:not(.pt):not(:disabled):hover{background:#E7E4DC}'
   +'#wp .wp-sw .pt{width:9px;height:9px;background:#C9C5BB}#wp .wp-sw .pt.on{background:#2A60FF}#wp .wp-sw span{font-size:12px;color:#6E6A60;margin-left:4px;white-space:nowrap}'
-  +'#wp .wp-cell .w-ph{max-width:250px}#wp .wp-cell .wp-item{max-width:270px}'
+  +'#wp .wp-cell{gap:10px}#wp .wp-cell .wp-dh b{font-size:17px}#wp .wp-cell .wp-dh span{font-size:12px}#wp .wp-cell .wp-item{gap:6px}#wp .wp-cell .w-tg{font-size:10px;padding:2px 7px}#wp .wp-cell .hk,#wp .wp-cell .w-hk{font-size:13px}#wp .wp-cell .w-id{font-size:12px;line-height:1.35}#wp .wp-cell .w-mt{font-size:11px}#wp .wp-sw span{font-size:11px}'
   +'#wp .wp-dh{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:6px}#wp .wp-dh b{font-size:20px;letter-spacing:-.4px}#wp .wp-dh span{color:var(--mut);font-size:13px}'
   +'#wp .wp-dh.heute{border-color:#2A60FF}#wp .wp-dh.heute b{color:#2A60FF}'
   +'#wp .wp-item{display:flex;flex-direction:column;gap:8px}'
@@ -97,7 +97,7 @@
   +'#wp .wp-fmt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}#wp .wp-fmt div{border-left:3px solid var(--b);padding:4px 0 4px 9px;font-size:12.5px;line-height:1.35}#wp .wp-fmt b{display:block;font-size:13px}'
   +'#wp .wp-rh{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}#wp .wp-rh div{background:#F5F3EE;border-radius:10px;padding:8px;font-size:12px;line-height:1.35}#wp .wp-rh b{display:block;font-size:13px}'
   +'@media(max-width:980px){#wp .wp-bo{grid-template-columns:repeat(2,minmax(0,1fr))}#wp .wp-seg{grid-template-columns:repeat(2,minmax(0,1fr))}#wp .wp-fmt{grid-template-columns:repeat(2,minmax(0,1fr))}#wp .wp-rh{grid-template-columns:repeat(4,minmax(0,1fr))}}'
-  +'@media(max-width:1100px){#wp .wp-wk{grid-template-columns:repeat(2,minmax(0,1fr))}#wp .wp-wk>*{grid-column:auto!important;grid-row:auto!important}}'
+  +'@media(max-width:1180px){#wp .wp-wk{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:860px){#wp .wp-wk{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:640px){#wp .wp-wk{grid-template-columns:repeat(2,minmax(0,1fr))}}'
   +'@media(max-width:640px){#wp .wp-wk{grid-template-columns:1fr}#wp .wp-head{grid-template-columns:1fr}#wp .wp-bo,#wp .wp-seg{grid-template-columns:1fr}#wp .wp-rh{grid-template-columns:repeat(2,minmax(0,1fr))}}';
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -195,9 +195,9 @@
     /* Woche ohne seitliches Scrollen: zwei Blöcke (Mo–Do, Fr–So), je Block ein Raster.
        Zeile 1 = Tage, ab Zeile 2 je Beitrag eine Zeile, damit Handys und Texte nebeneinander auf einer Linie stehen. */
     var M=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-    /* Woche ohne seitliches Scrollen: Mo–Do, darunter Fr–So. Pro Tag genau ein Handy;
+    /* Ganze Woche auf einen Blick: 7 Tage in einer Reihe (schmaler: Mo–Fr, darunter Sa/So). Pro Tag genau ein Handy;
        gibt es an einem Tag mehrere Ideen, blättert man sie mit Punkten und Pfeilen unter dem Handy durch. */
-    [w.tage.slice(0,4),w.tage.slice(4)].forEach(function(bl){ if(!bl.length)return;
+    [w.tage].forEach(function(bl){ if(!bl.length)return;
       h+='<div class="wp-wk">';
       bl.forEach(function(d){d.p.sort(function(a,b){return (a.st==='best')-(b.st==='best')}); var x=dt(d.d), n=d.p.length, k=Math.min(DS[d.d]||0,n-1), p=d.p[k], sw='';
         p._dt=x.getDate()+'. '+M[x.getMonth()];
