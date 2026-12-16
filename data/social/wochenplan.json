@@ -1,0 +1,1004 @@
+{
+ "stand": "2026-12-16",
+ "quelle": "Figma: EDEKA Content-Wochenplan 2027",
+ "wochen": [
+  {
+   "id": "2026-W51",
+   "kw": "KW 51",
+   "jahr": 2026,
+   "von": "2026-12-14",
+   "bis": "2026-12-20",
+   "phase": "Weihnachten · „Ein Platz mehr am Tisch“",
+   "botschaft": "Das größte Geschenk sitzt am Tisch. Keine Preisvergleiche, die Beweis-Kampagne startet erst zum Jahresstart.",
+   "angebote": "C&W Festtagstorten · Clementinen · Rotkäppchen Sekt · Melitta / Lavazza · Mövenpick Eis",
+   "aktion": {
+    "t": "100 × 100 € für den Festtagseinkauf",
+    "d": "Follower nominieren, wen sie am Tisch haben wollen. Bis Samstag täglich Gewinner, Gutschein über die App, Aufsteller mit QR in den Berliner Märkten, °Punkte beim Einlösen."
+   },
+   "laufend": "Täglich Story: Adventskalender-Türchen (Playpoint, bestehend)",
+   "tage": [
+    {
+     "d": "2026-12-14",
+     "p": [
+      {
+       "id": "wp51-mo1",
+       "f": "reel",
+       "ch": "Instagram + TikTok",
+       "bo": "aktion",
+       "hook": "Wer sitzt dieses Jahr an deinem Tisch?",
+       "idee": "Kampagnenstart im Look eines WhatsApp-Familienchats „Wer kommt Heiligabend?“. Nominieren in den Kommentaren.",
+       "cta": "Nominier in den Kommentaren",
+       "preis": "",
+       "look": "",
+       "st": "idee",
+       "tag": "FRAGE"
+      },
+      {
+       "id": "wp51-mo2",
+       "f": "reel",
+       "ch": "Instagram",
+       "bo": "bestehend",
+       "hook": "E center: Zusammenschnitt",
+       "idee": "Playpoint-Reel, bereits geplant.",
+       "cta": "",
+       "preis": "",
+       "look": "",
+       "st": "best"
+      }
+     ]
+    },
+    {
+     "d": "2026-12-15",
+     "p": [
+      {
+       "id": "wp51-di1",
+       "f": "reel",
+       "ch": "Instagram + TikTok",
+       "bo": "frequenz",
+       "hook": "Festtags-Dessert in 3 Minuten.",
+       "idee": "Rezept mit Mövenpick Eis und Clementinen aus dem Handzettel. Ohne Preisvergleich.",
+       "cta": "Rezept speichern",
+       "preis": "",
+       "look": "",
+       "st": "idee",
+       "tag": "LEHRER"
+      },
+      {
+       "id": "wp51-di2",
+       "f": "story",
+       "ch": "Instagram",
+       "bo": "aktion",
+       "hook": "Gewinner Tag 1",
+       "idee": "Gutschein-Reveal: der 100-€-Gutschein wird „aufgerissen“.",
+       "cta": "",
+       "preis": "",
+       "look": "",
+       "st": "idee",
+       "tag": "STOPPER"
+      }
+     ]
+    },
+    {
+     "d": "2026-12-16",
+     "p": [
+      {
+       "id": "wp51-mi1",
+       "f": "story",
+       "ch": "Instagram",
+       "bo": "app",
+       "hook": "Dein Coupon wartet.",
+       "idee": "Push-Screenshot als Einstieg, dann die App-Coupons der Woche.",
+       "cta": "Mehr in der App",
+       "preis": "",
+       "look": "Yellow App",
+       "st": "idee",
+       "tag": "GEHEIMNIS"
+      },
+      {
+       "id": "wp51-mi2",
+       "f": "story",
+       "ch": "Instagram",
+       "bo": "aktion",
+       "hook": "Gewinner Tag 2",
+       "idee": "Gewinner-Post mit gedecktem Tisch aus den KW-51-Angeboten.",
+       "cta": "",
+       "preis": "",
+       "look": "",
+       "st": "idee"
+      }
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "p": [
+      {
+       "id": "wp51-do1",
+       "f": "karussell",
+       "ch": "Instagram",
+       "bo": "bestehend",
+       "hook": "App-Angebote KW 51",
+       "idee": "Playpoint-Karussell, bereits geplant. Neu: PAYBACK-Störer, wenn die Aktion im Handzettel steht.",
+       "cta": "",
+       "preis": "",
+       "look": "",
+       "st": "best",
+       "n": 5
+      },
+      {
+       "id": "wp51-do2",
+       "f": "story",
+       "ch": "Instagram",
+       "bo": "aktion",
+       "hook": "Gewinner Tag 3",
+       "idee": "Gewinner und der Tisch-Aufsteller im Markt.",
+       "cta": "",
+       "preis": "",
+       "look": "",
+       "st": "idee"
+      }
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "p": [
+      {
+       "id": "wp51-fr1",
+       "f": "reel",
+       "ch": "Instagram + TikTok",
+       "bo": "frische",
+       "hook": "Dein Festtagsbraten wartet schon.",
+       "idee": "An der Theke: Vorbestellen in 15 Sekunden erklärt.",
+       "cta": "Jetzt vorbestellen",
+       "preis": "",
+       "look": "In-Store",
+       "st": "idee",
+       "tag": "STORY"
+      },
+      {
+       "id": "wp51-fr2",
+       "f": "story",
+       "ch": "Instagram",
+       "bo": "aktion",
+       "hook": "Gewinner Tag 4",
+       "idee": "Gewinner-Post mit gedecktem Tisch.",
+       "cta": "",
+       "preis": "",
+       "look": "",
+       "st": "idee"
+      }
+     ]
+    },
+    {
+     "d": "2026-12-19",
+     "p": [
+      {
+       "id": "wp51-sa1",
+       "f": "reel",
+       "ch": "Instagram",
+       "bo": "bestehend",
+       "hook": "POV: Weihnachtsstress",
+       "idee": "Playpoint-Reel mit 50-€-Gutschein, bereits geplant.",
+       "cta": "",
+       "preis": "",
+       "look": "",
+       "st": "best"
+      },
+      {
+       "id": "wp51-sa2",
+       "f": "story",
+       "ch": "Instagram",
+       "bo": "aktion",
+       "hook": "Letzte Chance: nominieren bis 18 Uhr.",
+       "idee": "Countdown-Sticker zum Teilnahmeschluss.",
+       "cta": "",
+       "preis": "",
+       "look": "",
+       "st": "idee",
+       "tag": "ANGST"
+      }
+     ]
+    },
+    {
+     "d": "2026-12-20",
+     "p": [
+      {
+       "id": "wp51-so1",
+       "f": "karussell",
+       "ch": "Instagram",
+       "bo": "aktion",
+       "hook": "100 Tische, die wir gedeckt haben.",
+       "idee": "Danke-Recap: Bon eines 100-€-Festtagseinkaufs, dann Gewinner-Tische.",
+       "cta": "Danke, Berlin",
+       "preis": "",
+       "look": "",
+       "st": "idee",
+       "n": 6
+      },
+      {
+       "id": "wp51-so2",
+       "f": "karussell",
+       "ch": "Instagram",
+       "bo": "bestehend",
+       "hook": "App-Angebote KW 52",
+       "idee": "Playpoint-Karussell, bereits geplant. Teilnahmeschluss Weihnachtsgewinnspiel.",
+       "cta": "",
+       "preis": "",
+       "look": "",
+       "st": "best",
+       "n": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2027-W01",
+   "kw": "KW 01",
+   "jahr": 2027,
+   "von": "2027-01-04",
+   "bis": "2027-01-10",
+   "phase": "Jahresstart 2027 · Auflösung „Günstiger woanders? Glauben wir nicht.“",
+   "botschaft": "Beweis statt Behauptung: Prüf deinen Bon. Dazu gesund ins Jahr mit O&G, Bio und Gut&Günstig.",
+   "angebote": "10-fach PAYBACK °Punkte · Mega App Mittwoch O&G · Gut&Günstig",
+   "tage": [
+    {
+     "d": "2027-01-04",
+     "p": [
+      {
+       "id": "wp01-mo",
+       "f": "reel",
+       "ch": "Instagram + TikTok",
+       "bo": "frequenz",
+       "hook": "Neues Jahr, neue Regeln: Ab heute wird abgerechnet.",
+       "idee": "Eine Kundin legt ihren EDEKA-Bon neben den Bon vom Discounter. Gleicher Warenkorb, gleicher Preis. Schluss: „Prüf beides.“",
+       "cta": "Überzeug dich selbst",
+       "preis": "Regalpreis",
+       "look": "In-Store Flash",
+       "st": "ok",
+       "tag": "ZUKUNFT"
+      }
+     ]
+    },
+    {
+     "d": "2027-01-05",
+     "p": [
+      {
+       "id": "wp01-di",
+       "f": "karussell",
+       "ch": "Instagram",
+       "bo": "app",
+       "hook": "5 Dinge, die du mit der EDEKA App sparst.",
+       "idee": "Slide für Slide: App-Preis, Coupons, PAYBACK °Punkte, Mega App-Preis, Rezepte. Im App-CI.",
+       "cta": "App laden",
+       "preis": "App only + PAYBACK",
+       "look": "Yellow App",
+       "st": "frei",
+       "n": 5,
+       "tag": "LISTE"
+      }
+     ]
+    },
+    {
+     "d": "2027-01-06",
+     "p": [
+      {
+       "id": "wp01-mi",
+       "f": "reel",
+       "ch": "Instagram + TikTok",
+       "bo": "frische",
+       "hook": "Mega App Mittwoch: 10 % auf Obst & Gemüse.",
+       "idee": "Schneller Schnitt durch die O&G-Abteilung. Das Handy scannt, der Preis klappt runter.",
+       "cta": "Nur mit der App",
+       "preis": "Mega App-Preis (O&G)",
+       "look": "In-Store Flash",
+       "st": "prod",
+       "tag": "SERIE"
+      }
+     ]
+    },
+    {
+     "d": "2027-01-07",
+     "p": [
+      {
+       "id": "wp01-do",
+       "f": "post",
+       "ch": "Instagram",
+       "bo": "region",
+       "hook": "Am Anfang steht Landwirtschaft.",
+       "idee": "Landwirt aus der Region mit einer Kiste Möhren. Zweites Bild: dieselben Möhren im EDEKA-Regal.",
+       "cta": "Regional bei EDEKA",
+       "preis": "–",
+       "look": "Hof",
+       "st": "idee",
+       "tag": "STORY"
+      }
+     ]
+    },
+    {
+     "d": "2027-01-08",
+     "p": [
+      {
+       "id": "wp01-fr",
+       "f": "reel",
+       "ch": "Instagram + TikTok",
+       "bo": "frequenz",
+       "hook": "Günstiger woanders? Glauben wir nicht.",
+       "idee": "Umfrage: Leute schätzen den Preis eines Gut&Günstig-Warenkorbs. Auflösung mit dem Bon.",
+       "cta": "Überzeug dich selbst",
+       "preis": "Regalpreis + Discountbillig",
+       "look": "Home Snapshot",
+       "st": "frei",
+       "tag": "KONTRA"
+      }
+     ]
+    },
+    {
+     "d": "2027-01-09",
+     "p": [
+      {
+       "id": "wp01-sa",
+       "f": "story",
+       "ch": "Instagram",
+       "bo": "frequenz",
+       "hook": "Wochenend-Einkauf? Heute 10-fach °Punkte.",
+       "idee": "3 Story-Frames mit Countdown-Sticker und Link zum Handzettel.",
+       "cta": "Zum Handzettel",
+       "preis": "PAYBACK",
+       "look": "Product-on-Color",
+       "st": "idee",
+       "n": 3,
+       "tag": "ANGST"
+      }
+     ]
+    },
+    {
+     "d": "2027-01-10",
+     "p": [
+      {
+       "id": "wp01-so",
+       "f": "karussell",
+       "ch": "Instagram",
+       "bo": "frische",
+       "hook": "Gesund ins neue Jahr – für unter 5 €.",
+       "idee": "3 einfache Rezepte mit dem Gemüse der Woche, jede Zutat mit Regalpreis.",
+       "cta": "Rezept speichern",
+       "preis": "Regalpreis",
+       "look": "Home Snapshot",
+       "st": "prod",
+       "n": 4,
+       "tag": "WUNSCH"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "blueprint": {
+  "saeulen": [
+   {
+    "n": "Wochenangebote",
+    "bo": "frequenz",
+    "r": "Der Grund, diese Woche zu kommen",
+    "w": "3 Hero-Artikel aus dem Handzettel · Reel „Top 3“, Angebots-Karussell, Rezept mit Preis-Beweis"
+   },
+   {
+    "n": "App",
+    "bo": "app",
+    "r": "Noch günstiger, nur mit der App",
+    "w": "App-Preis der Woche, Mega App Mittwoch, Coupons · Screen-Reel, Story-Countdown"
+   },
+   {
+    "n": "PAYBACK",
+    "bo": "payback",
+    "r": "Bonus obendrauf, nie Hauptargument",
+    "w": "10-fach °Punkte, Extra°Punkte-Coupons · als Störer in mind. 3 Posts"
+   },
+   {
+    "n": "Marke",
+    "bo": "frische",
+    "r": "Warum EDEKA, nicht nur der Preis",
+    "w": "Theke, Saison, Erzeuger, Marktteam · Frische & Regionalität"
+   }
+  ],
+  "mix": "7 Feed-Posts + tägliche Stories: 3 × Angebote · 2 × App · 2 × Marke · PAYBACK als Layer",
+  "rhythmus": [
+   [
+    "Mo",
+    "Angebote",
+    "Reel „Top 3 der Woche“"
+   ],
+   [
+    "Di",
+    "Angebot + Marke",
+    "Rezept mit Angebots-Artikel"
+   ],
+   [
+    "Mi",
+    "App",
+    "Mega App Mittwoch"
+   ],
+   [
+    "Do",
+    "Marke",
+    "Theke, Erzeuger, Saison"
+   ],
+   [
+    "Fr",
+    "App + PAYBACK",
+    "App-Preis / Coupon der Woche"
+   ],
+   [
+    "Sa",
+    "Angebote",
+    "Karussell Wochenend-Einkauf"
+   ],
+   [
+    "So",
+    "Community",
+    "Frage aus den Kommentaren + Vorschau"
+   ]
+  ],
+  "regeln": [
+   "Preise und Artikel nur aus Handzettel / Artikelplanung",
+   "Ein Artikel = eine Preisstufe, Störer aus dem Baukasten",
+   "App-Pieces im App-CI",
+   "Erste 3 Sekunden: Bild, Text und Hook sagen dasselbe",
+   "CTA nur am Ende: „Mehr in der App“"
+  ]
+ },
+ "hooks": {
+  "frequenz": [
+   {
+    "t": "KONTRA",
+    "h": "Günstiger woanders? Glauben wir nicht.",
+    "b": false
+   },
+   {
+    "t": "VERGLEICH",
+    "h": "Gefühlt teuer. Faktisch nicht.",
+    "b": false
+   },
+   {
+    "t": "TEST",
+    "h": "Prüf beides. Wir warten.",
+    "b": false
+   },
+   {
+    "t": "ZUKUNFT",
+    "h": "Neues Jahr, neue Regeln.",
+    "b": false
+   },
+   {
+    "t": "GEHEIMNIS",
+    "h": "Der Bon sagt was anderes.",
+    "b": false
+   },
+   {
+    "t": "FRAGE",
+    "h": "Wie viel kostet dein Wocheneinkauf wirklich?",
+    "b": false
+   },
+   {
+    "t": "TEST",
+    "h": "Gleicher Einkauf, zweimal gemacht. Das kam raus.",
+    "b": true
+   },
+   {
+    "t": "FEHLER",
+    "h": "Der größte Fehler beim Wocheneinkauf: ohne Plan los.",
+    "b": false
+   },
+   {
+    "t": "LISTE",
+    "h": "3 Wege, wie du diese Woche weniger ausgibst.",
+    "b": false
+   },
+   {
+    "t": "PROBLEM",
+    "h": "Wenn der Einkauf am Monatsende weh tut: schau hier.",
+    "b": false
+   },
+   {
+    "t": "KONTRA",
+    "h": "Sparen heißt nicht weniger kaufen.",
+    "b": false
+   },
+   {
+    "t": "WUNSCH",
+    "h": "Wenn ich diese Woche sparen wollte, würde ich hier anfangen.",
+    "b": false
+   },
+   {
+    "t": "STOPPER",
+    "h": "Schau mal: das alles für [Preis] €.",
+    "b": true
+   },
+   {
+    "t": "SERIE",
+    "h": "Folge 1: Der Bon der Woche.",
+    "b": false
+   },
+   {
+    "t": "CASE",
+    "h": "Familie [Name] macht 5 Abende mit einem Einkauf.",
+    "b": true
+   },
+   {
+    "t": "GEHEIMNIS",
+    "h": "Was dein Bon über dich verrät.",
+    "b": false
+   },
+   {
+    "t": "VERGLEICH",
+    "h": "Marke oder Eigenmarke – schmeckst du’s?",
+    "b": false
+   },
+   {
+    "t": "FRAGE",
+    "h": "Kann man für 4 Personen unter [Preis] € frisch kochen?",
+    "b": true
+   },
+   {
+    "t": "STORY",
+    "h": "Unsere Kundin [Name] hat nachgerechnet.",
+    "b": true
+   },
+   {
+    "t": "ANGST",
+    "h": "Diese Angebote gibt’s nur bis Samstag.",
+    "b": false
+   }
+  ],
+  "app": [
+   {
+    "t": "WUNSCH",
+    "h": "Dein Handy kann sparen. Zeig ich dir.",
+    "b": false
+   },
+   {
+    "t": "FRAGE",
+    "h": "10 % auf Obst & Gemüse? Nur mit der App.",
+    "b": false
+   },
+   {
+    "t": "LEHRER",
+    "h": "Coupon an, Kasse aus, gespart.",
+    "b": false
+   },
+   {
+    "t": "LISTE",
+    "h": "5 Dinge, die du mit der App sparst.",
+    "b": false
+   },
+   {
+    "t": "SERIE",
+    "h": "Mega App Mittwoch.",
+    "b": false
+   },
+   {
+    "t": "GEHEIMNIS",
+    "h": "Diesen Preis siehst du nur in der App.",
+    "b": false
+   },
+   {
+    "t": "FEHLER",
+    "h": "Kein Coupon aktiviert? Dann zahlst du mehr als nötig.",
+    "b": false
+   },
+   {
+    "t": "LEHRER",
+    "h": "So aktivierst du deine Coupons in Sekunden.",
+    "b": false
+   },
+   {
+    "t": "VERGLEICH",
+    "h": "Gleicher Einkauf. Mit App. Ohne App.",
+    "b": true
+   },
+   {
+    "t": "TEST",
+    "h": "Eine Woche nur mit App eingekauft.",
+    "b": true
+   },
+   {
+    "t": "FRAGE",
+    "h": "Wie viel sparst du mit der App wirklich?",
+    "b": false
+   },
+   {
+    "t": "PROBLEM",
+    "h": "Wenn du Angebote immer verpasst, mach das.",
+    "b": false
+   },
+   {
+    "t": "STOPPER",
+    "h": "Schau mal, was diese Woche in der App steckt.",
+    "b": false
+   },
+   {
+    "t": "KONTRA",
+    "h": "Coupons sind nicht kompliziert. 3 Klicks.",
+    "b": false
+   },
+   {
+    "t": "WUNSCH",
+    "h": "Sparen, ohne Prospekt zu wälzen? Öffne die App.",
+    "b": false
+   },
+   {
+    "t": "ZUKUNFT",
+    "h": "So kaufst du 2027 ein.",
+    "b": false
+   },
+   {
+    "t": "CASE",
+    "h": "[Name] spart jede Woche mit 2 Coupons. So geht’s.",
+    "b": true
+   },
+   {
+    "t": "LISTE",
+    "h": "3 App-Funktionen, die kaum jemand nutzt.",
+    "b": false
+   },
+   {
+    "t": "SERIE",
+    "h": "App-Tipp der Woche, Folge [x].",
+    "b": false
+   },
+   {
+    "t": "ANGST",
+    "h": "Dein Coupon läuft Sonntag ab.",
+    "b": true
+   }
+  ],
+  "frische": [
+   {
+    "t": "KONTRA",
+    "h": "Frischer wird’s nur auf dem Feld.",
+    "b": false
+   },
+   {
+    "t": "SERIE",
+    "h": "Was die Theke heute hat.",
+    "b": false
+   },
+   {
+    "t": "WUNSCH",
+    "h": "Gesund ins neue Jahr – für unter 5 €.",
+    "b": true
+   },
+   {
+    "t": "STOPPER",
+    "h": "Da steakt Liebe drin.",
+    "b": false
+   },
+   {
+    "t": "LEHRER",
+    "h": "Rezept in 30 Sekunden.",
+    "b": false
+   },
+   {
+    "t": "KONTRA",
+    "h": "Tomaten gehören nicht in den Kühlschrank.",
+    "b": false
+   },
+   {
+    "t": "LEHRER",
+    "h": "So bleibt dein Salat länger knackig.",
+    "b": false
+   },
+   {
+    "t": "FEHLER",
+    "h": "Den Fehler machen fast alle beim Avocado-Kauf.",
+    "b": false
+   },
+   {
+    "t": "LISTE",
+    "h": "3 Dinge, die nie in den Kühlschrank gehören.",
+    "b": false
+   },
+   {
+    "t": "GEHEIMNIS",
+    "h": "Was unsere Fleischer:innen selbst kaufen.",
+    "b": true
+   },
+   {
+    "t": "STOPPER",
+    "h": "Schau mal: unsere Obstabteilung um 6 Uhr.",
+    "b": true
+   },
+   {
+    "t": "FRAGE",
+    "h": "Woran erkennst du frischen Fisch?",
+    "b": false
+   },
+   {
+    "t": "TEST",
+    "h": "5 Äpfel, blind getestet. Rate mal.",
+    "b": false
+   },
+   {
+    "t": "VERGLEICH",
+    "h": "Saisonal oder eingeflogen – schmeckst du’s?",
+    "b": false
+   },
+   {
+    "t": "STORY",
+    "h": "Unsere Theke fängt um 5 Uhr an. Darum.",
+    "b": true
+   },
+   {
+    "t": "PROBLEM",
+    "h": "Wenn dein Brot immer zu schnell hart wird: mach das.",
+    "b": false
+   },
+   {
+    "t": "WUNSCH",
+    "h": "In 15 Minuten frisch gekocht – mit 5 Zutaten.",
+    "b": false
+   },
+   {
+    "t": "SERIE",
+    "h": "Saison-Check: Was jetzt am besten schmeckt.",
+    "b": false
+   },
+   {
+    "t": "CASE",
+    "h": "Unsere Käse-Expertin [Name] verrät ihren Favoriten.",
+    "b": true
+   },
+   {
+    "t": "ZUKUNFT",
+    "h": "Nächste Woche startet die [Produkt]-Saison.",
+    "b": false
+   }
+  ],
+  "region": [
+   {
+    "t": "STORY",
+    "h": "Am Anfang steht Landwirtschaft.",
+    "b": false
+   },
+   {
+    "t": "STORY",
+    "h": "Von hier. Für hier.",
+    "b": false
+   },
+   {
+    "t": "FRAGE",
+    "h": "Kennst du den Hof hinter deinem Ei?",
+    "b": false
+   },
+   {
+    "t": "FRAGE",
+    "h": "Wie weit ist deine Möhre gereist?",
+    "b": false
+   },
+   {
+    "t": "KONTRA",
+    "h": "Regional ist kein Trend.",
+    "b": false
+   },
+   {
+    "t": "GEHEIMNIS",
+    "h": "Das steht auf jedem Ei – und kaum jemand liest es.",
+    "b": false
+   },
+   {
+    "t": "CASE",
+    "h": "Hof [Name] liefert seit [x] Jahren in deinen Markt.",
+    "b": true
+   },
+   {
+    "t": "SERIE",
+    "h": "Folge 1: Frisch vom Feld in [Ort].",
+    "b": false
+   },
+   {
+    "t": "TEST",
+    "h": "Wir sind dem Weg einer Kartoffel gefolgt.",
+    "b": false
+   },
+   {
+    "t": "VERGLEICH",
+    "h": "Regional oder bio – was ist der Unterschied?",
+    "b": false
+   },
+   {
+    "t": "LEHRER",
+    "h": "So erkennst du regionale Produkte im Regal.",
+    "b": false
+   },
+   {
+    "t": "LISTE",
+    "h": "3 Produkte, die direkt aus deiner Region kommen.",
+    "b": true
+   },
+   {
+    "t": "STOPPER",
+    "h": "Schau mal, wer dein Gemüse anbaut.",
+    "b": false
+   },
+   {
+    "t": "STORY",
+    "h": "[Erzeuger] steht um 4 Uhr auf. Für deinen Salat.",
+    "b": true
+   },
+   {
+    "t": "PROBLEM",
+    "h": "Du willst wissen, woher dein Essen kommt? Hier.",
+    "b": false
+   },
+   {
+    "t": "KONTRA",
+    "h": "Regional heißt nicht teuer.",
+    "b": true
+   },
+   {
+    "t": "WUNSCH",
+    "h": "Hofladen-Gefühl – im Markt um die Ecke.",
+    "b": false
+   },
+   {
+    "t": "FRAGE",
+    "h": "Wer hat eigentlich deine Milch gemacht?",
+    "b": false
+   },
+   {
+    "t": "ZUKUNFT",
+    "h": "So sieht Landwirtschaft in [Region] 2027 aus.",
+    "b": false
+   },
+   {
+    "t": "ANGST",
+    "h": "Nur diese Saison: [Produkt] vom Hof [Name].",
+    "b": true
+   }
+  ]
+ },
+ "segmente": [
+  {
+   "n": "TraditionsTreue",
+   "z": "Ich koche gern nach bewährten Rezepten.",
+   "k": "Größtes Segment · Theke & Fleisch · treu · ⅓ des App-Umsatzes",
+   "bo": [
+    "frische",
+    "region",
+    "app"
+   ],
+   "tip": "Keine Trends oder Vegan als Aufhänger"
+  },
+  {
+   "n": "KochKünstler",
+   "z": "Kochen gehört für mich zum Alltag – frisch & ausgewogen.",
+   "k": "O&G + MoPro · Premium · hoher Bon",
+   "bo": [
+    "frische",
+    "region"
+   ],
+   "tip": "Qualität statt Preis"
+  },
+  {
+   "n": "HaushaltsHelden",
+   "z": "Es geht nichts über eine gute Wochenplanung.",
+   "k": "Jünger, Familien · Convenience · Eigenmarke",
+   "bo": [
+    "frequenz",
+    "app"
+   ],
+   "tip": "Praktisch gewinnt"
+  },
+  {
+   "n": "TrendFans",
+   "z": "Neue Snacks- und Food-Trends sind das Beste.",
+   "k": "Jüngste · Snacks, Vegan, Fitness · stark in der App",
+   "bo": [
+    "frequenz",
+    "app"
+   ],
+   "tip": "Ziel: öfter wiederkommen"
+  },
+  {
+   "n": "SparStrategen",
+   "z": "Ich kaufe bekannte Marken zu guten Preisen.",
+   "k": "Marken + Aktionen · Vorrat",
+   "bo": [
+    "frequenz",
+    "app"
+   ],
+   "tip": "Marke, nicht Eigenmarke"
+  },
+  {
+   "n": "ErnährungsEntdecker",
+   "z": "Ich achte auf Qualität und bevorzuge Bio Produkte.",
+   "k": "Bio + O&G · kaufkraftstark",
+   "bo": [
+    "frische",
+    "region"
+   ],
+   "tip": "Herkunft & Qualität"
+  }
+ ],
+ "formate": [
+  [
+   "Free Ticket",
+   "Gutschein-Reveal",
+   "aktion"
+  ],
+  [
+   "WhatsApp Text",
+   "Familienchat „Wer bringt was mit?“",
+   "aktion"
+  ],
+  [
+   "Recipes",
+   "Rezept mit Angebots-Artikel",
+   "frequenz"
+  ],
+  [
+   "Notification Offer",
+   "Push-Screenshot „Dein Coupon wartet“",
+   "app"
+  ],
+  [
+   "Receipt",
+   "Kassenbon als Beweis",
+   "frequenz"
+  ],
+  [
+   "X for X",
+   "„Festtagsmenü für 4 für [x] €“",
+   "frequenz"
+  ],
+  [
+   "Censored",
+   "Preis verpixelt → Reveal",
+   "frequenz"
+  ],
+  [
+   "Breaking News",
+   "„Neu im Regal“ / neue App-Funktion",
+   "app"
+  ],
+  [
+   "The Truth",
+   "„Die Wahrheit über Tiefkühlgemüse“",
+   "frische"
+  ],
+  [
+   "Avoid this",
+   "„Coupon vergessen? Mach das nicht.“",
+   "app"
+  ],
+  [
+   "Stat headline",
+   "Echte Zahl als Headline (nur belegt)",
+   "app"
+  ],
+  [
+   "Sourcing",
+   "Woher kommt’s: Hof, Erzeuger",
+   "region"
+  ],
+  [
+   "Tier List",
+   "Plätzchen- oder Snack-Ranking",
+   "frequenz"
+  ],
+  [
+   "Quiz",
+   "„Erkennst du das Wintergemüse?“",
+   "frische"
+  ],
+  [
+   "Greenscreen",
+   "Antwort auf einen echten Kommentar",
+   "marke"
+  ],
+  [
+   "Google Search",
+   "„Was koche ich an Heiligabend?“",
+   "frische"
+  ]
+ ]
+}

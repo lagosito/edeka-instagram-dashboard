@@ -514,6 +514,7 @@ body{padding:0!important;background:#fff!important}
         <span class="tab2" data-s="s5" onclick="sec('s5',this)">05 Details<small class="tabd">Alle Erkenntnisse &amp; Risiken</small></span>
         <x data-v="v1"></x>
         <span class="tab2" data-s="s7" onclick="sec('s7',this)">Redaktionsplan<small class="tabd">Kalender Dezember &amp; Januar</small></span>
+        <span class="tab2" data-s="s9" onclick="sec('s9',this)">Wochenplan<small class="tabd">Jede Woche als Instagram-Vorschau</small></span>
         <span class="tab2" data-s="s8" onclick="sec('s8',this)">Social-Plan<small class="tabd">Was wirkt · Woche · Monatsvorschlag</small></span>
         </div>
       </div>
@@ -760,6 +761,11 @@ body{padding:0!important;background:#fff!important}
       <div class="rp-slot" data-for="s7"></div>
     </div>
 
+    <!-- 09 WOCHENPLAN (static/wochenplan.js, Daten: data/social/wochenplan.json) -->
+    <div id="s9" class="sec" style="display:none">
+      <div class="grid" id="wp"><div class="card span6"><p class="sub2">Wochenplan wird geladen …</p></div></div>
+    </div>
+
     <!-- 08 SOCIAL-PLAN (static/socialplan.js, Daten: data/social/) -->
     <div id="s8" class="sec" style="display:none">
       <div class="grid" id="sp"><div class="card span6"><p class="sub2">Social-Plan wird geladen …</p></div></div>
@@ -878,4 +884,5 @@ function seg(id, el){
 <script src="static/render.js?v=844b989547"></script>
 <script src="static/redaktionsplan.js?v=1d2a4d95ab"></script>
 <script src="static/socialplan.js?v=1af4489c7c"></script>
+<script src="static/wochenplan.js?v=1"></script>
 </body></html>

@@ -1,0 +1,229 @@
+/* Wochenplan @edeka.berlin: pro Woche jeder Beitrag als Instagram-Mockup (Reel, Story, Post, Karussell),
+   dazu Botschaften & Hooks. Daten: data/social/wochenplan.json (Quelle: Figma „EDEKA Content-Wochenplan 2027“).
+   Vorschaubilder: wie im Redaktionsplan über edeka-ideen.vercel.app/api/plan → img/plan/<ID>.jpg (für alle).
+   Karussell-Slides haben die ID <Karte>-s2, -s3 … Videos: Feld „v“ (MP4 im Repo) oder lokal reinziehen (nur dieser Browser). */
+(function(){
+  var BO={frequenz:{n:'Frequenz',c:'#E8590C'},app:{n:'App',c:'#7048E8'},frische:{n:'Frische',c:'#0CA678'},region:{n:'Regionalität',c:'#8B5E34'},
+    payback:{n:'PAYBACK',c:'#0046AA'},aktion:{n:'Weihnachtsaktion',c:'#9E1B1B'},bestehend:{n:'Bereits geplant',c:'#8A857A'},marke:{n:'Marke',c:'#16150F'}};
+  var ST={ok:['Freigegeben','#0CA678'],frei:['Zur Freigabe','#2A60FF'],prod:['In Produktion','#E8A10C'],idee:['Idee','#B8B3A7'],best:['Playpoint','#8A857A']};
+  var FM={reel:'Reel',story:'Story',post:'Post',karussell:'Karussell'};
+  var WT=['So','Mo','Di','Mi','Do','Fr','Sa'];
+  var PAPI='https://edeka-ideen.vercel.app/api/plan';
+  var D=null, PB={}, PBV='', LOC={}, CUR=null, MSG='', OPEN={};
+  try{LOC=JSON.parse(localStorage.getItem('edeka-wp-img'))||{}}catch(e){LOC={}}
+  try{OPEN=JSON.parse(localStorage.getItem('edeka-wp-open'))||{}}catch(e){OPEN={}}
+  var VID={}; /* lokal reingezogene Videos (nur diese Sitzung) */
+
+  var CSS=''
+  +'#wp{--ink:#16150F;--mut:#6E6A60;--ln:#E1DED6}'
+  +'#wp .wp-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px}'
+  +'#wp .wp-top h3{margin:0}#wp .wp-pills{display:flex;gap:6px;flex-wrap:wrap}'
+  +'#wp .wp-pill{border:1px solid var(--ln);background:#fff;border-radius:999px;padding:8px 14px;font:600 14px/1 inherit;cursor:pointer;color:var(--ink)}'
+  +'#wp .wp-pill small{font-weight:500;color:var(--mut);margin-left:6px}#wp .wp-pill.on{background:#2A60FF;border-color:#2A60FF;color:#fff}#wp .wp-pill.on small{color:#DCE5FF}'
+  +'#wp .wp-head{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}'
+  +'#wp .wp-hb{background:#F5F3EE;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.4}#wp .wp-hb b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}'
+  +'#wp .wp-akt{margin-top:10px;background:#9E1B1B;color:#fff;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.4}#wp .wp-akt b{font-size:16px;display:block;margin-bottom:2px}'
+  +'#wp .wp-mix{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12.5px;color:var(--mut)}#wp .wp-mix i,#wp .wp-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}'
+  +'#wp .wp-days{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(196px,1fr);gap:14px;overflow-x:auto;padding:4px 2px 14px;margin-top:16px;scroll-snap-type:x proximity}'
+  +'#wp .wp-day{scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;min-width:0}'
+  +'#wp .wp-dh{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:6px}#wp .wp-dh b{font-size:20px;letter-spacing:-.4px}#wp .wp-dh span{color:var(--mut);font-size:13px}'
+  +'#wp .wp-dh.heute{border-color:#2A60FF}#wp .wp-dh.heute b{color:#2A60FF}'
+  +'#wp .wp-item{display:flex;flex-direction:column;gap:8px}'
+  /* Handy / Instagram */
+  +'#wp .w-ph{position:relative;background:#000;border-radius:26px;padding:7px;box-shadow:0 1px 0 #fff inset,0 10px 26px rgba(22,21,15,.16)}'
+  +'#wp .w-ph.drop{outline:3px dashed #2A60FF;outline-offset:3px}'
+  +'#wp .w-sc{position:relative;border-radius:20px;overflow:hidden;background:#fff;color:#111;font-family:-apple-system,"Inter Tight",Inter,sans-serif}'
+  +'#wp .w-sc.v{aspect-ratio:9/16;background:#111;color:#fff}'
+  +'#wp .w-med{position:absolute;inset:0;background:var(--b) center/cover no-repeat}#wp .w-med img,#wp .w-med video{width:100%;height:100%;object-fit:cover;display:block}'
+  +'#wp .w-cov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:18px;background:linear-gradient(160deg,var(--b),color-mix(in srgb,var(--b) 55%,#000));color:#fff}'
+  +'#wp .w-sc.v .w-cov{padding:18px 44px 70px 18px}#wp .w-fm .w-cov{padding:18px 36px}'
+  +'#wp .w-cov b{font-size:21px;line-height:1.08;letter-spacing:-.5px;font-weight:800;overflow-wrap:anywhere;hyphens:auto}#wp .w-cov small{margin-top:10px;font-size:11px;opacity:.85;line-height:1.35}'
+  +'#wp .w-cov .w-lg{position:absolute;left:14px;bottom:14px;width:26px;height:26px;border-radius:50%;background:#FFD43B;color:#1D4A9B;font:800 14px/26px "Inter Tight",sans-serif;text-align:center}'
+  +'#wp .w-sc.v .w-shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),transparent 18%,transparent 62%,rgba(0,0,0,.6));pointer-events:none}'
+  +'#wp .w-bar{position:absolute;top:8px;left:10px;right:10px;display:flex;gap:3px}#wp .w-bar i{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.45)}#wp .w-bar i.on{background:#fff}'
+  +'#wp .w-uh{position:absolute;top:18px;left:10px;right:10px;display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600}'
+  +'#wp .w-av{width:22px;height:22px;border-radius:50%;background:#FFD43B;color:#1D4A9B;display:grid;place-items:center;font:800 11px/1 "Inter Tight",sans-serif;flex:none;box-shadow:0 0 0 1.5px #fff}'
+  +'#wp .w-uh em{font-style:normal;opacity:.75;font-weight:500}#wp .w-rl{position:absolute;top:14px;left:12px;font-weight:700;font-size:15px}'
+  +'#wp .w-rs{position:absolute;right:8px;bottom:64px;display:flex;flex-direction:column;gap:14px;align-items:center}#wp .w-rs svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2}'
+  +'#wp .w-cap{position:absolute;left:10px;right:44px;bottom:12px;font-size:11px;line-height:1.35}#wp .w-cap b{display:flex;align-items:center;gap:6px;font-size:11.5px;margin-bottom:4px}'
+  +'#wp .w-cap span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'
+  +'#wp .w-reply{position:absolute;left:10px;right:10px;bottom:10px;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:7px 12px;font-size:11px;opacity:.9}'
+  +'#wp .w-fh{display:flex;align-items:center;gap:7px;padding:9px 10px;font-size:11.5px;font-weight:600}#wp .w-fh em{margin-left:auto;font-style:normal;font-weight:700;letter-spacing:1px}'
+  +'#wp .w-fm{position:relative;aspect-ratio:4/5;overflow:hidden}'
+  +'#wp .w-cnt{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.6);color:#fff;border-radius:999px;font-size:10.5px;padding:2px 8px;font-weight:600}'
+  +'#wp .w-nv{position:absolute;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#111;font:700 14px/24px sans-serif;cursor:pointer;padding:0}#wp .w-nv.l{left:6px}#wp .w-nv.r{right:6px}'
+  +'#wp .w-fa{display:flex;gap:12px;padding:8px 10px 2px;align-items:center}#wp .w-fa svg{width:19px;height:19px;fill:none;stroke:#111;stroke-width:2}#wp .w-fa .sv{margin-left:auto}'
+  +'#wp .w-dots{display:flex;gap:3px;justify-content:center;margin:-14px 0 4px}#wp .w-dots i{width:5px;height:5px;border-radius:50%;background:#C9C5BB}#wp .w-dots i.on{background:#2A60FF}'
+  +'#wp .w-fc{padding:2px 10px 11px;font-size:11px;line-height:1.38}#wp .w-fc b{font-weight:700}#wp .w-fc span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
+  /* Info unter dem Handy */
+  +'#wp .w-tags{display:flex;flex-wrap:wrap;gap:5px}#wp .w-tg{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--b);color:#fff}#wp .w-tg.o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ln)}'
+  +'#wp .w-hk{font-size:14.5px;font-weight:700;line-height:1.3;letter-spacing:-.2px}#wp .w-id{font-size:13px;line-height:1.4;color:#3E3B33;margin:0}'
+  +'#wp .w-mt{font-size:12px;color:var(--mut);line-height:1.5}#wp .w-mt b{color:var(--ink);font-weight:600}'
+  +'#wp .wp-note{font-size:12.5px;color:var(--mut);margin-top:6px;line-height:1.45}#wp .wp-note b{color:var(--ink)}#wp .wp-msg{color:#2A60FF;font-weight:600}'
+  /* Botschaften & Hooks */
+  +'#wp .wp-bo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}'
+  +'#wp .wp-bc{border-radius:14px;padding:14px;background:#F5F3EE;border-top:5px solid var(--b);display:flex;flex-direction:column;gap:8px;min-width:0}'
+  +'#wp .wp-bc h4{margin:0;font-size:18px;letter-spacing:-.3px;color:var(--b)}#wp .wp-bc p{margin:0;font-size:13px;color:var(--mut)}'
+  +'#wp .wp-hl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}#wp .wp-hl li{font-size:13px;line-height:1.35}'
+  +'#wp .wp-hl em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.05em;color:var(--b);display:block}#wp .wp-hl .w-st{color:#A3301B;font-weight:700}'
+  +'#wp .wp-more{border:0;background:none;color:#2A60FF;font:600 13px/1.2 inherit;padding:4px 0;cursor:pointer;text-align:left}'
+  +'#wp details.wp-fold{margin-top:14px;border-top:1px solid var(--ln);padding-top:10px}#wp details.wp-fold>summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none}#wp details.wp-fold>summary:before{content:"+ ";color:#2A60FF}#wp details.wp-fold[open]>summary:before{content:"– "}'
+  +'#wp .wp-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}#wp .wp-sg{background:#F5F3EE;border-radius:12px;padding:12px;font-size:13px;line-height:1.4}'
+  +'#wp .wp-sg b{display:block;font-size:14.5px}#wp .wp-sg q{display:block;color:var(--mut);font-style:italic;margin:2px 0 6px}'
+  +'#wp .wp-fmt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}#wp .wp-fmt div{border-left:3px solid var(--b);padding:4px 0 4px 9px;font-size:12.5px;line-height:1.35}#wp .wp-fmt b{display:block;font-size:13px}'
+  +'#wp .wp-rh{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}#wp .wp-rh div{background:#F5F3EE;border-radius:10px;padding:8px;font-size:12px;line-height:1.35}#wp .wp-rh b{display:block;font-size:13px}'
+  +'@media(max-width:980px){#wp .wp-bo{grid-template-columns:repeat(2,minmax(0,1fr))}#wp .wp-seg{grid-template-columns:repeat(2,minmax(0,1fr))}#wp .wp-fmt{grid-template-columns:repeat(2,minmax(0,1fr))}#wp .wp-rh{grid-template-columns:repeat(4,minmax(0,1fr))}}'
+  +'@media(max-width:640px){#wp .wp-head{grid-template-columns:1fr}#wp .wp-bo,#wp .wp-seg{grid-template-columns:1fr}#wp .wp-days{grid-auto-columns:78%}#wp .wp-rh{grid-template-columns:repeat(2,minmax(0,1fr))}}';
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function $(id){return document.getElementById(id)}
+  function dt(s){var d=new Date(s+'T12:00:00');return d}
+  function fmt(s){var d=dt(s);return ('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'}
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function pb(id){return LOC[id]||(PB[id]?PB[id]+(PBV?'?v='+encodeURIComponent(PBV):''):'')}
+  function bo(k){return BO[k]||BO.marke}
+  var IC={h:'<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.1C1.1 8.6 3.2 5 6.6 5c2 0 3.3 1.1 4.1 2.3h2.6C14.1 6.1 15.4 5 17.4 5c3.4 0 5.5 3.6 4.1 6.9C19.5 16.4 12 21 12 21z"/></svg>',
+    c:'<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.3-6.5L21 4l-1.2 4.4A8 8 0 0 1 20 12z"/></svg>',
+    s:'<svg viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 2.5 2.5 7z"/><path d="m10 13 4-4"/></svg>',
+    b:'<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>'};
+
+  function media(p,i,ratio){
+    var id=i>1?p.id+'-s'+i:p.id, v=(i===1)&&(VID[p.id]||p.v), im=pb(id), b=bo(p.bo).c;
+    if(v)return '<div class="w-med" style="--b:'+b+'"><video src="'+esc(v)+'" muted loop playsinline autoplay'+(im?' poster="'+esc(im)+'"':'')+'></video></div>';
+    if(im)return '<div class="w-med" style="--b:'+b+'"><img src="'+esc(im)+'" alt="" loading="lazy"></div>';
+    var t=i===1?p.hook:(p.n?'Slide '+i+' von '+p.n:'');
+    return '<div class="w-cov" style="--b:'+b+'"><b>'+esc(t)+'</b>'+'</div>';
+  }
+  function phone(p){
+    var vert=p.f==='reel'||p.f==='story', n=p.n||1, i=Math.min(p._i||1,n), cap=esc(p.hook)+(p.cta?' · '+esc(p.cta):'');
+    var h='<div class="w-ph" data-wp="'+esc(p.id)+'"><div class="w-sc'+(vert?' v':'')+'">';
+    if(vert){
+      h+=media(p,i)+'<div class="w-shade"></div>';
+      if(p.f==='story'){
+        h+='<div class="w-bar">'+Array.apply(null,{length:n}).map(function(_,k){return '<i'+(k<i?' class="on"':'')+'></i>'}).join('')+'</div>'
+          +'<div class="w-uh"><span class="w-av">E</span>edeka.berlin <em>2 Std.</em></div><div class="w-reply">Nachricht senden …</div>';
+        if(n>1)h+='<button class="w-nv l" data-nv="-1" aria-label="Zurück">‹</button><button class="w-nv r" data-nv="1" aria-label="Weiter">›</button>';
+      }else{
+        h+='<div class="w-rl">Reels</div><div class="w-rs">'+IC.h+IC.c+IC.s+'</div>'
+          +'<div class="w-cap"><b><span class="w-av">E</span>edeka.berlin</b><span>'+cap+'</span></div>';
+      }
+    }else{
+      h+='<div class="w-fh"><span class="w-av">E</span>edeka.berlin<em>···</em></div><div class="w-fm">'+media(p,i)+(n>1?'<span class="w-cnt">'+i+'/'+n+'</span>':'')
+        +(n>1&&i>1?'<button class="w-nv l" data-nv="-1" aria-label="Zurück">‹</button>':'')+(n>1&&i<n?'<button class="w-nv r" data-nv="1" aria-label="Weiter">›</button>':'')+'</div>'
+        +'<div class="w-fa">'+IC.h+IC.c+IC.s+'<span class="w-sv">'+IC.b+'</span></div>'
+        +(n>1?'<div class="w-dots" style="margin:2px 0 4px">'+Array.apply(null,{length:n}).map(function(_,k){return '<i'+(k===i-1?' class="on"':'')+'></i>'}).join('')+'</div>':'')
+        +'<div class="w-fc"><span><b>edeka.berlin</b> '+cap+'</span></div>';
+    }
+    return h+'</div></div>';
+  }
+  function item(p){
+    var b=bo(p.bo), s=ST[p.st]||ST.idee;
+    return '<div class="wp-item">'+phone(p)
+      +'<div class="w-tags"><span class="w-tg" style="--b:'+b.c+'">'+esc(b.n)+'</span><span class="w-tg o">'+esc(FM[p.f]||p.f)+(p.n&&p.n>1?' · '+p.n:'')+'</span>'
+      +'<span class="w-tg o"><span class="wp-dot" style="background:'+s[1]+'"></span>'+esc(s[0])+'</span></div>'
+      +'<div class="w-hk">'+(p.tag?'<span class="w-mt">'+esc(p.tag)+' · </span>':'')+esc(p.hook)+'</div>'
+      +'<p class="w-id">'+esc(p.idee)+'</p>'
+      +((p.cta||p.preis||p.look)?'<div class="w-mt">'+[p.cta?'<b>CTA</b> '+esc(p.cta):'',p.preis&&p.preis!=='–'?'<b>Preis</b> '+esc(p.preis):'',p.look?'<b>Look</b> '+esc(p.look):''].filter(Boolean).join(' · ')+'</div>':'')
+      +'<div class="w-mt">'+esc(p.ch)+'</div></div>';
+  }
+  function curWeek(){
+    var t=iso(new Date()), w=D.wochen, i;
+    for(i=0;i<w.length;i++)if(t>=w[i].von&&t<=w[i].bis)return w[i].id;
+    for(i=0;i<w.length;i++)if(w[i].von>t)return w[i].id;
+    return w[w.length-1].id;
+  }
+  function week(w){
+    var t=iso(new Date()), h='<div class="wp-head">'
+      +'<div class="wp-hb"><b>Kampagnenphase</b>'+esc(w.phase)+'</div>'
+      +'<div class="wp-hb"><b>Wochenbotschaft</b>'+esc(w.botschaft)+'</div>'
+      +'<div class="wp-hb"><b>Angebote der Woche</b>'+esc(w.angebote)+'</div></div>';
+    if(w.aktion)h+='<div class="wp-akt"><b>'+esc(w.aktion.t)+'</b>'+esc(w.aktion.d)+'</div>';
+    var all=[];w.tage.forEach(function(d){all=all.concat(d.p)});
+    var cnt={};all.forEach(function(p){cnt[p.bo]=(cnt[p.bo]||0)+1});
+    h+='<div class="wp-mix"><span><b style="color:#16150F">'+all.length+' Beiträge</b></span>'+Object.keys(cnt).map(function(k){return '<span><i style="background:'+bo(k).c+'"></i>'+esc(bo(k).n)+' '+cnt[k]+'</span>'}).join('')+'</div>';
+    h+='<div class="wp-days">'+w.tage.map(function(d){var x=dt(d.d);
+      return '<div class="wp-day"><div class="wp-dh'+(d.d===t?' heute':'')+'"><b>'+WT[x.getDay()]+'</b><span>'+fmt(d.d)+(d.d===t?' · heute':'')+'</span></div>'+d.p.map(item).join('')+'</div>'}).join('')+'</div>';
+    if(w.laufend)h+='<p class="wp-note"><b>Außerdem:</b> '+esc(w.laufend)+'</p>';
+    h+='<p class="wp-note">'+(MSG?'<span class="wp-msg">'+esc(MSG)+'</span><br>':'')+'<b>Bild auf ein Handy ziehen</b> zeigt den Look (wird für alle gespeichert, dauert 1–2 Minuten). Bei Karussell und Story erst mit ‹ › zur Slide blättern, dann ziehen. Videos zum Ausprobieren ebenfalls reinziehen; die bleiben nur in diesem Browser.</p>';
+    return h;
+  }
+  function hookCol(k){
+    var b=bo(k), L=D.hooks[k]||[], all=OPEN['h-'+k], show=all?L:L.slice(0,5);
+    return '<div class="wp-bc" style="--b:'+b.c+'"><h4>'+esc(b.n)+'</h4><p>'+L.length+' Hooks in der Bank</p><ul class="wp-hl">'
+      +show.map(function(x){return '<li><em>'+esc(x.t)+'</em>„'+esc(x.h)+'“'+(x.b?' <span class="w-st" title="nur mit echtem Beleg">*</span>':'')+'</li>'}).join('')+'</ul>'
+      +(L.length>5?'<button class="wp-more" data-more="h-'+k+'">'+(all?'Weniger zeigen':'Alle '+L.length+' zeigen')+'</button>':'')+'</div>';
+  }
+  function render(){
+    var root=$('wp'); if(!root||!D)return;
+    var w=D.wochen.filter(function(x){return x.id===CUR})[0]||D.wochen[0], bl=D.blueprint;
+    var h='<div class="card span6"><div class="wp-top"><div><span class="eyb">Wochenplan · @edeka.berlin</span><h3>'+esc(w.kw)+' · '+fmt(w.von)+'–'+fmt(w.bis)+w.jahr+'</h3></div>'
+      +'<div class="wp-pills">'+D.wochen.map(function(x){return '<button class="wp-pill'+(x.id===w.id?' on':'')+'" data-wk="'+esc(x.id)+'">'+esc(x.kw)+'<small>'+fmt(x.von)+'–'+fmt(x.bis)+'</small></button>'}).join('')+'</div></div>'
+      +week(w)+'</div>';
+    h+='<div class="card span6"><span class="eyb">Botschaften &amp; Hooks 2027</span><h3>Beweis statt Behauptung, über vier Botschaften.</h3>'
+      +'<p class="wp-note">Jeder Beitrag zahlt auf genau eine Botschaft ein. Der Hook sitzt in den ersten 2 Sekunden: Bild, Text (3–5 Wörter) und gesprochener Satz sagen dasselbe. <span class="w-st" style="color:#A3301B;font-weight:700">*</span> nur mit echtem Beleg.</p>'
+      +'<div class="wp-bo">'+['frequenz','app','frische','region'].map(hookCol).join('')+'</div>'
+      +'<details class="wp-fold" data-fold="seg"'+(OPEN.seg?' open':'')+'><summary>Für wen? Die sechs Kundengruppen</summary><div class="wp-seg">'
+      +D.segmente.map(function(s){return '<div class="wp-sg"><b>'+esc(s.n)+'</b><q>'+esc(s.z)+'</q>'+esc(s.k)+'<div class="w-tags" style="margin-top:6px">'+s.bo.map(function(k){return '<span class="w-tg" style="--b:'+bo(k).c+'">'+esc(bo(k).n)+'</span>'}).join('')+'</div><div class="w-mt" style="margin-top:6px"><b>Merke:</b> '+esc(s.tip)+'</div></div>'}).join('')
+      +'</div></details>'
+      +'<details class="wp-fold" data-fold="rh"'+(OPEN.rh?' open':'')+'><summary>So sieht jede Woche aus</summary>'
+      +'<div class="wp-mix" style="margin-top:8px">'+bl.saeulen.map(function(s){return '<span><i style="background:'+bo(s.bo).c+'"></i><b style="color:#16150F">'+esc(s.n)+':</b> '+esc(s.r)+'</span>'}).join('')+'</div>'
+      +'<div class="wp-rh">'+bl.rhythmus.map(function(r){return '<div><b>'+esc(r[0])+' · '+esc(r[1])+'</b>'+esc(r[2])+'</div>'}).join('')+'</div>'
+      +'<p class="wp-note">'+esc(bl.mix)+'. '+bl.regeln.map(esc).join(' · ')+'.</p></details>'
+      +'<details class="wp-fold" data-fold="fmt"'+(OPEN.fmt?' open':'')+'><summary>Format-Ideen</summary><div class="wp-fmt">'
+      +D.formate.map(function(f){return '<div style="--b:'+bo(f[2]).c+'"><b>'+esc(f[0])+'</b>'+esc(f[1])+'</div>'}).join('')+'</div></details></div>';
+    root.innerHTML=h;
+  }
+  function find(id){var r=null;D.wochen.forEach(function(w){w.tage.forEach(function(d){d.p.forEach(function(p){if(p.id===id)r=p})})});return r}
+
+  /* Bild für alle speichern: zuschneiden aufs Format, JPEG < 56 kB, an api/plan */
+  function crop(src,vert,cb){
+    var im=new Image();im.onload=function(){
+      var S=vert?[[405,720],[338,600],[270,480]]:[[576,720],[480,600],[384,480]],Q=[.72,.6,.5];
+      for(var i=0;i<S.length;i++){var W=S[i][0],H=S[i][1],r=Math.max(W/im.width,H/im.height),w=im.width*r,h=im.height*r;
+        for(var j=0;j<Q.length;j++){var c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(im,(W-w)/2,(H-h)/2,w,h);var d=c.toDataURL('image/jpeg',Q[j]);if(d.length<=56000){cb(d);return}}}
+      cb(null)};im.onerror=function(){cb(null)};im.src=src;
+  }
+  function share(id,data){
+    fetch(PAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({art:'bild',id:id,bild:data})})
+      .then(function(r){if(r.status!==202)throw 0;MSG='Bild wird für alle gespeichert …';render();wait(id,Date.now())})
+      .catch(function(){MSG='Bild bleibt erstmal nur in diesem Browser (Speichern für alle klappt nur auf edeka-dashboard.makehappen.de).';render()});
+  }
+  function wait(id,t0){
+    if(Date.now()-t0>8*60000)return;
+    setTimeout(function(){fetch('data/social/plan_bilder.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(b){
+      if(b&&b.bilder&&b.bilder[id]&&b.erstellt!==PBV){PB=b.bilder;PBV=b.erstellt||'';delete LOC[id];saveLoc();MSG='Bild für alle gespeichert.';render()}else wait(id,t0)}).catch(function(){wait(id,t0)})},15000);
+  }
+  function saveLoc(){try{localStorage.setItem('edeka-wp-img',JSON.stringify(LOC))}catch(e){}}
+  function drop(ph,file){
+    var p=find(ph.getAttribute('data-wp'));if(!p||!file)return;
+    var i=p._i||1, id=i>1?p.id+'-s'+i:p.id, vert=p.f==='reel'||p.f==='story';
+    if(/^video\//.test(file.type)){if(i!==1)return;VID[p.id]=URL.createObjectURL(file);MSG='Video läuft jetzt in diesem Browser (nicht für alle gespeichert).';render();return}
+    if(!/^image\//.test(file.type))return;
+    var fr=new FileReader();fr.onload=function(){crop(fr.result,vert,function(d){if(!d){MSG='Bild ließ sich nicht verkleinern.';render();return}
+      LOC[id]=d;saveLoc();render();share(id,d)})};fr.readAsDataURL(file);
+  }
+
+  function bind(){
+    var root=$('wp');
+    root.addEventListener('click',function(ev){
+      var t=ev.target.closest('[data-wk],[data-more],[data-nv]');if(!t)return;
+      if(t.hasAttribute('data-wk')){CUR=t.getAttribute('data-wk');MSG='';render();return}
+      if(t.hasAttribute('data-more')){var k=t.getAttribute('data-more');OPEN[k]=!OPEN[k];try{localStorage.setItem('edeka-wp-open',JSON.stringify(OPEN))}catch(e){}render();return}
+      var ph=t.closest('[data-wp]'),p=ph&&find(ph.getAttribute('data-wp'));if(!p)return;
+      p._i=Math.max(1,Math.min(p.n||1,(p._i||1)+(+t.getAttribute('data-nv'))));render();
+    });
+    root.addEventListener('toggle',function(ev){var d=ev.target;if(d.dataset&&d.dataset.fold){OPEN[d.dataset.fold]=d.open;try{localStorage.setItem('edeka-wp-open',JSON.stringify(OPEN))}catch(e){}}},true);
+    root.addEventListener('dragover',function(ev){var ph=ev.target.closest&&ev.target.closest('.w-ph');if(!ph)return;ev.preventDefault();root.querySelectorAll('.w-ph.drop').forEach(function(x){if(x!==ph)x.classList.remove('drop')});ph.classList.add('drop')});
+    root.addEventListener('dragleave',function(ev){var ph=ev.target.closest&&ev.target.closest('.w-ph');if(ph&&!ph.contains(ev.relatedTarget))ph.classList.remove('drop')});
+    root.addEventListener('drop',function(ev){var ph=ev.target.closest&&ev.target.closest('.w-ph');if(!ph)return;ev.preventDefault();ph.classList.remove('drop');drop(ph,ev.dataTransfer.files&&ev.dataTransfer.files[0])});
+  }
+  function init(){
+    if(!$('wp'))return;
+    var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);bind();
+    Promise.all([fetch('data/social/wochenplan.json',{cache:'no-store'}).then(function(r){return r.json()}),
+      fetch('data/social/plan_bilder.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})])
+    .then(function(a){D=a[0];if(a[1]&&a[1].bilder){PB=a[1].bilder;PBV=a[1].erstellt||''}CUR=curWeek();render()})
+    .catch(function(){$('wp').innerHTML='<div class="card span6"><p class="sub2">Wochenplan konnte nicht geladen werden.</p></div>'});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
