@@ -9,7 +9,7 @@
   var FM={reel:'Reel',story:'Story',post:'Post',karussell:'Karussell'};
   var WT=['So','Mo','Di','Mi','Do','Fr','Sa'];
   var PAPI='https://edeka-ideen.vercel.app/api/plan';
-  var D=null, PB={}, PBV='', LOC={}, CUR=null, MSG='', OPEN={};
+  var DS={}, D=null, PB={}, PBV='', LOC={}, CUR=null, MSG='', OPEN={};
   try{LOC=JSON.parse(localStorage.getItem('edeka-wp-img'))||{}}catch(e){LOC={}}
   try{OPEN=JSON.parse(localStorage.getItem('edeka-wp-open'))||{}}catch(e){OPEN={}}
   var VID={}; /* lokal reingezogene Videos (nur diese Sitzung) */
@@ -25,6 +25,9 @@
   +'#wp .wp-akt{margin-top:10px;background:#9E1B1B;color:#fff;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.4}#wp .wp-akt b{font-size:16px;display:block;margin-bottom:2px}'
   +'#wp .wp-mix{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12.5px;color:var(--mut)}#wp .wp-mix i,#wp .wp-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}'
   +'#wp .wp-wk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:28px;row-gap:34px;margin-top:22px;align-items:start}'
+  +'#wp .wp-cell{display:flex;flex-direction:column;gap:14px;min-width:0}'
+  +'#wp .wp-sw{display:flex;align-items:center;gap:6px;max-width:250px;justify-content:center;margin-top:-2px}#wp .wp-sw button{border:0;background:none;cursor:pointer;padding:0;font:600 18px/1 inherit;color:#16150F;width:26px;height:26px;border-radius:50%}#wp .wp-sw button:disabled{opacity:.25;cursor:default}#wp .wp-sw button:not(.pt):not(:disabled):hover{background:#E7E4DC}'
+  +'#wp .wp-sw .pt{width:9px;height:9px;background:#C9C5BB}#wp .wp-sw .pt.on{background:#2A60FF}#wp .wp-sw span{font-size:12px;color:#6E6A60;margin-left:4px;white-space:nowrap}'
   +'#wp .wp-cell .w-ph{max-width:250px}#wp .wp-cell .wp-item{max-width:270px}'
   +'#wp .wp-dh{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:6px}#wp .wp-dh b{font-size:20px;letter-spacing:-.4px}#wp .wp-dh span{color:var(--mut);font-size:13px}'
   +'#wp .wp-dh.heute{border-color:#2A60FF}#wp .wp-dh.heute b{color:#2A60FF}'
@@ -94,7 +97,7 @@
   +'#wp .wp-fmt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}#wp .wp-fmt div{border-left:3px solid var(--b);padding:4px 0 4px 9px;font-size:12.5px;line-height:1.35}#wp .wp-fmt b{display:block;font-size:13px}'
   +'#wp .wp-rh{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}#wp .wp-rh div{background:#F5F3EE;border-radius:10px;padding:8px;font-size:12px;line-height:1.35}#wp .wp-rh b{display:block;font-size:13px}'
   +'@media(max-width:980px){#wp .wp-bo{grid-template-columns:repeat(2,minmax(0,1fr))}#wp .wp-seg{grid-template-columns:repeat(2,minmax(0,1fr))}#wp .wp-fmt{grid-template-columns:repeat(2,minmax(0,1fr))}#wp .wp-rh{grid-template-columns:repeat(4,minmax(0,1fr))}}'
-  +'@media(max-width:1100px){#wp .wp-wk{grid-template-columns:repeat(2,minmax(0,1fr))}#wp .wp-wk>*{grid-column:auto!important;grid-row:auto!important}#wp .wp-wk>.wp-dh{grid-column:1/-1!important}}'
+  +'@media(max-width:1100px){#wp .wp-wk{grid-template-columns:repeat(2,minmax(0,1fr))}#wp .wp-wk>*{grid-column:auto!important;grid-row:auto!important}}'
   +'@media(max-width:640px){#wp .wp-wk{grid-template-columns:1fr}#wp .wp-head{grid-template-columns:1fr}#wp .wp-bo,#wp .wp-seg{grid-template-columns:1fr}#wp .wp-rh{grid-template-columns:repeat(2,minmax(0,1fr))}}';
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -164,9 +167,9 @@
     }
     return '<div class="w-ph" data-wp="'+esc(p.id)+'"><div class="w-fr">'+h+'</div></div>';
   }
-  function item(p){
+  function item(p,sw){
     var b=bo(p.bo), s=ST[p.st]||ST.idee;
-    return '<div class="wp-item">'+phone(p)
+    return '<div class="wp-item">'+phone(p)+(sw||'')
       +'<div class="w-tags"><span class="w-tg" style="--b:'+b.c+'">'+esc(b.n)+'</span><span class="w-tg o">'+esc(FM[p.f]||p.f)+(p.n&&p.n>1?' · '+p.n:'')+'</span>'
       +'<span class="w-tg o"><span class="wp-dot" style="background:'+s[1]+'"></span>'+esc(s[0])+'</span></div>'
       +'<div class="w-hk">'+(p.tag?'<span class="w-mt">'+esc(p.tag)+' · </span>':'')+esc(p.hook)+'</div>'
@@ -192,13 +195,16 @@
     /* Woche ohne seitliches Scrollen: zwei Blöcke (Mo–Do, Fr–So), je Block ein Raster.
        Zeile 1 = Tage, ab Zeile 2 je Beitrag eine Zeile, damit Handys und Texte nebeneinander auf einer Linie stehen. */
     var M=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+    /* Woche ohne seitliches Scrollen: Mo–Do, darunter Fr–So. Pro Tag genau ein Handy;
+       gibt es an einem Tag mehrere Ideen, blättert man sie mit Punkten und Pfeilen unter dem Handy durch. */
     [w.tage.slice(0,4),w.tage.slice(4)].forEach(function(bl){ if(!bl.length)return;
-      var rows=Math.max.apply(null,bl.map(function(d){return d.p.length}));
       h+='<div class="wp-wk">';
-      bl.forEach(function(d,c){var x=dt(d.d);
-        h+='<div class="wp-dh'+(d.d===t?' heute':'')+'" style="grid-column:'+(c+1)+';grid-row:1"><b>'+WT[x.getDay()]+'</b><span>'+fmt(d.d)+(d.d===t?' · heute':'')+'</span></div>';
-        d.p.forEach(function(p,r){p._dt=x.getDate()+'. '+M[x.getMonth()];
-          h+='<div class="wp-cell" style="grid-column:'+(c+1)+';grid-row:'+(r+2)+'">'+item(p)+'</div>'});
+      bl.forEach(function(d){d.p.sort(function(a,b){return (a.st==='best')-(b.st==='best')}); var x=dt(d.d), n=d.p.length, k=Math.min(DS[d.d]||0,n-1), p=d.p[k], sw='';
+        p._dt=x.getDate()+'. '+M[x.getMonth()];
+        if(n>1)sw='<div class="wp-sw"><button data-ds="'+d.d+'" data-dd="-1" aria-label="Vorherige Idee"'+(k?'':' disabled')+'>‹</button>'
+          +d.p.map(function(_,q){return '<button class="pt'+(q===k?' on':'')+'" data-ds="'+d.d+'" data-di="'+q+'" aria-label="Idee '+(q+1)+'"></button>'}).join('')
+          +'<button data-ds="'+d.d+'" data-dd="1" aria-label="Nächste Idee"'+(k<n-1?'':' disabled')+'>›</button><span>Idee '+(k+1)+' von '+n+'</span></div>';
+        h+='<div class="wp-cell"><div class="wp-dh'+(d.d===t?' heute':'')+'"><b>'+WT[x.getDay()]+'</b><span>'+fmt(d.d)+(d.d===t?' · heute':'')+'</span></div>'+item(p,sw)+'</div>';
       });
       h+='</div>';
     });
@@ -265,7 +271,9 @@
   function bind(){
     var root=$('wp');
     root.addEventListener('click',function(ev){
-      var t=ev.target.closest('[data-wk],[data-more],[data-nv]');if(!t)return;
+      var t=ev.target.closest('[data-wk],[data-more],[data-nv],[data-ds]');if(!t)return;
+      if(t.hasAttribute&&t.hasAttribute('data-ds')){var dd=t.getAttribute('data-ds'),wk=D.wochen.filter(function(x){return x.id===CUR})[0],day=wk&&wk.tage.filter(function(x){return x.d===dd})[0];if(!day)return;
+        var k=t.hasAttribute('data-di')?+t.getAttribute('data-di'):(DS[dd]||0)+(+t.getAttribute('data-dd'));DS[dd]=Math.max(0,Math.min(day.p.length-1,k));render();return}
       if(t.hasAttribute('data-wk')){CUR=t.getAttribute('data-wk');MSG='';render();return}
       if(t.hasAttribute('data-more')){var k=t.getAttribute('data-more');OPEN[k]=!OPEN[k];try{localStorage.setItem('edeka-wp-open',JSON.stringify(OPEN))}catch(e){}render();return}
       var ph=t.closest('[data-wp]'),p=ph&&find(ph.getAttribute('data-wp'));if(!p)return;
