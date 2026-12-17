@@ -1,6 +1,6 @@
 {
  "stand": "2026-12-16",
- "erstellt": "2026-12-16T15:12",
+ "erstellt": "2026-12-17T11:09",
  "konto": "edeka.berlin",
  "follower": 27710,
  "basis": "Likes + Kommentare (öffentlich); bei Gewinnspielen nur Likes",
@@ -31,8 +31,8 @@
     "datum": "2026-12-10T15:08:25Z",
     "format": "Reel",
     "thema": "Sonstiges",
-    "wert": 82,
-    "multiple": 2.48,
+    "wert": 86,
+    "multiple": 2.61,
     "urteil": "stark",
     "gewinnspiel": true,
     "pruefen": false,
@@ -59,8 +59,8 @@
    {
     "gruppe": "Karussell",
     "beitraege": 2,
-    "median": 13.0,
-    "multiple": 0.39,
+    "median": 13.5,
+    "multiple": 0.41,
     "belastbar": true
    }
   ],
@@ -140,8 +140,8 @@
    {
     "gruppe": "nachmittags (14-17)",
     "beitraege": 1,
-    "median": 82,
-    "multiple": 2.48,
+    "median": 86,
+    "multiple": 2.61,
     "belastbar": false
    },
    {
@@ -182,17 +182,17 @@
     "belastbar": false
    },
    {
-    "gruppe": "Mi",
+    "gruppe": "So",
     "beitraege": 1,
     "median": 18,
     "multiple": 0.55,
     "belastbar": false
    },
    {
-    "gruppe": "So",
+    "gruppe": "Mi",
     "beitraege": 1,
-    "median": 17,
-    "multiple": 0.52,
+    "median": 18,
+    "multiple": 0.55,
     "belastbar": false
    },
    {
@@ -235,8 +235,8 @@
    {
     "gruppe": "mittel",
     "beitraege": 6,
-    "median": 17.5,
-    "multiple": 0.53,
+    "median": 18.0,
+    "multiple": 0.55,
     "belastbar": true
    },
    {
@@ -269,7 +269,7 @@
   {
    "botschaft": "frische",
    "beitraege": 13,
-   "multiple": 0.53
+   "multiple": 0.55
   },
   {
    "botschaft": "region",
@@ -317,8 +317,8 @@
    "datum": "2026-12-04T10:00:41Z",
    "format": "photo",
    "thema": "Angebot/Preis",
-   "wert": 2878,
-   "multiple": 87.21,
+   "wert": 2959,
+   "multiple": 89.67,
    "quelle": "aktuell",
    "caption_anfang": "Jetzt bequem online vorbestellen für die Festtage und bei uns abholen! 🛒✨",
    "pruefen": "extrem (>= 10x): prüfen, ob beworben oder Gewinnspiel, bevor daraus ein Format wird"
@@ -338,22 +338,62 @@
  "referenz": [
   {
    "gruppe": "EDEKA-Konten",
-   "handle": "edeka.hessenring",
-   "url": "https://www.instagram.com/p/Df5QrBNqebt/",
-   "format": "Reel",
-   "thema": "Rezept/Food",
-   "multiple": 9.91,
-   "caption_anfang": "🥩🔥 Wenn Fleischkompetenz auf Spitzengastronomie trifft.",
-   "messung": "gegen den eigenen Median des Kontos"
-  },
-  {
-   "gruppe": "EDEKA-Konten",
    "handle": "edeka_huber",
    "url": "https://www.instagram.com/p/Df-EhIroX0t/",
    "format": "Reel",
    "thema": "Humor/Team/Azubi",
    "multiple": 9.68,
-   "caption_anfang": "Wenn man den Chef als perfekte Ausrede nutzt… 😂🤫",
+   "caption_anfang": "",
+   "messung": "gegen den eigenen Median des Kontos"
+  },
+  {
+   "gruppe": "EDEKA-Konten",
+   "handle": "edeka_suschkow",
+   "url": "https://www.instagram.com/p/Dgak5V6JyS4/",
+   "format": "Reel",
+   "thema": "Sonstiges",
+   "multiple": 9.6,
+   "caption_anfang": "Glaubt ihr an Weihnachtszauber? ✨ Wir schon! Und an freche Wichtel, die jede Menge Unfug im Kopf haben. Unser kleiner Na",
+   "messung": "gegen den eigenen Median des Kontos"
+  },
+  {
+   "gruppe": "EDEKA-Konten",
+   "handle": "edekabueto",
+   "url": "https://www.instagram.com/p/Dg12YySo8Oo/",
+   "format": "Reel",
+   "thema": "Sonstiges",
+   "multiple": 9.36,
+   "caption_anfang": "#edeka #edekabueto #meiningen #thüringen #wirliebenlebensmittel",
+   "messung": "gegen den eigenen Median des Kontos"
+  },
+  {
+   "gruppe": "EDEKA-Konten",
+   "handle": "edekabueto",
+   "url": "https://www.instagram.com/p/DgX-_CrRdxj/",
+   "format": null,
+   "thema": "Sonstiges",
+   "multiple": 8.93,
+   "caption_anfang": "",
+   "messung": "gegen den eigenen Median des Kontos"
+  },
+  {
+   "gruppe": "EDEKA-Konten",
+   "handle": "edekavogt",
+   "url": "https://www.instagram.com/p/Df42apuNP1H/",
+   "format": "Reel",
+   "thema": "Event/Aktion",
+   "multiple": 8.92,
+   "caption_anfang": "DANKE, WALLDÜRN! 👏🏼",
+   "messung": "gegen den eigenen Median des Kontos"
+  },
+  {
+   "gruppe": "EDEKA-Konten",
+   "handle": "edeka_baur",
+   "url": "https://www.instagram.com/p/DgIQcewDpoW/",
+   "format": null,
+   "thema": "Event/Aktion",
+   "multiple": 8.91,
+   "caption_anfang": "",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
@@ -362,18 +402,18 @@
    "url": "https://www.instagram.com/p/Df44nb7uB7I/",
    "format": "Reel",
    "thema": "Humor/Team/Azubi",
-   "multiple": 9.29,
+   "multiple": 8.78,
    "caption_anfang": "Schon mal was falsch zurückgestellt? 🫣",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
    "gruppe": "EDEKA-Konten",
-   "handle": "edekasuedwest",
-   "url": "https://www.instagram.com/p/Dg9vlMSoz42/",
-   "format": "Einzelbild",
-   "thema": "Humor/Team/Azubi",
-   "multiple": 8.7,
-   "caption_anfang": "Little-known Fact: Wer den Sandwurm bei uns reiten will, braucht nur ein bisschen Leergut. 😎 Kleiner Spaß …\r",
+   "handle": "edeka_doerflinger",
+   "url": "https://www.instagram.com/p/DgNC0eIiLdT/",
+   "format": "Karussell",
+   "thema": "Event/Aktion",
+   "multiple": 8.55,
+   "caption_anfang": "",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
@@ -383,56 +423,16 @@
    "format": "Karussell",
    "thema": "Recruiting/Karriere",
    "multiple": 8.25,
-   "caption_anfang": "Was macht unsere Unternehmenskultur im Alltag aus?",
-   "messung": "gegen den eigenen Median des Kontos"
-  },
-  {
-   "gruppe": "EDEKA-Konten",
-   "handle": "ecenter_brawopark",
-   "url": "https://www.instagram.com/p/DgZ8CdWjfNz/",
-   "format": null,
-   "thema": "nicht zugeordnet",
-   "multiple": 8.1,
    "caption_anfang": "",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
    "gruppe": "EDEKA-Konten",
-   "handle": "edeka_baur",
-   "url": "https://www.instagram.com/p/DgIQcewDpoW/",
+   "handle": "edekabachmann",
+   "url": "https://www.instagram.com/p/DgP83j4ioZb/",
    "format": null,
    "thema": "Event/Aktion",
-   "multiple": 7.74,
-   "caption_anfang": "",
-   "messung": "gegen den eigenen Median des Kontos"
-  },
-  {
-   "gruppe": "EDEKA-Konten",
-   "handle": "edeka_center_angerbogen",
-   "url": "https://www.instagram.com/p/Df0VYJGjYji/",
-   "format": null,
-   "thema": "Humor/Team/Azubi",
-   "multiple": 7.71,
-   "caption_anfang": "",
-   "messung": "gegen den eigenen Median des Kontos"
-  },
-  {
-   "gruppe": "EDEKA-Konten",
-   "handle": "edekacramer",
-   "url": "https://www.instagram.com/p/DglJNK2hWuI/",
-   "format": "Einzelbild",
-   "thema": "Sonstiges",
-   "multiple": 7.67,
-   "caption_anfang": "Gemeinsam gut vorbereitet – unsere neue Vorsorgekiste! 📦🚒",
-   "messung": "gegen den eigenen Median des Kontos"
-  },
-  {
-   "gruppe": "EDEKA-Konten",
-   "handle": "edeka",
-   "url": "https://www.instagram.com/p/DfzuFKdMJ38/",
-   "format": null,
-   "thema": "Rezept/Food",
-   "multiple": 7.62,
+   "multiple": 8.0,
    "caption_anfang": "",
    "messung": "gegen den eigenen Median des Kontos"
   },
