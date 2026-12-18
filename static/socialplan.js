@@ -125,6 +125,24 @@
   /* Format-Ideen: Ideen aus dem Wochenplan (data/social/wochenplan.json → formate) und Testformate
      (data/social/formate.json, Regal „testen“), jeweils als Instagram-Mockup wie im Wochenplan. */
   var WPD=null;
+  /* Video anklicken: Pop-up mit nur diesem Video, groß, mit Ton und Steuerung. Schließen: ×, Klick daneben oder Esc. */
+  function vpOpen(src){
+    vpClose();
+    var d=document.createElement('div');d.id='spvp';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Video');
+    d.innerHTML='<button type="button" class="x" aria-label="Schließen">×</button><video src="'+esc(src)+'" controls autoplay playsinline></video>';
+    document.body.appendChild(d);document.body.style.overflow='hidden';
+    document.querySelectorAll('#spfmt .ft-vid video').forEach(function(v){v.pause()});
+    d.querySelector('.x').focus();
+  }
+  function vpClose(){var d=document.getElementById('spvp');if(!d)return;var v=d.querySelector('video');if(v)v.pause();d.remove();document.body.style.overflow='';
+    document.querySelectorAll('#spfmt .ft-vid video').forEach(function(v){var p=v.play();if(p&&p.catch)p.catch(function(){})})}
+  document.addEventListener('click',function(ev){
+    var vp=document.getElementById('spvp');
+    if(vp){if(ev.target===vp||ev.target.closest('#spvp .x'))vpClose();return}
+    var c=ev.target.closest&&ev.target.closest('#spfmt .ft-vid .w-ph');if(!c)return;
+    var v=c.querySelector('video');if(v){ev.preventDefault();vpOpen(v.getAttribute('src'))}
+  });
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape')vpClose()});
   var FTH=null;
   /* Format-Ideen nach Themen (data/social/format_themen.json): Titel, was man sieht, zwei Videos als Reel-Mockup, Trennlinie. */
   function themenRender(){
@@ -134,6 +152,11 @@
     if(!document.getElementById('spfmt-css')){var s=document.createElement('style');s.id='spfmt-css';s.textContent=M.css
       +'#spfmt .ft-row{display:grid;grid-template-columns:repeat(3,minmax(0,310px)) minmax(0,1fr);column-gap:28px;row-gap:18px;padding:24px 0;border-top:1px solid #E1DED6;align-items:start}'
       +'#spfmt .ft-vid .w-sc{aspect-ratio:9/16;border-radius:14px;background:#000}#spfmt .ft-vid .w-fr{background:none;padding:0;box-shadow:0 8px 22px rgba(22,21,15,.16);border-radius:14px}#spfmt .ft-vid .w-med video{object-fit:contain;background:#000}'
+      +'#spfmt .ft-vid .w-ph{cursor:zoom-in}#spfmt .ft-vid .w-ph:hover .w-fr{box-shadow:0 12px 30px rgba(22,21,15,.28)}'
+      +'#spvp{position:fixed;inset:0;z-index:9999;background:rgba(10,10,10,.88);display:flex;align-items:center;justify-content:center;padding:24px}'
+      +'#spvp video{max-height:calc(100vh - 48px);max-width:100%;aspect-ratio:9/16;border-radius:14px;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}'
+      +'#spvp .x{position:absolute;top:16px;right:20px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#16150F;font:600 28px/1 inherit;cursor:pointer}'
+      +'#spvp .x:focus-visible{outline:3px solid #2A60FF;outline-offset:2px}'
       +'#spfmt .ft-vid .w-sh,#spfmt .ft-vid .w-rt,#spfmt .ft-vid .w-rr,#spfmt .ft-vid .w-rb,#spfmt .ft-vid .w-nb,#spfmt .ft-vid .w-hb,#spfmt .ft-vid .w-sb,#spfmt .ft-vid .w-isl{display:none}'
       +'#spfmt .ft-row:first-of-type{border-top:0;padding-top:8px}'
       +'#spfmt .ft-tx{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}#spfmt .ft-tx h4{font-size:22px;letter-spacing:-.4px;margin:0}#spfmt .ft-tx p{font-size:15px;line-height:1.4;margin:0;color:#16150F}#spfmt .ft-tx .w-tg{font-size:11px;padding:3px 8px;align-self:center}'
