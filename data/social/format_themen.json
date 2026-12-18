@@ -60,6 +60,41 @@
    ]
   },
   {
+   "id": "wrapped",
+   "titel": "EDEKA Wrapped",
+   "bo": "marke",
+   "was": "Der Jahresrückblick im Wrapped-Stil: eure Zahlen 2026, groß und laut erzählt.",
+   "videos": [
+    {
+     "id": "fmt-wrapped-kinetic",
+     "f": "reel",
+     "v": "video/format/EDEKA_Wrapped_Kinetic_78s.mp4",
+     "st": "frei",
+     "hook": "So schmeckt euer 2026.",
+     "idee": "78 s, Kinetic Type: große Zahlen auf Gelb und Blau („39 Mio.“, „9 Mio. kg“), Schluss „Danke für 2026. Nächstes Jahr wieder? Samstag, 12 Uhr?“",
+     "ch": "Reel · 78 s · Kinetic"
+    },
+    {
+     "id": "fmt-wrapped-blau",
+     "f": "reel",
+     "v": "video/format/EDEKA_Wrapped_B_Blau_61s.mp4",
+     "st": "frei",
+     "hook": "So schmeckt euer 2026.",
+     "idee": "61 s, Version B auf Blau: Lieblingszeit „Sa, 12 Uhr“, 61.740.246 Gurken, 4,7 Mrd. °Punkte, Schluss „Danke für 2026“.",
+     "ch": "Reel · 61 s · Version B Blau"
+    },
+    {
+     "id": "fmt-wrapped-schwarz",
+     "f": "reel",
+     "v": "video/format/EDEKA_Wrapped_A_Schwarz_61s.mp4",
+     "st": "frei",
+     "hook": "So schmeckt euer 2026.",
+     "idee": "61 s, Version A auf Schwarz ohne Kopf- und Fußzeile: dieselben Zahlen wie Version B.",
+     "ch": "Reel · 61 s · Version A Schwarz"
+    }
+   ]
+  },
+  {
    "id": "frische-theke",
    "titel": "Frische Theke",
    "bo": "frische",

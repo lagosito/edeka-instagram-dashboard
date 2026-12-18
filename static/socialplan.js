@@ -132,7 +132,7 @@
     var M=window.WPMOCK;
     if(!M){el.innerHTML='<p class="sub2">Format-Ideen werden geladen …</p>';setTimeout(themenRender,300);return}
     if(!document.getElementById('spfmt-css')){var s=document.createElement('style');s.id='spfmt-css';s.textContent=M.css
-      +'#spfmt .ft-row{display:grid;grid-template-columns:repeat(2,minmax(0,310px)) minmax(0,1fr);column-gap:28px;row-gap:18px;padding:24px 0;border-top:1px solid #E1DED6;align-items:start}'
+      +'#spfmt .ft-row{display:grid;grid-template-columns:repeat(3,minmax(0,310px)) minmax(0,1fr);column-gap:28px;row-gap:18px;padding:24px 0;border-top:1px solid #E1DED6;align-items:start}'
       +'#spfmt .ft-vid .w-sc{aspect-ratio:9/16;border-radius:14px;background:#000}#spfmt .ft-vid .w-fr{background:none;padding:0;box-shadow:0 8px 22px rgba(22,21,15,.16);border-radius:14px}#spfmt .ft-vid .w-med video{object-fit:contain;background:#000}'
       +'#spfmt .ft-vid .w-sh,#spfmt .ft-vid .w-rt,#spfmt .ft-vid .w-rr,#spfmt .ft-vid .w-rb,#spfmt .ft-vid .w-nb,#spfmt .ft-vid .w-hb,#spfmt .ft-vid .w-sb,#spfmt .ft-vid .w-isl{display:none}'
       +'#spfmt .ft-row:first-of-type{border-top:0;padding-top:8px}'
@@ -142,7 +142,7 @@
       document.head.appendChild(s)}
     var T=(FTH&&FTH.themen)||[];
     if(!T.length){el.innerHTML='<div class="sp-empty">Noch keine Format-Ideen.</div>';return}
-    el.innerHTML='<p class="hint" style="margin:0 0 4px">Formate, die gut passen könnten: je Thema zwei Video-Ideen. Noch nicht geplant und nicht produziert.</p>'
+    el.innerHTML='<p class="hint" style="margin:0 0 4px">Formate, die gut passen könnten, je Thema mit Videos oder Video-Ideen. Noch nicht im Redaktionsplan.</p>'
       +T.map(function(t,i){var b=M.bo(t.bo);
         return '<div class="ft-row"><div class="ft-tx"><span class="ft-nr">'+String(i+1).padStart(2,'0')+'</span><h4>'+esc(t.titel)+'</h4><p>'+esc(t.was)+'</p>'
           +'<span class="w-tg" style="--b:'+b.c+'">'+esc(b.n)+'</span></div>'
