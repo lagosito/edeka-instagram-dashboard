@@ -10,18 +10,24 @@
    "was": "Markenbutter und Gut&Günstig zum selben kleinen Preis, der Preis ist der Star.",
    "videos": [
     {
-     "id": "fmt-butter-1",
+     "id": "fmt-butter-v1",
      "f": "reel",
-     "hook": "Butter? Welche?",
-     "idee": "Zwei Butterstücke fallen nebeneinander aufs Brett: Kerrygold und Gut&Günstig. Der Preis-Störer poppt bei beiden auf.",
-     "cta": "Nur mit der App"
+     "v": "video/format/EDEKA_Butter_KW52_V1_15s.mp4",
+     "st": "frei",
+     "hook": "Wir können beides",
+     "idee": "15 s: Gut&Günstig und Kerrygold im Macro, dann „Wir können beides: Eigenmarke und Marke für 0.85 €“ mit Störern, Kontrast zu „Andere können nur günstige Preise bei Eigenmarken“.",
+     "cta": "Nur mit der App",
+     "ch": "Reel · 15 s · KW 52"
     },
     {
-     "id": "fmt-butter-2",
+     "id": "fmt-butter-v2",
      "f": "reel",
-     "hook": "Der Bon sagt alles",
-     "idee": "Hand legt Butter aufs Band, Kassenbon läuft raus, Zoom auf die Zeile mit dem Butterpreis.",
-     "cta": "Rechne nach"
+     "v": "video/format/EDEKA_Butter_KW52_V2_10s.mp4",
+     "st": "frei",
+     "hook": "Andere können nur Eigenmarke",
+     "idee": "10 s: Startet mit „Andere können nur günstige Preise bei Eigenmarken“, die Butter fliegt raus, dann Eigenmarke und Marke für 0.85 € mit Störern.",
+     "cta": "Nur mit der App",
+     "ch": "Reel · 10 s · KW 52"
     }
    ]
   },
