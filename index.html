@@ -846,11 +846,17 @@ body{padding:0!important;background:#fff!important}
 </div>
 <script>
 /* Kundenansicht: Start im Redaktionsplan */
-document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('.tab2[data-s="s0"]');if(t&&getComputedStyle(t).display==='none'&&document.getElementById('s7'))sec('s7');});
+/* Direktlinks: edeka-dashboard.makehappen.de/#ideen öffnet die Ideen-Werkstatt (auch #wochenplan, #redaktionsplan, #inhalte, #wettbewerb). */
+var TABLINK={ideen:'s8','ideen-werkstatt':'s8',wochenplan:'s9',redaktionsplan:'s7',inhalte:'s2',wettbewerb:'s4'};
+function tabAusLink(){var k=decodeURIComponent((location.hash||'').slice(1)).toLowerCase(),id=TABLINK[k];if(id&&document.getElementById(id)){sec(id);return true}return false}
+document.addEventListener('DOMContentLoaded',function(){if(tabAusLink())return;var t=document.querySelector('.tab2[data-s="s0"]');if(t&&getComputedStyle(t).display==='none'&&document.getElementById('s7'))sec('s7');});
+window.addEventListener('hashchange',tabAusLink);
 function sec(id, el){
   document.querySelectorAll('.sec').forEach(s=>s.style.display='none');
   document.getElementById(id).style.display='block';
   document.querySelectorAll('.tab2').forEach(t=>t.classList.toggle('on', t.getAttribute('data-s')===id));
+  /* Adresse zeigt den Tab, damit ein kopierter Link direkt dort landet */
+  for(var k in TABLINK){if(TABLINK[k]===id){if(location.hash!=='#'+k&&history.replaceState)history.replaceState(null,'','#'+k);break}}
   /* Ideen-Werkstatt (s8): eigene Überschrift, damit niemand die Ideen für fertig hält */
   var h1=document.querySelector('.hero .h1'), sl=document.querySelector('.hero .subline');
   if(h1){if(!h1.dataset.orig){h1.dataset.orig=h1.textContent;sl.dataset.orig=sl.textContent}
