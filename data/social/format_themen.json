@@ -10,24 +10,34 @@
    "was": "Markenbutter und Gut&Günstig zum selben kleinen Preis, der Preis ist der Star.",
    "videos": [
     {
-     "id": "fmt-butter-v1",
+     "id": "fmt-butter-v3a",
      "f": "reel",
-     "v": "video/format/EDEKA_Butter_KW52_V1_15s.mp4",
+     "v": "video/format/EDEKA_Butter_KW52_V3a_12s.mp4",
      "st": "frei",
-     "hook": "Wir können beides",
-     "idee": "15 s: Gut&Günstig und Kerrygold im Macro, dann „Wir können beides: Eigenmarke und Marke für 0.85 €“ mit Störern, Kontrast zu „Andere können nur günstige Preise bei Eigenmarken“.",
+     "hook": "Wir können beides.",
+     "idee": "12 s: „Andere: nur günstig bei Eigenmarken.“, dann „Wir können beides.“ mit Gut&Günstig und Kerrygold für 0.85 € und Störern.",
      "cta": "Nur mit der App",
-     "ch": "Reel · 15 s · KW 52"
+     "ch": "Reel · 12 s · V3a"
     },
     {
-     "id": "fmt-butter-v2",
+     "id": "fmt-butter-v3b",
      "f": "reel",
-     "v": "video/format/EDEKA_Butter_KW52_V2_10s.mp4",
+     "v": "video/format/EDEKA_Butter_KW52_V3b_12s.mp4",
      "st": "frei",
-     "hook": "Andere können nur Eigenmarke",
-     "idee": "10 s: Startet mit „Andere können nur günstige Preise bei Eigenmarken“, die Butter fliegt raus, dann Eigenmarke und Marke für 0.85 € mit Störern.",
+     "hook": "Wir können beides für 0.85 €",
+     "idee": "12 s: großes „NUR günstig bei Eigenmarken“, dann „Wir können BEIDES für 0.85 €“ mit Gut&Günstig und Kerrygold und Störern.",
      "cta": "Nur mit der App",
-     "ch": "Reel · 10 s · KW 52"
+     "ch": "Reel · 12 s · V3b"
+    },
+    {
+     "id": "fmt-butter-v3c",
+     "f": "reel",
+     "v": "video/format/EDEKA_Butter_KW52_V3c_Kinetic_13s.mp4",
+     "st": "frei",
+     "hook": "Wir können beides.",
+     "idee": "13 s, Kinetic Type: „Nur günstig BEI Eigenmarken“ in großen Lettern, dann „Wir können beides.“ mit Gut&Günstig und Kerrygold für 0.85 €.",
+     "cta": "Nur mit der App",
+     "ch": "Reel · 13 s · V3c Kinetic"
     }
    ]
   },
