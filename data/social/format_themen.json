@@ -1,0 +1,139 @@
+{
+ "stand": "2026-12-18",
+ "quelle": "Skizze und Angaben Gabriel 18.12.2026: Butter, Super App + PAYBACK, Frische Theke, Gute Vorsätze, Macro, Das Essen – der Preis",
+ "hinweis": "Format-Ideen: nur Videos, noch nicht geplant und nicht produziert. Reihenfolge = Reihenfolge auf der Seite. Je Thema zwei Videos.",
+ "themen": [
+  {
+   "id": "butter",
+   "titel": "Butter",
+   "bo": "frequenz",
+   "was": "Die günstige Butter als Beweis: Markenbutter und Gut&Günstig zum selben kleinen Preis. Schnell geschnitten, der Preis ist der Star.",
+   "videos": [
+    {
+     "id": "fmt-butter-1",
+     "f": "reel",
+     "hook": "Butter? Welche?",
+     "idee": "Zwei Butterstücke fallen nebeneinander aufs Brett: Kerrygold und Gut&Günstig. Der Preis-Störer poppt bei beiden auf.",
+     "cta": "Nur mit der App"
+    },
+    {
+     "id": "fmt-butter-2",
+     "f": "reel",
+     "hook": "Der Bon sagt alles",
+     "idee": "Hand legt Butter aufs Band, Kassenbon läuft raus, Zoom auf die Zeile mit dem Butterpreis.",
+     "cta": "Rechne nach"
+    }
+   ]
+  },
+  {
+   "id": "super-app-payback",
+   "titel": "Super App + PAYBACK",
+   "bo": "app",
+   "was": "Zwei Apps, ein Team: Die EDEKA App bringt PAYBACK gleich mit. Die Pointees führen durch die App, das Gewicht liegt immer auf der App.",
+   "videos": [
+    {
+     "id": "fmt-app-1",
+     "f": "reel",
+     "hook": "Eine App. Alles drin.",
+     "idee": "Screen-Recording der EDEKA App, ein Pointee hüpft von Coupon zu °Punkten und aktiviert alles mit einem Tipp.",
+     "cta": "App laden"
+    },
+    {
+     "id": "fmt-app-2",
+     "f": "reel",
+     "hook": "Coupon vergessen? Nie wieder.",
+     "idee": "An der Kasse: App auf, Coupons schon aktiv, °Punkte laufen ein. Push-Nachricht als Schlussbild.",
+     "cta": "Coupons aktivieren"
+    }
+   ]
+  },
+  {
+   "id": "frische-theke",
+   "titel": "Frische Theke",
+   "bo": "frische",
+   "was": "Die Menschen hinter der Theke: Wer schneidet, wer berät, was heute frisch ist. Echte Gesichter aus den Berliner Märkten statt Produktfotos.",
+   "videos": [
+    {
+     "id": "fmt-theke-1",
+     "f": "reel",
+     "hook": "Was ist heute frisch?",
+     "idee": "Jemand von der Theke zeigt in 10 Sekunden die drei frischesten Sachen des Tages, mit einem Tipp zur Zubereitung.",
+     "cta": "Heute im Markt"
+    },
+    {
+     "id": "fmt-theke-2",
+     "f": "reel",
+     "hook": "Frag die Theke",
+     "idee": "Antwort auf einen echten Kommentar: Die Thekenkraft erklärt den Unterschied zwischen zwei Schnitten oder Käsesorten.",
+     "cta": "Frag uns in den Kommentaren"
+    }
+   ]
+  },
+  {
+   "id": "gute-vorsaetze",
+   "titel": "Gute Vorsätze",
+   "bo": "frische",
+   "was": "Jahresstart: Die typischen Vorsätze (gesünder essen, sparen, mehr kochen) mit EDEKA einfach machen. Mit Humor, ohne erhobenen Zeigefinger.",
+   "videos": [
+    {
+     "id": "fmt-vorsatz-1",
+     "f": "reel",
+     "hook": "Vorsatz: gesünder. Realität: …",
+     "idee": "Gegenüberstellung Vorsatz und Alltag, am Ende die einfache Lösung aus dem Markt: Protein, Obst, Gemüse der Woche.",
+     "cta": "Gut ins Jahr"
+    },
+    {
+     "id": "fmt-vorsatz-2",
+     "f": "reel",
+     "hook": "Vorsatz Nr. 1: mehr sparen",
+     "idee": "Team aus dem Markt zeigt drei Spartipps fürs neue Jahr: App-Coupons, °Punkte, Preishelden der Woche.",
+     "cta": "App laden"
+    }
+   ]
+  },
+  {
+   "id": "macro",
+   "titel": "Macro",
+   "bo": "frische",
+   "was": "Extreme Nahaufnahmen von Lebensmitteln: Tropfen, Krusten, Schnittflächen. Kein Text am Anfang, nur Textur, dann das Produkt und der Preis.",
+   "videos": [
+    {
+     "id": "fmt-macro-1",
+     "f": "reel",
+     "hook": "Was ist das?",
+     "idee": "Macro-Fahrt über eine Oberfläche, man rätselt, was es ist. Zoom raus: Brötchen, Erdbeere oder Käse aus der Theke.",
+     "cta": "Schreib's in die Kommentare"
+    },
+    {
+     "id": "fmt-macro-2",
+     "f": "reel",
+     "hook": "So frisch sieht das aus",
+     "idee": "Drei Macro-Shots im Takt der Musik, harte Schnitte, am Ende das Produkt im Regal mit Preis.",
+     "cta": "Diese Woche im Angebot"
+    }
+   ]
+  },
+  {
+   "id": "essen-preis",
+   "titel": "Das Essen – der Preis",
+   "bo": "frequenz",
+   "was": "Geteilter Bildschirm: oben das fertige Gericht, unten der Preis für alle Zutaten. Erst Appetit, dann die Überraschung beim Preis.",
+   "videos": [
+    {
+     "id": "fmt-essen-1",
+     "f": "reel",
+     "hook": "Was kostet das?",
+     "idee": "Oben wird das Gericht angerichtet, unten zählen die Zutatenpreise hoch bis zur Summe. Split-Screen die ganze Zeit.",
+     "cta": "Rezept in der App"
+    },
+    {
+     "id": "fmt-essen-2",
+     "f": "reel",
+     "hook": "Abendessen für 4 unter 10 €",
+     "idee": "Oben die Familie am Tisch, unten der Kassenbon, der Zeile für Zeile aufgeht.",
+     "cta": "Rechne nach"
+    }
+   ]
+  }
+ ]
+}
