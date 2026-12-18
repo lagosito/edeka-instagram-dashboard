@@ -1,16 +1,16 @@
 {
- "stand": "2026-12-16",
- "erstellt": "2026-12-17T11:09",
+ "stand": "2026-12-17",
+ "erstellt": "2026-12-18T10:27",
  "konto": "edeka.berlin",
- "follower": 27710,
+ "follower": 27584,
  "basis": "Likes + Kommentare (öffentlich); bei Gewinnspielen nur Likes",
  "normal": 33,
  "beitraege": 47,
  "fruehes_signal": false,
  "kernsatz": "Reels holen bei @edeka.berlin 1,9x so viel wie ein normaler Beitrag.",
  "woche": {
-  "von": "2026-12-10",
-  "bis": "2026-12-16",
+  "von": "2026-12-11",
+  "bis": "2026-12-17",
   "posts": [
    {
     "url": "https://www.instagram.com/p/Dg0N0wBJHxy/",
@@ -18,25 +18,12 @@
     "datum": "2026-12-11T17:01:38Z",
     "format": "Reel",
     "thema": "Angebot/Preis",
-    "wert": 7,
-    "multiple": 0.21,
+    "wert": 9,
+    "multiple": 0.27,
     "urteil": "schwach",
     "gewinnspiel": false,
     "pruefen": false,
     "caption_anfang": "🍝 Für alle, die Kochen lieben! 🧡"
-   },
-   {
-    "url": "https://www.instagram.com/p/DgxcIjxAvj6/",
-    "img": "img/feed/DgxcIjxAvj6.jpg",
-    "datum": "2026-12-10T15:08:25Z",
-    "format": "Reel",
-    "thema": "Sonstiges",
-    "wert": 86,
-    "multiple": 2.61,
-    "urteil": "stark",
-    "gewinnspiel": true,
-    "pruefen": false,
-    "caption_anfang": "CASTING AUFRUF! Werde das Gesicht unserer nächsten Social Media-Kampagne. 🎬💛"
    }
   ]
  },
@@ -45,8 +32,8 @@
    {
     "gruppe": "Reel",
     "beitraege": 6,
-    "median": 62.5,
-    "multiple": 1.89,
+    "median": 63.0,
+    "multiple": 1.91,
     "belastbar": true
    },
    {
@@ -80,17 +67,17 @@
     "belastbar": true
    },
    {
-    "gruppe": "Sonstiges",
-    "beitraege": 19,
+    "gruppe": "Gesund/Bio/Protein",
+    "beitraege": 3,
     "median": 59,
     "multiple": 1.79,
     "belastbar": true
    },
    {
-    "gruppe": "Gesund/Bio/Protein",
-    "beitraege": 3,
-    "median": 58,
-    "multiple": 1.76,
+    "gruppe": "Sonstiges",
+    "beitraege": 19,
+    "median": 59,
+    "multiple": 1.79,
     "belastbar": true
    },
    {
@@ -124,8 +111,8 @@
    {
     "gruppe": "Angebot/Preis",
     "beitraege": 7,
-    "median": 7,
-    "multiple": 0.21,
+    "median": 9,
+    "multiple": 0.27,
     "belastbar": true
    },
    {
@@ -140,15 +127,15 @@
    {
     "gruppe": "nachmittags (14-17)",
     "beitraege": 1,
-    "median": 86,
-    "multiple": 2.61,
+    "median": 88,
+    "multiple": 2.67,
     "belastbar": false
    },
    {
     "gruppe": "morgens (vor 11)",
     "beitraege": 3,
-    "median": 64,
-    "multiple": 1.94,
+    "median": 65,
+    "multiple": 1.97,
     "belastbar": false
    },
    {
@@ -170,15 +157,15 @@
    {
     "gruppe": "Do",
     "beitraege": 3,
-    "median": 64,
-    "multiple": 1.94,
+    "median": 65,
+    "multiple": 1.97,
     "belastbar": false
    },
    {
     "gruppe": "Di",
     "beitraege": 2,
-    "median": 62.0,
-    "multiple": 1.88,
+    "median": 62.5,
+    "multiple": 1.89,
     "belastbar": false
    },
    {
@@ -219,17 +206,10 @@
   ],
   "caption": [
    {
-    "gruppe": "1-3 Emoji",
-    "beitraege": 5,
-    "median": 64,
-    "multiple": 1.94,
-    "belastbar": true
-   },
-   {
     "gruppe": "1-5 Hashtags",
-    "beitraege": 10,
-    "median": 59.5,
-    "multiple": 1.8,
+    "beitraege": 9,
+    "median": 59,
+    "multiple": 1.79,
     "belastbar": true
    },
    {
@@ -264,7 +244,7 @@
   {
    "botschaft": "app",
    "beitraege": 2,
-   "multiple": 0.32
+   "multiple": 0.35
   },
   {
    "botschaft": "frische",
@@ -317,8 +297,8 @@
    "datum": "2026-12-04T10:00:41Z",
    "format": "photo",
    "thema": "Angebot/Preis",
-   "wert": 2959,
-   "multiple": 89.67,
+   "wert": 3088,
+   "multiple": 93.58,
    "quelle": "aktuell",
    "caption_anfang": "Jetzt bequem online vorbestellen für die Festtage und bei uns abholen! 🛒✨",
    "pruefen": "extrem (>= 10x): prüfen, ob beworben oder Gewinnspiel, bevor daraus ein Format wird"
@@ -338,16 +318,6 @@
  "referenz": [
   {
    "gruppe": "EDEKA-Konten",
-   "handle": "edeka_huber",
-   "url": "https://www.instagram.com/p/Df-EhIroX0t/",
-   "format": "Reel",
-   "thema": "Humor/Team/Azubi",
-   "multiple": 9.68,
-   "caption_anfang": "",
-   "messung": "gegen den eigenen Median des Kontos"
-  },
-  {
-   "gruppe": "EDEKA-Konten",
    "handle": "edeka_suschkow",
    "url": "https://www.instagram.com/p/Dgak5V6JyS4/",
    "format": "Reel",
@@ -358,22 +328,12 @@
   },
   {
    "gruppe": "EDEKA-Konten",
-   "handle": "edekabueto",
-   "url": "https://www.instagram.com/p/Dg12YySo8Oo/",
-   "format": "Reel",
-   "thema": "Sonstiges",
-   "multiple": 9.36,
-   "caption_anfang": "#edeka #edekabueto #meiningen #thüringen #wirliebenlebensmittel",
-   "messung": "gegen den eigenen Median des Kontos"
-  },
-  {
-   "gruppe": "EDEKA-Konten",
-   "handle": "edekabueto",
-   "url": "https://www.instagram.com/p/DgX-_CrRdxj/",
-   "format": null,
-   "thema": "Sonstiges",
-   "multiple": 8.93,
-   "caption_anfang": "",
+   "handle": "edekasuedwest",
+   "url": "https://www.instagram.com/p/Dg9vlMSoz42/",
+   "format": "Einzelbild",
+   "thema": "Humor/Team/Azubi",
+   "multiple": 9.04,
+   "caption_anfang": "Little-known Fact: Wer den Sandwurm bei uns reiten will, braucht nur ein bisschen Leergut. 😎 Kleiner Spaß …\r",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
@@ -382,7 +342,7 @@
    "url": "https://www.instagram.com/p/Df42apuNP1H/",
    "format": "Reel",
    "thema": "Event/Aktion",
-   "multiple": 8.92,
+   "multiple": 8.94,
    "caption_anfang": "DANKE, WALLDÜRN! 👏🏼",
    "messung": "gegen den eigenen Median des Kontos"
   },
@@ -398,32 +358,12 @@
   },
   {
    "gruppe": "EDEKA-Konten",
-   "handle": "edekawiewel",
-   "url": "https://www.instagram.com/p/Df44nb7uB7I/",
+   "handle": "edeka_paak_erfurt",
+   "url": "https://www.instagram.com/p/DhBK2MnQdeO/",
    "format": "Reel",
-   "thema": "Humor/Team/Azubi",
-   "multiple": 8.78,
-   "caption_anfang": "Schon mal was falsch zurückgestellt? 🫣",
-   "messung": "gegen den eigenen Median des Kontos"
-  },
-  {
-   "gruppe": "EDEKA-Konten",
-   "handle": "edeka_doerflinger",
-   "url": "https://www.instagram.com/p/DgNC0eIiLdT/",
-   "format": "Karussell",
-   "thema": "Event/Aktion",
-   "multiple": 8.55,
-   "caption_anfang": "",
-   "messung": "gegen den eigenen Median des Kontos"
-  },
-  {
-   "gruppe": "EDEKA-Konten",
-   "handle": "dein.edeka.schubert",
-   "url": "https://www.instagram.com/p/DgwydJfm27F/",
-   "format": "Karussell",
-   "thema": "Recruiting/Karriere",
-   "multiple": 8.25,
-   "caption_anfang": "",
+   "thema": "Angebot/Preis",
+   "multiple": 8.26,
+   "caption_anfang": "Neu im Markt: der Plüschbus im Rot-Weiß-Design. 🚌",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
@@ -433,6 +373,46 @@
    "format": null,
    "thema": "Event/Aktion",
    "multiple": 8.0,
+   "caption_anfang": "",
+   "messung": "gegen den eigenen Median des Kontos"
+  },
+  {
+   "gruppe": "EDEKA-Konten",
+   "handle": "edekawiewel",
+   "url": "https://www.instagram.com/p/Df44nb7uB7I/",
+   "format": "Reel",
+   "thema": "Humor/Team/Azubi",
+   "multiple": 7.9,
+   "caption_anfang": "Schon mal was falsch zurückgestellt? 🫣",
+   "messung": "gegen den eigenen Median des Kontos"
+  },
+  {
+   "gruppe": "EDEKA-Konten",
+   "handle": "dein.edeka.schubert",
+   "url": "https://www.instagram.com/p/DgwydJfm27F/",
+   "format": null,
+   "thema": "nicht zugeordnet",
+   "multiple": 7.75,
+   "caption_anfang": "",
+   "messung": "gegen den eigenen Median des Kontos"
+  },
+  {
+   "gruppe": "EDEKA-Konten",
+   "handle": "edeka.sigmund",
+   "url": "https://www.instagram.com/p/Dg7Rq_hi1t1/",
+   "format": "Reel",
+   "thema": "Region/Lieferant",
+   "multiple": 7.6,
+   "caption_anfang": "Seifen aus den eigenen Reihen! 🧼🌿 ",
+   "messung": "gegen den eigenen Median des Kontos"
+  },
+  {
+   "gruppe": "EDEKA-Konten",
+   "handle": "dein.edeka.schubert",
+   "url": "https://www.instagram.com/p/Df4_sPmANkI/",
+   "format": null,
+   "thema": "Recruiting/Karriere",
+   "multiple": 7.5,
    "caption_anfang": "",
    "messung": "gegen den eigenen Median des Kontos"
   },
@@ -521,7 +501,7 @@
   {
    "id": "eigen-reel-gesund-bio-protein",
    "name": "Reel · Gesund/Bio/Protein",
-   "multiple": 1.8,
+   "multiple": 1.82,
    "beitraege": 2,
    "belege": [
     "https://www.instagram.com/p/DgrodpXu2LK/",
