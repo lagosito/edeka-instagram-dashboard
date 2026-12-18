@@ -851,6 +851,11 @@ function sec(id, el){
   document.querySelectorAll('.sec').forEach(s=>s.style.display='none');
   document.getElementById(id).style.display='block';
   document.querySelectorAll('.tab2').forEach(t=>t.classList.toggle('on', t.getAttribute('data-s')===id));
+  /* Ideen-Werkstatt (s8): eigene Überschrift, damit niemand die Ideen für fertig hält */
+  var h1=document.querySelector('.hero .h1'), sl=document.querySelector('.hero .subline');
+  if(h1){if(!h1.dataset.orig){h1.dataset.orig=h1.textContent;sl.dataset.orig=sl.textContent}
+    var wip=id==='s8'; h1.textContent=wip?'Work in Progress: Ideen.':h1.dataset.orig;
+    sl.textContent=wip?'Ideen und Formate in Arbeit. Noch nicht freigegeben, noch nicht geplant.':sl.dataset.orig;}
   var on=document.querySelector('.tab2.on'); if(on&&on.scrollIntoView){on.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}
   window.scrollTo(0,0);
 }
