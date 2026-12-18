@@ -38,18 +38,24 @@
    "was": "Zwei Apps, ein Team: die Pointees führen durch die EDEKA App.",
    "videos": [
     {
-     "id": "fmt-app-1",
+     "id": "fmt-app-v1",
      "f": "reel",
-     "hook": "Eine App. Alles drin.",
-     "idee": "Screen-Recording der EDEKA App, ein Pointee hüpft von Coupon zu °Punkten und aktiviert alles mit einem Tipp.",
-     "cta": "App laden"
+     "v": "video/format/EDEKA_App_Payback_Spot_30s.mp4",
+     "st": "frei",
+     "hook": "Teuer? Nicht mit der App.",
+     "idee": "30 s: Der Kassenbon „Milch teuer, Brot teuer“ ist der Bösewicht, die App mit dem PAYBACK-Regler (1x, 5x, 10x) schnippt ihn weg. Am Ende steht die App-Figur vor dem Markt: „Hol dir die EDEKA App, 10 % Rabatt“.",
+     "cta": "Hol dir die EDEKA App",
+     "ch": "Reel · 30 s"
     },
     {
-     "id": "fmt-app-2",
+     "id": "fmt-app-v2",
      "f": "reel",
-     "hook": "Coupon vergessen? Nie wieder.",
-     "idee": "An der Kasse: App auf, Coupons schon aktiv, °Punkte laufen ein. Push-Nachricht als Schlussbild.",
-     "cta": "Coupons aktivieren"
+     "v": "video/format/EDEKA_App_Figur_Markt_10s.mp4",
+     "st": "frei",
+     "hook": "Hol dir die EDEKA App",
+     "idee": "10 s: Die App-Figur läuft durch den Gang im Markt und zeigt auf ihrem Display „10 % Rabatt“.",
+     "cta": "Hol dir die EDEKA App",
+     "ch": "Reel · 10 s"
     }
    ]
   },
