@@ -5,6 +5,7 @@ Arten:
   plan      ersetzt entries, weekNotes, holidays, updated in data/redaktionsplan.json (Rest bleibt)
   bild      schreibt img/plan/<id>.jpg (base64-JPEG) und aktualisiert data/social/plan_bilder.json
   bild-weg  löscht img/plan/<id>.* und aktualisiert data/social/plan_bilder.json
+  freigabe  setzt in data/social/freigaben.json den Status eines Videos (ok = freigegeben, frei = zur Freigabe)
 """
 import base64, json, os, re, sys
 
@@ -13,6 +14,7 @@ PLAN = os.path.join(ROOT, 'data', 'redaktionsplan.json')
 IMG = os.path.join(ROOT, 'img', 'plan')
 KARTE = re.compile(r'^[\w-]{1,40}$')
 EXT = ('.jpg', '.jpeg', '.png', '.webp')
+FREI = os.path.join(ROOT, 'data', 'social', 'freigaben.json')
 
 
 def fail(msg):
@@ -65,6 +67,24 @@ def bild(i, b64):
     print('Bild gespeichert: img/plan/%s.jpg (%d Bytes)' % (i, len(raw)))
 
 
+def freigabe(i, st):
+    if not KARTE.match(i or ''):
+        fail('Video-ID ungültig')
+    if st not in ('ok', 'frei'):
+        fail('Status ungültig')
+    import datetime
+    d = {'freigaben': {}}
+    if os.path.exists(FREI):
+        with open(FREI, encoding='utf-8') as f:
+            d = json.load(f)
+    d.setdefault('freigaben', {})[i] = {'st': st, 'zeit': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
+    d['stand'] = d['freigaben'][i]['zeit']
+    with open(FREI, 'w', encoding='utf-8') as f:
+        json.dump(d, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+    print('Freigabe gespeichert: %s = %s' % (i, st))
+
+
 if __name__ == '__main__':
     try:
         a = json.loads(os.environ.get('AUFTRAG') or '')
@@ -81,5 +101,7 @@ if __name__ == '__main__':
         weg(a['id'])
         bilder_liste()
         print('Bild entfernt: ' + a['id'])
+    elif art == 'freigabe':
+        freigabe(a.get('id'), a.get('st'))
     else:
         fail('Unbekannte Art')

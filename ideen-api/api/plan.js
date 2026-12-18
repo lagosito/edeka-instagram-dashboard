@@ -32,6 +32,11 @@ function pruefen(b) {
     if (!m) return { fehler: 'Bild muss JPEG sein' };
     return { auftrag: { art: 'bild', id: b.id, bild: m[1] } };
   }
+  if (b.art === 'freigabe') {
+    if (!KARTE.test(b.id || '')) return { fehler: 'Video-ID ungültig' };
+    if (!['ok', 'frei'].includes(b.st)) return { fehler: 'Status ungültig' };
+    return { auftrag: { art: 'freigabe', id: b.id, st: b.st } };
+  }
   return { fehler: 'Unbekannte Art' };
 }
 

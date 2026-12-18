@@ -125,6 +125,42 @@
   /* Format-Ideen: Ideen aus dem Wochenplan (data/social/wochenplan.json → formate) und Testformate
      (data/social/formate.json, Regal „testen“), jeweils als Instagram-Mockup wie im Wochenplan. */
   var WPD=null;
+  /* Freigabe direkt am Video: „Zur Freigabe“ anklicken → „Freigegeben“. Gespeichert für alle über
+     edeka-ideen.vercel.app/api/plan (art: freigabe) → data/social/freigaben.json. Aufträge nacheinander, wie beim Redaktionsplan. */
+  var FRG={}, FGQ=[], FGBUSY=false, FGMSG={}, PAPI2='https://edeka-ideen.vercel.app/api/plan';
+  function fgSt(id,def){return (FRG[id]&&FRG[id].st)||def}
+  function fgButtons(){
+    document.querySelectorAll('#spfmt [data-fgid]').forEach(function(c){
+      var id=c.getAttribute('data-fgid'), st=fgSt(id,'frei'), tg=c.querySelectorAll('.w-tags .w-tg')[2]; if(!tg)return;
+      var b=document.createElement('button');b.type='button';b.className='w-tg o ft-fg'+(st==='ok'?' ok':'');b.setAttribute('data-fg',id);
+      b.setAttribute('aria-pressed',st==='ok');
+      b.innerHTML='<span class="wp-dot" style="background:'+(st==='ok'?'#0CA678':'#2A60FF')+'"></span>'+(st==='ok'?'✓ Freigegeben':'Zur Freigabe');
+      b.title=st==='ok'?'Freigegeben. Klicken, um die Freigabe zurückzunehmen.':'Klicken zum Freigeben';
+      tg.replaceWith(b);
+      var old=c.querySelector('.ft-fgm');if(old)old.remove();
+      var m=FGMSG[id]; if(m){var n=document.createElement('div');n.className='ft-fgm';n.setAttribute('role','status');n.textContent=m;b.parentNode.after(n)}
+    });
+  }
+  function fgSet(id,st){
+    FRG[id]={st:st};FGMSG[id]='Wird für alle gespeichert …';FGQ.push({id:id,st:st});fgButtons();fgNext();
+  }
+  function fgNext(){
+    if(FGBUSY||!FGQ.length)return; FGBUSY=true; var a=FGQ.shift();
+    fetch(PAPI2,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({art:'freigabe',id:a.id,st:a.st})})
+      .then(function(r){if(r.status!==202)throw 0;fgWait(a,Date.now())})
+      .catch(function(){FGMSG[a.id]='Speichern hat nicht geklappt. Bitte später noch mal klicken.';FGBUSY=false;fgButtons();fgNext()});
+  }
+  function fgWait(a,t0){
+    if(Date.now()-t0>8*60000){FGMSG[a.id]='Dauert länger als üblich. Seite später neu laden.';FGBUSY=false;fgButtons();fgNext();return}
+    setTimeout(function(){fetch('data/social/freigaben.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+      var x=j&&j.freigaben&&j.freigaben[a.id];
+      if(x&&x.st===a.st){if(!FGQ.some(function(q){return q.id===a.id}))FGMSG[a.id]=a.st==='ok'?'Für alle gespeichert.':'Freigabe zurückgenommen.';FGBUSY=false;fgButtons();
+        setTimeout(function(){if(FGMSG[a.id]&&/gespeichert\.|zurückgenommen\./.test(FGMSG[a.id])){delete FGMSG[a.id];fgButtons()}},6000);fgNext()}
+      else fgWait(a,t0)}).catch(function(){fgWait(a,t0)})},12000);
+  }
+  document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#spfmt [data-fg]');if(!b)return;
+    var id=b.getAttribute('data-fg'), st=fgSt(id,'frei');
+    if(st==='ok'){if(!window.confirm('Freigabe für dieses Video zurücknehmen?'))return;fgSet(id,'frei')}else fgSet(id,'ok')});
   /* Video anklicken: Pop-up mit nur diesem Video, groß, mit Ton und Steuerung. Schließen: ×, Klick daneben oder Esc. */
   function vpOpen(src){
     vpClose();
@@ -152,6 +188,7 @@
     if(!document.getElementById('spfmt-css')){var s=document.createElement('style');s.id='spfmt-css';s.textContent=M.css
       +'#spfmt .ft-row{display:grid;grid-template-columns:repeat(3,minmax(0,310px)) minmax(0,1fr);column-gap:28px;row-gap:18px;padding:24px 0;border-top:1px solid #E1DED6;align-items:start}'
       +'#spfmt .ft-vid .w-sc{aspect-ratio:9/16;border-radius:14px;background:#000}#spfmt .ft-vid .w-fr{background:none;padding:0;box-shadow:0 8px 22px rgba(22,21,15,.16);border-radius:14px}#spfmt .ft-vid .w-med video{object-fit:contain;background:#000}'
+      +'#spfmt .ft-fg{cursor:pointer;font:inherit;border:1px solid #2A60FF;color:#2A60FF;background:#fff;font-weight:600}#spfmt .ft-fg:hover{background:#E9EEFF}#spfmt .ft-fg.ok{border-color:#0CA678;color:#fff;background:#0CA678}#spfmt .ft-fg.ok .wp-dot{background:#fff!important}#spfmt .ft-fg:focus-visible{outline:2px solid #2A60FF;outline-offset:2px}#spfmt .ft-fgm{font-size:12px;color:#2A60FF;font-weight:600;margin-top:-2px}'
       +'#spfmt .ft-vid .w-ph{cursor:zoom-in}#spfmt .ft-vid .w-ph:hover .w-fr{box-shadow:0 12px 30px rgba(22,21,15,.28)}'
       +'#spvp{position:fixed;inset:0;z-index:9999;background:rgba(10,10,10,.88);display:flex;align-items:center;justify-content:center;padding:24px}'
       +'#spvp video{max-height:calc(100vh - 48px);max-width:100%;aspect-ratio:9/16;border-radius:14px;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}'
@@ -169,7 +206,8 @@
       +T.map(function(t,i){var b=M.bo(t.bo);
         return '<div class="ft-row"><div class="ft-tx"><span class="ft-nr">'+String(i+1).padStart(2,'0')+'</span><h4>'+esc(t.titel)+'</h4><p>'+esc(t.was)+'</p>'
           +'<span class="w-tg" style="--b:'+b.c+'">'+esc(b.n)+'</span></div>'
-          +(t.videos||[]).map(function(v){var p={};for(var k in v)p[k]=v[k];p.f=p.f||'reel';p.bo=p.bo||t.bo;p.st=p.st||'idee';p.ch=p.ch||'Instagram Reel';return '<div class="wp-cell'+(p.v?' ft-vid':'')+'">'+M.item(p)+'</div>'}).join('')+'</div>'}).join('');
+          +(t.videos||[]).map(function(v){var p={};for(var k in v)p[k]=v[k];p.f=p.f||'reel';p.bo=p.bo||t.bo;p.st=p.st||'idee';if(p.v&&(p.st==='frei'||p.st==='ok')){p.st=fgSt(p.id,p.st);p._fg=1}p.ch=p.ch||'Instagram Reel';return '<div class="wp-cell'+(p.v?' ft-vid':'')+'"'+(p._fg?' data-fgid="'+esc(p.id)+'"':'')+'>'+M.item(p)+'</div>'}).join('')+'</div>'}).join('');
+    fgButtons();
   }
   var KF={story:'story',karussell:'karussell',reel:'reel',post:'post'};
   function formatRender(f){
@@ -401,8 +439,8 @@
   function start(){
     if(!document.getElementById('sp'))return;
     var s=document.createElement('style'); s.textContent=CSS; document.head.appendChild(s);
-    Promise.all(['data/social/analyse.json','data/social/woche_aktuell.json','data/social/formate.json','data/social/vorschlag_aktuell.json','data/social/stimme.json','data/feed_edeka_berlin.json','data/redaktionsplan.json','data/social/plan_bilder.json','data/social/ideen.json','data/social/konzepte.json','data/artikelplanung.json','data/social/wochenplan.json','data/social/format_themen.json'].map(get))
-      .then(function(r){FEED=r[5];RP=r[6];PB=(r[7]&&r[7].bilder)||{};ID=r[8];KZ=r[9];ART=r[10];WPD=r[11];FTH=r[12];render(r[0],r[1],r[2],r[3],r[4])});
+    Promise.all(['data/social/analyse.json','data/social/woche_aktuell.json','data/social/formate.json','data/social/vorschlag_aktuell.json','data/social/stimme.json','data/feed_edeka_berlin.json','data/redaktionsplan.json','data/social/plan_bilder.json','data/social/ideen.json','data/social/konzepte.json','data/artikelplanung.json','data/social/wochenplan.json','data/social/format_themen.json','data/social/freigaben.json'].map(get))
+      .then(function(r){FEED=r[5];RP=r[6];PB=(r[7]&&r[7].bilder)||{};ID=r[8];KZ=r[9];ART=r[10];WPD=r[11];FTH=r[12];FRG=(r[13]&&r[13].freigaben)||{};render(r[0],r[1],r[2],r[3],r[4])});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
