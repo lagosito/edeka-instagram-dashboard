@@ -132,9 +132,9 @@
     var M=window.WPMOCK;
     if(!M){el.innerHTML='<p class="sub2">Format-Ideen werden geladen …</p>';setTimeout(themenRender,300);return}
     if(!document.getElementById('spfmt-css')){var s=document.createElement('style');s.id='spfmt-css';s.textContent=M.css
-      +'#spfmt .ft-row{display:grid;grid-template-columns:minmax(0,340px) repeat(2,minmax(0,310px));gap:36px;justify-content:start;padding:24px 0;border-top:1px solid #E1DED6;align-items:start}'
+      +'#spfmt .ft-row{display:grid;grid-template-columns:repeat(2,minmax(0,310px)) minmax(0,1fr);column-gap:28px;row-gap:18px;padding:24px 0;border-top:1px solid #E1DED6;align-items:start}'
       +'#spfmt .ft-row:first-of-type{border-top:0;padding-top:8px}'
-      +'#spfmt .ft-tx h4{font-size:24px;letter-spacing:-.4px;margin:6px 0 8px}#spfmt .ft-tx p{font-size:15px;line-height:1.5;margin:0;color:#16150F;max-width:46ch}'
+      +'#spfmt .ft-tx{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}#spfmt .ft-tx h4{font-size:22px;letter-spacing:-.4px;margin:0}#spfmt .ft-tx p{font-size:15px;line-height:1.4;margin:0;color:#16150F}#spfmt .ft-tx .w-tg{font-size:11px;padding:3px 8px;align-self:center}'
       +'#spfmt .wp-cell .w-hk{font-size:15px}#spfmt .wp-cell .w-id{font-size:13.5px}#spfmt .wp-cell .w-tg{font-size:11px;padding:3px 8px}#spfmt .ft-nr{font-size:12px;font-weight:700;color:#6E6A60;letter-spacing:.06em}'
       +'@media(max-width:860px){#spfmt .ft-row{grid-template-columns:repeat(2,minmax(0,1fr))}#spfmt .ft-tx{grid-column:1/-1}}';
       document.head.appendChild(s)}
@@ -143,7 +143,7 @@
     el.innerHTML='<p class="hint" style="margin:0 0 4px">Formate, die gut passen könnten: je Thema zwei Video-Ideen. Noch nicht geplant und nicht produziert.</p>'
       +T.map(function(t,i){var b=M.bo(t.bo);
         return '<div class="ft-row"><div class="ft-tx"><span class="ft-nr">'+String(i+1).padStart(2,'0')+'</span><h4>'+esc(t.titel)+'</h4><p>'+esc(t.was)+'</p>'
-          +'<div class="w-tags" style="margin-top:12px"><span class="w-tg" style="--b:'+b.c+'">'+esc(b.n)+'</span><span class="w-tg o">'+(t.videos||[]).length+' Videos</span></div></div>'
+          +'<span class="w-tg" style="--b:'+b.c+'">'+esc(b.n)+'</span></div>'
           +(t.videos||[]).map(function(v){var p={};for(var k in v)p[k]=v[k];p.f=p.f||'reel';p.bo=p.bo||t.bo;p.st=p.st||'idee';p.ch=p.ch||'Instagram Reel';return '<div class="wp-cell">'+M.item(p)+'</div>'}).join('')+'</div>'}).join('');
   }
   var KF={story:'story',karussell:'karussell',reel:'reel',post:'post'};

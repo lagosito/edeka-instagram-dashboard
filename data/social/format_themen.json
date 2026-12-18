@@ -7,7 +7,7 @@
    "id": "butter",
    "titel": "Butter",
    "bo": "frequenz",
-   "was": "Die günstige Butter als Beweis: Markenbutter und Gut&Günstig zum selben kleinen Preis. Schnell geschnitten, der Preis ist der Star.",
+   "was": "Markenbutter und Gut&Günstig zum selben kleinen Preis, der Preis ist der Star.",
    "videos": [
     {
      "id": "fmt-butter-1",
@@ -29,7 +29,7 @@
    "id": "super-app-payback",
    "titel": "Super App + PAYBACK",
    "bo": "app",
-   "was": "Zwei Apps, ein Team: Die EDEKA App bringt PAYBACK gleich mit. Die Pointees führen durch die App, das Gewicht liegt immer auf der App.",
+   "was": "Zwei Apps, ein Team: die Pointees führen durch die EDEKA App.",
    "videos": [
     {
      "id": "fmt-app-1",
@@ -51,7 +51,7 @@
    "id": "frische-theke",
    "titel": "Frische Theke",
    "bo": "frische",
-   "was": "Die Menschen hinter der Theke: Wer schneidet, wer berät, was heute frisch ist. Echte Gesichter aus den Berliner Märkten statt Produktfotos.",
+   "was": "Echte Gesichter hinter der Theke zeigen, was heute frisch ist.",
    "videos": [
     {
      "id": "fmt-theke-1",
@@ -73,7 +73,7 @@
    "id": "gute-vorsaetze",
    "titel": "Gute Vorsätze",
    "bo": "frische",
-   "was": "Jahresstart: Die typischen Vorsätze (gesünder essen, sparen, mehr kochen) mit EDEKA einfach machen. Mit Humor, ohne erhobenen Zeigefinger.",
+   "was": "Die typischen Vorsätze zum Jahresstart, mit EDEKA einfach gemacht.",
    "videos": [
     {
      "id": "fmt-vorsatz-1",
@@ -95,7 +95,7 @@
    "id": "macro",
    "titel": "Macro",
    "bo": "frische",
-   "was": "Extreme Nahaufnahmen von Lebensmitteln: Tropfen, Krusten, Schnittflächen. Kein Text am Anfang, nur Textur, dann das Produkt und der Preis.",
+   "was": "Extreme Nahaufnahmen: erst Textur, dann Produkt und Preis.",
    "videos": [
     {
      "id": "fmt-macro-1",
@@ -117,7 +117,7 @@
    "id": "essen-preis",
    "titel": "Das Essen – der Preis",
    "bo": "frequenz",
-   "was": "Geteilter Bildschirm: oben das fertige Gericht, unten der Preis für alle Zutaten. Erst Appetit, dann die Überraschung beim Preis.",
+   "was": "Geteilter Bildschirm: oben das Gericht, unten der Preis.",
    "videos": [
     {
      "id": "fmt-essen-1",
