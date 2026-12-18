@@ -100,6 +100,8 @@
   +'@media(max-width:1180px){#wp .wp-wk{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:860px){#wp .wp-wk{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:640px){#wp .wp-wk{grid-template-columns:repeat(2,minmax(0,1fr))}}'
   +'@media(max-width:640px){#wp .wp-wk{grid-template-columns:1fr}#wp .wp-head{grid-template-columns:1fr}#wp .wp-bo,#wp .wp-seg{grid-template-columns:1fr}#wp .wp-rh{grid-template-columns:repeat(2,minmax(0,1fr))}}';
 
+  /* Für die Ideen-Werkstatt (socialplan.js): dieselben Instagram-Mockups im Container #spfmt */
+  window.WPMOCK={css:CSS.replace(/#wp\b/g,'#spfmt'),item:function(p){return item(p)},bo:function(k){return bo(k)}};
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function $(id){return document.getElementById(id)}
   function dt(s){var d=new Date(s+'T12:00:00');return d}

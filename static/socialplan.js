@@ -99,6 +99,45 @@
   function render(a, w, f, v, st){
     var el=document.getElementById('sp'); if(!el)return;
     if(!a){el.innerHTML='<div class="card span6"><div class="sp-empty">Noch keine Auswertung. Sie entsteht beim nächsten automatischen Lauf.</div></div>';return}
+    /* Seite ab 18.12.2026: Ideen-Werkstatt zuerst, dann Format-Ideen (Raster wie im Wochenplan),
+       danach Was wirkt, Botschaften und Bei anderen abschauen als Akkordeons.
+       Kernsatz, Diese Woche, Monatsvorschlag und Markenstimme sind ausgeblendet (Code unten in alt() bleibt). */
+    var h='<div class="card span6" id="spideen"></div>';
+    h+='<details class="card span6 rp-fold" open><summary><span class="cv" aria-hidden="true">›</span><h3>Format-Ideen</h3><span class="sm">noch nicht fertig, nur mögliche Formate</span></summary><div id="spfmt"></div></details>';
+    function fold(t,sm,body){return '<details class="card span6 rp-fold"><summary><span class="cv" aria-hidden="true">›</span><h3>'+t+'</h3>'+(sm?'<span class="sm">'+sm+'</span>':'')+'</summary>'+body+'</details>'}
+    var wi=a.wirkt||{};
+    h+=fold('Was wirkt','Format · Tageszeit · Thema','<p class="hint">Balken = Vielfaches eines normalen Beitrags, Strich = normal. Blau = mindestens 1,5x. Grau = zu wenige Beiträge für eine Aussage.</p>'
+      +'<div class="sp-cols"><div><h4>Format</h4>'+bars(wi.format||[])+'<h4>Tageszeit</h4>'+bars(wi.tageszeit||[])+'</div><div><h4>Thema</h4>'+bars(wi.thema||[],5)
+      +((wi.caption&&wi.caption.length)?'<h4>Caption</h4>'+bars(wi.caption,4):'')+'</div></div>');
+    var bb=(a.botschaften||[]).map(function(b){return {gruppe:(BO[b.botschaft]||[b.botschaft])[0],multiple:b.multiple,beitraege:b.beitraege,belastbar:b.beitraege>=2}});
+    h+=fold('Botschaften 2027','letzte 90 Tage','<p class="hint">Wie oft jede Botschaft in den letzten 90 Tagen vorkam und wie sie lief. Automatisch zugeordnet; '+num(a.ohne_botschaft)+' Beiträge ohne klare Botschaft.</p>'+bars(bb));
+    var mech={}; ((w&&w.mechaniken)||[]).forEach(function(m){mech[m.url]=m.mechanik});
+    var refs=a.referenz||[];
+    h+=fold('Bei anderen abschauen',refs.length?Math.min(refs.length,12)+' Beispiele':'','<p class="hint">Beiträge anderer Konten, die für ihre Verhältnisse stark waren. Übernommen wird nur die Machart, nie Inhalt oder Bilder.</p><div class="sp-refs">'
+      +refs.slice(0,12).map(function(r){return '<div class="sp-ref"><div class="hd"><b>@'+esc(r.handle)+'</b><span class="sp-chip'+(r.multiple?' blue':'')+'">'+(r.multiple?xs(r.multiple)+' ihr Normal':esc(r.gruppe))+'</span></div>'
+        +'<span>'+esc(r.caption_anfang||'')+'</span>'+(mech[r.url]?'<span class="sp-mech">'+esc(mech[r.url])+'</span>':'')
+        +'<span class="sub2">'+esc(r.format||'')+' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">ansehen</a></span></div>'}).join('')+'</div>');
+    el.innerHTML=h;
+    ideenRender();
+    formatRender(f);
+  }
+  /* Format-Ideen: Ideen aus dem Wochenplan (data/social/wochenplan.json → formate) und Testformate
+     (data/social/formate.json, Regal „testen“), jeweils als Instagram-Mockup wie im Wochenplan. */
+  var WPD=null;
+  var KF={story:'story',karussell:'karussell',reel:'reel',post:'post'};
+  function formatRender(f){
+    var el=document.getElementById('spfmt'); if(!el)return;
+    var M=window.WPMOCK;
+    if(!M){el.innerHTML='<p class="sub2">Format-Ideen werden geladen …</p>';setTimeout(function(){formatRender(f)},300);return}
+    if(!document.getElementById('spfmt-css')){var s=document.createElement('style');s.id='spfmt-css';s.textContent=M.css+'#spfmt .wp-wk{margin-top:8px}';document.head.appendChild(s)}
+    var L=((WPD&&WPD.formate)||[]).map(function(x,i){return {id:'fmt-'+i,f:x[3]||'reel',bo:x[2],hook:x[0],idee:x[1],st:'idee',ch:'Format-Idee aus dem Wochenplan'}});
+    ((f&&f.formate)||[]).filter(function(x){return x.regal==='testen'&&x.status!=='pausiert'}).forEach(function(x){
+      L.push({id:'fmt-'+x.id,f:KF[x.kanal]||'reel',bo:'marke',hook:x.name,idee:x.beschreibung||x.warum||'',st:'idee',ch:(x.herkunft||'')+(x.quelle?' · Vorbild auf Instagram':'')})});
+    if(!L.length){el.innerHTML='<div class="sp-empty">Noch keine Format-Ideen.</div>';return}
+    el.innerHTML='<p class="hint" style="margin:0">'+L.length+' Formate, die gut passen könnten. Noch nicht geplant und nicht produziert: als Anregung für neue Ideen.</p>'
+      +'<div class="wp-wk">'+L.map(function(p){return '<div class="wp-cell">'+M.item(p)+'</div>'}).join('')+'</div>';
+  }
+  function alt(a, w, f, v, st){
     var posts=a.woche.posts||[], n=function(u){return posts.filter(function(p){return p.urteil===u}).length};
     var h='';
     // 1. Kernsatz
@@ -315,8 +354,8 @@
   function start(){
     if(!document.getElementById('sp'))return;
     var s=document.createElement('style'); s.textContent=CSS; document.head.appendChild(s);
-    Promise.all(['data/social/analyse.json','data/social/woche_aktuell.json','data/social/formate.json','data/social/vorschlag_aktuell.json','data/social/stimme.json','data/feed_edeka_berlin.json','data/redaktionsplan.json','data/social/plan_bilder.json','data/social/ideen.json','data/social/konzepte.json','data/artikelplanung.json'].map(get))
-      .then(function(r){FEED=r[5];RP=r[6];PB=(r[7]&&r[7].bilder)||{};ID=r[8];KZ=r[9];ART=r[10];render(r[0],r[1],r[2],r[3],r[4])});
+    Promise.all(['data/social/analyse.json','data/social/woche_aktuell.json','data/social/formate.json','data/social/vorschlag_aktuell.json','data/social/stimme.json','data/feed_edeka_berlin.json','data/redaktionsplan.json','data/social/plan_bilder.json','data/social/ideen.json','data/social/konzepte.json','data/artikelplanung.json','data/social/wochenplan.json'].map(get))
+      .then(function(r){FEED=r[5];RP=r[6];PB=(r[7]&&r[7].bilder)||{};ID=r[8];KZ=r[9];ART=r[10];WPD=r[11];render(r[0],r[1],r[2],r[3],r[4])});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();

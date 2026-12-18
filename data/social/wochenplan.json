@@ -923,82 +923,98 @@
   [
    "Free Ticket",
    "Gutschein-Reveal",
-   "aktion"
+   "aktion",
+   "reel"
   ],
   [
    "WhatsApp Text",
    "Familienchat „Wer bringt was mit?“",
-   "aktion"
+   "aktion",
+   "karussell"
   ],
   [
    "Recipes",
    "Rezept mit Angebots-Artikel",
-   "frequenz"
+   "frequenz",
+   "reel"
   ],
   [
    "Notification Offer",
    "Push-Screenshot „Dein Coupon wartet“",
-   "app"
+   "app",
+   "story"
   ],
   [
    "Receipt",
    "Kassenbon als Beweis",
-   "frequenz"
+   "frequenz",
+   "karussell"
   ],
   [
    "X for X",
    "„Festtagsmenü für 4 für [x] €“",
-   "frequenz"
+   "frequenz",
+   "karussell"
   ],
   [
    "Censored",
    "Preis verpixelt → Reveal",
-   "frequenz"
+   "frequenz",
+   "reel"
   ],
   [
    "Breaking News",
    "„Neu im Regal“ / neue App-Funktion",
-   "app"
+   "app",
+   "story"
   ],
   [
    "The Truth",
    "„Die Wahrheit über Tiefkühlgemüse“",
-   "frische"
+   "frische",
+   "reel"
   ],
   [
    "Avoid this",
    "„Coupon vergessen? Mach das nicht.“",
-   "app"
+   "app",
+   "reel"
   ],
   [
    "Stat headline",
    "Echte Zahl als Headline (nur belegt)",
-   "app"
+   "app",
+   "post"
   ],
   [
    "Sourcing",
    "Woher kommt’s: Hof, Erzeuger",
-   "region"
+   "region",
+   "reel"
   ],
   [
    "Tier List",
    "Plätzchen- oder Snack-Ranking",
-   "frequenz"
+   "frequenz",
+   "karussell"
   ],
   [
    "Quiz",
    "„Erkennst du das Wintergemüse?“",
-   "frische"
+   "frische",
+   "story"
   ],
   [
    "Greenscreen",
    "Antwort auf einen echten Kommentar",
-   "marke"
+   "marke",
+   "reel"
   ],
   [
    "Google Search",
    "„Was koche ich an Heiligabend?“",
-   "frische"
+   "frische",
+   "reel"
   ]
  ]
 }
