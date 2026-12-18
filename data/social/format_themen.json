@@ -10,34 +10,24 @@
    "was": "Markenbutter und Gut&Günstig zum selben kleinen Preis, der Preis ist der Star.",
    "videos": [
     {
-     "id": "fmt-butter-v3a",
+     "id": "fmt-butter-v3c-a",
      "f": "reel",
-     "v": "video/format/EDEKA_Butter_KW52_V3a_12s.mp4",
+     "v": "video/format/EDEKA_Butter_KW52_V3c_v3_A_13s.mp4",
      "st": "frei",
-     "hook": "Wir können beides.",
-     "idee": "12 s: „Andere: nur günstig bei Eigenmarken.“, dann „Wir können beides.“ mit Gut&Günstig und Kerrygold für 0.85 € und Störern.",
+     "hook": "Wir können beides. 0.85 €",
+     "idee": "13 s, Kinetic Type, Version A: „Nur günstig BEI Eigenmarken“ mit kleinem „BEI“ über der Butter, dann „Wir können beides 0.85 €“ mit Gut&Günstig und Kerrygold und „Nur mit der App“.",
      "cta": "Nur mit der App",
-     "ch": "Reel · 12 s · V3a"
+     "ch": "Reel · 13 s · V3c Version A"
     },
     {
-     "id": "fmt-butter-v3b",
+     "id": "fmt-butter-v3c-b",
      "f": "reel",
-     "v": "video/format/EDEKA_Butter_KW52_V3b_12s.mp4",
+     "v": "video/format/EDEKA_Butter_KW52_V3c_v3_B_13s.mp4",
      "st": "frei",
-     "hook": "Wir können beides für 0.85 €",
-     "idee": "12 s: großes „NUR günstig bei Eigenmarken“, dann „Wir können BEIDES für 0.85 €“ mit Gut&Günstig und Kerrygold und Störern.",
+     "hook": "Wir können beides. 0.85 €",
+     "idee": "13 s, Kinetic Type, Version B: wie A, aber mit großem „BEI“ über der Butter, dann „Wir können beides 0.85 €“ mit Gut&Günstig und Kerrygold und „Nur mit der App“.",
      "cta": "Nur mit der App",
-     "ch": "Reel · 12 s · V3b"
-    },
-    {
-     "id": "fmt-butter-v3c",
-     "f": "reel",
-     "v": "video/format/EDEKA_Butter_KW52_V3c_Kinetic_13s.mp4",
-     "st": "frei",
-     "hook": "Wir können beides.",
-     "idee": "13 s, Kinetic Type: „Nur günstig BEI Eigenmarken“ in großen Lettern, dann „Wir können beides.“ mit Gut&Günstig und Kerrygold für 0.85 €.",
-     "cta": "Nur mit der App",
-     "ch": "Reel · 13 s · V3c Kinetic"
+     "ch": "Reel · 13 s · V3c Version B"
     }
    ]
   },
