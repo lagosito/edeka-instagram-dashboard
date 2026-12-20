@@ -83,7 +83,8 @@
   function xs(v){return v==null?'–':(Math.round(v*10)/10).toLocaleString('de-DE')+'x'}
   function num(v){return v==null?'–':Number(v).toLocaleString('de-DE')}
   function dt(iso){if(!iso)return'';var d=new Date(iso.length<=10?iso+'T12:00:00':iso);return WT[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'.'}
-  function get(p){return fetch(p,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
+  /* Laden mit Wiederholung: manche In-App-Browser (z. B. Link-Vorschau in Messengern) brechen den ersten Abruf ab */
+  function get(p,n){n=n||0;return fetch(p+(p.indexOf('?')<0?'?':'&')+'t='+Date.now(),n?{}:{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return n<3?new Promise(function(ok){setTimeout(function(){ok(get(p,n+1))},700*(n+1))}):null})}
   function bo(k){var b=BO[k];return b?'<span class="sp-bo" style="--b:'+b[1]+'"><i></i>'+b[0]+'</span>':''}
   function tag(ch){var c=CH[ch]||[ch,''];return '<span class="rp-tag '+c[1]+'"><i></i>'+esc(c[0])+'</span>'}
   function ulabel(u){return {stark:'stark','über normal':'gut',normal:'normal','unter normal':'unter normal',schwach:'schwach','prüfen':'prüfen',unbekannt:'?'}[u]||u}
