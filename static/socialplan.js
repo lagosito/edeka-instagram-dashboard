@@ -199,6 +199,7 @@
       +'#spvp .x:focus-visible{outline:3px solid #2A60FF;outline-offset:2px}'
       +'#spfmt .ft-vid .w-sh,#spfmt .ft-vid .w-rt,#spfmt .ft-vid .w-rr,#spfmt .ft-vid .w-rb,#spfmt .ft-vid .w-nb,#spfmt .ft-vid .w-hb,#spfmt .ft-vid .w-sb,#spfmt .ft-vid .w-isl{display:none}'
       +'#spfmt .ft-row:first-of-type{border-top:0;padding-top:8px}'
+      +'#spfmt .ft-dl{display:inline-flex;white-space:nowrap;align-items:center;gap:6px;margin-top:10px;padding:8px 14px;border-radius:999px;border:1px solid #16150F;color:#16150F;background:#fff;font-size:13px;font-weight:600;text-decoration:none}#spfmt .ft-dl:hover{background:#16150F;color:#fff}#spfmt .ft-dl:focus-visible{outline:2px solid #2A60FF;outline-offset:2px}'
       +'#spfmt .ft-tx{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}#spfmt .ft-tx h4{font-size:22px;letter-spacing:-.4px;margin:0}#spfmt .ft-tx p{font-size:15px;line-height:1.4;margin:0;color:#16150F}#spfmt .ft-tx .w-tg{font-size:11px;padding:3px 8px;align-self:center}'
       +'#spfmt .wp-cell .w-hk{font-size:15px}#spfmt .wp-cell .w-id{font-size:13.5px}#spfmt .wp-cell .w-tg{font-size:11px;padding:3px 8px}#spfmt .ft-nr{font-size:12px;font-weight:700;color:#6E6A60;letter-spacing:.06em}'
       +'@media(max-width:860px){#spfmt .ft-row{grid-template-columns:repeat(2,minmax(0,1fr))}#spfmt .ft-tx{grid-column:1/-1}}';
@@ -209,7 +210,7 @@
       +T.map(function(t,i){var b=M.bo(t.bo);
         return '<div class="ft-row"><div class="ft-tx"><span class="ft-nr">'+String(i+1).padStart(2,'0')+'</span><h4>'+esc(t.titel)+'</h4><p>'+esc(t.was)+'</p>'
           +'<span class="w-tg" style="--b:'+b.c+'">'+esc(b.n)+'</span></div>'
-          +(t.videos||[]).map(function(v){var p={};for(var k in v)p[k]=v[k];p.f=p.f||'reel';p.bo=p.bo||t.bo;p.st=p.st||'idee';if(p.v&&(p.st==='frei'||p.st==='ok')){p.st=fgSt(p.id,p.st);p._fg=1}p.ch=p.ch||'Instagram Reel';return '<div class="wp-cell'+(p.v?' ft-vid':'')+'"'+(p._fg?' data-fgid="'+esc(p.id)+'"':'')+'>'+M.item(p)+'</div>'}).join('')+'</div>'}).join('');
+          +(t.videos||[]).map(function(v){var p={};for(var k in v)p[k]=v[k];p.f=p.f||'reel';p.bo=p.bo||t.bo;p.st=p.st||'idee';if(p.v&&(p.st==='frei'||p.st==='ok')){p.st=fgSt(p.id,p.st);p._fg=1}p.ch=p.ch||'Instagram Reel';var dl=p.dl||p.v;return '<div class="wp-cell'+(p.v?' ft-vid':'')+'"'+(p._fg?' data-fgid="'+esc(p.id)+'"':'')+'>'+M.item(p)+(dl?'<a class="ft-dl" href="'+esc(dl)+'" download="'+esc(dl.split('/').pop())+'">&#8595; Video herunterladen</a>':'')+'</div>'}).join('')+'</div>'}).join('');
     fgButtons();
   }
   var KF={story:'story',karussell:'karussell',reel:'reel',post:'post'};
