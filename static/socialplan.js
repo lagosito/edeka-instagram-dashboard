@@ -99,7 +99,8 @@
 
   function render(a, w, f, v, st){
     var el=document.getElementById('sp'); if(!el)return;
-    if(!a){el.innerHTML='<div class="card span6"><div class="sp-empty">Noch keine Auswertung. Sie entsteht beim nächsten automatischen Lauf.</div></div>';return}
+    /* Ohne Auswertung (analyse.json nicht geladen) trotzdem Format-Ideen und Ideen-Werkstatt zeigen, nur ohne die Analyse-Blöcke */
+    var ohneA=!a; a=a||{};
     /* Seite ab 18.12.2026: Ideen-Werkstatt zuerst, dann Format-Ideen (Raster wie im Wochenplan),
        danach Was wirkt, Botschaften und Bei anderen abschauen als Akkordeons.
        Kernsatz, Diese Woche, Monatsvorschlag und Markenstimme sind ausgeblendet (Code unten in alt() bleibt). */
@@ -107,6 +108,7 @@
     var h='<details class="card span6 rp-fold" open><summary><span class="cv" aria-hidden="true">›</span><h3>Format-Ideen</h3><span class="sm">Videos, noch nicht geplant</span></summary><div id="spfmt"></div></details>';
     h+='<details class="card span6 rp-fold"><summary><span class="cv" aria-hidden="true">›</span><h3>Ideen-Werkstatt</h3><span class="sm">Ideen pro Woche</span></summary><div id="spideen"></div></details>';
     function fold(t,sm,body){return '<details class="card span6 rp-fold"><summary><span class="cv" aria-hidden="true">›</span><h3>'+t+'</h3>'+(sm?'<span class="sm">'+sm+'</span>':'')+'</summary>'+body+'</details>'}
+    if(ohneA){el.innerHTML=h;ideenRender();themenRender();return}
     var wi=a.wirkt||{};
     h+=fold('Was wirkt','Format · Tageszeit · Thema','<p class="hint">Balken = Vielfaches eines normalen Beitrags, Strich = normal. Blau = mindestens 1,5x. Grau = zu wenige Beiträge für eine Aussage.</p>'
       +'<div class="sp-cols"><div><h4>Format</h4>'+bars(wi.format||[])+'<h4>Tageszeit</h4>'+bars(wi.tageszeit||[])+'</div><div><h4>Thema</h4>'+bars(wi.thema||[],5)
