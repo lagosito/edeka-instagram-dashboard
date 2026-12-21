@@ -75,6 +75,44 @@
    ]
   },
   {
+   "id": "einkaufszettel",
+   "titel": "Einkaufszettel",
+   "bo": "frequenz",
+   "was": "Die meisten wissen nicht, was sie heute kochen sollen. Hier bekommen sie die Antwort gleich mit Preis: ein „Menü für heute“, jemand isst es, darüber jede Zutat von Gut & Günstig in der Menge, die wirklich drin ist, unten im gelben Balken, was der Teller kostet. Für vier, für zwei oder für mich. Inspiration und Preisbeweis in einem Bild.",
+   "videos": [
+    {
+     "id": "fmt-ez-carbonara",
+     "f": "reel",
+     "img": "img/format/EDEKA_Einkaufszettel_Carbonara_Menue_9x16.jpg",
+     "st": "idee",
+     "hook": "Spaghetti Carbonara für vier: 5,37 €",
+     "idee": "500 g Spaghetti, 240 g Schinkenwürfel, 6 Eier, 100 g Reibekäse. Preise anteilig aus Gut & Günstig-Packungen (zuletzt gemeldete Regalpreise, SupermarktCheck). Vor Veröffentlichung mit dem Markt prüfen.",
+     "cta": "Rezept in der App",
+     "ch": "Reel/Story · Entwurf"
+    },
+    {
+     "id": "fmt-ez-sandwich",
+     "f": "reel",
+     "img": "img/format/EDEKA_Einkaufszettel_Sandwich_Menue_9x16.jpg",
+     "st": "idee",
+     "hook": "Spiegelei-Sandwich für zwei: 1,92 €",
+     "idee": "4 Scheiben Toast, 2 Eier, 4 Scheiben Gouda, 4 Scheiben Kochschinken. Preise anteilig aus Gut & Günstig-Packungen (zuletzt gemeldete Regalpreise, SupermarktCheck). Vor Veröffentlichung mit dem Markt prüfen.",
+     "cta": "Rezept in der App",
+     "ch": "Reel/Story · Entwurf"
+    },
+    {
+     "id": "fmt-ez-bagel",
+     "f": "reel",
+     "img": "img/format/EDEKA_Einkaufszettel_Bagel_Menue_9x16.jpg",
+     "st": "idee",
+     "hook": "Lachs-Bagel für mich: 1,70 €",
+     "idee": "1 Bagel, 30 g Frischkäse, 50 g Räucherlachs. Preise anteilig aus Gut & Günstig-Packungen (zuletzt gemeldete Regalpreise, SupermarktCheck). Vor Veröffentlichung mit dem Markt prüfen.",
+     "cta": "Rezept in der App",
+     "ch": "Reel/Story · Entwurf"
+    }
+   ]
+  },
+  {
    "id": "super-app-payback",
    "titel": "Super App + PAYBACK",
    "bo": "app",
@@ -224,44 +262,6 @@
      "hook": "Abendessen für 4 unter 10 €",
      "idee": "Oben die Familie am Tisch, unten der Kassenbon, der Zeile für Zeile aufgeht.",
      "cta": "Rechne nach"
-    }
-   ]
-  },
-  {
-   "id": "einkaufszettel",
-   "titel": "Einkaufszettel",
-   "bo": "frequenz",
-   "was": "Die meisten wissen nicht, was sie heute kochen sollen. Hier bekommen sie die Antwort gleich mit Preis: ein „Menü für heute“, jemand isst es, darüber jede Zutat von Gut & Günstig in der Menge, die wirklich drin ist, unten im gelben Balken, was der Teller kostet. Für vier, für zwei oder für mich. Inspiration und Preisbeweis in einem Bild.",
-   "videos": [
-    {
-     "id": "fmt-ez-carbonara",
-     "f": "reel",
-     "img": "img/format/EDEKA_Einkaufszettel_Carbonara_Menue_9x16.jpg",
-     "st": "idee",
-     "hook": "Spaghetti Carbonara für vier: 5,37 €",
-     "idee": "500 g Spaghetti, 240 g Schinkenwürfel, 6 Eier, 100 g Reibekäse. Preise anteilig aus Gut & Günstig-Packungen (zuletzt gemeldete Regalpreise, SupermarktCheck). Vor Veröffentlichung mit dem Markt prüfen.",
-     "cta": "Rezept in der App",
-     "ch": "Reel/Story · Entwurf"
-    },
-    {
-     "id": "fmt-ez-sandwich",
-     "f": "reel",
-     "img": "img/format/EDEKA_Einkaufszettel_Sandwich_Menue_9x16.jpg",
-     "st": "idee",
-     "hook": "Spiegelei-Sandwich für zwei: 1,92 €",
-     "idee": "4 Scheiben Toast, 2 Eier, 4 Scheiben Gouda, 4 Scheiben Kochschinken. Preise anteilig aus Gut & Günstig-Packungen (zuletzt gemeldete Regalpreise, SupermarktCheck). Vor Veröffentlichung mit dem Markt prüfen.",
-     "cta": "Rezept in der App",
-     "ch": "Reel/Story · Entwurf"
-    },
-    {
-     "id": "fmt-ez-bagel",
-     "f": "reel",
-     "img": "img/format/EDEKA_Einkaufszettel_Bagel_Menue_9x16.jpg",
-     "st": "idee",
-     "hook": "Lachs-Bagel für mich: 1,70 €",
-     "idee": "1 Bagel, 30 g Frischkäse, 50 g Räucherlachs. Preise anteilig aus Gut & Günstig-Packungen (zuletzt gemeldete Regalpreise, SupermarktCheck). Vor Veröffentlichung mit dem Markt prüfen.",
-     "cta": "Rezept in der App",
-     "ch": "Reel/Story · Entwurf"
     }
    ]
   }
