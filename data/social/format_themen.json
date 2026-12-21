@@ -226,6 +226,44 @@
      "cta": "Rechne nach"
     }
    ]
+  },
+  {
+   "id": "einkaufszettel",
+   "titel": "Einkaufszettel",
+   "bo": "frequenz",
+   "was": "Jemand isst, darüber steht, was genau dieses Essen kostet: jede Zutat von Gut & Günstig in der Menge, die wirklich drin ist, unten die Summe im gelben Balken. Für vier, für zwei, für mich.",
+   "videos": [
+    {
+     "id": "fmt-ez-carbonara",
+     "f": "reel",
+     "img": "img/format/EDEKA_Einkaufszettel_Carbonara_9x16.jpg",
+     "st": "idee",
+     "hook": "Spaghetti Carbonara für vier: 5,37 €",
+     "idee": "500 g Spaghetti, 240 g Schinkenwürfel, 6 Eier, 100 g Reibekäse. Preise anteilig aus Gut & Günstig-Packungen (zuletzt gemeldete Regalpreise, SupermarktCheck). Vor Veröffentlichung mit dem Markt prüfen.",
+     "cta": "Rezept in der App",
+     "ch": "Reel/Story · Entwurf"
+    },
+    {
+     "id": "fmt-ez-sandwich",
+     "f": "reel",
+     "img": "img/format/EDEKA_Einkaufszettel_Sandwich_9x16.jpg",
+     "st": "idee",
+     "hook": "Spiegelei-Sandwich für zwei: 1,92 €",
+     "idee": "4 Scheiben Toast, 2 Eier, 4 Scheiben Gouda, 4 Scheiben Kochschinken. Preise anteilig aus Gut & Günstig-Packungen (zuletzt gemeldete Regalpreise, SupermarktCheck). Vor Veröffentlichung mit dem Markt prüfen.",
+     "cta": "Rezept in der App",
+     "ch": "Reel/Story · Entwurf"
+    },
+    {
+     "id": "fmt-ez-bagel",
+     "f": "reel",
+     "img": "img/format/EDEKA_Einkaufszettel_Bagel_9x16.jpg",
+     "st": "idee",
+     "hook": "Lachs-Bagel für mich: 1,70 €",
+     "idee": "1 Bagel, 30 g Frischkäse, 50 g Räucherlachs. Preise anteilig aus Gut & Günstig-Packungen (zuletzt gemeldete Regalpreise, SupermarktCheck). Vor Veröffentlichung mit dem Markt prüfen.",
+     "cta": "Rezept in der App",
+     "ch": "Reel/Story · Entwurf"
+    }
+   ]
   }
  ]
 }

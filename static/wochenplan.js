@@ -135,7 +135,7 @@
   function num(p,k){var h=0,s=p.id+k;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%9973;return h}
   function de(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
   function media(p,i){
-    var id=i>1?p.id+'-s'+i:p.id, v=(i===1)&&(VID[p.id]||p.v), im=pb(id), b=bo(p.bo).c;
+    var id=i>1?p.id+'-s'+i:p.id, v=(i===1)&&(VID[p.id]||p.v), im=pb(id)||(i===1&&p.img), b=bo(p.bo).c;
     if(v)return '<div class="w-med" style="--b:'+b+'"><video src="'+esc(v)+'" muted loop playsinline autoplay'+(im?' poster="'+esc(im)+'"':'')+'></video></div>';
     if(im)return '<div class="w-med" style="--b:'+b+'"><img src="'+esc(im)+'" alt="" loading="lazy"></div>';
     var t=i===1?p.hook:(p.n?'Slide '+i+' von '+p.n:'');
