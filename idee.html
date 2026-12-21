@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Idee einreichen · EDEKA Ideen-Werkstatt</title>
+<style>
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:100 900;font-display:swap;src:url('fonts/inter-tight.woff2') format('woff2')}
+*{box-sizing:border-box}
+body{margin:0;background:#E7E4DC;color:#16150F;font:500 15px/1.45 'Inter Tight',Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;padding:16px}
+.wrap{max-width:760px;margin:0 auto}
+.card{background:#fff;border-radius:24px;padding:28px;margin-bottom:16px}
+.eyb{display:block;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:#6E6A60;margin-bottom:10px}
+h1{margin:0 0 8px;font-size:44px;line-height:1;letter-spacing:-1.5px}
+h2{margin:0 0 14px;font-size:22px;letter-spacing:-.4px}
+p{margin:0 0 6px;color:#45423A}
+label{display:block;font-weight:600;font-size:14px;margin:18px 0 6px}
+input,textarea,select{width:100%;font:inherit;padding:12px 14px;border:1px solid #D6D2C8;border-radius:14px;background:#FBFAF7;color:#16150F}
+textarea{min-height:140px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid #2A60FF;outline-offset:1px;border-color:#2A60FF}
+.hint{font-size:13px;color:#6E6A60;margin-top:4px}
+button{font:inherit;font-weight:600;border-radius:999px;padding:12px 22px;border:1px solid #16150F;background:#16150F;color:#fff;cursor:pointer}
+button:hover{background:#2A60FF;border-color:#2A60FF}
+button:disabled{opacity:.5;cursor:default}
+button.o{background:#fff;color:#16150F;padding:7px 14px;font-size:13px}
+button.o:hover{background:#FDECEC;border-color:#C92A2A;color:#C92A2A}
+.msg{margin-top:14px;font-weight:600;color:#2A60FF}
+.msg.err{color:#C92A2A}
+.it{border-top:1px solid #E1DED6;padding:16px 0;display:flex;gap:16px;justify-content:space-between;align-items:flex-start}
+.it:first-child{border-top:0;padding-top:0}
+.it b{display:block;font-size:16px}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:#F2F0EB;color:#45423A;margin:4px 6px 0 0}
+.it a{color:#2A60FF;font-size:13px;word-break:break-all}
+.wait{color:#6E6A60;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <span class="eyb">EDEKA · Ideen-Werkstatt</span>
+    <h1>Idee einreichen.</h1>
+    <p>Deine Idee erscheint im Dashboard in der Ideen-Werkstatt, mit deinem Namen. Löschen kannst du nur deine eigenen Ideen, und nur in diesem Browser.</p>
+    <form id="f" autocomplete="off">
+      <label for="von">Dein Name</label>
+      <input id="von" maxlength="40" required>
+      <label for="titel">Titel</label>
+      <input id="titel" maxlength="120" required placeholder="z. B. Kassen-Talk: Was kauft Berlin heute?">
+      <label for="kategorie">Zu welchem Format?</label>
+      <select id="kategorie"><option value="">Neues Format</option></select>
+      <label for="idee">Die Idee</label>
+      <textarea id="idee" maxlength="1500" placeholder="Was sieht man? Was ist der Witz? Wofür ist es gut?"></textarea>
+      <label for="link">Link (optional)</label>
+      <input id="link" type="url" maxlength="500" placeholder="https://…">
+      <div class="hint">Zum Beispiel ein Video auf Google Drive, WeTransfer, YouTube oder Instagram. Der Link muss für alle zu öffnen sein.</div>
+      <div style="margin-top:22px"><button id="go" type="submit">Idee einreichen</button></div>
+      <div id="msg" class="msg" role="status"></div>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Deine Ideen</h2>
+    <div id="mine"><p class="wait">Noch keine.</p></div>
+  </div>
+</div>
+<script>
+(function(){
+  var API='https://edeka-ideen.vercel.app/api/gast', KEY='edeka-gast-ideen', DATA='data/social/gast_ideen.json';
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function store(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+  function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+  function rnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,function(b){return 'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]}).join('')}
+  var q=new URLSearchParams(location.search), von=document.getElementById('von');
+  von.value=q.get('von')||localStorage.getItem(KEY+'-von')||'';
+  var msg=document.getElementById('msg'), mine=document.getElementById('mine'), ALL=[];
+
+  fetch('data/social/format_themen.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+    var s=document.getElementById('kategorie');(j.themen||[]).forEach(function(t){var o=document.createElement('option');o.value=t.titel;o.textContent=t.titel;s.appendChild(o)})}).catch(function(){});
+
+  function load(){return fetch(DATA+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():{ideen:[]}}).then(function(j){ALL=j.ideen||[];render();return ALL}).catch(function(){render();return ALL})}
+
+  function render(){
+    var S=store(), ids=Object.keys(S), on={}; ALL.forEach(function(i){on[i.id]=i});
+    var rows=ids.map(function(id){var s=S[id], i=on[id];
+      if(s.weg) return i?{id:id,t:s.titel,st:'Wird gelöscht …'}:null;
+      if(i) return {id:id,i:i};
+      return {id:id,t:s.titel,st:'Wird gespeichert … (kann 1 bis 2 Minuten dauern)'}}).filter(Boolean);
+    // gelöschte, die weg sind, aus dem Speicher nehmen
+    var ch=false;ids.forEach(function(id){if(S[id].weg&&!on[id]){delete S[id];ch=true}});if(ch)save(S);
+    if(!rows.length){mine.innerHTML='<p class="wait">Noch keine.</p>';return}
+    mine.innerHTML=rows.map(function(r){
+      if(!r.i) return '<div class="it"><div><b>'+esc(r.t)+'</b><span class="wait">'+esc(r.st)+'</span></div></div>';
+      var i=r.i;return '<div class="it"><div><b>'+esc(i.titel)+'</b>'+(i.kategorie?'<span class="pill">'+esc(i.kategorie)+'</span>':'<span class="pill">Neues Format</span>')
+        +(i.idee?'<p style="margin-top:8px">'+esc(i.idee)+'</p>':'')+(i.link?'<a href="'+esc(i.link)+'" target="_blank" rel="noopener">'+esc(i.link)+'</a>':'')
+        +'</div><button class="o" data-weg="'+esc(i.id)+'" type="button">Löschen</button></div>'}).join('');
+  }
+
+  var timer=null;function poll(n){clearTimeout(timer);if(n<=0)return;timer=setTimeout(function(){load().then(function(){var S=store();var offen=Object.keys(S).some(function(id){var da=ALL.some(function(i){return i.id===id});return S[id].weg?da:!da});if(offen)poll(n-1)})},10000)}
+
+  function send(body){return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.fehler||('Fehler '+r.status));return j})})}
+
+  document.getElementById('f').addEventListener('submit',function(ev){
+    ev.preventDefault();msg.className='msg';
+    var b={art:'neu',id:'g-'+rnd(12),schluessel:rnd(32),von:von.value.trim(),titel:document.getElementById('titel').value.trim(),
+      kategorie:document.getElementById('kategorie').value,idee:document.getElementById('idee').value.trim(),link:document.getElementById('link').value.trim()};
+    if(!b.idee&&!b.link){msg.className='msg err';msg.textContent='Bitte eine Idee oder einen Link angeben.';return}
+    if(b.link&&!/^https:\/\//.test(b.link)){msg.className='msg err';msg.textContent='Der Link muss mit https:// beginnen.';return}
+    var go=document.getElementById('go');go.disabled=true;msg.textContent='Wird gesendet …';
+    send(b).then(function(){var S=store();S[b.id]={schluessel:b.schluessel,titel:b.titel};save(S);localStorage.setItem(KEY+'-von',b.von);
+      ['titel','idee','link'].forEach(function(k){document.getElementById(k).value=''});
+      msg.textContent='Danke! Deine Idee ist unterwegs und steht in 1 bis 2 Minuten im Dashboard.';render();poll(24)})
+    .catch(function(e){msg.className='msg err';msg.textContent='Das hat nicht geklappt: '+e.message})
+    .then(function(){go.disabled=false});
+  });
+
+  mine.addEventListener('click',function(ev){var bt=ev.target.closest('[data-weg]');if(!bt)return;
+    var id=bt.getAttribute('data-weg'),S=store();if(!S[id])return;
+    if(!confirm('Diese Idee wirklich löschen?'))return;
+    bt.disabled=true;send({art:'weg',id:id,schluessel:S[id].schluessel}).then(function(){S[id].weg=1;save(S);render();poll(24)})
+    .catch(function(e){bt.disabled=false;alert('Löschen hat nicht geklappt: '+e.message)})});
+
+  load();poll(24);
+})();
+</script>
+</body>
+</html>

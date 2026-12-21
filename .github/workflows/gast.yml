@@ -1,0 +1,42 @@
+# Gast-Ideen (z. B. von Coray) speichern. Aufruf über edeka-ideen.vercel.app/api/gast (workflow_dispatch).
+# Schreibt ausschließlich data/social/gast_ideen.json: Gäste können nur ihre eigenen Ideen anlegen und löschen.
+name: Gast-Idee speichern
+
+on:
+  workflow_dispatch:
+    inputs:
+      auftrag:
+        description: 'Auftrag als JSON {art: neu|weg, id, th, ...}'
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gast-ideen
+  cancel-in-progress: false
+
+jobs:
+  speichern:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Auftrag ausführen
+        env:
+          AUFTRAG: ${{ inputs.auftrag }}
+        run: python3 scripts/gast_speichern.py
+
+      - name: Speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/social/gast_ideen.json
+          if git diff --cached --quiet; then echo "Keine Änderung"; exit 0; fi
+          git commit -m "Gast-Idee: Änderung von außen"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 5; done

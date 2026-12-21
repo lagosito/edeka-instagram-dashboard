@@ -183,6 +183,22 @@
   });
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape')vpClose()});
   var FTH=null;
+
+  /* Gast-Ideen (data/social/gast_ideen.json): Ideen von außen, eingereicht über idee.html, oben in den Format-Ideen. */
+  function gastRender(){
+    var el=document.getElementById('spgast');if(!el)return;
+    fetch('data/social/gast_ideen.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():{ideen:[]}}).then(function(j){
+      var L=(j&&j.ideen)||[];if(!L.length){el.innerHTML='';return}
+      if(!document.getElementById('spgast-css')){var s=document.createElement('style');s.id='spgast-css';s.textContent=
+        '#spgast .gi{background:#FBFAF7;border:1px solid #E1DED6;border-radius:14px;padding:16px}#spgast .gi b{display:block;font-size:15px;line-height:1.3;margin:8px 0 4px}#spgast .gi p{font-size:13.5px;line-height:1.4;color:#45423A;margin:0;white-space:pre-line}'
+        +'#spgast .gv{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#16150F;color:#fff}#spgast .gk{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:#F2F0EB;color:#45423A;margin-left:6px}'
+        +'#spgast .gl{display:inline-flex;margin-top:10px;padding:7px 13px;border-radius:999px;border:1px solid #16150F;color:#16150F;font-size:12.5px;font-weight:600;text-decoration:none}#spgast .gl:hover{background:#16150F;color:#fff}';
+        document.head.appendChild(s)}
+      el.innerHTML='<div class="ft-row"><div class="ft-tx"><span class="ft-nr">GÄSTE</span><h4>Ideen von außen</h4><p>Eingereicht von Partnern, noch nicht von uns geprüft.</p></div>'
+        +L.map(function(i){return '<div class="gi"><span class="gv">Idee von '+esc(i.von||'Gast')+'</span><span class="gk">'+esc(i.kategorie||'Neues Format')+'</span><b>'+esc(i.titel)+'</b>'
+          +(i.idee?'<p>'+esc(i.idee)+'</p>':'')+(/^https:\/\//.test(i.link||'')?'<a class="gl" href="'+esc(i.link)+'" target="_blank" rel="noopener">Link öffnen &#8599;</a>':'')+'</div>'}).join('')+'</div>';
+    }).catch(function(){});
+  }
   /* Format-Ideen nach Themen (data/social/format_themen.json): Titel, was man sieht, zwei Videos als Reel-Mockup, Trennlinie. */
   function themenRender(){
     var el=document.getElementById('spfmt'); if(!el)return;
@@ -207,11 +223,12 @@
       document.head.appendChild(s)}
     var T=(FTH&&FTH.themen)||[];
     if(!T.length){el.innerHTML='<div class="sp-empty">Noch keine Format-Ideen.</div>';return}
-    el.innerHTML='<p class="hint" style="margin:0 0 4px">Formate, die gut passen könnten, je Thema mit Videos oder Video-Ideen. Noch nicht im Redaktionsplan.</p>'
+    el.innerHTML='<p class="hint" style="margin:0 0 4px">Formate, die gut passen könnten, je Thema mit Videos oder Video-Ideen. Noch nicht im Redaktionsplan.</p><div id="spgast"></div>'
       +T.map(function(t,i){var b=M.bo(t.bo);
         return '<div class="ft-row"><div class="ft-tx"><span class="ft-nr">'+String(i+1).padStart(2,'0')+'</span><h4>'+esc(t.titel)+'</h4><p>'+esc(t.was)+'</p>'
           +'<span class="w-tg" style="--b:'+b.c+'">'+esc(b.n)+'</span></div>'
           +(t.videos||[]).map(function(v){var p={};for(var k in v)p[k]=v[k];p.f=p.f||'reel';p.bo=p.bo||t.bo;p.st=p.st||'idee';if(p.v&&(p.st==='frei'||p.st==='ok')){p.st=fgSt(p.id,p.st);p._fg=1}p.ch=p.ch||'Instagram Reel';var dl=p.dl||p.v||p.img;if(p.feed&&p.v){var b2=M.bo(p.bo);return '<div class="wp-cell ft-vid ft-feed"><div class="w-ph"><video src="'+esc(p.v)+'" muted loop autoplay playsinline preload="metadata" style="aspect-ratio:'+esc(p.feed)+'"></video></div>'+'<div class="ft-fmeta"><span class="w-tg" style="--b:'+b2.c+'">'+esc(b2.n)+'</span><span class="ft-fch">'+esc(p.ch||'')+'</span></div><b class="ft-fhk">'+esc(p.hook||'')+'</b><p class="ft-fid">'+esc(p.idee||'')+'</p>'+(dl?'<a class="ft-dl" href="'+esc(dl)+'" download="'+esc(dl.split('/').pop())+'">&#8595; Video herunterladen</a>':'')+'</div>'}return '<div class="wp-cell'+(p.v||p.img?' ft-vid':'')+'"'+(p._fg?' data-fgid="'+esc(p.id)+'"':'')+'>'+M.item(p)+(dl?'<a class="ft-dl" href="'+esc(dl)+'" download="'+esc(dl.split('/').pop())+'">&#8595; '+(/\.(jpe?g|png)$/i.test(dl)?'Bild':'Video')+' herunterladen</a>':'')+'</div>'}).join('')+'</div>'}).join('');
+    gastRender();
     fgButtons();
   }
   var KF={story:'story',karussell:'karussell',reel:'reel',post:'post'};
