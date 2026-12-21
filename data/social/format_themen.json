@@ -45,6 +45,25 @@
    ]
   },
   {
+   "id": "marktgefluester",
+   "titel": "Marktgeflüster",
+   "bo": "frequenz",
+   "was": "Micro-Drama-Serie aus dem Markt: Telenovela mit Preis-Pointe, Folge für Folge. Test mit KI-Video.",
+   "videos": [
+    {
+     "id": "fmt-marktgefluester-ep01",
+     "f": "reel",
+     "v": "video/format/EDEKA_Marktgefluester_EP01_Die_letzte_Butter_36s.mp4",
+     "dl": "video/download/EDEKA_Marktgefluester_EP01_Die_letzte_Butter_9x16_720p.mp4",
+     "st": "frei",
+     "hook": "Ep. 01: Die letzte Butter",
+     "idee": "36 s, Telenovela: Zwei Hände greifen nach der letzten Butter. „Es gibt Dinge, die sind wichtiger als Butter.“ – „Auch bei diesem Preis?“ Fast ein Kuss, dann: „Schatz? Hast du die Butter gefunden?“ – „Du hast eine Frau?!“ Titelkarte und „Fortsetzung folgt.“",
+     "cta": "Fortsetzung folgt",
+     "ch": "Reel · 36 s · Ep. 01"
+    }
+   ]
+  },
+  {
    "id": "podcast-preischeck",
    "titel": "Podcast: Preis-Check",
    "bo": "frequenz",
