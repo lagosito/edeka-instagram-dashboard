@@ -64,6 +64,25 @@
    ]
   },
   {
+   "id": "frag-deinen-kaufmann",
+   "titel": "Frag deinen Kaufmann",
+   "bo": "frequenz",
+   "was": "Ein echter Kommentar wird zur Frage, der Kaufmann antwortet direkt am Regal. Ehrlich, kurz, mit Gesicht.",
+   "videos": [
+    {
+     "id": "fmt-fdk-milch",
+     "f": "reel",
+     "v": "video/format/EDEKA_Frag_deinen_Kaufmann_Milch_19s.mp4",
+     "dl": "video/download/EDEKA_Frag_deinen_Kaufmann_Milch_9x16_720p.mp4",
+     "st": "frei",
+     "hook": "Warum ist EDEKA eigentlich teurer?",
+     "idee": "19 s, Test: Ein Kommentar fragt „Warum ist EDEKA eigentlich teurer als Aldi?“. Der Kaufmann am Milchregal: „Diese Frage kriege ich jede Woche“, zeigt dieselbe Milch zum selben Preis wie beim Discounter. „Und ich bin näher, das reicht mir.“ Endkarte „Frag deinen Kaufmann.“",
+     "cta": "Schreib deine Frage in die Kommentare",
+     "ch": "Reel · 19 s · Test"
+    }
+   ]
+  },
+  {
    "id": "podcast-preischeck",
    "titel": "Podcast: Preis-Check",
    "bo": "frequenz",
