@@ -71,6 +71,36 @@
      "idee": "36 s, Telenovela: Julia findet einen Kassenbon in Michaels Sakko. „Champagner. Erdbeeren. Zwei Steaks.“ – „Ich bin doch Vegetarierin.“ Sie folgt ihm in den Markt, er kauft rote Rosen. „Für wen sind die Blumen, Michael?“ – „Ich kann das erklären!“ Dann ruft ein kleines Mädchen: „Papa!“ Titelkarte und „Fortsetzung folgt.“",
      "cta": "Fortsetzung folgt",
      "ch": "Reel · 36 s · Ep. 02"
+    },
+    {
+     "id": "fmt-marktgefluester-ep03",
+     "f": "reel",
+     "v": "video/format/EDEKA_Marktgefluester_EP03_Windeln.mp4",
+     "dl": "video/download/EDEKA_Marktgefluester_EP03_Windeln_9x16_720p.mp4",
+     "st": "frei",
+     "hook": "Ep. 03: Seit wann brauchen wir Windeln?",
+     "idee": "30 s, Telenovela, Test ohne Titelkarte: Julia trifft Michael im Markt. „Du hast gesagt, du bist auf Geschäftsreise!“ Im Wagen: Babynahrung, Feuchttücher, Fläschchen. „Seit wann brauchen wir Windeln?“ – „Julia, bitte. Nicht hier.“ Eine junge Frau mit Kinderwagen: „Schatz, hast du alles?“ … „Wer ist das?“",
+     "cta": "Fortsetzung folgt",
+     "ch": "Reel · 30 s · Ep. 03"
+    }
+   ]
+  },
+  {
+   "id": "temptation-markt",
+   "titel": "Temptation Markt",
+   "bo": "frequenz",
+   "was": "Reality-TV-Parodie: Ein ganz normaler Einkauf im anderen Supermarkt wird zum großen Vertrauensbruch. Alle nehmen es todernst. Test mit KI-Video.",
+   "videos": [
+    {
+     "id": "fmt-temptation-ep01",
+     "f": "reel",
+     "v": "video/format/EDEKA_Temptation_Markt_EP01_Vertrauensbruch.mp4",
+     "dl": "video/download/EDEKA_Temptation_Markt_EP01_Vertrauensbruch_9x16_720p.mp4",
+     "st": "frei",
+     "hook": "Ep. 01: Der Vertrauensbruch",
+     "idee": "26 s, Reality-TV am Lagerfeuer: Sandra weint, die Moderatorin zeigt auf dem Tablet heimliche Aufnahmen: Thomas kauft Butter in einem anderen Supermarkt. „Nein. Bitte nicht.“ Im Interview: „Wir haben immer zusammen bei EDEKA eingekauft.“ – „Es gibt noch weitere Bilder.“ – „Das war nicht das erste Mal?“",
+     "cta": "Fortsetzung folgt",
+     "ch": "Reel · 26 s · Ep. 01"
     }
    ]
   },
