@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-18",
+ "stand": "2026-12-21",
  "quelle": "Skizze und Angaben Gabriel 18.12.2026: Butter, Super App + PAYBACK, Frische Theke, Gute Vorsätze, Macro, Das Essen – der Preis",
  "hinweis": "Format-Ideen: nur Videos, noch nicht geplant und nicht produziert. Reihenfolge = Reihenfolge auf der Seite. Je Thema zwei Videos.",
  "themen": [
@@ -41,6 +41,36 @@
      "hook": "Feed 3:4 · 1080×1440",
      "idee": "Gleiches Video wie Version 1 final, für den Instagram-Feed im Format 3:4. Gültig bis 24.12.2026.",
      "ch": "Feed · 13 s · 3:4"
+    }
+   ]
+  },
+  {
+   "id": "podcast-preischeck",
+   "titel": "Podcast: Preis-Check",
+   "bo": "frequenz",
+   "was": "Interview im Markt: Eine Frage zum Preis, die Antwort kommt aus dem Markt, der Kassenbon wechselt über den Tisch. Test mit KI-Personen, später mit echten Leuten aus dem Markt.",
+   "videos": [
+    {
+     "id": "fmt-podcast-maenner",
+     "f": "reel",
+     "v": "video/format/EDEKA_Podcast_Preischeck_Maenner_15s.mp4",
+     "dl": "video/download/EDEKA_Podcast_Preischeck_Maenner_9x16_720p.mp4",
+     "st": "frei",
+     "hook": "Wer bei EDEKA einkauft, zahlt doch drauf?",
+     "idee": "15 s, Test mit KI-Video: „Ganz ehrlich: Wer bei EDEKA einkauft, zahlt doch drauf, oder?“ – „Nicht bei Gut und Günstig.“ Der Marktleiter schiebt den gefalteten Bon rüber: „Gleicher Preis wie beim Discounter. Steht auf dem Bon.“ – „Okay, überzeugt.“ Grafiken (Waage, Bon) kommen noch dazu.",
+     "cta": "Prüf den Bon",
+     "ch": "Reel · 15 s · Test"
+    },
+    {
+     "id": "fmt-podcast-frauen",
+     "f": "reel",
+     "v": "video/format/EDEKA_Podcast_Preischeck_Frauen_15s.mp4",
+     "dl": "video/download/EDEKA_Podcast_Preischeck_Frauen_9x16_720p.mp4",
+     "st": "frei",
+     "hook": "Der Discounter ist günstiger. Oder?",
+     "idee": "15 s, Test mit KI-Video an der Frischetheke: „Der Discounter ist günstiger. Das weiß doch jeder, oder?“ – „Beim Wocheneinkauf? Kaum ein Unterschied.“ Bon über den Tisch: „Und unsere Frischetheke gibt’s obendrauf.“ – „Okay, das teste ich.“ Grafiken kommen noch dazu.",
+     "cta": "Überzeug dich selbst",
+     "ch": "Reel · 15 s · Test"
     }
    ]
   },
