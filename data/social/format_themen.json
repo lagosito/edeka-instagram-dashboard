@@ -53,8 +53,8 @@
     {
      "id": "fmt-podcast-maenner",
      "f": "reel",
-     "v": "video/format/EDEKA_Podcast_Preischeck_Maenner_15s.mp4",
-     "dl": "video/download/EDEKA_Podcast_Preischeck_Maenner_9x16_720p.mp4",
+     "v": "video/format/EDEKA_Podcast_Preischeck_Maenner_15s_v2.mp4",
+     "dl": "video/download/EDEKA_Podcast_Preischeck_Maenner_9x16_720p_v2.mp4",
      "st": "frei",
      "hook": "Wer bei EDEKA einkauft, zahlt doch drauf?",
      "idee": "15 s, Test mit KI-Video: „Ganz ehrlich: Wer bei EDEKA einkauft, zahlt doch drauf, oder?“ – „Nicht bei Gut und Günstig.“ Der Marktleiter schiebt den gefalteten Bon rüber: „Gleicher Preis wie beim Discounter. Steht auf dem Bon.“ – „Okay, überzeugt.“ Grafiken (Waage, Bon) kommen noch dazu.",
@@ -64,8 +64,8 @@
     {
      "id": "fmt-podcast-frauen",
      "f": "reel",
-     "v": "video/format/EDEKA_Podcast_Preischeck_Frauen_15s.mp4",
-     "dl": "video/download/EDEKA_Podcast_Preischeck_Frauen_9x16_720p.mp4",
+     "v": "video/format/EDEKA_Podcast_Preischeck_Frauen_15s_v2.mp4",
+     "dl": "video/download/EDEKA_Podcast_Preischeck_Frauen_9x16_720p_v2.mp4",
      "st": "frei",
      "hook": "Der Discounter ist günstiger. Oder?",
      "idee": "15 s, Test mit KI-Video an der Frischetheke: „Der Discounter ist günstiger. Das weiß doch jeder, oder?“ – „Beim Wocheneinkauf? Kaum ein Unterschied.“ Bon über den Tisch: „Und unsere Frischetheke gibt’s obendrauf.“ – „Okay, das teste ich.“ Grafiken kommen noch dazu.",
