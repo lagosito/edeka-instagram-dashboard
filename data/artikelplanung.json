@@ -180,7 +180,9 @@
       "social",
       "radio",
       "web"
-     ]
+     ],
+     "preis": "1,19",
+     "statt": "3,29"
     },
     {
      "p": 2,
@@ -189,7 +191,12 @@
       "social",
       "radio",
       "web"
-     ]
+     ],
+     "app": "1,11",
+     "preis": "1,49",
+     "statt": "1,99",
+     "rabatt": 44,
+     "info": "Preis je 100g"
     },
     {
      "p": 3,
@@ -197,7 +204,12 @@
      "k": [
       "social",
       "web"
-     ]
+     ],
+     "app": "0,79",
+     "preis": "0,89",
+     "statt": "1,69",
+     "rabatt": 53,
+     "info": "max. 24 Stück je Kunde zum App-Preis"
     },
     {
      "p": 4,
@@ -205,7 +217,11 @@
      "k": [
       "social",
       "web"
-     ]
+     ],
+     "app": "0,99",
+     "preis": "1,11",
+     "statt": "2,09",
+     "rabatt": 52
     },
     {
      "p": 5,
@@ -213,7 +229,12 @@
      "k": [
       "social",
       "web"
-     ]
+     ],
+     "app": "1,55",
+     "preis": "1,77",
+     "statt": "3,99",
+     "rabatt": 61,
+     "info": "max. 3 Stück je Kunde zum App-Preis"
     },
     {
      "p": 6,
@@ -221,14 +242,22 @@
      "k": [
       "social",
       "web"
-     ]
+     ],
+     "app": "1,11",
+     "preis": "1,29",
+     "statt": "2,49",
+     "rabatt": 55
     },
     {
      "p": 7,
      "n": "EDEKA Herzstücke Avocado „Hass“ oder Mango",
      "k": [
       "social"
-     ]
+     ],
+     "app": "1,49",
+     "preis": "1,99",
+     "statt": "2,99",
+     "rabatt": 50
     },
     {
      "p": 8,
@@ -236,14 +265,22 @@
      "k": [
       "social",
       "web"
-     ]
+     ],
+     "app": "3,49",
+     "preis": "3,69",
+     "statt": "6,79",
+     "rabatt": 48
     },
     {
      "p": 9,
      "n": "Leerdammer Käse",
      "k": [
       "social"
-     ]
+     ],
+     "app": "1,11",
+     "preis": "1,29",
+     "statt": "2,69",
+     "rabatt": 58
     },
     {
      "p": 10,
@@ -263,7 +300,252 @@
      "u": "https://drive.google.com/file/d/1qzS6e4OYI72Uj7iXIiHod2MK_kQ0yt0v/view"
     }
    ]
+  },
+  "2026-W53": {
+   "kw": 53,
+   "von": "2026-12-28",
+   "arts": [
+    {
+     "p": 1,
+     "n": "Freixenet Carta oder Legero alkoholfrei 0,75l",
+     "k": [
+      "social",
+      "radio",
+      "web"
+     ],
+     "app": "3,49",
+     "preis": "3,69",
+     "statt": "6,79",
+     "rabatt": 48
+    },
+    {
+     "p": 2,
+     "n": "Bauerngut Bockwurst oder Zarte Wiener Würstchen 100g",
+     "k": [
+      "social",
+      "radio",
+      "web"
+     ],
+     "preis": "0,88",
+     "statt": "1,39",
+     "rabatt": 36
+    },
+    {
+     "p": 3,
+     "n": "GUT&GÜNSTIG Tafeltrauben rot, kernlos 500g",
+     "k": [
+      "social",
+      "web"
+     ],
+     "app": "1,49",
+     "preis": "1,99",
+     "statt": "2,49",
+     "rabatt": 40
+    },
+    {
+     "p": 4,
+     "n": "Le Rustique Raclette l’Originale 400g",
+     "k": [
+      "social",
+      "web"
+     ],
+     "app": "3,29",
+     "preis": "3,59",
+     "statt": "5,99",
+     "rabatt": 45
+    },
+    {
+     "p": 5,
+     "n": "funny-frisch Chipsfrisch, Intense Chips, Ofenchips oder Erdnuss-Flippies",
+     "k": [
+      "social",
+      "radio",
+      "web"
+     ],
+     "preis": "0,88",
+     "statt": "1,99",
+     "rabatt": 55
+    },
+    {
+     "p": 6,
+     "n": "Coca-Cola, Fanta oder Sprite 1,25l",
+     "k": [
+      "social",
+      "radio",
+      "web"
+     ],
+     "app": "0,79",
+     "preis": "0,89",
+     "statt": "1,69",
+     "rabatt": 53,
+     "info": "max. 24 Stück je Kunde zum App-Preis"
+    },
+    {
+     "p": 7,
+     "n": "Albi Fruchtsäfte oder Nektare 1l",
+     "k": [
+      "social"
+     ],
+     "app": "1,11",
+     "preis": "1,29",
+     "statt": "2,49",
+     "rabatt": 55
+    },
+    {
+     "p": 8,
+     "n": "Mowi Essential Räucherlachs 100g",
+     "k": [
+      "social",
+      "web"
+     ],
+     "preis": "1,99",
+     "statt": "3,79",
+     "rabatt": 47
+    },
+    {
+     "p": 9,
+     "n": "Pfannkuchen 5+1 gratis (Bedientheke Backwaren)",
+     "k": [
+      "social"
+     ],
+     "preis": "8,25",
+     "statt": "9,90",
+     "rabatt": 17,
+     "info": "ab-Preis für 6 Stück, einzeln ab 1,65 €"
+    },
+    {
+     "p": 10,
+     "n": "Comet Feuerwerk Family-Stars (Verkauf 29.–31.12.)",
+     "k": [
+      "social",
+      "web"
+     ],
+     "preis": "8,88",
+     "info": "ab 18 Jahren, 10fach PAYBACK °Punkte, nur in teilnehmenden Märkten"
+    }
+   ]
+  },
+  "2027-W01": {
+   "kw": 1,
+   "von": "2027-01-04",
+   "arts": [
+    {
+     "p": 1,
+     "n": "Nutella 450g",
+     "k": [
+      "social",
+      "radio",
+      "web"
+     ],
+     "app": "1,99",
+     "preis": "3,49",
+     "statt": "3,99",
+     "rabatt": 50
+    },
+    {
+     "p": 2,
+     "n": "GUT&GÜNSTIG WWF-Bananen 1kg",
+     "k": [
+      "social",
+      "web"
+     ],
+     "app": "1,00",
+     "preis": "1,11",
+     "statt": "1,29",
+     "rabatt": 22
+    },
+    {
+     "p": 3,
+     "n": "Jacobs Krönung oder Café Hag 500g",
+     "k": [
+      "social",
+      "web"
+     ],
+     "app": "5,49",
+     "preis": "5,99",
+     "statt": "9,99",
+     "rabatt": 45
+    },
+    {
+     "p": 4,
+     "n": "EDEKA Herzstücke Fruchtsäfte oder Nektare 1l",
+     "k": [
+      "social",
+      "web"
+     ],
+     "app": "0,99",
+     "preis": "1,11",
+     "statt": "1,99",
+     "rabatt": 50
+    },
+    {
+     "p": 5,
+     "n": "Ananas „Extra sweet“ Stück",
+     "k": [
+      "social",
+      "radio",
+      "web"
+     ],
+     "app": "1,00",
+     "preis": "1,49",
+     "statt": "1,99",
+     "rabatt": 49
+    },
+    {
+     "p": 6,
+     "n": "EDEKA Herzstücke 10 Frische Eier aus Freilandhaltung",
+     "k": [
+      "social",
+      "web"
+     ],
+     "app": "2,22",
+     "preis": "2,49",
+     "statt": "2,99",
+     "rabatt": 25
+    },
+    {
+     "p": 7,
+     "n": "Original Wagner Big Pizza, Die Backfrische oder Piccolinis",
+     "k": [
+      "social",
+      "web"
+     ],
+     "app": "1,79",
+     "preis": "1,99",
+     "statt": "3,69",
+     "rabatt": 51
+    },
+    {
+     "p": 8,
+     "n": "Kölln Müsli 500g",
+     "k": [
+      "social"
+     ],
+     "app": "1,99",
+     "preis": "2,49",
+     "statt": "3,79",
+     "rabatt": 47
+    },
+    {
+     "p": 9,
+     "n": "KoRo Sortiment",
+     "k": [
+      "social"
+     ],
+     "rabatt": 10,
+     "info": "auf das gesamte KoRo Sortiment"
+    },
+    {
+     "p": 10,
+     "n": "Thema Discountbillig (GUT&GÜNSTIG)",
+     "k": [
+      "social",
+      "web"
+     ],
+     "info": "Speisequark 500g 0,89 € · Pesto 190g 0,79 € · Teigwaren 500g 0,49 € · Frischwurst-Aufschnitt 200g 0,89 €"
+    }
+   ]
   }
  },
- "quelle": "Artikelplanung EDEKA Minden-Hannover (online extern), Stand 10.12.2026"
+ "quelle": "Artikelplanung EDEKA Minden-Hannover (online extern), Stand 22.12.2026"
 }

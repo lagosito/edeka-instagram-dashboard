@@ -17,7 +17,7 @@ from pathlib import Path
 import openpyxl
 
 OUT = Path(__file__).resolve().parent.parent / 'data' / 'artikelplanung.json'
-ROWS = {'social': 'social', 'radio': 'radio', 'web': 'webites'}  # Schreibweise wie in der Datei ("Webites")
+ROWS = {'social': 'social', 'radio': 'radio', 'web': 'web'}  # Zeilen "Social-Media", "Radio (türkisch/Standard)", "Websites"/"Webites"
 
 
 def week_year(kw, today=None):
@@ -45,8 +45,8 @@ def read(path):
         for r in rows[2:]:
             label = str(r[0] or '').lower()
             for key, word in ROWS.items():
-                if word in label:
-                    chan[key] = r
+                if label.startswith(word) and any(str(x or '').strip().lower() == 'x' for x in r[1:]):
+                    chan.setdefault(key, []).append(r)
         arts = []
         for i in range(1, len(names)):
             n = names[i]
@@ -55,8 +55,10 @@ def read(path):
             arts.append({
                 'p': len(arts) + 1,
                 'n': ' '.join(str(n).split()),
-                'k': [k for k, r in chan.items() if i < len(r) and str(r[i] or '').strip().lower() == 'x'],
+                'k': [k for k, rs in chan.items() if any(i < len(r) and str(r[i] or '').strip().lower() == 'x' for r in rs)],
             })
+        if not arts:
+            print(f'KW {kw}: Artikel stehen nur als Bilder in der Datei, bitte von Hand in artikelplanung.json eintragen')
         if arts:
             y = week_year(kw)
             weeks[f'{y}-W{kw:02d}'] = {'kw': kw, 'von': monday(y, kw).isoformat(), 'arts': arts}

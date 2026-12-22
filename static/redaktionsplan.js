@@ -138,6 +138,7 @@
   + '.rp-arl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}'
   + '.rp-arl li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #EEEBE4;font-size:14px}'
   + '.rp-arl .pr{width:26px;height:26px;border-radius:50%;background:#16150F;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}'
+  + '.rp-arl .pz{font-size:13px;display:block;margin-top:2px}.rp-arl .pz .ap{color:#2A60FF}'
   + '.rp-arl .kn{font-size:11.5px;color:#6E6A60;display:block;margin-top:1px}'
   + '.rp-arl .ok{font-size:12px;font-weight:700;color:#1E7B4A;white-space:nowrap}.rp-arl .no{font-size:12px;font-weight:600;color:#A3301B;white-space:nowrap}'
   + '.rp-ars{font-size:12.5px;color:#3E3B33;margin:-4px 0 10px;line-height:1.5}.rp-ars b{margin-right:4px}'
@@ -425,6 +426,14 @@
     var f=ws.filter(function(w){return w.von>=m&&w.von<=p.b})[0]||ws.filter(function(w){return w.von>=td})[0]||ws[ws.length-1];
     return f?f.von:m;
   }
+  function artPreis(a){
+    var t=[], e=function(x){return esc(x)+'&nbsp;€'};
+    if(a.app)t.push('<b class="ap">App-Preis '+e(a.app)+'</b>');
+    if(a.preis)t.push(a.app?'ohne App '+e(a.preis):'<b>'+e(a.preis)+'</b>');
+    if(a.statt)t.push('statt '+e(a.statt));
+    if(a.rabatt)t.push('<b>−'+a.rabatt+'&nbsp;%</b>');
+    return (t.length?'<span class="pz">'+t.join(' · ')+'</span>':'')+(a.info?'<span class="kn">'+esc(a.info)+'</span>':'');
+  }
   function artUse(m,name){var e=add(m,6);return D.entries.filter(function(x){return x.d&&x.d>=m&&x.d<=e&&x.ar===name})}
   function articles(){
     var ws=artWeeks(); if(!ws.length)return '';
@@ -434,7 +443,7 @@
     var soc=w.arts.filter(function(a){return a.k.indexOf('social')>-1}), done=soc.filter(function(a){return artUse(m,a.n).length}).length;
     h+='<p class="rp-bosh"><b>KW '+w.kw+' · '+dm(w.von)+'–'+dm(add(w.von,6))+'</b> · '+soc.length+' Artikel für Social Media Berlin, nach Priorität · '+done+' davon schon in einem Post eingeplant</p><ol class="rp-arl">';
     w.arts.forEach(function(a){var u=artUse(m,a.n), sc=a.k.indexOf('social')>-1;
-      h+='<li><span class="pr">'+a.p+'</span><span>'+esc(a.n)+'<span class="kn">'+a.k.map(function(k){return ARK[k]}).join(' · ')+'</span></span>'
+      h+='<li><span class="pr">'+a.p+'</span><span>'+esc(a.n)+artPreis(a)+'<span class="kn">'+a.k.map(function(k){return ARK[k]}).join(' · ')+'</span></span>'
         +(sc?(u.length?'<span class="ok" title="'+esc(u.map(function(x){return fmt(x.d)+' '+CH[x.ch]}).join(', '))+'">✓ '+esc(fmt(u[0].d))+(u.length>1?' +'+(u.length-1):'')+'</span>':'<span class="no" title="Noch keine Karte im Plan zeigt diesen Artikel">noch ohne Post</span>'):'')+'</li>'});
     return h+'</ol>'+(w.hz?'<p style="margin:8px 0 0"><b>Handzettel KW '+w.kw+':</b> '+(typeof w.hz==='string'?[{t:'PDF öffnen',u:w.hz}]:w.hz).map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a>'}).join(' · ')+'</p>':'')+'<p class="sub2" style="margin:10px 0 0">Artikel einer Karte zuordnen: Karte öffnen, „Bearbeiten“, Feld „Artikel der Woche“. Quelle: '+esc(D.artQuelle||'Artikelplanung EDEKA Minden-Hannover')+'.</p>';
   }
