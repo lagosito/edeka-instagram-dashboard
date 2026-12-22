@@ -151,6 +151,9 @@
   + '@media(max-width:760px){.rp-list thead{display:none}.rp-list tr{display:grid;padding:8px 0;border-bottom:1px solid #E1DED6}.rp-list td{border:0;padding:3px 0}.rp-chips{display:flex;gap:6px;overflow-x:auto;width:100%;padding-bottom:4px}.rp-chip{flex:none}}'
   + '@media(max-width:600px){.rp-panel{left:0;right:0;bottom:0;width:100%;border-radius:18px 18px 0 0;max-height:86vh}}'
   + '@media(prefers-reduced-motion:reduce){.rp-day,.rp-agd,.rp-back,.rp-wd{transition:none}.rp-ghost{transform:none}}'
+  + '.rp-day.today,.rp-agd.today{box-shadow:inset 0 0 0 2px #2A60FF}.rp-day.past,.rp-agd.past{background:rgba(255,255,255,.5)}.rp-day.past .rp-ev,.rp-agd.past .rp-ev{opacity:.6}'
+  + '.rp-rel{display:block;width:max-content;max-width:100%;font-size:11px;line-height:1.2;font-weight:700;color:#6E6A60;margin-bottom:4px}.rp-rel.now{color:#fff;background:#2A60FF;border-radius:6px;padding:3px 6px;margin-left:-6px}.rp-agkw .rp-rel{display:inline-block;margin:0 8px 0 0}'
+  + '@media(max-width:760px){.rp-bar .rp-seg button{padding:9px 11px}}'
   /* Klick auf eine freie Stelle im Tag legt dort eine neue Idee an */
   + '#rp [data-rpdrop]{cursor:pointer}'
   + '.rp-add{font:600 12px/1 "Inter Tight",Inter,sans-serif;border:0;background:#E9EEFF;color:#2A60FF;border-radius:7px;padding:0 8px;min-height:26px;cursor:pointer;text-align:left;margin-top:auto;opacity:0;transition:opacity .15s;width:100%;flex:none}'
@@ -216,7 +219,7 @@
   var KEY = 'edeka-redaktionsplan-v1';
   var D = null, BASE = null, BD = null; /* BD: letzter gemeinsamer Stand (Karten der Datei), Grundlage fürs Zusammenführen */
   var MIN = '2026-11-30', MAX = '2027-01-31';
-  var AKEY='edeka-rp-acc', V = {acc:(function(){try{return JSON.parse(localStorage.getItem('edeka-rp-acc'))||{}}catch(e){return {}}})(), m:'2026-12', v:'monat', wk:null, day:null, off:{}, offB:{}, sel:null, del:null, reset:false, undo:[], msg:''};
+  var AKEY='edeka-rp-acc', V = {acc:(function(){try{return JSON.parse(localStorage.getItem('edeka-rp-acc'))||{}}catch(e){return {}}})(), m:'2026-12', v:'ausblick', wk:null, day:null, off:{}, offB:{}, sel:null, del:null, reset:false, undo:[], msg:''};
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function dt(d){return new Date(d+'T12:00:00Z')}
@@ -227,7 +230,12 @@
   function kw(d){var x=dt(d);x.setUTCDate(x.getUTCDate()-wd(d)+3);var f=new Date(Date.UTC(x.getUTCFullYear(),0,4));return 1+Math.round(((x-f)/864e5-3+((f.getUTCDay()+6)%7))/7)}
   function fmt(d){return d?DN[wd(d)]+' '+d.slice(8)+'.'+d.slice(5,7)+'.':'ohne Termin'}
   function month(){for(var i=0;i<MONTHS.length;i++)if(MONTHS[i].k===V.m)return MONTHS[i]}
-  function inM(e){var r=month().r;return e.d&&e.d>=r[0]&&e.d<=r[1]}
+  /* Ausblick (Standard): letzte Woche, diese Woche und alle kommenden, ohne Monatsgrenze */
+  function ausblick(){var a=add(mon(today()),-7), z=add(mon(MAX),-7);if(a>z)a=z;return [a<MIN?MIN:a,MAX]}
+  function wrel(m){var n=diff(mon(today()),m)/7;return n===-1?'Letzte Woche':n===0?'Diese Woche':n===1?'Nächste Woche':''}
+  function wtag(m){var t=wrel(m);return t?'<span class="rp-rel'+(t==='Diese Woche'?' now':'')+'">'+t+'</span>':''}
+  function range(){return V.v==='ausblick'?ausblick():month().r}
+  function inM(e){var r=range();return e.d&&e.d>=r[0]&&e.d<=r[1]}
   function byId(id){for(var i=0;i<D.entries.length;i++)if(D.entries[i].id===id)return D.entries[i]}
   function moved(e){return e.o!=null&&e.d!==e.o}
   function vis(){return D.entries.filter(function(e){return !V.off[e.ch]&&!V.offB[BO[e.bo]?e.bo:'none']}).sort(function(a,b){return (a.d||'').localeCompare(b.d||'')||(a.t||'').localeCompare(b.t||'')||ORD[a.ch]-ORD[b.ch]})}
@@ -374,25 +382,26 @@
       +fgBadge(e,big)+bo(e)+(e.t&&!big?'<span>'+esc(e.t)+'</span>':'')+esc(e.ti)+(big?'<small>'+esc(e.de)+'</small>':'')+'</button>';
   }
   function grid(){
-    var first=V.m+'-01', d=add(first,-wd(first)), list=vis(), hol=D.holidays||[];
+    var A=V.v==='ausblick', first=A?range()[0]:V.m+'-01', d=add(first,-wd(first)), list=vis(), hol=D.holidays||[], td=today(), M3=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
     var h='<div class="rp-grid"><div class="rp-hd">KW</div>'+DN.map(function(x){return '<div class="rp-hd">'+x+'</div>'}).join('');
-    for(var w=0;w<6;w++){
-      if(w>0&&d.slice(0,7)!==V.m)break;
-      h+='<div class="rp-kw"><b>KW '+kw(d)+'</b>'+esc((D.weekNotes||{})[d]||'')+'<br>'+kaTag(d)+(kaOf(add(d,6))!==kaOf(d)?' '+kaTag(add(d,6)):'')+missing(d)+'</div>';
+    for(var w=0;w<60;w++){
+      if(w>0&&(A?d>MAX:d.slice(0,7)!==V.m))break;
+      var past=A&&add(d,6)<td, now=d===mon(td);
+      h+='<div class="rp-kw'+(now?' now':'')+'">'+(A?wtag(d):'')+'<b>KW '+kw(d)+'</b>'+esc((D.weekNotes||{})[d]||'')+'<br>'+kaTag(d)+(kaOf(add(d,6))!==kaOf(d)?' '+kaTag(add(d,6)):'')+missing(d)+'</div>';
       for(var j=0;j<7;j++){
-        var dd=d, evs=list.filter(function(e){return e.d===dd});
-        h+='<div class="rp-day'+(d.slice(0,7)===V.m?'':' out')+'" data-rpdrop="'+d+'"><div class="rp-n"><button data-rpday="'+d+'" title="Tagesansicht">'+(+d.slice(8))+'</button>'+(hol.indexOf(d)>-1?'<small>Feiertag</small>':'')+'</div>'+evs.map(function(e){return chip(e)}).join('')+addBtn(d)+'</div>';
+        var dd=d, evs=list.filter(function(e){return e.d===dd}), out=A?d>MAX:d.slice(0,7)!==V.m;
+        h+='<div class="rp-day'+(out?' out':'')+(past?' past':'')+(d===td?' today':'')+'" data-rpdrop="'+d+'"><div class="rp-n"><button data-rpday="'+d+'" title="Tagesansicht">'+(+d.slice(8))+(A&&(+d.slice(8)===1||(w===0&&j===0))?'. '+M3[+d.slice(5,7)-1]:'')+'</button>'+(hol.indexOf(d)>-1?'<small>Feiertag</small>':d===td?'<small>Heute</small>':'')+'</div>'+evs.map(function(e){return chip(e)}).join('')+addBtn(d)+'</div>';
         d=add(d,1);
       }
     }
     return h+'</div>';
   }
   function agenda(r){
-    r=r||month().r; var list=vis(), d=r[0], h='<div class="rp-ag">', hol=D.holidays||[];
+    r=r||range(); var td=today(), list=vis(), d=r[0], h='<div class="rp-ag">', hol=D.holidays||[];
     while(d<=r[1]){
       var dd=d, evs=list.filter(function(e){return e.d===dd});
-      if(d===r[0]||wd(d)===0){var n=(D.weekNotes||{})[d];h+='<div class="rp-agkw"><b>KW '+kw(d)+'</b>'+(n?' · '+esc(n):'')+missing(mon(d))+'</div>'}
-      h+='<div class="rp-agd'+(wd(d)>4?' we':'')+'" data-rpdrop="'+d+'"><div class="rp-agh"><button data-rpday="'+d+'"><b>'+DN[wd(d)]+' '+d.slice(8)+'.'+d.slice(5,7)+'.</b></button>'+(hol.indexOf(d)>-1?'<small>Feiertag</small>':'')+'</div><div class="rp-agc">'+evs.map(function(e){return chip(e)}).join('')+addBtn(d)+'</div></div>';
+      if(d===r[0]||wd(d)===0){var n=(D.weekNotes||{})[d];h+='<div class="rp-agkw">'+(V.v==='ausblick'?wtag(mon(d)):'')+'<b>KW '+kw(d)+'</b>'+(n?' · '+esc(n):'')+missing(mon(d))+'</div>'}
+      h+='<div class="rp-agd'+(wd(d)>4?' we':'')+(d===td?' today':'')+(V.v==='ausblick'&&add(mon(d),6)<td?' past':'')+'" data-rpdrop="'+d+'"><div class="rp-agh"><button data-rpday="'+d+'"><b>'+DN[wd(d)]+' '+d.slice(8)+'.'+d.slice(5,7)+'.</b></button>'+(hol.indexOf(d)>-1?'<small>Feiertag</small>':'')+'</div><div class="rp-agc">'+evs.map(function(e){return chip(e)}).join('')+addBtn(d)+'</div></div>';
       d=add(d,1);
     }
     return h+'</div>';
@@ -506,6 +515,7 @@
   function period(){
     if(V.v==='woche')return {a:V.wk,b:add(V.wk,6),n:'in KW '+kw(V.wk)};
     if(V.v==='tag')return {a:V.day,b:V.day,n:'am '+fmt(V.day)};
+    if(V.v==='ausblick'){var q=ausblick();return {a:q[0],b:q[1],n:'ab KW '+kw(q[0])}}
     var m=month();return {a:m.r[0],b:m.r[1],n:'im '+m.n};
   }
   function bos(){
@@ -616,14 +626,15 @@
       + acc('bo','Botschaften',sumBo(),bos())
       + acc('ar','Artikel der Woche',sumArt(),articles())
       /* + status()  Bearbeiten-Leiste vorerst ausgeblendet (06.12.2026) */
-      + '<div class="rp-bar"><div class="rp-seg">'+[['monat','Monat'],['woche','Woche'],['tag','Tag'],['liste','Liste']].map(function(x){return '<button data-rpv="'+x[0]+'" class="'+(V.v===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'
-      + (V.v==='woche'||V.v==='tag'?nav():'<div class="rp-seg">'+MONTHS.map(function(m){return '<button data-rpm="'+m.k+'" class="'+(V.m===m.k?'on':'')+'">'+m.n+'</button>'}).join('')+'</div>')
+      + '<div class="rp-bar"><div class="rp-seg">'+[['ausblick','Ausblick'],['monat','Monat'],['woche','Woche'],['tag','Tag'],['liste','Liste']].map(function(x){return '<button data-rpv="'+x[0]+'" class="'+(V.v===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'
+      + (V.v==='woche'||V.v==='tag'?nav():V.v==='ausblick'?'':'<div class="rp-seg">'+MONTHS.map(function(m){return '<button data-rpm="'+m.k+'" class="'+(V.m===m.k?'on':'')+'">'+m.n+'</button>'}).join('')+'</div>')
       + '<div class="rp-chips" style="display:none" aria-hidden="true">'+Object.keys(CH).map(function(c){return '<button class="rp-chip rp-'+c+(V.off[c]?' off':'')+'" data-rpc="'+c+'"><i></i>'+esc(CH[c])+' '+cnt(c)+'</button>'}).join('')+'</div>'+saveTag()+'</div>'
       + (V.v==='liste'?table():V.v==='woche'?week():V.v==='tag'?dayView():narrow()?agenda():grid());
     var b=$('rpback');
     var bn=$('rpbackn'), bl0=D.entries.filter(function(e){return !e.d}).length; if(bn)bn.textContent=bl0?bl0+(bl0===1?' Karte':' Karten'):'alles eingeplant';
     if(b){var bl=D.entries.filter(function(e){return !e.d});b.innerHTML=bl.length?bl.map(function(e){return chip(e,true)}).join(''):'<p class="sub2" style="margin:0">Alles eingeplant.</p>'}
-    if(V.sel)show(V.sel);
+    var ae=document.activeElement, tippt=ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.closest('#rppc');
+    if(V.sel&&!tippt)show(V.sel);
     feed();
   }
   function addBtn(d){return '<button class="rp-add" data-rpnew="'+d+'" aria-label="Neue Idee am '+fmt(d)+' anlegen">+ Neue Idee</button>'}
