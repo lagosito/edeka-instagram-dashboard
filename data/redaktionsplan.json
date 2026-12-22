@@ -545,6 +545,30 @@
    "st": "z",
    "o": "2026-12-28",
    "bo": null
+  },
+  {
+   "id": "nmxyqczhbzom",
+   "d": "2027-01-15",
+   "t": "",
+   "ch": "reel",
+   "ti": "Grünewoche Start Video",
+   "de": "Eindrücke Besuche von Kunden usw.",
+   "src": "",
+   "st": "z",
+   "o": "2027-01-15",
+   "bo": null
+  },
+  {
+   "id": "nmxyqdprl0l5",
+   "d": "2027-01-18",
+   "t": "",
+   "ch": "reel",
+   "ti": "2 Kunden Vorstellen",
+   "de": "danach Angebot einbauen",
+   "src": "",
+   "st": "z",
+   "o": "2027-01-18",
+   "bo": null
   }
  ],
  "weekNotes": {
@@ -569,7 +593,7 @@
   "2027-12-25",
   "2027-12-26"
  ],
- "updated": "2026-12-22T13:16:58.955Z",
+ "updated": "2026-12-22T13:19:47.122Z",
  "campaigns": [
   {
    "id": "bw",
