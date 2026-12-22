@@ -605,7 +605,16 @@
   "2026-12-24",
   "2026-12-25",
   "2026-12-26",
-  "2027-01-01"
+  "2027-01-01",
+  "2027-03-08",
+  "2027-03-26",
+  "2027-03-29",
+  "2027-05-01",
+  "2027-05-06",
+  "2027-05-17",
+  "2027-10-03",
+  "2027-12-25",
+  "2027-12-26"
  ],
  "updated": "2026-12-22T12:05:33.377Z",
  "campaigns": [
@@ -657,6 +666,42 @@
  },
  "events": [
   {
+   "id": "weihnachten-26",
+   "n": "Weihnachten",
+   "a": "2026-12-24",
+   "b": "2026-12-26",
+   "was": "Heiligabend und zwei Feiertage.",
+   "idee": "Festessen, letzter Einkauf.",
+   "bo": "frequenz",
+   "top": 1,
+   "q": "",
+   "ty": "tag"
+  },
+  {
+   "id": "silvester-26",
+   "n": "Silvester",
+   "a": "2026-12-31",
+   "b": "2026-12-31",
+   "was": "Letzter Einkaufstag des Jahres.",
+   "idee": "Raclette, Fondue, Sekt, Partysnacks.",
+   "bo": "frequenz",
+   "top": 1,
+   "q": "",
+   "ty": "tag"
+  },
+  {
+   "id": "neujahr",
+   "n": "Neujahr",
+   "a": "2027-01-01",
+   "b": "2027-01-01",
+   "was": "Feiertag, Märkte zu.",
+   "idee": "Gute Vorsätze, Katerfrühstück.",
+   "bo": "frische",
+   "top": 0,
+   "q": "",
+   "ty": "tag"
+  },
+  {
    "id": "gruene-woche",
    "n": "Grüne Woche",
    "a": "2027-01-15",
@@ -665,7 +710,8 @@
    "idee": "Regionalität und Frische: Produkte und Erzeuger aus der Region zeigen.",
    "bo": "region",
    "top": 1,
-   "q": "https://www.gruenewoche.de/en/about-us/"
+   "q": "https://www.gruenewoche.de/en/about-us/",
+   "ty": "berlin"
   },
   {
    "id": "winterferien",
@@ -676,7 +722,8 @@
    "idee": "Schnelle Familiengerichte, Snacks für Ausflüge.",
    "bo": "frequenz",
    "top": 0,
-   "q": "https://www.kalenderpedia.de/ferien/ferien-berlin-2027.html"
+   "q": "https://www.kalenderpedia.de/ferien/ferien-berlin-2027.html",
+   "ty": "berlin"
   },
   {
    "id": "fruit-logistica",
@@ -687,7 +734,44 @@
    "idee": "Aufhänger für Obst und Gemüse.",
    "bo": "frische",
    "top": 0,
-   "q": "https://www.berlin.de/en/events/february/"
+   "q": "https://www.berlin.de/en/events/february/",
+   "ty": "berlin"
+  },
+  {
+   "id": "weiberfastnacht",
+   "n": "Weiberfastnacht",
+   "a": "2027-02-04",
+   "b": "2027-02-04",
+   "was": "Start in die heiße Karnevalsphase.",
+   "idee": "Partysnacks und Getränke.",
+   "bo": "frequenz",
+   "top": 0,
+   "q": "",
+   "ty": "tag"
+  },
+  {
+   "id": "rosenmontag",
+   "n": "Rosenmontag",
+   "a": "2027-02-08",
+   "b": "2027-02-08",
+   "was": "Höhepunkt des Karnevals, in Berlin eher klein.",
+   "idee": "Pfannkuchen, wie der Berliner in Berlin heißt.",
+   "bo": "frequenz",
+   "top": 0,
+   "q": "",
+   "ty": "tag"
+  },
+  {
+   "id": "ramadan",
+   "n": "Ramadan (voraussichtlich)",
+   "a": "2027-02-08",
+   "b": "2027-03-08",
+   "was": "Fastenmonat, Beginn je nach Mondsichtung.",
+   "idee": "Datteln und Zutaten für Iftar, respektvoll im Ton.",
+   "bo": "frische",
+   "top": 1,
+   "q": "https://blog.wego.com/ramadan-2027/",
+   "ty": "tag"
   },
   {
    "id": "berlinale",
@@ -698,7 +782,20 @@
    "idee": "Filmabend zu Hause: Popcorn, Snacks, Getränke.",
    "bo": "frequenz",
    "top": 1,
-   "q": "https://www.berlinale.de/en/2027/news-press-releases/278428.html"
+   "q": "https://www.berlinale.de/en/2027/news-press-releases/278428.html",
+   "ty": "berlin"
+  },
+  {
+   "id": "valentinstag",
+   "n": "Valentinstag",
+   "a": "2027-02-14",
+   "b": "2027-02-14",
+   "was": "Tag der Verliebten, ein Sonntag: Einkauf bis Samstag.",
+   "idee": "Blumen, Pralinen, Dinner für zwei.",
+   "bo": "frequenz",
+   "top": 1,
+   "q": "",
+   "ty": "tag"
   },
   {
    "id": "eat-berlin",
@@ -709,7 +806,32 @@
    "idee": "Kochen wie im Restaurant, Frischetheke.",
    "bo": "frische",
    "top": 1,
-   "q": "https://www.berlin.de/en/events/february/"
+   "q": "https://www.berlin.de/en/events/february/",
+   "ty": "berlin"
+  },
+  {
+   "id": "frauentag",
+   "n": "Internationaler Frauentag",
+   "a": "2027-03-08",
+   "b": "2027-03-08",
+   "was": "In Berlin gesetzlicher Feiertag, Märkte zu.",
+   "idee": "Einkauf am Samstag, Danke an Kolleginnen im Markt.",
+   "bo": "frequenz",
+   "top": 1,
+   "q": "",
+   "ty": "tag"
+  },
+  {
+   "id": "zuckerfest",
+   "n": "Zuckerfest (voraussichtlich)",
+   "a": "2027-03-09",
+   "b": "2027-03-10",
+   "was": "Ende des Ramadan, Datum je nach Mondsichtung.",
+   "idee": "Süßes und Gebäck zum Teilen.",
+   "bo": "frische",
+   "top": 1,
+   "q": "https://calendar.center/de/34/fest-des-fastenbrechens/",
+   "ty": "tag"
   },
   {
    "id": "osterferien",
@@ -720,7 +842,20 @@
    "idee": "Osterbrunch, Backen mit Kindern.",
    "bo": "frequenz",
    "top": 0,
-   "q": "https://www.kalenderpedia.de/ferien/ferien-berlin-2027.html"
+   "q": "https://www.kalenderpedia.de/ferien/ferien-berlin-2027.html",
+   "ty": "berlin"
+  },
+  {
+   "id": "ostern",
+   "n": "Ostern",
+   "a": "2027-03-26",
+   "b": "2027-03-29",
+   "was": "Karfreitag bis Ostermontag, offen ist nur am Samstag.",
+   "idee": "Osterbrunch, Eier, Lamm, Fisch am Karfreitag.",
+   "bo": "frische",
+   "top": 1,
+   "q": "",
+   "ty": "tag"
   },
   {
    "id": "halbmarathon",
@@ -731,7 +866,44 @@
    "idee": "Energie vor dem Lauf, Snacks danach.",
    "bo": "frische",
    "top": 0,
-   "q": "https://www.generali-berliner-halbmarathon.de/en/preparation/event-faq"
+   "q": "https://www.generali-berliner-halbmarathon.de/en/preparation/event-faq",
+   "ty": "berlin"
+  },
+  {
+   "id": "erster-mai",
+   "n": "Tag der Arbeit",
+   "a": "2027-05-01",
+   "b": "2027-05-01",
+   "was": "Feiertag an einem Samstag: zwei Tage zu.",
+   "idee": "Grillstart, Einkauf bis Freitag.",
+   "bo": "frequenz",
+   "top": 1,
+   "q": "",
+   "ty": "tag"
+  },
+  {
+   "id": "vatertag",
+   "n": "Vatertag / Himmelfahrt",
+   "a": "2027-05-06",
+   "b": "2027-05-06",
+   "was": "Feiertag, Märkte zu.",
+   "idee": "Grillen, Getränke, Bollerwagen.",
+   "bo": "frequenz",
+   "top": 1,
+   "q": "",
+   "ty": "tag"
+  },
+  {
+   "id": "muttertag",
+   "n": "Muttertag",
+   "a": "2027-05-09",
+   "b": "2027-05-09",
+   "was": "Zweiter Sonntag im Mai.",
+   "idee": "Blumen, Frühstück ans Bett, Kuchen.",
+   "bo": "frequenz",
+   "top": 1,
+   "q": "",
+   "ty": "tag"
   },
   {
    "id": "karneval-kulturen",
@@ -742,7 +914,32 @@
    "idee": "Streetfood zum Nachkochen.",
    "bo": "frequenz",
    "top": 1,
-   "q": "https://www.visitberlin.de/de/berlin-2025-die-wichtigsten-events"
+   "q": "https://www.visitberlin.de/de/berlin-2025-die-wichtigsten-events",
+   "ty": "berlin"
+  },
+  {
+   "id": "pfingsten",
+   "n": "Pfingsten",
+   "a": "2027-05-16",
+   "b": "2027-05-17",
+   "was": "Langes Wochenende, Märkte Sonntag und Montag zu.",
+   "idee": "Spargel, Erdbeeren, Grillen.",
+   "bo": "region",
+   "top": 1,
+   "q": "",
+   "ty": "tag"
+  },
+  {
+   "id": "kindertag",
+   "n": "Internationaler Kindertag",
+   "a": "2027-06-01",
+   "b": "2027-06-01",
+   "was": "Tag für Familien.",
+   "idee": "Snacks und Rezepte, die Kinder selbst machen.",
+   "bo": "frequenz",
+   "top": 0,
+   "q": "",
+   "ty": "tag"
   },
   {
    "id": "fete-musique",
@@ -753,18 +950,20 @@
    "idee": "Picknick und kalte Getränke.",
    "bo": "frequenz",
    "top": 0,
-   "q": "https://www.visitberlin.de/de/berlin-2025-die-wichtigsten-events"
+   "q": "https://www.visitberlin.de/de/berlin-2025-die-wichtigsten-events",
+   "ty": "berlin"
   },
   {
    "id": "sommerferien",
    "n": "Sommerferien",
    "a": "2027-07-01",
    "b": "2027-08-14",
-   "was": "Sechs Wochen schulfrei, danach Schulanfang.",
-   "idee": "Grillen, Picknick, Eis; ab Mitte August Pausenbrot.",
+   "was": "Gut sechs Wochen schulfrei.",
+   "idee": "Grillen, Picknick, Eis.",
    "bo": "frequenz",
    "top": 1,
-   "q": "https://www.kalenderpedia.de/ferien/ferien-berlin-2027.html"
+   "q": "https://www.kalenderpedia.de/ferien/ferien-berlin-2027.html",
+   "ty": "berlin"
   },
   {
    "id": "csd",
@@ -775,7 +974,32 @@
    "idee": "Nur mit klarer Haltung von EDEKA, nicht als Angebotspost.",
    "bo": "",
    "top": 0,
-   "q": "https://berlin.de/en/events/2096878-2842498-csd-christopher-street-day.en.html"
+   "q": "https://berlin.de/en/events/2096878-2842498-csd-christopher-street-day.en.html",
+   "ty": "berlin"
+  },
+  {
+   "id": "einschulung",
+   "n": "Einschulung in Berlin",
+   "a": "2027-08-21",
+   "b": "2027-08-21",
+   "was": "Einschulungsfeiern am Samstag, Unterricht ab Montag.",
+   "idee": "Schultüte füllen, Pausenbrot.",
+   "bo": "frequenz",
+   "top": 1,
+   "q": "https://www.berlin.de/ba-mitte/politik-und-verwaltung/aemter/schul-und-sportamt/schule/artikel.1419606.php",
+   "ty": "tag"
+  },
+  {
+   "id": "weltkindertag",
+   "n": "Weltkindertag",
+   "a": "2027-09-20",
+   "b": "2027-09-20",
+   "was": "In Deutschland der zweite Kindertag des Jahres.",
+   "idee": "Kinder kochen mit.",
+   "bo": "frequenz",
+   "top": 0,
+   "q": "",
+   "ty": "tag"
   },
   {
    "id": "marathon",
@@ -786,7 +1010,20 @@
    "idee": "Pasta am Vorabend, Obst und Snacks am Tag.",
    "bo": "frische",
    "top": 1,
-   "q": "https://www.visitberlin.de/de/event/generali-berlin-marathon-2027"
+   "q": "https://www.visitberlin.de/de/event/generali-berlin-marathon-2027",
+   "ty": "berlin"
+  },
+  {
+   "id": "einheit",
+   "n": "Tag der Deutschen Einheit / Erntedank",
+   "a": "2027-10-03",
+   "b": "2027-10-03",
+   "was": "Fällt auf einen Sonntag.",
+   "idee": "Ernte aus der Region zeigen.",
+   "bo": "region",
+   "top": 0,
+   "q": "",
+   "ty": "tag"
   },
   {
    "id": "herbstferien",
@@ -797,7 +1034,92 @@
    "idee": "Kürbis, Suppen, Backen.",
    "bo": "frequenz",
    "top": 0,
-   "q": "https://www.kalenderpedia.de/ferien/ferien-berlin-2027.html"
+   "q": "https://www.kalenderpedia.de/ferien/ferien-berlin-2027.html",
+   "ty": "berlin"
+  },
+  {
+   "id": "halloween",
+   "n": "Halloween",
+   "a": "2027-10-31",
+   "b": "2027-10-31",
+   "was": "Ein Sonntag: Einkauf bis Samstag.",
+   "idee": "Kürbis, Süßes, Partyrezepte.",
+   "bo": "frequenz",
+   "top": 1,
+   "q": "",
+   "ty": "tag"
+  },
+  {
+   "id": "martinstag",
+   "n": "Martinstag",
+   "a": "2027-11-11",
+   "b": "2027-11-11",
+   "was": "Laternenumzüge.",
+   "idee": "Gans, Rotkohl, Weckmann.",
+   "bo": "frische",
+   "top": 0,
+   "q": "",
+   "ty": "tag"
+  },
+  {
+   "id": "black-friday",
+   "n": "Black Friday",
+   "a": "2027-11-26",
+   "b": "2027-11-26",
+   "was": "Rabatt-Tag im ganzen Handel.",
+   "idee": "App-Angebote.",
+   "bo": "app",
+   "top": 1,
+   "q": "",
+   "ty": "tag"
+  },
+  {
+   "id": "advent",
+   "n": "1. Advent",
+   "a": "2027-11-28",
+   "b": "2027-11-28",
+   "was": "Start in die Adventszeit.",
+   "idee": "Plätzchen, App-Adventskalender.",
+   "bo": "app",
+   "top": 1,
+   "q": "",
+   "ty": "tag"
+  },
+  {
+   "id": "nikolaus",
+   "n": "Nikolaus",
+   "a": "2027-12-06",
+   "b": "2027-12-06",
+   "was": "Stiefel stehen am Vorabend draußen.",
+   "idee": "Stiefel füllen.",
+   "bo": "frequenz",
+   "top": 1,
+   "q": "",
+   "ty": "tag"
+  },
+  {
+   "id": "weihnachten",
+   "n": "Weihnachten",
+   "a": "2027-12-24",
+   "b": "2027-12-26",
+   "was": "Heiligabend ist ein Freitag, danach zwei Tage zu.",
+   "idee": "Festessen, letzter Einkauf.",
+   "bo": "frequenz",
+   "top": 1,
+   "q": "",
+   "ty": "tag"
+  },
+  {
+   "id": "silvester-27",
+   "n": "Silvester",
+   "a": "2027-12-31",
+   "b": "2027-12-31",
+   "was": "Letzter Einkaufstag des Jahres.",
+   "idee": "Raclette, Fondue, Sekt.",
+   "bo": "frequenz",
+   "top": 1,
+   "q": "",
+   "ty": "tag"
   }
  ]
 }

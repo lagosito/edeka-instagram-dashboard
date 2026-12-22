@@ -123,8 +123,9 @@
   + '.rp-kam{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}.rp-kam span{background:#F7F5F0;border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:inset 0 3px 0 var(--b)}.rp-kam b{display:block;font-size:18px}.rp-kam .z b{color:#A3301B}'
   + '.rp-kat{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;color:#fff;background:var(--k);border-radius:4px;padding:1px 5px}'
   + '@media(max-width:760px){.rp-kac{grid-template-columns:1fr}.rp-kac h3{font-size:20px}.rp-kal button{font-size:0;padding:0}}'
-  + '.rp-evt{display:block;height:5px;background:#1E6B3A;margin:0 -7px;border-radius:0}.rp-evt.t{height:auto;color:#fff;font-size:11px;font-weight:700;line-height:1.3;padding:2px 7px;overflow-wrap:anywhere}.rp-agh .rp-evt,.rp-wd>.rp-evt,.rp-dv>.rp-evt{height:auto;color:#fff;font-size:11px;font-weight:700;line-height:1.3;padding:2px 6px;margin:3px 0;border-radius:4px}.rp-dv>.rp-evt{font-size:13px;padding:5px 10px}'
-  + '.rp-evl{list-style:none;margin:10px 0 0;padding:0}.rp-evl li{display:grid;grid-template-columns:120px 1fr;gap:4px 14px;padding:10px 0;border-top:1px solid #EEEBE4;font-size:14px;line-height:1.4}.rp-evl .dt{font-weight:600;font-variant-numeric:tabular-nums}.rp-evl .dt small{display:block;font-weight:500;color:#6E6A60;font-size:12px}.rp-evl em{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:#1E6B3A;border-radius:4px;padding:1px 6px;margin-left:6px}.rp-evl p{margin:2px 0 0;color:#55514A}.rp-evl a{color:#2A60FF}@media(max-width:760px){.rp-evl li{grid-template-columns:1fr}}'
+  + '.rp-evt{display:block;height:5px;background:#1E6B3A;margin:0 -7px;border-radius:0}.rp-evt.t{height:auto;color:#fff;font-size:11px;font-weight:700;line-height:1.3;padding:2px 7px;overflow-wrap:anywhere}.rp-agc .rp-evt,.rp-wd>.rp-evt,.rp-dv>.rp-evt{height:auto;color:#fff;font-size:11px;font-weight:700;line-height:1.3;padding:2px 6px;margin:3px 0;border-radius:4px}.rp-dv>.rp-evt{font-size:13px;padding:5px 10px}'
+  + '.rp-evl{list-style:none;margin:10px 0 0;padding:0}.rp-evl li{display:grid;grid-template-columns:120px 1fr;gap:4px 14px;padding:10px 0;border-top:1px solid #EEEBE4;font-size:14px;line-height:1.4}.rp-evl .dt{font-weight:600;font-variant-numeric:tabular-nums}.rp-evl .dt small{display:block;font-weight:500;color:#6E6A60;font-size:12px}.rp-evl em{font-style:normal;font-size:12px;font-weight:700;color:#16150F;margin:0 6px}.rp-evl em:before{content:"★ "}.rp-evk{font-size:11px;font-weight:700;color:#fff;background:#1E6B3A;border-radius:4px;padding:1px 6px;white-space:nowrap}.rp-evk.tg,.rp-evt.tg,.rp-agc .rp-evt.tg{background:#A3195B}.rp-evl li.mo{display:block;font-weight:700;font-size:16px;border-top:0;padding:18px 0 6px}.rp-evl p{margin:2px 0 0;color:#55514A}.rp-evl a{color:#2A60FF}@media(max-width:760px){.rp-evl li{grid-template-columns:1fr}}'
+  + '.rp-sw{display:inline-flex;align-items:center;gap:9px;border:0;background:#fff;border-radius:999px;min-height:46px;padding:4px 16px 4px 10px;font:600 13.5px "Inter Tight",Inter,sans-serif;color:#16150F;cursor:pointer}.rp-sw i{width:38px;height:22px;border-radius:11px;background:#8A8577;position:relative;transition:background .15s}.rp-sw i:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}.rp-sw[aria-checked=true] i{background:#2A60FF}.rp-sw[aria-checked=true] i:after{transform:translateX(16px)}.rp-sw:focus-visible{outline:2px solid #2A60FF;outline-offset:2px}@media(prefers-reduced-motion:reduce){.rp-sw i,.rp-sw i:after{transition:none}}'
   + '.rp-acc{background:#fff;border-radius:14px;margin:0 0 8px}'
   + '.rp-acch{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;font:inherit;color:#16150F;cursor:pointer;text-align:left;padding:12px 14px;min-height:48px;border-radius:14px}'
   + '.rp-acch:hover{background:#F7F5F0}.rp-acch:focus-visible{outline:2px solid #2A60FF;outline-offset:-2px}'
@@ -217,10 +218,11 @@
   function bo(e){var b=BO[e.bo];return b?'<span class="rp-bo" style="--b:'+b.c+'" title="Botschaft: '+esc(b.n)+' · '+esc(b.d)+'"><i></i>'+esc(b.n)+'</span>':'<span class="rp-bo none" style="--b:#D3CFC5" title="Noch keiner Botschaft zugeordnet"><i></i>ohne Botschaft</span>'}
   var ORD = {aktion:0,reel:1,karussell:2,tiktok:3,story:4,whatsapp:5};
   var DN = ['Mo','Di','Mi','Do','Fr','Sa','So'];
-  var MONTHS = [{k:'2026-12',n:'Dezember 2026',r:['2026-11-30','2026-12-31']},{k:'2027-01',n:'Januar 2027',r:['2027-01-01','2027-01-31']}];
+  var MONTHS = [{k:'2026-12',n:'Dezember 2026',r:['2026-11-30','2026-12-31']}].concat(['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'].map(function(n,i){
+    var k='2027-'+(i<9?'0':'')+(i+1); return {k:k,n:n+' 2027',r:[k+'-01',k+'-'+new Date(Date.UTC(2027,i+1,0)).getUTCDate()]}}));
   var KEY = 'edeka-redaktionsplan-v1';
   var D = null, BASE = null, BD = null; /* BD: letzter gemeinsamer Stand (Karten der Datei), Grundlage fürs Zusammenführen */
-  var MIN = '2026-11-30', MAX = '2027-01-31';
+  var MIN = '2026-11-30', MAX = '2027-12-31';
   var AKEY='edeka-rp-acc', V = {acc:(function(){try{return JSON.parse(localStorage.getItem('edeka-rp-acc'))||{}}catch(e){return {}}})(), m:'2026-12', v:'ausblick', wk:null, day:null, off:{}, offB:{}, sel:null, del:null, reset:false, undo:[], msg:''};
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -233,7 +235,7 @@
   function fmt(d){return d?DN[wd(d)]+' '+d.slice(8)+'.'+d.slice(5,7)+'.':'ohne Termin'}
   function month(){for(var i=0;i<MONTHS.length;i++)if(MONTHS[i].k===V.m)return MONTHS[i]}
   /* Ausblick (Standard): letzte Woche, diese Woche und alle kommenden, ohne Monatsgrenze */
-  function ausblick(){var a=add(mon(today()),-7), z=add(mon(MAX),-7);if(a>z)a=z;return [a<MIN?MIN:a,MAX]}
+  function ausblick(){var a=add(mon(today()),-7), z=add(mon(MAX),-7);if(a>z)a=z;var e=add(mon(today()),55);if(e<'2027-01-31')e='2027-01-31';return [a<MIN?MIN:a,e>MAX?MAX:e]} /* Vorwoche bis 7 Wochen voraus */
   function wrel(m){var n=diff(mon(today()),m)/7;return n===-1?'Letzte Woche':n===0?'Diese Woche':n===1?'Nächste Woche':''}
   function wtag(m){var t=wrel(m);return t?'<span class="rp-rel'+(t==='Diese Woche'?' now':'')+'">'+t+'</span>':''}
   function range(){return V.v==='ausblick'?ausblick():month().r}
@@ -387,11 +389,11 @@
     var A=V.v==='ausblick', first=A?range()[0]:V.m+'-01', d=add(first,-wd(first)), list=vis(), hol=D.holidays||[], td=today(), M3=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
     var h='<div class="rp-grid"><div class="rp-hd">KW</div>'+DN.map(function(x){return '<div class="rp-hd">'+x+'</div>'}).join('');
     for(var w=0;w<60;w++){
-      if(w>0&&(A?d>MAX:d.slice(0,7)!==V.m))break;
+      if(w>0&&(A?d>range()[1]:d.slice(0,7)!==V.m))break;
       var past=A&&add(d,6)<td, now=d===mon(td);
       h+='<div class="rp-kw'+(now?' now':'')+'">'+(A?wtag(d):'')+'<b>KW '+kw(d)+'</b>'+esc((D.weekNotes||{})[d]||'')+'<br>'+kaTag(d)+(kaOf(add(d,6))!==kaOf(d)?' '+kaTag(add(d,6)):'')+missing(d)+'</div>';
       for(var j=0;j<7;j++){
-        var dd=d, evs=list.filter(function(e){return e.d===dd}), out=A?d>MAX:d.slice(0,7)!==V.m;
+        var dd=d, evs=list.filter(function(e){return e.d===dd}), out=A?d>range()[1]:d.slice(0,7)!==V.m;
         h+='<div class="rp-day'+(out?' out':'')+(past?' past':'')+(d===td?' today':'')+'" data-rpdrop="'+d+'"><div class="rp-n"><button data-rpday="'+d+'" title="Tagesansicht">'+(+d.slice(8))+(A&&(+d.slice(8)===1||(w===0&&j===0))?'. '+M3[+d.slice(5,7)-1]:'')+'</button>'+(hol.indexOf(d)>-1?'<small>Feiertag</small>':d===td?'<small>Heute</small>':'')+'</div>'+evtTag(d,true)+evs.map(function(e){return chip(e)}).join('')+addBtn(d)+'</div>';
         d=add(d,1);
       }
@@ -403,7 +405,7 @@
     while(d<=r[1]){
       var dd=d, evs=list.filter(function(e){return e.d===dd});
       if(d===r[0]||wd(d)===0){var n=(D.weekNotes||{})[d];h+='<div class="rp-agkw">'+(V.v==='ausblick'?wtag(mon(d)):'')+'<b>KW '+kw(d)+'</b>'+(n?' · '+esc(n):'')+missing(mon(d))+'</div>'}
-      h+='<div class="rp-agd'+(wd(d)>4?' we':'')+(d===td?' today':'')+(V.v==='ausblick'&&add(mon(d),6)<td?' past':'')+'" data-rpdrop="'+d+'"><div class="rp-agh"><button data-rpday="'+d+'"><b>'+DN[wd(d)]+' '+d.slice(8)+'.'+d.slice(5,7)+'.</b></button>'+(hol.indexOf(d)>-1?'<small>Feiertag</small>':'')+evtTag(d)+'</div><div class="rp-agc">'+evs.map(function(e){return chip(e)}).join('')+addBtn(d)+'</div></div>';
+      h+='<div class="rp-agd'+(wd(d)>4?' we':'')+(d===td?' today':'')+(V.v==='ausblick'&&add(mon(d),6)<td?' past':'')+'" data-rpdrop="'+d+'"><div class="rp-agh"><button data-rpday="'+d+'"><b>'+DN[wd(d)]+' '+d.slice(8)+'.'+d.slice(5,7)+'.</b></button>'+(hol.indexOf(d)>-1?'<small>Feiertag</small>':'')+'</div><div class="rp-agc">'+evtTag(d)+evs.map(function(e){return chip(e)}).join('')+addBtn(d)+'</div></div>';
       d=add(d,1);
     }
     return h+'</div>';
@@ -494,22 +496,29 @@
     return h+'</ol>'+(w.hz?'<p style="margin:8px 0 0"><b>Handzettel KW '+w.kw+':</b> '+(typeof w.hz==='string'?[{t:'PDF öffnen',u:w.hz}]:w.hz).map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a>'}).join(' · ')+'</p>':'')+'<p class="sub2" style="margin:10px 0 0">Artikel einer Karte zuordnen: Karte öffnen, „Bearbeiten“, Feld „Artikel der Woche“. Quelle: '+esc(D.artQuelle||'Artikelplanung EDEKA Minden-Hannover')+'.</p>';
   }
   function sumArt(){var m=artPick(), w=artWeek(m);return w?'KW '+w.kw+': '+w.arts.slice(0,3).map(function(a){return esc(a.n)}).join(', ')+(w.arts.length>3?' +'+(w.arts.length-3):''):'noch keine Planung für KW '+kw(m)}
-  /* Berlin-Events: data/redaktionsplan.json -> events (id, n, a, b, was, idee, bo, top, q); reine Anzeige, keine Karten */
-  function evts(d){return (D.events||[]).filter(function(x){return d>=x.a&&d<=x.b})}
-  function evtTag(d,kurz){return evts(d).map(function(x){var t=!kurz||d===x.a||wd(d)===0||+d.slice(8)===1;return '<span class="rp-evt'+(t?' t':'')+'" title="'+esc(x.n+' · '+fmt(x.a)+(x.b!==x.a?'–'+fmt(x.b):''))+'">'+(t?esc(x.n):'')+'</span>'}).join('')}
+  function monNav(){
+    var i=0; MONTHS.forEach(function(m,j){if(m.k===V.m)i=j}); var p=MONTHS[i-1], n=MONTHS[i+1];
+    return '<div class="rp-nav"><button data-rpm="'+(p?p.k:'')+'" aria-label="Voriger Monat"'+(p?'':' disabled')+'>←</button><b aria-live="polite">'+MONTHS[i].n+'</b><button data-rpm="'+(n?n.k:'')+'" aria-label="Nächster Monat"'+(n?'':' disabled')+'>→</button></div>';
+  }
+  /* Schalter „Wichtige Tage“: blendet Events und Thementage ein/aus, je Browser gemerkt */
+  var EVK='edeka-rp-events', evOn=(function(){try{return localStorage.getItem(EVK)!=='0'}catch(e){return true}})();
+  function evSwitch(){return '<button class="rp-sw" role="switch" aria-checked="'+evOn+'" data-rpevt="1"><i></i>Wichtige Tage</button>'}
+  /* Berlin-Events (ty berlin) und Thementage (ty tag): data/redaktionsplan.json -> events (id, n, a, b, was, idee, bo, top, q); reine Anzeige, keine Karten */
+  function evts(d){return evOn?(D.events||[]).filter(function(x){return d>=x.a&&d<=x.b}):[]}
+  function evtTag(d,kurz){return evts(d).map(function(x){var t=!kurz||d===x.a||wd(d)===0||+d.slice(8)===1;return '<span class="rp-evt'+(x.ty==='tag'?' tg':'')+(t?' t':'')+'" title="'+esc(x.n+' · '+fmt(x.a)+(x.b!==x.a?'–'+fmt(x.b):''))+'">'+(t?esc(x.n):'')+'</span>'}).join('')}
   function evtNext(){var td=today();return (D.events||[]).filter(function(x){return x.b>=td})}
   function sumEvt(){var l=evtNext();return l.length?l.slice(0,3).map(function(x){return esc(x.n)+' '+dm(x.a)+(x.b!==x.a?'–'+dm(x.b):'')}).join(' · '):'keine weiteren Termine'}
   function events(){
     var l=evtNext(); if(!l.length)return '<p class="sub2" style="margin:0">Keine weiteren Termine eingetragen.</p>';
-    return '<p class="rp-bosh" style="margin:0">Was in Berlin los ist und was es für EDEKA hergibt. Im Kalender erscheinen die Termine als grüner Balken.</p><ul class="rp-evl">'+l.map(function(x){var u=safeUrl(x.q);
-      return '<li><div class="dt">'+dm(x.a)+(x.b!==x.a?'–'+dm(x.b):'')+x.a.slice(0,4)+'<small>KW '+kw(x.a)+(kw(x.b)!==kw(x.a)?'–'+kw(x.b):'')+'</small></div><div><b>'+esc(x.n)+'</b>'+(x.top?'<em>wichtig</em>':'')+(BO[x.bo]?' '+bo(x):'')+'<p>'+esc(x.was)+' <b>Idee:</b> '+esc(x.idee)+(u?' <a href="'+esc(u)+'" target="_blank" rel="noopener">Quelle</a>':'')+'</p></div></li>'}).join('')+'</ul>';
+    return '<p class="rp-bosh" style="margin:0"><span class="rp-evk">Berlin</span> Events und Ferien in der Stadt · <span class="rp-evk tg">Thementag</span> Feste und Anlässe als Aufhänger. Mit dem Schalter „Wichtige Tage“ über dem Kalender lässt sich alles ausblenden.</p><ul class="rp-evl">'+l.map(function(x,i){var u=safeUrl(x.q), mo=x.a.slice(0,7), neu=!i||l[i-1].a.slice(0,7)!==mo, mn=MONTHS.filter(function(m){return m.k===mo})[0];
+      return (neu?'<li class="mo">'+esc(mn?mn.n:mo)+'</li>':'')+'<li><div class="dt">'+dm(x.a)+(x.b!==x.a?'–'+dm(x.b):'')+x.a.slice(0,4)+'<small>KW '+kw(x.a)+(kw(x.b)!==kw(x.a)?'–'+kw(x.b):'')+'</small></div><div><b>'+esc(x.n)+'</b> <span class="rp-evk'+(x.ty==='tag'?' tg':'')+'">'+(x.ty==='tag'?'Thementag':'Berlin')+'</span>'+(x.top?'<em>wichtig</em>':'')+(BO[x.bo]?' '+bo(x):'')+'<p>'+esc(x.was)+' <b>Idee:</b> '+esc(x.idee)+(u?' <a href="'+esc(u)+'" target="_blank" rel="noopener">Quelle</a>':'')+'</p></div></li>'}).join('')+'</ul>';
   }
   function kas(){return D.campaigns||[]}
   function kaOf(d){if(!d)return null;var k=kas();for(var i=0;i<k.length;i++)if(d>=k[i].a&&d<=k[i].b)return k[i];return null}
   function kaTag(d){var k=kaOf(d);return k?'<span class="rp-kat" style="--k:'+k.c+'">'+esc(k.n)+'</span>':''}
   function campaigns(){
     var K=kas(); if(!K.length)return '';
-    var a0=K[0].a, a1=MAX, span=diff(a0,a1)+1, p=period(), td=today();
+    var a0=K[0].a, a1=K[K.length-1].b, span=diff(a0,a1)+1, p=period(), td=today();
     var cur=V.ka?K.filter(function(k){return k.id===V.ka})[0]:null;
     if(!cur)cur=kaOf(p.a<=td&&td<=p.b?td:p.a)||kaOf(p.b)||K[1];
     var h='<div class="rp-ka"><p class="rp-bosh" style="margin:0">Darunter zahlt jedes Asset auf eine der vier Botschaften ein. Klick auf eine Phase zeigt sie.</p><div class="rp-kal">';
@@ -635,12 +644,12 @@
     var cnt=function(c){return D.entries.filter(function(e){return e.ch===c&&inM(e)}).length};
     root.innerHTML = acc('fg','Video-Freigaben',sumFg(),fgList())
       + acc('ka','Kampagnen',sumKa(),campaigns())
-      + acc('ev','Berlin-Events',sumEvt(),events())
+      + (evOn?acc('ev','Wichtige Tage',sumEvt(),events()):'')
       + acc('bo','Botschaften',sumBo(),bos())
       + acc('ar','Artikel der Woche',sumArt(),articles())
       /* + status()  Bearbeiten-Leiste vorerst ausgeblendet (06.12.2026) */
       + '<div class="rp-bar"><div class="rp-seg">'+[['ausblick','Ausblick'],['monat','Monat'],['woche','Woche'],['tag','Tag'],['liste','Liste']].map(function(x){return '<button data-rpv="'+x[0]+'" class="'+(V.v===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'
-      + (V.v==='woche'||V.v==='tag'?nav():V.v==='ausblick'?'':'<div class="rp-seg">'+MONTHS.map(function(m){return '<button data-rpm="'+m.k+'" class="'+(V.m===m.k?'on':'')+'">'+m.n+'</button>'}).join('')+'</div>')
+      + (V.v==='woche'||V.v==='tag'?nav():V.v==='ausblick'?'':monNav())+evSwitch()
       + '<div class="rp-chips" style="display:none" aria-hidden="true">'+Object.keys(CH).map(function(c){return '<button class="rp-chip rp-'+c+(V.off[c]?' off':'')+'" data-rpc="'+c+'"><i></i>'+esc(CH[c])+' '+cnt(c)+'</button>'}).join('')+'</div>'+saveTag()+'</div>'
       + (V.v==='liste'?table():V.v==='woche'?week():V.v==='tag'?dayView():narrow()?agenda():grid());
     var b=$('rpback');
@@ -790,12 +799,13 @@
 
   document.addEventListener('click',function(ev){
     if(justDragged)return;
-    var t=ev.target.closest&&ev.target.closest('[data-rpacc],[data-rparw],[data-rpm],[data-rpv],[data-rpc],[data-rpb],[data-rpk],[data-rpi],[data-rpa],[data-rpday],[data-rpnav],[data-rpnew],#rpx');
+    var t=ev.target.closest&&ev.target.closest('[data-rpacc],[data-rpevt],[data-rparw],[data-rpm],[data-rpv],[data-rpc],[data-rpb],[data-rpk],[data-rpi],[data-rpa],[data-rpday],[data-rpnav],[data-rpnew],#rpx');
     if(!t){var z=ev.target.closest&&ev.target.closest('#rp [data-rpdrop]');if(z&&z.dataset.rpdrop!=='none'&&!ev.target.closest('a,button,input,select,summary'))showNew(z.dataset.rpdrop);return}
     if(t.dataset.rpnew){showNew(t.dataset.rpnew);return}
     if(t.id==='rpx'){closePanel();return}
     if(t.dataset.rpacc){var a=t.dataset.rpacc;V.acc[a]=!(V.acc[a]===undefined?a==='ar':V.acc[a]);try{localStorage.setItem(AKEY,JSON.stringify(V.acc))}catch(e3){}render()}
     else if(t.dataset.rparw){V.arw=t.dataset.rparw;render()}
+    else if(t.dataset.rpevt){evOn=!evOn;try{localStorage.setItem(EVK,evOn?'1':'0')}catch(e4){}render();var sw=document.querySelector('.rp-sw');if(sw)sw.focus()}
     else if(t.dataset.rpm){V.m=t.dataset.rpm;render()}
     else if(t.dataset.rpday){if(t.disabled)return;V.day=clamp(t.dataset.rpday);V.wk=mon(V.day);V.v='tag';render()}
     else if(t.dataset.rpnav){go(+t.dataset.rpnav)}
@@ -827,7 +837,7 @@
       if(!forceFile){try{var s=JSON.parse(localStorage.getItem(KEY)||'null');
         if(s&&s.entries&&s.updated===BASE){localStorage.removeItem(KEY)}
         else if(s&&s.entries){if(s.bd&&s.bd.entries){D.entries=s.entries;if(s.weekNotes)D.weekNotes=s.weekNotes;if(s.holidays)D.holidays=s.holidays;D.updated=s.updated;BD=s.bd;if(mergeIn(JSON.parse(roh)))planSave()}else if(s.base===BASE){var fb={};D.entries.forEach(function(x){fb[x.id]=x.bo});s.entries.forEach(function(x){if(x.bo===undefined)x.bo=fb[x.id]||null});D.entries=s.entries;if(s.weekNotes)D.weekNotes=s.weekNotes;if(s.holidays)D.holidays=s.holidays;D.updated=s.updated;planSave()}else{V.msg='Der Plan wurde zentral aktualisiert, lokale Änderungen wurden ersetzt.';localStorage.removeItem(KEY)}}}catch(e){}}
-      if(new Date().toISOString().slice(0,7)==='2027-01')V.m='2027-01';
+      V.m=clamp(today()).slice(0,7);if(V.m<MONTHS[0].k)V.m=MONTHS[0].k;
       V.day=clamp(today()); V.wk=mon(V.day);
       side(); render();
       fetch('data/social/plan_bilder.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(b){if(b&&b.bilder){PB=b.bilder;PBV=b.erstellt||'';feed()}
