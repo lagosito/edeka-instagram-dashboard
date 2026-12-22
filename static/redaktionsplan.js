@@ -208,7 +208,7 @@
   var DN = ['Mo','Di','Mi','Do','Fr','Sa','So'];
   var MONTHS = [{k:'2026-12',n:'Dezember 2026',r:['2026-11-30','2026-12-31']},{k:'2027-01',n:'Januar 2027',r:['2027-01-01','2027-01-31']}];
   var KEY = 'edeka-redaktionsplan-v1';
-  var D = null, BASE = null;
+  var D = null, BASE = null, BD = null; /* BD: letzter gemeinsamer Stand (Karten der Datei), Grundlage fürs Zusammenführen */
   var MIN = '2026-11-30', MAX = '2027-01-31';
   var AKEY='edeka-rp-acc', V = {acc:(function(){try{return JSON.parse(localStorage.getItem('edeka-rp-acc'))||{}}catch(e){return {}}})(), m:'2026-12', v:'monat', wk:null, day:null, off:{}, offB:{}, sel:null, del:null, reset:false, undo:[], msg:''};
 
@@ -233,33 +233,62 @@
   function evsOn(list,d){return list.filter(function(e){return e.d===d})}
   function narrow(){return window.matchMedia('(max-width:760px)').matches}
 
-  function store(){try{localStorage.setItem(KEY,JSON.stringify({base:BASE,entries:D.entries,weekNotes:D.weekNotes,holidays:D.holidays,updated:D.updated}))}catch(e){}}
+  function store(){try{localStorage.setItem(KEY,JSON.stringify({base:BASE,bd:BD,entries:D.entries,weekNotes:D.weekNotes,holidays:D.holidays,updated:D.updated}))}catch(e){}}
   function changed(){D.updated=new Date().toISOString();store();planSave();render();}
 
   /* Für alle speichern: 3 s nach der letzten Änderung geht der Stand an api/plan; danach wartet das Dashboard,
      bis data/redaktionsplan.json diesen Stand zeigt. Bis dahin bleibt er im Browser (geht also nicht verloren). */
   var PAPI='https://edeka-ideen.vercel.app/api/plan', SV={t:null,busy:null,err:'',ok:0};
   function post(body){return fetch(PAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(r.status!==202)throw new Error('status '+r.status)})}
+  /* Zusammenführen: Es zählt nur, was hier gegenüber BD geändert wurde, alles andere kommt aus der Datei.
+     Gelöscht bleibt gelöscht, egal ob hier oder von jemand anderem: ein älterer offener Tab holt keine Karte zurück. */
+  function snap(j){return JSON.parse(JSON.stringify({entries:j.entries,weekNotes:j.weekNotes||{},holidays:j.holidays||{}}))}
+  function idx(l){var m={};l.forEach(function(e){m[e.id]=e});return m}
+  function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+  function normO(l){l.forEach(function(e){if(e.o===undefined)e.o=e.d})}
+  function mergeIn(j){
+    normO(j.entries);
+    var b=idx(BD.entries), l=idx(D.entries), r=idx(j.entries), out=[], dirty=false;
+    j.entries.forEach(function(x){
+      if(b[x.id]&&!l[x.id]){dirty=true;return}
+      var e=Object.assign({},x), mine=l[x.id], old=b[x.id]||{};
+      if(mine)Object.keys(Object.assign({},old,mine)).forEach(function(k){if(!same(mine[k],old[k])&&!same(mine[k],e[k])){e[k]=mine[k];dirty=true}});
+      out.push(e)});
+    D.entries.forEach(function(x){if(!r[x.id]&&!b[x.id]){out.push(x);dirty=true}});
+    ['weekNotes','holidays'].forEach(function(k){if(same(D[k]||{},BD[k])||same(D[k]||{},j[k]||{}))D[k]=j[k];else dirty=true});
+    D.entries=out; BASE=j.updated||null; BD=snap(j);
+    if(dirty)store();else{D.updated=BASE;try{localStorage.removeItem(KEY)}catch(e){}}
+    if(V.sel&&!byId(V.sel))closePanel();
+    return dirty;
+  }
+  function getPlan(){return fetch('data/redaktionsplan.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('status '+r.status);return r.json()})}
+  /* Offene Seiten holen Änderungen der anderen von selbst: alle 30 s und beim Zurückkehren in den Tab */
+  function planPull(){
+    if(!D||!BD||document.hidden||drag||SV.t||SV.busy)return;
+    getPlan().then(function(j){if(!j||!j.entries||(j.updated||null)===BASE||drag||SV.t||SV.busy)return;if(mergeIn(j))planSave();render()}).catch(function(){});
+  }
   function planSave(){clearTimeout(SV.t);SV.t=setTimeout(planSend,3000)}
   function planSend(){
     SV.t=null; if(SV.busy){planSave();return}
-    var stamp=D.updated;
-    SV.busy={t0:Date.now(),stamp:stamp}; SV.err=''; render();
-    post({art:'plan',plan:{entries:D.entries,weekNotes:D.weekNotes||{},holidays:D.holidays||{},updated:stamp}})
-      .then(planWait)
-      .catch(function(){SV.busy=null;SV.err='Speichern für alle hat gerade nicht geklappt. Deine Änderungen bleiben in diesem Browser, neuer Versuch in einer Minute.';render();clearTimeout(SV.t);SV.t=setTimeout(planSend,60000)});
+    SV.busy={t0:Date.now(),stamp:D.updated}; SV.err=''; render();
+    getPlan().then(function(j){
+      if((j.updated||null)!==BASE&&!mergeIn(j)){SV.busy=null;SV.ok=Date.now();render();return}
+      SV.busy.stamp=D.updated;
+      return post({art:'plan',plan:{entries:D.entries,weekNotes:D.weekNotes||{},holidays:D.holidays||{},updated:D.updated}}).then(planWait);
+    }).catch(function(){SV.busy=null;SV.err='Speichern für alle hat gerade nicht geklappt. Deine Änderungen bleiben in diesem Browser, neuer Versuch in einer Minute.';render();clearTimeout(SV.t);SV.t=setTimeout(planSend,60000)});
   }
   function planWait(){
     if(!SV.busy)return;
     if(Date.now()-SV.busy.t0>8*60000){SV.busy=null;SV.err='Speichern dauert länger als üblich. Lade die Seite in ein paar Minuten neu.';render();return}
     setTimeout(function(){
-      fetch('data/redaktionsplan.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+      getPlan().then(function(j){
         if(!SV.busy)return;
-        if(j&&j.updated===SV.busy.stamp){
-          BASE=j.updated; SV.busy=null; SV.ok=Date.now(); setTimeout(render,20500);
-          if(D.updated===BASE){try{localStorage.removeItem(KEY)}catch(e){}}else{store();planSave()}
-          render();
-        }else planWait();
+        if((j.updated||null)===BASE){planWait();return}
+        /* Eigener Stand ist da, oder jemand anders hat gleichzeitig gespeichert: zusammenführen, Rest erneut senden */
+        var own=j.updated===SV.busy.stamp, mehr=mergeIn(j); SV.busy=null;
+        if(mehr){if(!own)D.updated=new Date().toISOString();store();planSave()}
+        else{SV.ok=Date.now();setTimeout(render,20500)}
+        render();
       }).catch(planWait);
     },10000);
   }
@@ -736,10 +765,10 @@
   }
   function load(forceFile){
     fetch('data/redaktionsplan.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-      D=j; BASE=j.updated||null; D.entries.forEach(function(e){if(e.o===undefined)e.o=e.d});
+      var roh=JSON.stringify({entries:j.entries,weekNotes:j.weekNotes,holidays:j.holidays,updated:j.updated}); D=j; BASE=j.updated||null; normO(D.entries); BD=snap(j);
       if(!forceFile){try{var s=JSON.parse(localStorage.getItem(KEY)||'null');
         if(s&&s.entries&&s.updated===BASE){localStorage.removeItem(KEY)}
-        else if(s&&s.entries){if(s.base===BASE){var fb={};D.entries.forEach(function(x){fb[x.id]=x.bo});s.entries.forEach(function(x){if(x.bo===undefined)x.bo=fb[x.id]||null});D.entries=s.entries;if(s.weekNotes)D.weekNotes=s.weekNotes;if(s.holidays)D.holidays=s.holidays;D.updated=s.updated;planSave()}else{V.msg='Der Plan wurde zentral aktualisiert, lokale Änderungen wurden ersetzt.';localStorage.removeItem(KEY)}}}catch(e){}}
+        else if(s&&s.entries){if(s.bd&&s.bd.entries){D.entries=s.entries;if(s.weekNotes)D.weekNotes=s.weekNotes;if(s.holidays)D.holidays=s.holidays;D.updated=s.updated;BD=s.bd;if(mergeIn(JSON.parse(roh)))planSave()}else if(s.base===BASE){var fb={};D.entries.forEach(function(x){fb[x.id]=x.bo});s.entries.forEach(function(x){if(x.bo===undefined)x.bo=fb[x.id]||null});D.entries=s.entries;if(s.weekNotes)D.weekNotes=s.weekNotes;if(s.holidays)D.holidays=s.holidays;D.updated=s.updated;planSave()}else{V.msg='Der Plan wurde zentral aktualisiert, lokale Änderungen wurden ersetzt.';localStorage.removeItem(KEY)}}}catch(e){}}
       if(new Date().toISOString().slice(0,7)==='2027-01')V.m='2027-01';
       V.day=clamp(today()); V.wk=mon(V.day);
       side(); render();
@@ -758,6 +787,7 @@
       d.addEventListener('toggle',function(){V.acc['fold-'+k]=d.open;try{localStorage.setItem(AKEY,JSON.stringify(V.acc))}catch(e){}})});
     var on=document.querySelector('.tab2.on'); dock(on?on.getAttribute('data-s'):'s0');
     load(false);
+    setInterval(planPull,30000); document.addEventListener('visibilitychange',planPull); window.addEventListener('focus',planPull);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
