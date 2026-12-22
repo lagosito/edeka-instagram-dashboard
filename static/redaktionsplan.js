@@ -123,6 +123,8 @@
   + '.rp-kam{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}.rp-kam span{background:#F7F5F0;border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:inset 0 3px 0 var(--b)}.rp-kam b{display:block;font-size:18px}.rp-kam .z b{color:#A3301B}'
   + '.rp-kat{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;color:#fff;background:var(--k);border-radius:4px;padding:1px 5px}'
   + '@media(max-width:760px){.rp-kac{grid-template-columns:1fr}.rp-kac h3{font-size:20px}.rp-kal button{font-size:0;padding:0}}'
+  + '.rp-evt{display:block;height:5px;background:#1E6B3A;margin:0 -7px;border-radius:0}.rp-evt.t{height:auto;color:#fff;font-size:11px;font-weight:700;line-height:1.3;padding:2px 7px;overflow-wrap:anywhere}.rp-agh .rp-evt,.rp-wd>.rp-evt,.rp-dv>.rp-evt{height:auto;color:#fff;font-size:11px;font-weight:700;line-height:1.3;padding:2px 6px;margin:3px 0;border-radius:4px}.rp-dv>.rp-evt{font-size:13px;padding:5px 10px}'
+  + '.rp-evl{list-style:none;margin:10px 0 0;padding:0}.rp-evl li{display:grid;grid-template-columns:120px 1fr;gap:4px 14px;padding:10px 0;border-top:1px solid #EEEBE4;font-size:14px;line-height:1.4}.rp-evl .dt{font-weight:600;font-variant-numeric:tabular-nums}.rp-evl .dt small{display:block;font-weight:500;color:#6E6A60;font-size:12px}.rp-evl em{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:#1E6B3A;border-radius:4px;padding:1px 6px;margin-left:6px}.rp-evl p{margin:2px 0 0;color:#55514A}.rp-evl a{color:#2A60FF}@media(max-width:760px){.rp-evl li{grid-template-columns:1fr}}'
   + '.rp-acc{background:#fff;border-radius:14px;margin:0 0 8px}'
   + '.rp-acch{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;font:inherit;color:#16150F;cursor:pointer;text-align:left;padding:12px 14px;min-height:48px;border-radius:14px}'
   + '.rp-acch:hover{background:#F7F5F0}.rp-acch:focus-visible{outline:2px solid #2A60FF;outline-offset:-2px}'
@@ -390,7 +392,7 @@
       h+='<div class="rp-kw'+(now?' now':'')+'">'+(A?wtag(d):'')+'<b>KW '+kw(d)+'</b>'+esc((D.weekNotes||{})[d]||'')+'<br>'+kaTag(d)+(kaOf(add(d,6))!==kaOf(d)?' '+kaTag(add(d,6)):'')+missing(d)+'</div>';
       for(var j=0;j<7;j++){
         var dd=d, evs=list.filter(function(e){return e.d===dd}), out=A?d>MAX:d.slice(0,7)!==V.m;
-        h+='<div class="rp-day'+(out?' out':'')+(past?' past':'')+(d===td?' today':'')+'" data-rpdrop="'+d+'"><div class="rp-n"><button data-rpday="'+d+'" title="Tagesansicht">'+(+d.slice(8))+(A&&(+d.slice(8)===1||(w===0&&j===0))?'. '+M3[+d.slice(5,7)-1]:'')+'</button>'+(hol.indexOf(d)>-1?'<small>Feiertag</small>':d===td?'<small>Heute</small>':'')+'</div>'+evs.map(function(e){return chip(e)}).join('')+addBtn(d)+'</div>';
+        h+='<div class="rp-day'+(out?' out':'')+(past?' past':'')+(d===td?' today':'')+'" data-rpdrop="'+d+'"><div class="rp-n"><button data-rpday="'+d+'" title="Tagesansicht">'+(+d.slice(8))+(A&&(+d.slice(8)===1||(w===0&&j===0))?'. '+M3[+d.slice(5,7)-1]:'')+'</button>'+(hol.indexOf(d)>-1?'<small>Feiertag</small>':d===td?'<small>Heute</small>':'')+'</div>'+evtTag(d,true)+evs.map(function(e){return chip(e)}).join('')+addBtn(d)+'</div>';
         d=add(d,1);
       }
     }
@@ -401,7 +403,7 @@
     while(d<=r[1]){
       var dd=d, evs=list.filter(function(e){return e.d===dd});
       if(d===r[0]||wd(d)===0){var n=(D.weekNotes||{})[d];h+='<div class="rp-agkw">'+(V.v==='ausblick'?wtag(mon(d)):'')+'<b>KW '+kw(d)+'</b>'+(n?' · '+esc(n):'')+missing(mon(d))+'</div>'}
-      h+='<div class="rp-agd'+(wd(d)>4?' we':'')+(d===td?' today':'')+(V.v==='ausblick'&&add(mon(d),6)<td?' past':'')+'" data-rpdrop="'+d+'"><div class="rp-agh"><button data-rpday="'+d+'"><b>'+DN[wd(d)]+' '+d.slice(8)+'.'+d.slice(5,7)+'.</b></button>'+(hol.indexOf(d)>-1?'<small>Feiertag</small>':'')+'</div><div class="rp-agc">'+evs.map(function(e){return chip(e)}).join('')+addBtn(d)+'</div></div>';
+      h+='<div class="rp-agd'+(wd(d)>4?' we':'')+(d===td?' today':'')+(V.v==='ausblick'&&add(mon(d),6)<td?' past':'')+'" data-rpdrop="'+d+'"><div class="rp-agh"><button data-rpday="'+d+'"><b>'+DN[wd(d)]+' '+d.slice(8)+'.'+d.slice(5,7)+'.</b></button>'+(hol.indexOf(d)>-1?'<small>Feiertag</small>':'')+evtTag(d)+'</div><div class="rp-agc">'+evs.map(function(e){return chip(e)}).join('')+addBtn(d)+'</div></div>';
       d=add(d,1);
     }
     return h+'</div>';
@@ -416,7 +418,7 @@
     var m=V.wk, list=vis(), hol=D.holidays||[], td=today(), h=wnote(m)+artStrip(m)+'<div class="rp-wk">';
     for(var j=0;j<7;j++){
       var d=add(m,j), evs=evsOn(list,d), out=d<MIN||d>MAX;
-      h+='<div class="rp-wd'+(j>4?' we':'')+(d===td?' today':'')+'"'+(out?'':' data-rpdrop="'+d+'"')+'><button class="rp-wh" data-rpday="'+d+'" title="Tagesansicht"><small>'+DN[j]+'</small><b>'+dm(d)+'</b>'+(hol.indexOf(d)>-1?'<em>Feiertag</em>':'')+'</button>'
+      h+='<div class="rp-wd'+(j>4?' we':'')+(d===td?' today':'')+'"'+(out?'':' data-rpdrop="'+d+'"')+'><button class="rp-wh" data-rpday="'+d+'" title="Tagesansicht"><small>'+DN[j]+'</small><b>'+dm(d)+'</b>'+(hol.indexOf(d)>-1?'<em>Feiertag</em>':'')+'</button>'+evtTag(d)
         +evs.map(wchip).join('')+(evs.length?'':'<span class="rp-wn">nichts geplant</span>')+(out?'':addBtn(d))+'</div>';
     }
     return h+'</div>';
@@ -428,7 +430,7 @@
       h+='<button data-rpday="'+x+'"'+(x===d?' class="on"':'')+(out?' disabled style="opacity:.4;cursor:default"':'')+'>'+DN[j]+'<b>'+(+x.slice(8))+'</b><small>'+(n?n+' Karte'+(n>1?'n':''):'–')+'</small></button>'}
     h+='</div>';
     var evs=evsOn(list,d);
-    h+='<div class="rp-dv" data-rpdrop="'+d+'">'+(hol.indexOf(d)>-1?'<p class="sub2" style="margin:0;color:#2A60FF;font-weight:600">Feiertag</p>':'')
+    h+='<div class="rp-dv" data-rpdrop="'+d+'">'+(hol.indexOf(d)>-1?'<p class="sub2" style="margin:0;color:#2A60FF;font-weight:600">Feiertag</p>':'')+evtTag(d)
       +(evs.length?evs.map(function(e){
         return '<div class="rp-dr"><div class="rp-dt">'+(e.t?esc(e.t)+'<small>Uhr</small>':'<small>ohne Uhrzeit</small>')+'</div>'
           +'<button class="rp-dc rp-'+e.ch+(e.st==='z'?' offen':'')+(moved(e)?' moved':'')+'" data-rpi="'+esc(e.id)+'"><span class="rp-tag rp-'+e.ch+'"><i></i>'+esc(CH[e.ch])+'</span> '+bo(e)+'<b>'+esc(e.ti)+'</b>'+(e.de?'<p>'+esc(e.de)+'</p>':'')+(e.ar?'<span class="rp-ar">Artikel: '+esc(e.ar)+'</span>':'')
@@ -492,6 +494,16 @@
     return h+'</ol>'+(w.hz?'<p style="margin:8px 0 0"><b>Handzettel KW '+w.kw+':</b> '+(typeof w.hz==='string'?[{t:'PDF öffnen',u:w.hz}]:w.hz).map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a>'}).join(' · ')+'</p>':'')+'<p class="sub2" style="margin:10px 0 0">Artikel einer Karte zuordnen: Karte öffnen, „Bearbeiten“, Feld „Artikel der Woche“. Quelle: '+esc(D.artQuelle||'Artikelplanung EDEKA Minden-Hannover')+'.</p>';
   }
   function sumArt(){var m=artPick(), w=artWeek(m);return w?'KW '+w.kw+': '+w.arts.slice(0,3).map(function(a){return esc(a.n)}).join(', ')+(w.arts.length>3?' +'+(w.arts.length-3):''):'noch keine Planung für KW '+kw(m)}
+  /* Berlin-Events: data/redaktionsplan.json -> events (id, n, a, b, was, idee, bo, top, q); reine Anzeige, keine Karten */
+  function evts(d){return (D.events||[]).filter(function(x){return d>=x.a&&d<=x.b})}
+  function evtTag(d,kurz){return evts(d).map(function(x){var t=!kurz||d===x.a||wd(d)===0||+d.slice(8)===1;return '<span class="rp-evt'+(t?' t':'')+'" title="'+esc(x.n+' · '+fmt(x.a)+(x.b!==x.a?'–'+fmt(x.b):''))+'">'+(t?esc(x.n):'')+'</span>'}).join('')}
+  function evtNext(){var td=today();return (D.events||[]).filter(function(x){return x.b>=td})}
+  function sumEvt(){var l=evtNext();return l.length?l.slice(0,3).map(function(x){return esc(x.n)+' '+dm(x.a)+(x.b!==x.a?'–'+dm(x.b):'')}).join(' · '):'keine weiteren Termine'}
+  function events(){
+    var l=evtNext(); if(!l.length)return '<p class="sub2" style="margin:0">Keine weiteren Termine eingetragen.</p>';
+    return '<p class="rp-bosh" style="margin:0">Was in Berlin los ist und was es für EDEKA hergibt. Im Kalender erscheinen die Termine als grüner Balken.</p><ul class="rp-evl">'+l.map(function(x){var u=safeUrl(x.q);
+      return '<li><div class="dt">'+dm(x.a)+(x.b!==x.a?'–'+dm(x.b):'')+x.a.slice(0,4)+'<small>KW '+kw(x.a)+(kw(x.b)!==kw(x.a)?'–'+kw(x.b):'')+'</small></div><div><b>'+esc(x.n)+'</b>'+(x.top?'<em>wichtig</em>':'')+(BO[x.bo]?' '+bo(x):'')+'<p>'+esc(x.was)+' <b>Idee:</b> '+esc(x.idee)+(u?' <a href="'+esc(u)+'" target="_blank" rel="noopener">Quelle</a>':'')+'</p></div></li>'}).join('')+'</ul>';
+  }
   function kas(){return D.campaigns||[]}
   function kaOf(d){if(!d)return null;var k=kas();for(var i=0;i<k.length;i++)if(d>=k[i].a&&d<=k[i].b)return k[i];return null}
   function kaTag(d){var k=kaOf(d);return k?'<span class="rp-kat" style="--k:'+k.c+'">'+esc(k.n)+'</span>':''}
@@ -623,6 +635,7 @@
     var cnt=function(c){return D.entries.filter(function(e){return e.ch===c&&inM(e)}).length};
     root.innerHTML = acc('fg','Video-Freigaben',sumFg(),fgList())
       + acc('ka','Kampagnen',sumKa(),campaigns())
+      + acc('ev','Berlin-Events',sumEvt(),events())
       + acc('bo','Botschaften',sumBo(),bos())
       + acc('ar','Artikel der Woche',sumArt(),articles())
       /* + status()  Bearbeiten-Leiste vorerst ausgeblendet (06.12.2026) */

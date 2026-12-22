@@ -654,5 +654,150 @@
  "campaignNext": {
   "d": "2027-02-01",
   "n": "App-Only- und Payback-Los-Ausgabekampagne (Q1 2027)"
- }
+ },
+ "events": [
+  {
+   "id": "gruene-woche",
+   "n": "Grüne Woche",
+   "a": "2027-01-15",
+   "b": "2027-01-24",
+   "was": "Die Food- und Landwirtschaftsmesse in Berlin.",
+   "idee": "Regionalität und Frische: Produkte und Erzeuger aus der Region zeigen.",
+   "bo": "region",
+   "top": 1,
+   "q": "https://www.gruenewoche.de/en/about-us/"
+  },
+  {
+   "id": "winterferien",
+   "n": "Winterferien",
+   "a": "2027-02-01",
+   "b": "2027-02-06",
+   "was": "Eine Woche schulfrei in Berlin.",
+   "idee": "Schnelle Familiengerichte, Snacks für Ausflüge.",
+   "bo": "frequenz",
+   "top": 0,
+   "q": "https://www.kalenderpedia.de/ferien/ferien-berlin-2027.html"
+  },
+  {
+   "id": "fruit-logistica",
+   "n": "Fruit Logistica",
+   "a": "2027-02-03",
+   "b": "2027-02-05",
+   "was": "Fachmesse für Obst und Gemüse, kein Publikumsevent.",
+   "idee": "Aufhänger für Obst und Gemüse.",
+   "bo": "frische",
+   "top": 0,
+   "q": "https://www.berlin.de/en/events/february/"
+  },
+  {
+   "id": "berlinale",
+   "n": "Berlinale",
+   "a": "2027-02-10",
+   "b": "2027-02-21",
+   "was": "Filmfestival, Publikumstage am 20. und 21.02.",
+   "idee": "Filmabend zu Hause: Popcorn, Snacks, Getränke.",
+   "bo": "frequenz",
+   "top": 1,
+   "q": "https://www.berlinale.de/en/2027/news-press-releases/278428.html"
+  },
+  {
+   "id": "eat-berlin",
+   "n": "eat! berlin",
+   "a": "2027-02-25",
+   "b": "2027-03-07",
+   "was": "Feinschmeckerfestival in der ganzen Stadt.",
+   "idee": "Kochen wie im Restaurant, Frischetheke.",
+   "bo": "frische",
+   "top": 1,
+   "q": "https://www.berlin.de/en/events/february/"
+  },
+  {
+   "id": "osterferien",
+   "n": "Osterferien",
+   "a": "2027-03-22",
+   "b": "2027-04-02",
+   "was": "Zwei Wochen schulfrei, Ostersonntag ist der 28.03.",
+   "idee": "Osterbrunch, Backen mit Kindern.",
+   "bo": "frequenz",
+   "top": 0,
+   "q": "https://www.kalenderpedia.de/ferien/ferien-berlin-2027.html"
+  },
+  {
+   "id": "halbmarathon",
+   "n": "Berliner Halbmarathon",
+   "a": "2027-04-04",
+   "b": "2027-04-04",
+   "was": "Start und Ziel an der Straße des 17. Juni.",
+   "idee": "Energie vor dem Lauf, Snacks danach.",
+   "bo": "frische",
+   "top": 0,
+   "q": "https://www.generali-berliner-halbmarathon.de/en/preparation/event-faq"
+  },
+  {
+   "id": "karneval-kulturen",
+   "n": "Karneval der Kulturen",
+   "a": "2027-05-14",
+   "b": "2027-05-17",
+   "was": "Straßenfest und Umzug am Pfingstwochenende.",
+   "idee": "Streetfood zum Nachkochen.",
+   "bo": "frequenz",
+   "top": 1,
+   "q": "https://www.visitberlin.de/de/berlin-2025-die-wichtigsten-events"
+  },
+  {
+   "id": "fete-musique",
+   "n": "Fête de la Musique",
+   "a": "2027-06-21",
+   "b": "2027-06-21",
+   "was": "Musik in der ganzen Stadt zum Sommeranfang.",
+   "idee": "Picknick und kalte Getränke.",
+   "bo": "frequenz",
+   "top": 0,
+   "q": "https://www.visitberlin.de/de/berlin-2025-die-wichtigsten-events"
+  },
+  {
+   "id": "sommerferien",
+   "n": "Sommerferien",
+   "a": "2027-07-01",
+   "b": "2027-08-14",
+   "was": "Sechs Wochen schulfrei, danach Schulanfang.",
+   "idee": "Grillen, Picknick, Eis; ab Mitte August Pausenbrot.",
+   "bo": "frequenz",
+   "top": 1,
+   "q": "https://www.kalenderpedia.de/ferien/ferien-berlin-2027.html"
+  },
+  {
+   "id": "csd",
+   "n": "CSD Berlin",
+   "a": "2027-07-24",
+   "b": "2027-07-24",
+   "was": "Große Demo in der Innenstadt.",
+   "idee": "Nur mit klarer Haltung von EDEKA, nicht als Angebotspost.",
+   "bo": "",
+   "top": 0,
+   "q": "https://berlin.de/en/events/2096878-2842498-csd-christopher-street-day.en.html"
+  },
+  {
+   "id": "marathon",
+   "n": "Berlin-Marathon",
+   "a": "2027-09-26",
+   "b": "2027-09-26",
+   "was": "42 Kilometer durch die Stadt.",
+   "idee": "Pasta am Vorabend, Obst und Snacks am Tag.",
+   "bo": "frische",
+   "top": 1,
+   "q": "https://www.visitberlin.de/de/event/generali-berlin-marathon-2027"
+  },
+  {
+   "id": "herbstferien",
+   "n": "Herbstferien",
+   "a": "2027-10-11",
+   "b": "2027-10-23",
+   "was": "Zwei Wochen schulfrei.",
+   "idee": "Kürbis, Suppen, Backen.",
+   "bo": "frequenz",
+   "top": 0,
+   "q": "https://www.kalenderpedia.de/ferien/ferien-berlin-2027.html"
+  }
+ ]
 }
