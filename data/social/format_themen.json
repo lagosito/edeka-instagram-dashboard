@@ -4,6 +4,25 @@
  "hinweis": "Format-Ideen: nur Videos, noch nicht geplant und nicht produziert. Reihenfolge = Reihenfolge auf der Seite. Je Thema zwei Videos.",
  "themen": [
   {
+   "id": "marktgefluester-angebote",
+   "titel": "Marktgeflüster + Angebote",
+   "bo": "frequenz",
+   "was": "Micro-Drama mit Produkten aus dem Handzettel, danach direkt die Angebote der Woche. Test mit KI-Video und Angebots-Vorlage.",
+   "videos": [
+    {
+     "id": "fmt-mg-andere-kw53",
+     "f": "reel",
+     "v": "video/format/EDEKA_Marktgefluester_Die_Andere_Angebote_KW53_52s.mp4",
+     "dl": "video/download/EDEKA_Marktgefluester_Die_Andere_Angebote_KW53_9x16_1080p.mp4",
+     "st": "frei",
+     "hook": "Die Andere + Angebote KW53",
+     "idee": "52 s: „Marktgeflüster – Große Gefühle. Kleine Preise.“ Thomas kauft Freixenet, seine Frau freut sich auf Besuch – bis die junge Frau mit funny-frisch Chips kommt: „Schatz?!“ Dann: „Mit wem du feierst, entscheidest du selbst.“ – „Was diese Woche im Angebot ist, sagen wir dir jetzt.“ und die 10 Angebote der KW53.",
+     "cta": "Angebote der Woche",
+     "ch": "Reel · 52 s · KW53"
+    }
+   ]
+  },
+  {
    "id": "butter",
    "titel": "Butter",
    "bo": "frequenz",
