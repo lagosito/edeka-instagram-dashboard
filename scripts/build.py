@@ -1030,7 +1030,7 @@ body{margin:0;background:#E7E4DC;color:#16150F;font:500 15px/1.45 'Inter Tight',
 /* Kundenansicht (06.12.2026): Reihenfolge: Redaktionsplan, Wochenplan, Inhalte, Wettbewerb, Ideen-Werkstatt (Tab s8, früher Social-Plan). Ausgeblendet: Uebersicht, 01, 04, 05, 06. Zum Einblenden den Selektor aus dieser Liste loeschen. */
 .tab2[data-s="s0"],.tab2[data-s="s1"],.tab2[data-s="s6"],.tab2[data-s="s5"],.tab2[data-s="s3"]{display:none!important}
 .tab2[data-s="s7"]{order:-3}.tab2[data-s="s10"]{order:-2}
-.kunde .tab2:not([data-s="s7"]):not([data-s="s10"]),.kunde .teamtag{display:none!important}
+.kunde .tab2:not([data-s="s7"]):not([data-s="s10"]),.kunde .teamtag,.kunde #rpfold-back,.kunde #rpfold-lg,.kunde details.footer{display:none!important}
 .tab2[data-s="s10"]{flex-direction:row!important;align-items:center!important}
 .tabz{display:inline-block;min-width:20px;box-sizing:border-box;margin-left:7px;padding:2px 6px;border-radius:999px;background:#E0482B;color:#fff;font-size:12px;line-height:16px;text-align:center}.tabz[hidden]{display:none}
 .teamtag{margin-left:auto;font-size:13px;font-weight:600;color:#2A60FF;text-decoration:none;white-space:nowrap;padding:8px 12px}
