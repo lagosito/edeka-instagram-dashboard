@@ -665,9 +665,11 @@
     if(window.freiZahl)window.freiZahl('plan',fn.filter(function(e){return fgOf(e)==='offen'}).length);
     root.innerHTML = (window.TEAM?acc('fg','Video-Freigaben',sumFg(),fgList()):'')
       + acc('ka','Kampagnen',sumKa(),campaigns())
-      + (evOn?acc('ev','Wichtige Tage',sumEvt(),events()):'')
+      /* Reihenfolge Kunde (Wunsch Gabriel, 23.12.2026): Kampagnen, Botschaften, Artikel der Woche, Wichtige Tage */
+      + (window.TEAM&&evOn?acc('ev','Wichtige Tage',sumEvt(),events()):'')
       + acc('bo','Botschaften',sumBo(),bos())
       + acc('ar','Artikel der Woche',sumArt(),articles())
+      + (!window.TEAM&&evOn?acc('ev','Wichtige Tage',sumEvt(),events()):'')
       /* + status()  Bearbeiten-Leiste vorerst ausgeblendet (06.12.2026) */
       + '<div class="rp-bar"><div class="rp-seg">'+[['ausblick','Ausblick'],['monat','Monat'],['woche','Woche'],['tag','Tag'],['liste','Liste']].map(function(x){return '<button data-rpv="'+x[0]+'" class="'+(V.v===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'
       + (V.v==='woche'||V.v==='tag'?nav():V.v==='ausblick'?'':monNav())+evSwitch()
