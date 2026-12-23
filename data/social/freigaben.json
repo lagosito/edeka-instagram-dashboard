@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23T13:24:48Z",
+ "stand": "2026-12-23T13:30:15Z",
  "freigaben": {
   "fmt-butter-v1-final": {
    "st": "ok",
@@ -12,6 +12,10 @@
   "fmt-butter-feed-4x5": {
    "st": "ok",
    "zeit": "2026-12-23T13:24:48Z"
+  },
+  "fmt-butter-feed-3x4": {
+   "st": "an",
+   "zeit": "2026-12-23T13:30:15Z"
   }
  }
 }
