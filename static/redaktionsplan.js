@@ -204,6 +204,13 @@
   + '.rp-panel .rp-apo{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:center;margin:0;padding:7px 8px;min-height:36px;box-sizing:border-box;border-radius:8px;font-size:14px;line-height:1.3;font-weight:500;color:#16150F;cursor:pointer}.rp-panel .rp-apo:hover{background:#fff}.rp-panel .rp-apo:has(input:checked){background:#E9EEFF}'
   + '.rp-panel .rp-apo input{width:18px;height:18px;min-height:0;padding:0;margin:0;accent-color:#2A60FF}.rp-apo small{color:#6E6A60;white-space:nowrap}'
   + '#rpclip{display:none}#rpclip.on{display:flex;align-items:center;gap:14px;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:55;width:max-content;max-width:min(680px,calc(100vw - 32px));box-sizing:border-box;background:#16150F;color:#fff;border-radius:16px;padding:10px 10px 10px 18px;font:500 14px/1.4 "Inter Tight",Inter,sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.28)}#rpclip .rp-btn{flex:none;color:#16150F}'
+  + '.rp-st.s-z{background:#EEEBE4;color:#5B574D}.rp-st.s-g{background:#E9EEFF;color:#2A60FF}.rp-st.s-p{background:#FFF3C4;color:#6B5200}.rp-st.s-f{background:#2A60FF;color:#fff}.rp-st.s-ae{background:#FDE4DE;color:#A3301B}.rp-st.s-ok{background:#E3F4E8;color:#1A7F37}.rp-st.s-x{background:#16150F;color:#fff}'
+  + '.rp-vor{display:inline-block!important;font:700 11px/1 "Inter Tight",Inter,sans-serif!important;background:#fff;color:#16150F;opacity:1!important;border-radius:999px;padding:3px 7px;margin:0 4px 3px 0!important}.rp-ev.vor{outline:2px dashed #16150F;outline-offset:-2px}'
+  + '.rp-vol{display:grid;gap:12px}.rp-vol>div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:14px;align-items:start}.rp-vol .rp-btn{justify-content:center}.rp-vol span{display:flex;flex-wrap:wrap;gap:6px}.rp-lk{border:0;background:#F2F0EB;border-radius:8px;padding:7px 10px;font:500 13px/1.3 "Inter Tight",Inter,sans-serif;color:#16150F;cursor:pointer;text-align:left}.rp-lk:hover{background:#E9EEFF}@media(max-width:760px){.rp-vol>div{grid-template-columns:1fr}}'
+  + '.rp-ev .rp-fg{display:inline-flex!important;width:max-content;max-width:100%;box-sizing:border-box;opacity:1!important;margin:0 0 3px!important}'
+  + '.rp-feh{font-size:12.5px;font-weight:600;color:#A3301B;text-align:right}'
+  + '.rp-erg{background:#E3F4E8;border-radius:12px;padding:12px 14px;margin:12px 0 0;font-size:13.5px;line-height:1.45}.rp-erg b{display:block;font-size:17px}.rp-erg small{display:block;color:#5B574D;margin-top:4px}'
+  + '.rp-cap{white-space:pre-line;background:#F7F6F2;border-radius:10px;padding:10px 12px;margin:0;font-size:14px;line-height:1.45}'
   + '.rp-add.ein{opacity:1}.rp-add.ein:hover{background:#2A60FF;color:#fff}';
 
   var CH = {reel:'Instagram Reel',karussell:'Instagram Feed',story:'Instagram Story',tiktok:'TikTok',whatsapp:'WhatsApp',aktion:'Gewinnspiel / Aktion'};
@@ -231,6 +238,33 @@
   var AKEY='edeka-rp-acc', V = {acc:(function(){try{return JSON.parse(localStorage.getItem('edeka-rp-acc'))||{}}catch(e){return {}}})(), m:'2026-12', v:'ausblick', wk:null, day:null, off:{}, offB:{}, sel:null, del:null, reset:false, undo:[], msg:''};
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  /* Kundenansicht: lesen, freigeben und Ideen vorschlagen, aber nichts verschieben, ändern oder löschen */
+  var KD=!window.TEAM, MEINE={};
+  /* Karten, die in dieser Ansicht zählen: Vorschläge (vor) sieht nur das Team, bis sie übernommen sind */
+  function EN(){return KD?D.entries.filter(function(e){return !e.vor}):D.entries}
+  /* Stand einer Karte: von Hand z/g/p/x, sobald ein Video dran hängt aus dessen Freigabe */
+  var STN={z:'Idee',g:'Geplant',p:'In Produktion',f:'Zur Freigabe',ae:'Änderung gewünscht',ok:'Freigegeben',x:'Gepostet'};
+  function stOf(e){if(e.st==='x'||e.ig)return 'x';var f=fgOf(e);return f?{offen:'f',ok:'ok',aend:'ae'}[f]:STN[e.st]?e.st:'z'}
+  function stTag(e){var s=stOf(e);return '<span class="rp-st s-'+s+'">'+STN[s]+'</span>'}
+  /* Videos aus den Format-Ideen (static/socialplan.js) */
+  function vidOf(e){return e.vid&&window.FREI?window.FREI.get(e.vid):null}
+  /* Ergebnis: über den Instagram-Link der Karte, sonst über Tag und Format, wenn beides eindeutig ist */
+  var ERG={}, NORMAL=0, KIND={reel:['reel'],karussell:['carousel','photo']};
+  function berlinTag(ts){return new Date(ts).toLocaleDateString('sv-SE',{timeZone:'Europe/Berlin'})}
+  function berlinMin(ts){var x=new Date(ts).toLocaleTimeString('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit'});return +x.slice(0,2)*60+ +x.slice(3)}
+  function ergOf(e){
+    var L=Object.keys(ERG);
+    if(e.ig){var c=/\/(?:p|reel|reels)\/([\w-]+)/.exec(e.ig);return c&&ERG[c[1]]?ERG[c[1]]:null}
+    if(KD||!e.d||!e.t||!KIND[e.ch]||e.d>today())return null; /* automatisch nur als Hinweis fürs Team, mit Uhrzeit ± 2 Stunden */
+    var P=L.map(function(k){return ERG[k]}).filter(function(p){return p.ts&&berlinTag(p.ts)===e.d&&Math.abs(berlinMin(p.ts)-(+e.t.slice(0,2)*60+ +e.t.slice(3)))<=120&&KIND[e.ch].indexOf(p.kind)>-1});
+    if(P.length!==1||D.entries.filter(function(x){return x.d===e.d&&(KIND[x.ch]||x.ch==='aktion')}).length!==1)return null;
+    return Object.assign({auto:1},P[0]);
+  }
+  function ergBox(e){
+    var p=ergOf(e); if(!p)return '';
+    var w=(p.likes||0)+(p.kommentare||0), m=NORMAL?w/NORMAL:0, u=!m?'':m>=2?'stark':m>=1.5?'über normal':m>=.9?'normal':m>.5?'unter normal':'schwach';
+    return '<div class="rp-erg"><b>'+(m?String(m.toFixed(1)).replace('.',',')+'× normal · '+u:w+' Interaktionen')+'</b><span>'+(p.likes||0)+' Likes · '+(p.kommentare||0)+' Kommentare · <a href="'+esc(p.url)+'" target="_blank" rel="noopener">auf Instagram ansehen ↗</a></span>'+(p.auto&&!KD?'<small>Vermutlich dieser Post (gleicher Tag, Uhrzeit und Format). Stimmt das nicht: richtigen Instagram-Link eintragen.</small>':'')+'</div>';
+  }
   function dt(d){return new Date(d+'T12:00:00Z')}
   function iso(x){return x.toISOString().slice(0,10)}
   function diff(a,b){return Math.round((dt(b)-dt(a))/864e5)}
@@ -240,14 +274,14 @@
   function fmt(d){return d?DN[wd(d)]+' '+d.slice(8)+'.'+d.slice(5,7)+'.':'ohne Termin'}
   function month(){for(var i=0;i<MONTHS.length;i++)if(MONTHS[i].k===V.m)return MONTHS[i]}
   /* Ausblick (Standard): letzte Woche, diese Woche und alle kommenden, ohne Monatsgrenze */
-  function ausblick(){var a=add(mon(today()),-7), z=add(mon(MAX),-7);if(a>z)a=z;var e=add(mon(today()),55);if(e<'2027-01-31')e='2027-01-31';return [a<MIN?MIN:a,e>MAX?MAX:e]} /* Vorwoche bis 7 Wochen voraus */
+  function ausblick(){var a=KD?mon(today()):add(mon(today()),-7), z=add(mon(MAX),-7);if(a>z)a=z;var e=add(mon(today()),55);if(e<'2027-01-31')e='2027-01-31';return [a<MIN?MIN:a,e>MAX?MAX:e]} /* Vorwoche bis 7 Wochen voraus */
   function wrel(m){var n=diff(mon(today()),m)/7;return n===-1?'Letzte Woche':n===0?'Diese Woche':n===1?'Nächste Woche':''}
   function wtag(m){var t=wrel(m);return t?'<span class="rp-rel'+(t==='Diese Woche'?' now':'')+'">'+t+'</span>':''}
   function range(){return V.v==='ausblick'?ausblick():month().r}
   function inM(e){var r=range();return e.d&&e.d>=r[0]&&e.d<=r[1]}
   function byId(id){for(var i=0;i<D.entries.length;i++)if(D.entries[i].id===id)return D.entries[i]}
   function moved(e){return e.o!=null&&e.d!==e.o}
-  function vis(){return D.entries.filter(function(e){return !V.off[e.ch]&&!V.offB[BO[e.bo]?e.bo:'none']}).sort(function(a,b){return (a.d||'').localeCompare(b.d||'')||(a.t||'').localeCompare(b.t||'')||ORD[a.ch]-ORD[b.ch]})}
+  function vis(){return EN().filter(function(e){return !V.off[e.ch]&&!V.offB[BO[e.bo]?e.bo:'none']}).sort(function(a,b){return (a.d||'').localeCompare(b.d||'')||(a.t||'').localeCompare(b.t||'')||ORD[a.ch]-ORD[b.ch]})}
   function $(id){return document.getElementById(id)}
   function clamp(d){return d<MIN?MIN:d>MAX?MAX:d}
   function mon(d){return add(d,-wd(d))}
@@ -355,40 +389,42 @@
 
   /* Video-Freigabe: e.fio = Frame.io-Link, e.fg = {s:'ok'|'aend', t:Zeitpunkt, k:Kommentar} */
   var FGN={offen:'Zur Freigabe',ok:'Freigegeben',aend:'Änderung gewünscht'}, FGI={offen:'●',ok:'✓',aend:'✎'};
-  function fgOf(e){return e&&e.fio?((e.fg&&e.fg.s)||'offen'):null}
+  function fgOf(e){if(!e)return null;if(e.vid){var v=vidOf(e);return v?{ok:'ok',aend:'aend'}[v.st]||'offen':'offen'}return e.fio?((e.fg&&e.fg.s)||'offen'):null}
+  function fgK(e){if(e.vid){var v=vidOf(e);return v&&v.k||''}return e.fg&&e.fg.k||''}
+  function fbTxt(e){if(!e.fb||fgOf(e)==='ok')return '';var t=today();return e.fb<t?'Freigabe überfällig seit '+fmt(e.fb):e.fb===t?'Bitte heute freigeben':'Bitte bis '+fmt(e.fb)+' freigeben'}
   function fgBadge(e,lang){var f=fgOf(e);return f?'<em class="rp-fg '+f+'" title="Video: '+FGN[f]+'">'+FGI[f]+(lang?' '+FGN[f]:'')+'</em>':''}
   function safeUrl(u){return /^https:\/\/[^\s"'<>]+$/.test(u||'')?u:''}
   function fgWann(t){if(!t)return '';var d=new Date(t);return d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})+', '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr'}
-  function fgList(){
-    var l=D.entries.filter(fgOf), ord={offen:0,aend:1,ok:2};
-    if(!l.length)return '<p class="sub2" style="margin:0">Noch keine Videos zur Freigabe. make happen trägt den Frame.io-Link in der Karte ein, dann erscheint sie hier.</p>';
-    l.sort(function(a,b){return ord[fgOf(a)]-ord[fgOf(b)]||String(a.d||'9').localeCompare(String(b.d||'9'))});
-    return '<div class="rp-fgl">'+l.map(function(e){return '<button class="rp-fgr" data-rpi="'+esc(e.id)+'">'+fgBadge(e,true)+'<b>'+esc(e.ti)+'</b><small>'+(e.d?fmt(e.d):'ohne Termin')+'</small></button>'}).join('')+'</div>';
+  function fgList(nur){
+    var l=EN().filter(function(e){return fgOf(e)&&(!nur||(!e.vid&&!(e.d&&e.d<today())))}), ord={offen:0,aend:1,ok:2};
+    if(!l.length)return '<p class="sub2" style="margin:0">Noch keine Videos zur Freigabe. make happen trägt den ein Video in der Karte ein, dann erscheint sie hier.</p>';
+    l.sort(function(a,b){return ord[fgOf(a)]-ord[fgOf(b)]||String(a.fb||a.d||'9').localeCompare(String(b.fb||b.d||'9'))});
+    return '<div class="rp-fgl">'+l.map(function(e){return '<button class="rp-fgr" data-rpi="'+esc(e.id)+'">'+fgBadge(e,true)+'<b>'+esc(e.ti)+'</b><small>'+(fbTxt(e)?esc(fbTxt(e))+' · ':'')+(e.d?fmt(e.d):'ohne Termin')+'</small></button>'}).join('')+'</div>';
   }
   function sumFg(){
-    var n={offen:0,ok:0,aend:0}; D.entries.forEach(function(e){var f=fgOf(e);if(f)n[f]++});
+    var n={offen:0,ok:0,aend:0}; EN().forEach(function(e){var f=fgOf(e);if(f)n[f]++});
     var p=[]; if(n.offen)p.push(n.offen+' warten'); if(n.aend)p.push(n.aend+' mit Änderung'); if(n.ok)p.push(n.ok+' freigegeben');
     return p.length?p.join(' · '):'noch keine Videos';
   }
   function fgBox(e){
     var f=fgOf(e), u=safeUrl(e.fio), h='<div class="rp-fgbox"><h5>Video &amp; Freigabe</h5>';
     if(f){
-      h+=(u?'<a class="rp-fgv" href="'+esc(u)+'" target="_blank" rel="noopener">▶ Video in Frame.io ansehen ↗</a>':'')
+      h+=(vidOf(e)?'<button class="rp-fgv" data-rpa="vid" style="border:0;cursor:pointer">▶ Video ansehen</button>':u?'<a class="rp-fgv" href="'+esc(u)+'" target="_blank" rel="noopener">▶ Video in Frame.io ansehen ↗</a>':'')
         +'<p style="margin:10px 0 0">'+fgBadge(e,true)+(e.fg&&e.fg.t?'<span class="sub2">'+esc(fgWann(e.fg.t))+'</span>':'')+'</p>'
-        +(e.fg&&e.fg.k?'<p class="rp-fgk">„'+esc(e.fg.k)+'“</p>':'');
+        +(fgK(e)?'<p class="rp-fgk">„'+esc(fgK(e))+'“</p>':'')+(fbTxt(e)?'<p class="sub2" style="margin:6px 0 0;color:#A3301B;font-weight:600">'+esc(fbTxt(e))+'</p>':'');
       if(f==='offen')h+='<label for="rpfgk">Kommentar (bei Änderungswunsch bitte ausfüllen)</label><textarea id="rpfgk" rows="2" placeholder="z. B. Preis-Störer größer, Musik leiser"></textarea>'
         +'<div class="rp-row" style="margin-top:8px"><button class="rp-btn pri" data-rpa="fgok">✓ Freigeben</button><button class="rp-btn ae" data-rpa="fgae">✎ Änderung gewünscht</button></div>';
-      else h+='<div class="rp-row" style="margin-top:8px"><button class="rp-btn" data-rpa="fgreset">Entscheidung zurücknehmen</button></div>';
+      else h+='<div class="rp-row" style="margin-top:8px"><button class="rp-btn" data-rpa="fgreset">'+(f==='aend'&&!KD?'Neue Version da: wieder zur Freigabe':'Entscheidung zurücknehmen')+'</button></div>';
     }
-    h+='<label for="rpffio">Frame.io-Link'+(f?'':' (damit das Video hier freigegeben werden kann)')+'</label><div class="rp-row"><input id="rpffio" type="url" inputmode="url" placeholder="https://f.io/…" value="'+esc(e.fio||'')+'" style="flex:1 1 180px"><button class="rp-btn" data-rpa="fiosv">Link speichern</button></div>'
+    if(!KD&&!e.vid)h+='<label for="rpffio">Frame.io-Link'+(f?'':' (damit das Video hier freigegeben werden kann)')+'</label><div class="rp-row"><input id="rpffio" type="url" inputmode="url" placeholder="https://f.io/…" value="'+esc(e.fio||'')+'" style="flex:1 1 180px"><button class="rp-btn" data-rpa="fiosv">Link speichern</button></div>'
       +(f?'<p class="sub2" style="margin:4px 0 0">Neuer Link = neue Version: die Freigabe beginnt dann von vorn.</p>':'');
     if(V.fgm){h+='<p class="sub2" role="status" style="margin:8px 0 0;color:#16150F"><b>'+esc(V.fgm)+'</b></p>';V.fgm=''}
     return h+'</div>';
   }
   function fgSet(patch,m){change(V.sel,patch);V.fgm=m;show(V.sel)}
   function chip(e,big){
-    return '<button class="rp-ev rp-'+e.ch+(e.st==='z'?' offen':'')+(moved(e)?' moved':'')+'" data-rpi="'+esc(e.id)+'" title="'+esc(e.ti)+'">'
-      +fgBadge(e,big)+bo(e)+(e.t&&!big?'<span>'+esc(e.t)+'</span>':'')+esc(e.ti)+(big?'<small>'+esc(e.de)+'</small>':'')+'</button>';
+    return '<button class="rp-ev rp-'+e.ch+(stOf(e)==='z'?' offen':'')+(e.vor?' vor':'')+(moved(e)?' moved':'')+'" data-rpi="'+esc(e.id)+'" title="'+esc(e.ti)+'">'
+      +(e.vor?'<em class="rp-vor">Vorschlag</em>':'')+(stOf(e)==='x'?'<em class="rp-fg ok" title="Gepostet">✓ online</em>':fgBadge(e,true))+bo(e)+(e.t&&!big?'<span>'+esc(e.t)+'</span>':'')+esc(e.ti)+(big?'<small>'+esc(e.de)+'</small>':'')+'</button>';
   }
   function grid(){
     var A=V.v==='ausblick', first=A?range()[0]:V.m+'-01', d=add(first,-wd(first)), list=vis(), hol=D.holidays||[], td=today(), M3=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
@@ -416,8 +452,8 @@
     return h+'</div>';
   }
   function wchip(e){
-    return '<button class="rp-ev rp-'+e.ch+(e.st==='z'?' offen':'')+(moved(e)?' moved':'')+'" data-rpi="'+esc(e.id)+'" title="'+esc(e.ti)+'">'
-      +bo(e)+'<em>'+(e.t?esc(e.t)+' · ':'')+esc(CH[e.ch])+'</em>'+esc(e.ti)+(e.de?'<small>'+esc(e.de)+'</small>':'')+'</button>';
+    return '<button class="rp-ev rp-'+e.ch+(stOf(e)==='z'?' offen':'')+(e.vor?' vor':'')+(moved(e)?' moved':'')+'" data-rpi="'+esc(e.id)+'" title="'+esc(e.ti)+'">'
+      +(e.vor?'<em class="rp-vor">Vorschlag</em>':'')+(stOf(e)==='x'?'<em class="rp-fg ok">✓ online</em>':fgBadge(e,true))+bo(e)+'<em>'+(e.t?esc(e.t)+' · ':'')+esc(CH[e.ch])+'</em>'+esc(e.ti)+(e.de?'<small>'+esc(e.de)+'</small>':'')+'</button>';
   }
   function wnote(m){var n=(D.weekNotes||{})[m];return '<p class="rp-wnote"><b>KW '+kw(m)+'</b> · '+dm(m)+'–'+dm(add(m,6))+add(m,6).slice(0,4)+(n?' · '+esc(n):'')+' '+kaTag(m)+(kaOf(add(m,6))!==kaOf(m)?' '+kaTag(add(m,6)):'')+missing(m)+'</p>'}
   function artStrip(m){var w=artWeek(m);return w?'<p class="rp-ars"><b>Artikel KW '+w.kw+':</b>'+w.arts.filter(function(a){return a.k.indexOf('social')>-1}).map(function(a){return a.p+' '+esc(a.n)}).join(' · ')+'</p>':''}
@@ -440,8 +476,8 @@
     h+='<div class="rp-dv" data-rpdrop="'+d+'">'+(hol.indexOf(d)>-1?'<p class="sub2" style="margin:0;color:#2A60FF;font-weight:600">Feiertag</p>':'')+evtTag(d)
       +(evs.length?evs.map(function(e){
         return '<div class="rp-dr"><div class="rp-dt">'+(e.t?esc(e.t)+'<small>Uhr</small>':'<small>ohne Uhrzeit</small>')+'</div>'
-          +'<button class="rp-dc rp-'+e.ch+(e.st==='z'?' offen':'')+(moved(e)?' moved':'')+'" data-rpi="'+esc(e.id)+'"><span class="rp-tag rp-'+e.ch+'"><i></i>'+esc(CH[e.ch])+'</span> '+bo(e)+'<b>'+esc(e.ti)+'</b>'+(e.de?'<p>'+esc(e.de)+'</p>':'')+arTag(e)
-          +'<span class="rp-dm"><span class="rp-st'+(e.st==='z'?' offen':'')+'">'+(e.st==='z'?'Zu klären':'Geplant')+'</span>'+(e.src?'<span>'+esc(e.src)+'</span>':'')+(moved(e)?'<span>verschoben, ursprünglich '+esc(fmt(e.o))+'</span>':'')+'</span></button></div>'}).join('')
+          +'<button class="rp-dc rp-'+e.ch+(stOf(e)==='z'?' offen':'')+(e.vor?' vor':'')+(moved(e)?' moved':'')+'" data-rpi="'+esc(e.id)+'"><span class="rp-tag rp-'+e.ch+'"><i></i>'+esc(CH[e.ch])+'</span> '+bo(e)+'<b>'+esc(e.ti)+'</b>'+(e.de?'<p>'+esc(e.de)+'</p>':'')+arTag(e)
+          +'<span class="rp-dm">'+stTag(e)+(e.src&&!KD?'<span>'+esc(e.src)+'</span>':'')+(moved(e)?'<span>verschoben, ursprünglich '+esc(fmt(e.o))+'</span>':'')+'</span></button></div>'}).join('')
       :'<p class="sub2" style="margin:0">An diesem Tag ist nichts geplant'+(d===td?' (heute)':'')+'. Karten aus „Noch ohne Termin“ hierher ziehen oder eine neue Idee anlegen.</p>')
       +addBtn(d)+'</div>';
     return h;
@@ -462,7 +498,8 @@
     render();
   }
   function missing(m){
-    var e=add(m,6), list=D.entries.filter(function(x){return x.d&&x.d>=m&&x.d<=e});
+    var e=add(m,6), list=EN().filter(function(x){return x.d&&x.d>=m&&x.d<=e});
+    if(KD)return '';
     if(!list.length)return '';
     var miss=BOK.filter(function(k){return !list.some(function(x){return x.bo===k})});
     return miss.length?'<span class="rp-miss" title="In dieser Woche ist kein Asset für diese Botschaft geplant">fehlt:'+miss.map(function(k){return '<i style="--b:'+BO[k].c+'"></i>'+esc(BO[k].n)}).join('')+'</span>':'';
@@ -500,7 +537,7 @@
       +L.map(function(a){return z(a.n,a.p,a.app||a.preis?' <small>'+esc(a.app||a.preis)+' €</small>':'')}).join('')+fremd.map(function(n){return z(n,'',' <small>nicht in dieser Woche</small>')}).join('')+'</div>';
   }
   function arN(n){return n?'· '+n+' ausgewählt':'· mehrere möglich'}
-  function artUse(m,name){var e=add(m,6);return D.entries.filter(function(x){return x.d&&x.d>=m&&x.d<=e&&ars(x).indexOf(name)>-1})}
+  function artUse(m,name){var e=add(m,6);return EN().filter(function(x){return x.d&&x.d>=m&&x.d<=e&&ars(x).indexOf(name)>-1})}
   function articles(){
     var ws=artWeeks(); if(!ws.length)return '';
     var m=artPick(), w=artWeek(m);
@@ -543,7 +580,7 @@
     K.forEach(function(k){var w=(diff(k.a<a0?a0:k.a,k.b>a1?a1:k.b)+1)*100/span;h+='<button data-rpk="'+k.id+'" style="--k:'+k.c+';width:'+w+'%" class="'+(k===cur?'on':'')+'" title="'+esc(k.n+' · '+fmt(k.a)+'–'+fmt(k.b))+'">'+esc(k.n)+'</button>'});
     if(td>=a0&&td<=a1)h+='<i style="left:'+((diff(a0,td)+.5)*100/span)+'%" title="Heute"></i>';
     h+='</div><div class="rp-kax"><span>'+fmt(a0)+'</span><span>Heute: blaue Linie</span><span>'+fmt(a1)+'</span></div>';
-    var list=D.entries.filter(function(e){return e.d&&e.d>=cur.a&&e.d<=cur.b}), tot=list.length;
+    var list=EN().filter(function(e){return e.d&&e.d>=cur.a&&e.d<=cur.b}), tot=list.length;
     h+='<div class="rp-kac" style="--k:'+cur.c+'"><div><small><i></i>'+esc(cur.n)+' · '+fmt(cur.a)+'–'+fmt(cur.b)+(td>=cur.a&&td<=cur.b?' · läuft':'')+'</small><h3>'+esc(cur.claim)+'</h3><p>'+esc(cur.idee||'')+'</p>'
       +(cur.sign?'<p><b>Absender:</b> „'+esc(cur.sign)+'“</p>':'')+'</div><div>'
       +(cur.regel?'<div class="rg"><b>Leitplanke für jedes Asset</b>'+esc(cur.regel)+'</div>':'')
@@ -558,7 +595,7 @@
     var m=month();return {a:m.r[0],b:m.r[1],n:'im '+m.n};
   }
   function bos(){
-    var p=period(), list=D.entries.filter(function(e){return e.d&&e.d>=p.a&&e.d<=p.b&&!V.off[e.ch]});
+    var p=period(), list=EN().filter(function(e){return e.d&&e.d>=p.a&&e.d<=p.b&&!V.off[e.ch]});
     var tot=list.length, none=list.filter(function(e){return !BO[e.bo]}).length;
     var h='<p class="rp-bosh"><b>Botschaften '+esc(p.n)+'</b> · '+tot+' Asset'+(tot===1?'':'s')+' geplant'+(none?' · '+none+' ohne Botschaft':'')+'. Klick blendet eine Botschaft aus oder ein.</p><div class="rp-bos">';
     BOK.forEach(function(k){var b=BO[k], n=list.filter(function(e){return e.bo===k}).length, pc=tot?Math.round(n*100/tot):0;
@@ -570,7 +607,7 @@
   function table(){
     var r=vis().filter(inM);
     return '<div style="overflow-x:auto"><table class="rp-list"><thead><tr><th>Datum</th><th>Kanal</th><th>Botschaft</th><th>Inhalt</th><th>Baustein</th><th>Status</th></tr></thead><tbody>'
-      + r.map(function(e){return '<tr><td>'+fmt(e.d)+(e.t?' · '+esc(e.t):'')+'</td><td><span class="rp-tag rp-'+e.ch+'"><i></i>'+esc(CH[e.ch])+'</span></td><td>'+bo(e)+'</td><td><button class="rp-btn" style="padding:0;min-height:0;background:none;font-weight:700;text-align:left" data-rpi="'+esc(e.id)+'">'+esc(e.ti)+'</button><div class="sub2">'+esc(e.de)+'</div></td><td class="sub2">'+esc(e.src)+'</td><td><span class="rp-st'+(e.st==='z'?' offen':'')+'">'+(e.st==='z'?'Zu klären':'Geplant')+'</span></td></tr>'}).join('')
+      + r.map(function(e){return '<tr><td>'+fmt(e.d)+(e.t?' · '+esc(e.t):'')+'</td><td><span class="rp-tag rp-'+e.ch+'"><i></i>'+esc(CH[e.ch])+'</span></td><td>'+bo(e)+'</td><td><button class="rp-btn" style="padding:0;min-height:0;background:none;font-weight:700;text-align:left" data-rpi="'+esc(e.id)+'">'+esc(e.ti)+'</button><div class="sub2">'+esc(e.de)+'</div></td><td class="sub2">'+esc(e.src)+'</td><td>'+stTag(e)+'</td></tr>'}).join('')
       + '</tbody></table></div>';
   }
   function next(){
@@ -596,7 +633,7 @@
     return '<span class="rp-save'+(busy?' busy':err?' err':ok?' ok':'')+'" role="status" aria-live="polite">'+esc(busy?'Wird für alle gespeichert …':err?SV.err:ok?'Für alle gespeichert':'Wird automatisch für alle gespeichert')+'</span>'}
   function acc(id,title,sum,body){
     if(!body)return '';
-    var o=V.acc[id]===undefined?(id==='ar'||(id==='fg'&&D.entries.some(function(e){var f=fgOf(e);return f&&f!=='ok'}))):!!V.acc[id];
+    var o=V.acc[id]===undefined?((id==='ar'&&!KD)||id==='vo'||(id==='fg'&&D.entries.some(function(e){var f=fgOf(e);return f&&f!=='ok'}))):!!V.acc[id];
     return '<section class="rp-acc'+(o?' open':'')+'"><button class="rp-acch" data-rpacc="'+id+'" aria-expanded="'+o+'"><span class="cv" aria-hidden="true">›</span><b>'+title+'</b><span class="sm">'+sum+'</span></button>'+(o?'<div class="rp-accb">'+body+'</div>':'')+'</section>';
   }
   function sumNext(){
@@ -607,7 +644,7 @@
     var k=kaOf(today()); return k?'läuft: '+esc(k.n)+' · „'+esc(k.claim)+'“':(kas().length?'Black Week bis Jahresstart 2027':'');
   }
   function sumBo(){
-    var p=period(), list=D.entries.filter(function(e){return e.d&&e.d>=p.a&&e.d<=p.b&&!V.off[e.ch]});
+    var p=period(), list=EN().filter(function(e){return e.d&&e.d>=p.a&&e.d<=p.b&&!V.off[e.ch]});
     return esc(p.n)+': '+BOK.map(function(k){return esc(BO[k].n)+' '+list.filter(function(e){return e.bo===k}).length}).join(' · ');
   }
   function feedPlan(){
@@ -622,7 +659,7 @@
   }
   function planTile(e){
     var b=BO[e.bo], c=b?b.c:'#B8B3A7', im=imgSrc(e.id);
-    return '<button class="ig-t plan'+(e.st==='z'?' offen':'')+(im?' has':'')+(V.sel===e.id?' sel':'')+'" style="--b:'+c+'" data-rpi="'+esc(e.id)+'" data-rpswap="'+esc(e.id)+'" title="Geplant: '+esc(fmt(e.d)+(e.t?' '+e.t:'')+' · '+e.ti)+'">'
+    return '<button class="ig-t plan'+(stOf(e)==='z'?' offen':'')+(e.vor?' vor':'')+(im?' has':'')+(V.sel===e.id?' sel':'')+'" style="--b:'+c+'" data-rpi="'+esc(e.id)+'" data-rpswap="'+esc(e.id)+'" title="Geplant: '+esc(fmt(e.d)+(e.t?' '+e.t:'')+' · '+e.ti)+'">'
       +(im?'<img src="'+esc(im)+'" alt="">':'')+'<span class="ig-dt">'+esc(fmt(e.d))+'</span>'
       +(e.ch==='reel'?ICO.reel:e.ch==='karussell'?ICO.carousel:'')
       +'<span class="ig-pl"><span>'+esc(e.ti)+'</span><small>'+(e.t?esc(e.t)+' · ':'')+esc(FEEDCH[e.ch])+(b?' · '+esc(b.n):'')+'</small></span></button>';
@@ -639,7 +676,7 @@
       +'<div class="ig-tabs" aria-hidden="true"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 9.5v5l4-2.5z" fill="currentColor"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></span></div>'
       +'<div class="ig-g">'+pins.map(realTile).join('')+plan.map(planTile).join('')+rest.map(realTile).join('')+'</div>'
       +'<div class="ig-lg"><span><i style="background:#E9EEFF;box-shadow:inset 0 0 0 2px #2A60FF"></i>geplant (farbig = Botschaft)</span><span><i style="background:#8A8577"></i>schon online</span></div>'
-      +'<p class="ig-hint">'+(FMSG?'<span class="ig-msg">'+esc(FMSG)+'</span><br>':'')+'Kacheln aufeinander ziehen tauscht die Termine. <b>Bild auf eine geplante Kachel ziehen</b> (oder Kachel öffnen → Vorschaubild) zeigt den Look. Bilder werden automatisch für alle gespeichert (das dauert etwa 1–2 Minuten). Zeigt Reels, Karussells und Aktionen ab heute; Stories erscheinen nicht im Raster.</p></div>';
+      +'<p class="ig-hint">'+(KD?'So sieht das Profil aus, wenn alles wie geplant erscheint. Stories sind nicht im Raster.</p></div>':(FMSG?'<span class="ig-msg">'+esc(FMSG)+'</span><br>':'')+'Kacheln aufeinander ziehen tauscht die Termine. <b>Bild auf eine geplante Kachel ziehen</b> (oder Kachel öffnen → Vorschaubild) zeigt den Look. Bilder werden automatisch für alle gespeichert (das dauert etwa 1–2 Minuten). Zeigt Reels, Karussells und Aktionen ab heute; Stories erscheinen nicht im Raster.</p></div>');
   }
   function shrink(file,cb){
     var r=new FileReader();
@@ -661,18 +698,20 @@
     var root=$('rp'); if(!root||!D)return;
     var cnt=function(c){return D.entries.filter(function(e){return e.ch===c&&inM(e)}).length};
     clipBar();
-    var fr=$('rpfrei'), fn=D.entries.filter(fgOf); if(fr)fr.innerHTML=fn.length?'<div class="card span6"><h3>Geplante Posts</h3><p class="hint">Post anklicken, Video ansehen, dann freigeben oder eine Änderung wünschen.</p>'+fgList()+'</div>':'';
+    var fr=$('rpfrei'), fn=EN().filter(function(e){return e.fio&&!e.vid&&fgOf(e)&&!(e.d&&e.d<today())}); if(fr)fr.innerHTML=fn.length?'<div class="card span6"><h3>Geplante Posts</h3><p class="hint">Post anklicken, Video ansehen, dann freigeben oder eine Änderung wünschen.</p>'+fgList(true)+'</div>':'';
+    if(window.freiInfo)window.freiInfo();
     if(window.freiZahl)window.freiZahl('plan',fn.filter(function(e){return fgOf(e)==='offen'}).length);
-    root.innerHTML = (window.TEAM?acc('fg','Video-Freigaben',sumFg(),fgList()):'')
-      + acc('ka','Kampagnen',sumKa(),campaigns())
+    var oben = KD?'':acc('vo','Vorschläge',sumVor(),vorBox())+acc('td','Fehlt noch',sumTodo(),todoBox())+acc('fg','Video-Freigaben',sumFg(),fgList());
+    var infos = acc('ka','Kampagnen',sumKa(),campaigns())
       + (evOn?acc('ev','Wichtige Tage',sumEvt(),events()):'')
       + acc('bo','Botschaften',sumBo(),bos())
-      + acc('ar','Artikel der Woche',sumArt(),articles())
+      + acc('ar','Artikel der Woche',sumArt(),articles());
+    root.innerHTML = oben + (KD?'':infos)
       /* + status()  Bearbeiten-Leiste vorerst ausgeblendet (06.12.2026) */
       + '<div class="rp-bar"><div class="rp-seg">'+[['ausblick','Ausblick'],['monat','Monat'],['woche','Woche'],['tag','Tag'],['liste','Liste']].map(function(x){return '<button data-rpv="'+x[0]+'" class="'+(V.v===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'
       + (V.v==='woche'||V.v==='tag'?nav():V.v==='ausblick'?'':monNav())+evSwitch()
       + '<div class="rp-chips" style="display:none" aria-hidden="true">'+Object.keys(CH).map(function(c){return '<button class="rp-chip rp-'+c+(V.off[c]?' off':'')+'" data-rpc="'+c+'"><i></i>'+esc(CH[c])+' '+cnt(c)+'</button>'}).join('')+'</div>'+saveTag()+'</div>'
-      + (V.v==='liste'?table():V.v==='woche'?week():V.v==='tag'?dayView():narrow()?agenda():grid());
+      + (V.v==='liste'?table():V.v==='woche'?week():V.v==='tag'?dayView():narrow()?agenda():grid()) + (KD?'<div style="margin-top:18px">'+infos+'</div>':'');
     var b=$('rpback');
     var bn=$('rpbackn'), bl0=D.entries.filter(function(e){return !e.d}).length; if(bn)bn.textContent=bl0?bl0+(bl0===1?' Karte':' Karten'):'alles eingeplant';
     if(b){var bl=D.entries.filter(function(e){return !e.d});b.innerHTML=bl.length?bl.map(function(e){return chip(e,true)}).join(''):'<p class="sub2" style="margin:0">Alles eingeplant.</p>'}
@@ -690,12 +729,13 @@
   function paste(d){
     var c=V.clip, w=artWeek(mon(d)), alt=ars(c), ar=alt.filter(function(n){return w&&w.arts.some(function(a){return a.n===n})});
     var e={id:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),d:d,t:c.t||'',ch:c.ch,ti:c.ti,de:c.de||'',src:c.src||'',st:'z',o:d,bo:c.bo||null};
+    if(c.cap)e.cap=c.cap; if(c.vor)e.vor=true;
     if(ar.length)e.ar=arVal(ar);
     V.off[e.ch]=false; V.offB[e.bo||'none']=false; V.msg='';
     V.clipm='Eingefügt am '+fmt(d)+(ar.length<alt.length?' Artikel, die in KW '+kw(d)+' nicht im Angebot sind, wurden weggelassen.':'')+' Weiteren Tag anklicken oder „Fertig“.';
     D.entries.push(e); V.undo.push({id:e.id,_new:true}); changed();
   }
-  function addBtn(d){if(V.clip)return '<button class="rp-add ein" data-rpnew="'+d+'" aria-label="Kopierte Karte am '+fmt(d)+' einfügen">Hier einfügen</button>';return '<button class="rp-add" data-rpnew="'+d+'" aria-label="Neue Idee am '+fmt(d)+' anlegen">+ Neue Idee</button>'}
+  function addBtn(d){if(V.clip)return '<button class="rp-add ein" data-rpnew="'+d+'" aria-label="Kopierte Karte am '+fmt(d)+' einfügen">Hier einfügen</button>';return '<button class="rp-add" data-rpnew="'+d+'" aria-label="Neue Idee am '+fmt(d)+' '+(KD?'vorschlagen':'anlegen')+'">+ '+(KD?'Idee vorschlagen':'Neue Idee')+'</button>'}
   /* Neue Idee für einen Tag: wird erst mit „Idee speichern“ angelegt, Schließen verwirft sie */
   function showNew(d){
     var alt=V.neu?{ti:$('rpfti').value,de:$('rpfde').value,ch:$('rpfch').value,t:$('rpft').value,bo:$('rpfbo').value,ar:[].concat(arRead()||[])}:{ti:'',de:'',ch:'reel',t:'',bo:'',ar:[]};
@@ -718,29 +758,67 @@
     var e={id:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),d:d,t:g('rpft'),ch:g('rpfch'),ti:ti,de:g('rpfde').trim(),src:'',st:'z',o:d,bo:g('rpfbo')||null};
     var ar=arRead(); if(ar)e.ar=ar;
     V.neu=null; V.off[e.ch]=false; V.offB[e.bo||'none']=false; V.msg='';
-    D.entries.push(e); V.undo.push({id:e.id,_new:true}); changed(); feed(); show(e.id,'Gespeichert.');
+    MEINE[e.id]=1; D.entries.push(e); V.undo.push({id:e.id,_new:true}); changed(); feed(); show(e.id,'Gespeichert.');
   }
   function show(id,msg){
     var e=byId(id); if(!e)return; V.sel=id; V.neu=null; V.dirty=false;
+    if(KD){showKunde(e,msg);return}
     var opts=Object.keys(CH).map(function(c){return '<option value="'+c+'"'+(c===e.ch?' selected':'')+'>'+CH[c]+'</option>'}).join('');
     $('rppc').innerHTML='<span class="rp-tag rp-'+e.ch+'"><i></i>'+esc(CH[e.ch])+'</span> '+bo(e)+'<h4>'+esc(e.ti)+'</h4>'
       +'<div class="sub2"><b style="color:#16150F">'+fmt(e.d)+(e.d?' '+e.d.slice(0,4):'')+(e.t?' · '+esc(e.t)+' Uhr':'')+'</b>'+(e.d?' · KW '+kw(e.d):'')+(moved(e)?' · ursprünglich '+esc(fmt(e.o)):'')+'</div>'+arTag(e)+(kaOf(e.d)?'<p class="sub2" style="margin:8px 0 0">Kampagne: '+kaTag(e.d)+' „'+esc(kaOf(e.d).claim)+'“'+(kaOf(e.d).regel?'<br>'+esc(kaOf(e.d).regel):'')+'</p>':'')
-      +fgBox(e)
+      +(e.vor?'<div class="rp-fgbox"><b>Vorschlag, nur für das Team sichtbar</b><div class="rp-row" style="margin-top:8px"><button class="rp-btn pri" data-rpa="vorok">In den Plan übernehmen</button></div></div>':'')+ergBox(e)+(stOf(e)==='x'?'':fgBox(e))
       +'<label for="rpfti">Titel</label><input id="rpfti" value="'+esc(e.ti)+'">'
       +'<label for="rpfde">Beschreibung</label><textarea id="rpfde" rows="3">'+esc(e.de)+'</textarea>'
       +'<div class="rp-row"><div><label for="rpfch">Kanal</label><select id="rpfch">'+opts+'</select></div><div><label for="rpft">Uhrzeit</label><input id="rpft" type="time" value="'+esc(e.t)+'"></div></div>'
       +'<label for="rpfbo">Botschaft</label><select id="rpfbo"><option value="">ohne Botschaft</option>'+BOK.map(function(k){return '<option value="'+k+'"'+(e.bo===k?' selected':'')+'>'+BO[k].n+'</option>'}).join('')+'</select>'
       +arPick(e.d,ars(e))
+      +'<label for="rpfvid">Video aus der Ideen-Werkstatt</label><select id="rpfvid"><option value="">kein Video</option>'+(function(){var L=window.FREI?window.FREI.list():[],da=0;var o=L.map(function(v){if(v.id===e.vid)da=1;return '<option value="'+esc(v.id)+'"'+(v.id===e.vid?' selected':'')+'>'+esc(v.name)+'</option>'}).join('');return o+(e.vid&&!da?'<option value="'+esc(e.vid)+'" selected>'+esc(e.vid)+'</option>':'')})()+'</select>'
+      +'<label for="rpffb">Freigabe bis</label><input id="rpffb" type="date" value="'+esc(e.fb||'')+'">'
+      +'<label for="rpfcap">Text zum Post (Caption)</label><textarea id="rpfcap" rows="4" placeholder="So sieht ihn der Kunde bei der Freigabe">'+esc(e.cap||'')+'</textarea>'
+      +'<label for="rpfst">Stand</label><select id="rpfst">'+['z','g','p','x'].map(function(s){return '<option value="'+s+'"'+((STN[e.st]?e.st:'z')===s?' selected':'')+'>'+STN[s]+'</option>'}).join('')+'</select>'+(fgOf(e)&&e.st!=='x'?'<p class="sub2" style="margin:2px 0 0">Mit Video zeigt der Plan automatisch den Stand der Freigabe: '+STN[stOf(e)]+'.</p>':'')
+      +'<label for="rpfig">Instagram-Link nach dem Posten (für das Ergebnis)</label><input id="rpfig" type="url" inputmode="url" placeholder="https://www.instagram.com/p/…" value="'+esc(e.ig||'')+'">'
       +'<label for="rpfsrc">Baustein</label><input id="rpfsrc" value="'+esc(e.src)+'">'
       +(FEEDCH[e.ch]?'<label for="rpfimg">Vorschaubild für den Feed</label><div class="rp-row">'+(imgSrc(e.id)?'<img src="'+esc(imgSrc(e.id))+'" alt="" style="width:54px;height:72px;object-fit:cover;border-radius:6px;flex:none">':'')+'<input id="rpfimg" type="file" accept="image/*" style="padding:8px 12px;flex:1 1 160px">'+(imgSrc(e.id)?'<button class="rp-btn" data-rpa="imgdel">Bild entfernen</button>':'')+'</div>':'')
-      +'<div class="rp-row" style="margin-top:12px"><button class="rp-btn pri" data-rpa="sv">Text speichern</button><span class="sub2" aria-live="polite">'+esc(msg||'')+'</span></div>'
+      +'<div class="rp-row" style="margin-top:12px"><button class="rp-btn pri" data-rpa="sv">Speichern</button><span class="sub2" aria-live="polite">'+esc(msg||'')+'</span></div>'
       +'<label for="rpnd">Verschieben auf</label><div class="rp-row"><input type="date" id="rpnd" min="'+MIN+'" max="'+MAX+'" value="'+(e.d||'')+'"><button class="rp-btn" data-rpa="go">Übernehmen</button><button class="rp-btn" data-rpa="unplan">Ohne Termin</button></div>'
       +(e.d?'<div class="rp-row"><button class="rp-btn" data-rpa="dm">← Vortag</button><button class="rp-btn" data-rpa="dp">Folgetag →</button></div>':'')
-      +'<label>Status</label><div class="rp-row"><button class="rp-btn" data-rpa="stt">'+(e.st==='z'?'Als geplant markieren':'Als „zu klären“ markieren')+'</button>'+(moved(e)?'<button class="rp-btn" data-rpa="orig">Zurück auf ursprünglich</button>':'')+'</div>'
+      +(moved(e)?'<div class="rp-row"><button class="rp-btn" data-rpa="orig">Zurück auf ursprünglich</button></div>':'')
       +'<label>Wiederverwenden</label><div class="rp-row"><button class="rp-btn" data-rpa="kop">Kopieren und an anderem Tag einfügen</button></div>'
       +'<div class="rp-row" style="margin-top:16px">'+(V.del===id?'<button class="rp-btn del" data-rpa="delok">Ja, Karte löschen</button><button class="rp-btn" data-rpa="delno">Abbrechen</button>':'<button class="rp-btn del" data-rpa="del">Karte löschen</button>')+'</div>';
     $('rppanel').classList.add('on');
   }
+  /* Kundenansicht: Karte lesen und Video freigeben, ohne Bearbeiten */
+  function showKunde(e,msg){
+    $('rppc').innerHTML='<span class="rp-tag rp-'+e.ch+'"><i></i>'+esc(CH[e.ch])+'</span> '+bo(e)+' '+stTag(e)+'<h4>'+esc(e.ti)+'</h4>'
+      +'<div class="sub2"><b style="color:#16150F">'+fmt(e.d)+(e.d?' '+e.d.slice(0,4):'')+(e.t?' · '+esc(e.t)+' Uhr':'')+'</b>'+(e.d?' · KW '+kw(e.d):'')+'</div>'+arTag(e)
+      +(e.de?'<p style="font-size:15px;line-height:1.45;margin:12px 0 0">'+esc(e.de)+'</p>':'')+ergBox(e)
+      +(e.cap?'<label>Text zum Post</label><p class="rp-cap">'+esc(e.cap)+'</p>':'')
+      +(fgOf(e)&&stOf(e)!=='x'?fgBox(e):'')
+      +(msg?'<p class="sub2" role="status">'+esc(msg)+'</p>':'')
+      +(MEINE[e.id]?'<div class="rp-row" style="margin-top:16px">'+(V.del===e.id?'<button class="rp-btn del" data-rpa="delok">Ja, zurückziehen</button><button class="rp-btn" data-rpa="delno">Abbrechen</button>':'<button class="rp-btn del" data-rpa="del">Idee zurückziehen</button>')+'</div>':'');
+    $('rppanel').classList.add('on');
+  }
+  /* Vorschläge: nur im Team sichtbar, bis jemand sie übernimmt */
+  function vorL(){return D.entries.filter(function(e){return e.vor}).sort(function(a,b){return (a.d||'9').localeCompare(b.d||'9')})}
+  function sumVor(){var n=vorL().length;return n+(n===1?' Karte':' Karten')+', sieht nur das Team'}
+  function vorBox(){
+    var l=vorL(); if(!l.length)return '';
+    var W={};l.forEach(function(e){var m=e.d?mon(e.d):'';(W[m]=W[m]||[]).push(e)});
+    return '<p class="rp-bosh">Der Kunde sieht diese Karten erst, wenn ihr sie übernehmt. Karte anklicken zum Ändern oder Löschen.</p><div class="rp-vol">'+Object.keys(W).sort().map(function(m){
+      return '<div><button class="rp-btn pri" data-rpvor="'+m+'">KW '+(m?kw(m):'–')+' übernehmen ('+W[m].length+')</button><span>'+W[m].map(function(e){return '<button class="rp-lk" data-rpi="'+esc(e.id)+'">'+fmt(e.d)+' '+esc(e.ti)+'</button>'}).join('')+'</span></div>'}).join('')+'</div>';
+  }
+  function vorOk(f){var n=0;D.entries.forEach(function(e){if(e.vor&&f(e)){e.vor=null;n++}});if(n)changed()}
+  /* Fehlt noch: Feed-Posts der nächsten 14 Tage, denen etwas zum Posten fehlt */
+  function fehlt(e){var o=[];if(!fgOf(e)){if(e.ch==='reel')o.push('Video');else if(!imgSrc(e.id))o.push('Motiv')}else if(fgOf(e)==='aend')o.push('Änderung umsetzen');else if(fgOf(e)==='offen')o.push('Freigabe');if(!e.cap)o.push('Text');if(!BO[e.bo])o.push('Botschaft');return o}
+  function todoL(){var t=today(),z=add(t,14);return EN().filter(function(e){return !e.vor&&e.d&&e.d>=t&&e.d<=z&&FEEDCH[e.ch]&&stOf(e)!=='x'&&fehlt(e).length}).sort(function(a,b){return a.d.localeCompare(b.d)})}
+  function sumTodo(){var n=todoL().length;return n?n+(n===1?' Post':' Posts')+' in den nächsten 14 Tagen nicht fertig':'alles bereit für die nächsten 14 Tage'}
+  function todoBox(){var l=todoL();return l.length?'<div class="rp-fgl">'+l.map(function(e){return '<button class="rp-fgr" data-rpi="'+esc(e.id)+'"><b>'+esc(e.ti)+'</b><span class="rp-feh">'+fehlt(e).join(' · ')+'</span><small>'+fmt(e.d)+'</small></button>'}).join('')+'</div>':'<p class="sub2" style="margin:0">Alle Posts der nächsten 14 Tage haben Video, Text, Botschaft und Freigabe.</p>'}
+  /* Für den Tab Freigabe: welche Karte gehört zu einem Video */
+  window.RPLAN={bereit:function(){return !!D},zu:function(id){
+    var t=today(), l=EN().filter(function(e){return e.vid===id}).sort(function(a,b){return (a.d||'9').localeCompare(b.d||'9')}), e=l.filter(function(x){return x.d>=t})[0]||l[0];
+    return e?{d:e.d||'',fb:e.fb||'',cap:e.cap||'',ti:e.ti,wann:e.d?fmt(e.d)+(e.t?', '+e.t+' Uhr':''):'',bis:fbTxt(e)}:null}};
+  window.rpZu=function(){if(D&&(V.sel||V.neu))closePanel()};
+  window.rpNeu=function(){if(D)render()};
   function closePanel(){var had=V.sel;V.sel=null;V.neu=null;V.del=null;V.dirty=false;var p=$('rppanel');if(p)p.classList.remove('on');if(had)feed()}
   function change(id,patch,msg){
     var e=byId(id); if(!e)return;
@@ -748,12 +826,15 @@
     V.undo.push(Object.assign({},e)); Object.assign(e,patch); V.msg=''; V.dirty=false; changed(); if(msg&&V.sel===id)show(id,msg);
   }
   function saveText(){
-    if(V.neu){saveNew();return} if(!V.sel)return;
+    if(V.neu){saveNew();return} if(!V.sel||KD)return;
     var g=function(x){return $(x).value};
-    change(V.sel,{ti:g('rpfti').trim()||'Ohne Titel',de:g('rpfde').trim(),ch:g('rpfch'),t:g('rpft'),bo:g('rpfbo')||null,ar:arRead(),src:g('rpfsrc').trim()},'Übernommen.');
+    change(V.sel,{ti:g('rpfti').trim()||'Ohne Titel',de:g('rpfde').trim(),ch:g('rpfch'),t:g('rpft'),bo:g('rpfbo')||null,ar:arRead(),src:g('rpfsrc').trim(),vid:g('rpfvid')||null,fb:g('rpffb')||null,cap:g('rpfcap').trim()||null,st:g('rpfst'),ig:safeUrl(g('rpfig').trim())||null},'Übernommen.');
   }
   function action(a){
     var e=V.sel&&byId(V.sel);
+    if(KD&&['neusv','neuweg','fgok','fgae','fgreset','vid'].indexOf(a)<0&&!(MEINE[V.sel]&&/^del/.test(a)))return;
+    if(a==='vid'){var vv=e&&vidOf(e);if(vv)window.FREI.play(vv.src);return}
+    if(a==='vorok'){if(e)change(V.sel,{vor:null},'Übernommen: der Kunde sieht die Karte jetzt.');return}
     if(a==='sv'||a==='neusv')saveText();
     else if(a==='neuweg')closePanel();
     else if(a==='kop'){if(e){if(V.dirty)saveText();V.clip=JSON.parse(JSON.stringify(e));V.clipm='';closePanel();render()}}
@@ -761,7 +842,6 @@
     else if(a==='go'){var v=$('rpnd').value;if(v)change(V.sel,{d:v})}
     else if(a==='unplan')change(V.sel,{d:null});
     else if(a==='dm'||a==='dp'){if(e&&e.d)change(V.sel,{d:add(e.d,a==='dp'?1:-1)})}
-    else if(a==='stt'){if(e)change(V.sel,{st:e.st==='z'?'g':'z'})}
     else if(a==='orig'){if(e)change(V.sel,{d:e.o})}
     else if(a==='del'){V.del=V.sel;show(V.sel)}
     else if(a==='delno'){V.del=null;show(V.sel)}
@@ -774,8 +854,9 @@
       fgSet({fio:u||null,fg:null},u?'Link gespeichert: das Video wartet jetzt auf Freigabe.':'Link entfernt.')}
     else if(a==='fgok'||a==='fgae'){if(!e)return;var k=($('rpfgk')&&$('rpfgk').value.trim())||'';
       if(a==='fgae'&&!k){V.fgm='Bitte kurz schreiben, was geändert werden soll.';show(V.sel);var f2=$('rpfgk');if(f2)f2.focus();return}
+      if(e.vid){window.FREI.set(e.vid,a==='fgok'?'ok':'aend',k);V.fgm=a==='fgok'?'Freigegeben, danke! Wird für alle gespeichert.':'Änderungswunsch gespeichert.';V.dirty=false;show(V.sel);return}
       fgSet({fg:{s:a==='fgok'?'ok':'aend',t:new Date().toISOString(),k:k.slice(0,1000)}},a==='fgok'?'Freigegeben, danke! Wird für alle gespeichert.':'Änderungswunsch gespeichert, make happen sieht ihn sofort.')}
-    else if(a==='fgreset'){if(e)fgSet({fg:null},'Entscheidung zurückgenommen.')}
+    else if(a==='fgreset'){if(e&&e.vid){window.FREI.set(e.vid,'frei');V.fgm='Wartet wieder auf Freigabe.';show(V.sel)}else if(e)fgSet({fg:null},'Entscheidung zurückgenommen.')}
     else if(a==='undo'){var p=V.undo.pop();if(p&&p._multi){p._multi.forEach(function(o){var t0=byId(o.id);if(t0)Object.assign(t0,o)});changed()}else if(p){if(p._new){D.entries=D.entries.filter(function(x){return x.id!==p.id});if(V.sel===p.id)closePanel()}else if(p._del){var i2=p._i;delete p._del;delete p._i;D.entries.splice(Math.min(i2,D.entries.length),0,p)}else{var t=byId(p.id);if(t)Object.assign(t,p)}changed()}}
     else if(a==='copy'){var txt=JSON.stringify({entries:D.entries,weekNotes:D.weekNotes,holidays:D.holidays,updated:D.updated},null,1);
       try{navigator.clipboard.writeText(txt).then(function(){V.msg='Stand kopiert: an make happen schicken, dann wird er für alle übernommen.';render()},function(){V.msg='Kopieren wurde vom Browser blockiert.';render()})}catch(err){V.msg='Kopieren wurde vom Browser blockiert.';render()}}
@@ -801,7 +882,7 @@
   }
   var SEL='.rp-grid .rp-ev,.rp-back .rp-ev,.rp-ag .rp-ev,.rp-wk .rp-ev,.ig-t.plan';
   document.addEventListener('pointerdown',function(ev){
-    if(ev.pointerType==='touch')return;
+    if(KD||ev.pointerType==='touch')return;
     var c=ev.target.closest&&ev.target.closest(SEL); if(!c||ev.button>0)return;
     drag={id:c.getAttribute('data-rpi'),el:c,x:ev.clientX,y:ev.clientY,on:false,over:null};
   });
@@ -814,6 +895,7 @@
   document.addEventListener('pointerup',function(ev){if(ev.pointerType!=='touch')endDrag(true)});
   document.addEventListener('pointercancel',function(ev){if(ev.pointerType!=='touch')endDrag(false)});
   document.addEventListener('touchstart',function(ev){
+    if(KD)return;
     var c=ev.target.closest&&ev.target.closest(SEL); if(!c||ev.touches.length>1)return;
     var t=ev.touches[0];
     lp={x:t.clientX,y:t.clientY,tm:setTimeout(function(){if(!lp)return;
@@ -831,7 +913,7 @@
   document.addEventListener('touchcancel',function(){if(lp){clearTimeout(lp.tm);lp=null}if(drag)endDrag(false)});
   document.addEventListener('contextmenu',function(ev){if(ev.target.closest&&ev.target.closest('.rp-ev,.ig-t.plan'))ev.preventDefault()});
   /* Bilddatei auf eine geplante Kachel ziehen */
-  function fileTile(ev){var t=ev.target.closest&&ev.target.closest('.ig-t.plan');return t&&ev.dataTransfer&&Array.prototype.indexOf.call(ev.dataTransfer.types||[],'Files')>-1?t:null}
+  function fileTile(ev){if(KD)return null;var t=ev.target.closest&&ev.target.closest('.ig-t.plan');return t&&ev.dataTransfer&&Array.prototype.indexOf.call(ev.dataTransfer.types||[],'Files')>-1?t:null}
   document.addEventListener('dragover',function(ev){var t=fileTile(ev);if(!t)return;ev.preventDefault();ev.dataTransfer.dropEffect='copy';document.querySelectorAll('.ig-t.over').forEach(function(x){if(x!==t)x.classList.remove('over')});t.classList.add('over')});
   document.addEventListener('dragleave',function(ev){var t=ev.target.closest&&ev.target.closest('.ig-t.plan');if(t&&!t.contains(ev.relatedTarget))t.classList.remove('over')});
   document.addEventListener('drop',function(ev){var t=fileTile(ev);if(!t)return;ev.preventDefault();t.classList.remove('over');var f=ev.dataTransfer.files[0];if(!f||!/^image\//.test(f.type)){FMSG='Bitte eine Bilddatei (JPG, PNG) ziehen.';feed();return}var id=t.getAttribute('data-rpswap');shrink(f,function(u){if(u)setImg(id,u)})});
@@ -839,11 +921,12 @@
 
   document.addEventListener('click',function(ev){
     if(justDragged)return;
-    var t=ev.target.closest&&ev.target.closest('[data-rpacc],[data-rpevt],[data-rparw],[data-rpm],[data-rpv],[data-rpc],[data-rpb],[data-rpk],[data-rpi],[data-rpa],[data-rpday],[data-rpnav],[data-rpnew],#rpx');
+    var t=ev.target.closest&&ev.target.closest('[data-rpacc],[data-rpevt],[data-rparw],[data-rpm],[data-rpv],[data-rpc],[data-rpb],[data-rpk],[data-rpi],[data-rpa],[data-rpday],[data-rpnav],[data-rpnew],[data-rpvor],#rpx');
     if(!t){var z=ev.target.closest&&ev.target.closest('#rp [data-rpdrop]');if(z&&z.dataset.rpdrop!=='none'&&!ev.target.closest('a,button,input,select,summary')){if(V.clip)paste(z.dataset.rpdrop);else showNew(z.dataset.rpdrop)}return}
     if(t.dataset.rpnew){if(V.clip)paste(t.dataset.rpnew);else showNew(t.dataset.rpnew);return}
     if(t.id==='rpx'){closePanel();return}
-    if(t.dataset.rpacc){var a=t.dataset.rpacc;V.acc[a]=!(V.acc[a]===undefined?a==='ar':V.acc[a]);try{localStorage.setItem(AKEY,JSON.stringify(V.acc))}catch(e3){}render()}
+    if(t.dataset.rpvor!==undefined){var vm=t.dataset.rpvor;vorOk(function(x){return (x.d?mon(x.d):'')===vm});return}
+    if(t.dataset.rpacc){var a=t.dataset.rpacc;V.acc[a]=t.getAttribute('aria-expanded')!=='true';try{localStorage.setItem(AKEY,JSON.stringify(V.acc))}catch(e3){}render()}
     else if(t.dataset.rparw){V.arw=t.dataset.rparw;render()}
     else if(t.dataset.rpevt){evOn=!evOn;try{localStorage.setItem(EVK,evOn?'1':'0')}catch(e4){}render();var sw=document.querySelector('.rp-sw');if(sw)sw.focus()}
     else if(t.dataset.rpm){V.m=t.dataset.rpm;render()}
@@ -886,6 +969,8 @@
         /* Bilder, die bisher nur in diesem Browser lagen, einmal für alle hochladen */
         Object.keys(PI).forEach(function(id){if(byId(id))imgShare(id,true)})}).catch(function(){});
       fetch('data/feed_edeka_berlin.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(f){if(f&&f.posts){FD=f;feed()}}).catch(function(){});
+      fetch('data/social/ergebnisse.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(x){if(x&&x.posts){ERG=x.posts;render()}}).catch(function(){});
+      fetch('data/social/analyse.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(x){if(x&&x.normal){NORMAL=x.normal;render()}}).catch(function(){});
       fetch('data/artikelplanung.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(a){if(a&&a.weeks){ART=a.weeks;D.artQuelle=a.quelle;render()}}).catch(function(){});
     }).catch(function(){var r=$('rp');if(r)r.innerHTML='<p class="sub2">Redaktionsplan konnte nicht geladen werden (data/redaktionsplan.json).</p>'});
   }

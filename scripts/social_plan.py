@@ -120,12 +120,24 @@ def einstellungen():
 
 
 # ---------------------------------------------------------------- Analyse (täglich, ohne LLM)
+def ergebnisse(feed):
+    """Likes/Kommentare aller je gesehenen Beiträge von @edeka.berlin sammeln: der Feed liefert nur die letzten 12."""
+    alt = lade('social/ergebnisse.json', {'posts': {}})
+    posts = alt.get('posts', {})
+    for p in feed.get('posts', []):
+        if p.get('code'):
+            posts[p['code']] = {k: p.get(k) for k in ('url', 'ts', 'kind', 'likes', 'kommentare')}
+    with open(os.path.join(DATA, 'social', 'ergebnisse.json'), 'w', encoding='utf-8') as f:
+        json.dump({'stand': feed.get('stand'), 'posts': posts}, f, ensure_ascii=False, indent=1)
+
+
 def analyse():
     seit90 = (heute() - timedelta(days=90)).isoformat()
     posts = K.konto_posts(ROOT, KONTO, seit90)
     kz = K.auswerten(posts, 'Likes + Kommentare (öffentlich); bei Gewinnspielen nur Likes')
     med = kz['median']
     feed = lade('feed_edeka_berlin.json', {})
+    ergebnisse(feed)
     stand = feed.get('stand') or heute().isoformat()
     bis = date.fromisoformat(stand[:10])
     von = bis - timedelta(days=6)

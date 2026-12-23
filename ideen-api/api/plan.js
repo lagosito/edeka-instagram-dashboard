@@ -3,6 +3,7 @@
 // bzw. ein Vorschaubild nach img/plan/<Karten-ID>.jpg. Gleicher GITHUB_TOKEN wie /api/ideen (Actions: Read and write).
 const REPO = 'lagosito/edeka-instagram-dashboard';
 const ORIGINS = ['https://edeka-dashboard.makehappen.de', 'https://lagosito.github.io'];
+const zlib = require('zlib');
 const KARTE = /^[\w-]{1,40}$/;
 const MAX = 60000; // GitHub erlaubt höchstens 65 535 Zeichen pro workflow_dispatch
 
@@ -36,8 +37,10 @@ function pruefen(b) {
   }
   if (b.art === 'freigabe') {
     if (!KARTE.test(b.id || '')) return { fehler: 'Video-ID ungültig' };
-    if (!['ok', 'frei'].includes(b.st)) return { fehler: 'Status ungültig' };
-    return { auftrag: { art: 'freigabe', id: b.id, st: b.st } };
+    if (!['ok', 'frei', 'aend'].includes(b.st)) return { fehler: 'Status ungültig' };
+    const k = typeof b.k === 'string' ? b.k.trim().slice(0, 1000) : '';
+    if (b.st === 'aend' && !k) return { fehler: 'Kommentar fehlt' };
+    return { auftrag: b.st === 'aend' ? { art: 'freigabe', id: b.id, st: b.st, k } : { art: 'freigabe', id: b.id, st: b.st } };
   }
   return { fehler: 'Unbekannte Art' };
 }
@@ -54,7 +57,9 @@ module.exports = async (req, res) => {
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = null; } }
   const p = pruefen(b);
   if (p.fehler) return res.status(p.status || 400).json({ fehler: p.fehler });
-  const auftrag = JSON.stringify(p.auftrag);
+  let auftrag = JSON.stringify(p.auftrag);
+  /* Großer Plan: gepackt schicken, damit er auch mit vielen Karten und Captions unter der Grenze von GitHub bleibt */
+  if (p.auftrag.art === 'plan' && auftrag.length > 20000) auftrag = JSON.stringify({ art: 'plan', base: p.auftrag.base, gz: zlib.gzipSync(JSON.stringify(p.auftrag.plan)).toString('base64') });
   if (auftrag.length > MAX) return res.status(413).json({ fehler: 'Zu groß für einen Auftrag' });
 
   const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/plan.yml/dispatches`, {
