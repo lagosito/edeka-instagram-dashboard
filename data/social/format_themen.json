@@ -287,6 +287,16 @@
      "hook": "So filetiert die Theke eine Dorade",
      "idee": "17 s von oben auf Schiefer: Hände schuppen, schneiden und filetieren eine ganze Dorade, bis das saubere Filet liegt.",
      "ch": "Reel · 17 s"
+    },
+    {
+     "id": "fmt-theke-rouladen",
+     "f": "reel",
+     "v": "video/format/EDEKA_Frische_Theke_Rouladen_30s.mp4",
+     "dl": "video/download/EDEKA_Frische_Theke_Rouladen_30s.mp4",
+     "st": "frei",
+     "hook": "So rollt die Theke eine Roulade",
+     "idee": "30 s an der Fleischtheke: Die Mitarbeiterin klopft das Fleisch, bestreicht es mit Senf, legt Speck und Gurke darauf, rollt es auf und zeigt die fertige Roulade in die Kamera.",
+     "ch": "Reel · 30 s"
     }
    ]
   },
