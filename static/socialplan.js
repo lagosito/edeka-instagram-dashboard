@@ -99,6 +99,7 @@
 
   function render(a, w, f, v, st){
     var el=document.getElementById('sp'); if(!el)return;
+    if(!window.TEAM){fgButtons();return} /* Kundenansicht: Ideen-Werkstatt gar nicht erst aufbauen, nur die Zahl am Tab Freigabe */
     /* Ohne Auswertung (analyse.json nicht geladen) trotzdem Format-Ideen und Ideen-Werkstatt zeigen, nur ohne die Analyse-Blöcke */
     var ohneA=!a; a=a||{};
     /* Seite ab 18.12.2026: Ideen-Werkstatt zuerst, dann Format-Ideen (Raster wie im Wochenplan),
@@ -133,11 +134,12 @@
   var FRG={}, FGQ=[], FGBUSY=false, FGMSG={}, PAPI2='https://edeka-ideen.vercel.app/api/plan';
   function fgSt(id,def){return (FRG[id]&&FRG[id].st)||def}
   function fgButtons(){
-    document.querySelectorAll('#spfmt [data-fgid]').forEach(function(c){
-      var id=c.getAttribute('data-fgid'), st=fgSt(id,'frei'), tg=c.querySelectorAll('.w-tags .w-tg')[2]; if(!tg)return;
+    if(window.freiZahl)window.freiZahl('video',freiListe().filter(function(x){return x.st!=='ok'}).length);
+    document.querySelectorAll('#spfmt [data-fgid],#spfrei [data-fgid]').forEach(function(c){
+      var id=c.getAttribute('data-fgid'), st=fgSt(id,'frei'), kd=!!c.closest('#spfrei'), tg=c.querySelector('.ft-fg')||c.querySelectorAll('.w-tags .w-tg')[2]; if(!tg)return;
       var b=document.createElement('button');b.type='button';b.className='w-tg o ft-fg'+(st==='ok'?' ok':'');b.setAttribute('data-fg',id);
       b.setAttribute('aria-pressed',st==='ok');
-      b.innerHTML='<span class="wp-dot" style="background:'+(st==='ok'?'#0CA678':'#2A60FF')+'"></span>'+(st==='ok'?'✓ Freigegeben':'Zur Freigabe');
+      b.innerHTML='<span class="wp-dot" style="background:'+(st==='ok'?'#0CA678':'#2A60FF')+'"></span>'+(st==='ok'?'✓ Freigegeben':kd?'Freigeben':'Zur Freigabe');
       b.title=st==='ok'?'Freigegeben. Klicken, um die Freigabe zurückzunehmen.':'Klicken zum Freigeben';
       tg.replaceWith(b);
       var old=c.querySelector('.ft-fgm');if(old)old.remove();
@@ -154,6 +156,8 @@
       .catch(function(){FGMSG[a.id]='Speichern hat nicht geklappt. Bitte später noch mal klicken.';FGBUSY=false;fgButtons();fgNext()});
   }
   function fgWait(a,t0){
+    /* GitHub hält nur einen wartenden Lauf: ist unser Auftrag nach 3 Minuten nicht da, einmal neu schicken */
+    if(Date.now()-t0>3*60000&&!a.neu){a.neu=1;fetch(PAPI2,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({art:'freigabe',id:a.id,st:a.st})}).catch(function(){})}
     if(Date.now()-t0>8*60000){FGMSG[a.id]='Dauert länger als üblich. Seite später neu laden.';FGBUSY=false;fgButtons();fgNext();return}
     setTimeout(function(){fetch('data/social/freigaben.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
       var x=j&&j.freigaben&&j.freigaben[a.id];
@@ -161,7 +165,7 @@
         setTimeout(function(){if(FGMSG[a.id]&&/gespeichert\.|zurückgenommen\./.test(FGMSG[a.id])){delete FGMSG[a.id];fgButtons()}},6000);fgNext()}
       else fgWait(a,t0)}).catch(function(){fgWait(a,t0)})},12000);
   }
-  document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#spfmt [data-fg]');if(!b)return;
+  document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#spfmt [data-fg],#spfrei [data-fg]');if(!b)return;
     var id=b.getAttribute('data-fg'), st=fgSt(id,'frei');
     if(st==='ok'){if(!window.confirm('Freigabe für dieses Video zurücknehmen?'))return;fgSet(id,'frei')}else fgSet(id,'ok')});
   /* Video anklicken: Pop-up mit nur diesem Video, groß, mit Ton und Steuerung. Schließen: ×, Klick daneben oder Esc. */
@@ -170,15 +174,15 @@
     var d=document.createElement('div');d.id='spvp';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Video');
     d.innerHTML='<button type="button" class="x" aria-label="Schließen">×</button><video src="'+esc(src)+'" controls autoplay playsinline></video>';
     document.body.appendChild(d);document.body.style.overflow='hidden';
-    document.querySelectorAll('#spfmt .ft-vid video').forEach(function(v){v.pause()});
+    document.querySelectorAll('.ft-vid video').forEach(function(v){v.pause()});
     d.querySelector('.x').focus();
   }
   function vpClose(){var d=document.getElementById('spvp');if(!d)return;var v=d.querySelector('video');if(v)v.pause();d.remove();document.body.style.overflow='';
-    document.querySelectorAll('#spfmt .ft-vid video').forEach(function(v){var p=v.play();if(p&&p.catch)p.catch(function(){})})}
+    document.querySelectorAll('.ft-vid video').forEach(function(v){if(!v.offsetParent)return;var p=v.play();if(p&&p.catch)p.catch(function(){})})}
   document.addEventListener('click',function(ev){
     var vp=document.getElementById('spvp');
     if(vp){if(ev.target===vp||ev.target.closest('#spvp .x'))vpClose();return}
-    var c=ev.target.closest&&ev.target.closest('#spfmt .ft-vid .w-ph');if(!c)return;
+    var c=ev.target.closest&&ev.target.closest('#spfmt .ft-vid .w-ph,#spfrei .ft-vid .w-ph');if(!c)return;
     var v=c.querySelector('video');if(v){ev.preventDefault();vpOpen(v.getAttribute('src'))}
   });
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape')vpClose()});
@@ -199,12 +203,8 @@
           +(i.idee?'<p>'+esc(i.idee)+'</p>':'')+(/^https:\/\//.test(i.link||'')?'<a class="gl" href="'+esc(i.link)+'" target="_blank" rel="noopener">Link öffnen &#8599;</a>':'')+'</div>'}).join('')+'</div>';
     }).catch(function(){});
   }
-  /* Format-Ideen nach Themen (data/social/format_themen.json): Titel, was man sieht, zwei Videos als Reel-Mockup, Trennlinie. */
-  function themenRender(){
-    var el=document.getElementById('spfmt'); if(!el)return;
-    var M=window.WPMOCK;
-    if(!M){el.innerHTML='<p class="sub2">Format-Ideen werden geladen …</p>';setTimeout(themenRender,300);return}
-    if(!document.getElementById('spfmt-css')){var s=document.createElement('style');s.id='spfmt-css';s.textContent=M.css
+  function fmtCss(M){
+    if(!document.getElementById('spfmt-css')){var s=document.createElement('style');s.id='spfmt-css';s.textContent=(M.css
       +'#spfmt .ft-row{display:grid;grid-template-columns:repeat(3,minmax(0,310px)) minmax(0,1fr);column-gap:28px;row-gap:18px;padding:24px 0;border-top:1px solid #E1DED6;align-items:start}'
       +'#spfmt .ft-vid .w-sc{aspect-ratio:9/16;border-radius:14px;background:#000}#spfmt .ft-vid .w-fr{background:none;padding:0;box-shadow:0 8px 22px rgba(22,21,15,.16);border-radius:14px}#spfmt .ft-vid .w-med video{object-fit:contain;background:#000}'
       +'#spfmt .ft-fg{cursor:pointer;font:inherit;border:1px solid #2A60FF;color:#2A60FF;background:#fff;font-weight:600}#spfmt .ft-fg:hover{background:#E9EEFF}#spfmt .ft-fg.ok{border-color:#0CA678;color:#fff;background:#0CA678}#spfmt .ft-fg.ok .wp-dot{background:#fff!important}#spfmt .ft-fg:focus-visible{outline:2px solid #2A60FF;outline-offset:2px}#spfmt .ft-fgm{font-size:12px;color:#2A60FF;font-weight:600;margin-top:-2px}'
@@ -219,15 +219,41 @@
       +'#spfmt .ft-dl{display:inline-flex;white-space:nowrap;align-items:center;gap:6px;margin-top:10px;padding:8px 14px;border-radius:999px;border:1px solid #16150F;color:#16150F;background:#fff;font-size:13px;font-weight:600;text-decoration:none}#spfmt .ft-dl:hover{background:#16150F;color:#fff}#spfmt .ft-dl:focus-visible{outline:2px solid #2A60FF;outline-offset:2px}'
       +'#spfmt .ft-tx{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}#spfmt .ft-tx h4{font-size:22px;letter-spacing:-.4px;margin:0}#spfmt .ft-tx p{font-size:15px;line-height:1.4;margin:0;color:#16150F}#spfmt .ft-tx .w-tg{font-size:11px;padding:3px 8px;align-self:center}'
       +'#spfmt .wp-cell .w-hk{font-size:15px}#spfmt .wp-cell .w-id{font-size:13.5px}#spfmt .wp-cell .w-tg{font-size:11px;padding:3px 8px}#spfmt .ft-nr{font-size:12px;font-weight:700;color:#6E6A60;letter-spacing:.06em}'
-      +'@media(max-width:860px){#spfmt .ft-row{grid-template-columns:repeat(2,minmax(0,1fr))}#spfmt .ft-tx{grid-column:1/-1}}';
+      +'@media(max-width:860px){#spfmt .ft-row{grid-template-columns:repeat(2,minmax(0,1fr))}#spfmt .ft-tx{grid-column:1/-1}}').replace(/#spfmt/g,':is(#spfmt,#spfrei)')
+      +'#spfrei .ft-row{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));row-gap:36px}#spfrei .fr-t{display:block;font-size:13px;font-weight:700;color:#6E6A60;margin:0 0 8px}#spfrei .ft-fg{font-size:14px!important;padding:9px 18px!important;min-height:40px;background:#2A60FF;color:#fff}#spfrei .ft-fg .wp-dot{display:none}#spfrei .ft-fg:hover{background:#1D4FE0}#spfrei .ft-fg.ok{background:#0B7F5C;border-color:#0B7F5C}@media(max-width:560px){#spfrei .ft-row{grid-template-columns:minmax(0,1fr)}}';
       document.head.appendChild(s)}
+  }
+  function kachel(t,v){var M=window.WPMOCK;var p={};for(var k in v)p[k]=v[k];p.f=p.f||'reel';p.bo=p.bo||t.bo;p.st=p.st||'idee';if(p.v&&(p.st==='frei'||p.st==='ok')){p.st=fgSt(p.id,p.st);p._fg=1}p.ch=p.ch||'Instagram Reel';var dl=p.dl||p.v||p.img;if(p.feed&&p.v){var b2=M.bo(p.bo);return '<div class="wp-cell ft-vid ft-feed"'+(p._fg?' data-fgid="'+esc(p.id)+'"':'')+'><div class="w-ph"><video src="'+esc(p.v)+'" muted loop autoplay playsinline preload="metadata" style="aspect-ratio:'+esc(p.feed)+'"></video></div>'+'<div class="ft-fmeta"><span class="w-tg" style="--b:'+b2.c+'">'+esc(b2.n)+'</span><span class="ft-fch">'+esc(p.ch||'')+'</span>'+(p._fg?'<span class="ft-fg"></span>':'')+'</div><b class="ft-fhk">'+esc(p.hook||'')+'</b><p class="ft-fid">'+esc(p.idee||'')+'</p>'+(dl?'<a class="ft-dl" href="'+esc(dl)+'" download="'+esc(dl.split('/').pop())+'">&#8595; Video herunterladen</a>':'')+'</div>'}return '<div class="wp-cell'+(p.v||p.img?' ft-vid':'')+'"'+(p._fg?' data-fgid="'+esc(p.id)+'"':'')+'>'+M.item(p)+(dl?'<a class="ft-dl" href="'+esc(dl)+'" download="'+esc(dl.split('/').pop())+'">&#8595; '+(/\.(jpe?g|png)$/i.test(dl)?'Bild':'Video')+' herunterladen</a>':'')+'</div>'}
+  /* Freigabe (Tab s10, einziger zweiter Tab der Kundenansicht): alle Videos mit Status „frei“ oder „ok“ aus den Format-Ideen */
+  function freiListe(){
+    var L=[];((FTH&&FTH.themen)||[]).forEach(function(t){(t.videos||[]).forEach(function(v){if(v.v&&(v.st==='frei'||v.st==='ok'))L.push({t:t,v:v,st:fgSt(v.id,v.st)})})});
+    return L;
+  }
+  var FREIDA=false;
+  function freiRender(){
+    var el=document.getElementById('spfrei'); if(!el||FREIDA)return;
+    var M=window.WPMOCK; if(!M||!FTH){setTimeout(freiRender,300);return}
+    FREIDA=true; fmtCss(M);
+    var L=freiListe(), offen=L.filter(function(x){return x.st!=='ok'}), ok=L.filter(function(x){return x.st==='ok'});
+    function gruppen(l){return '<div class="ft-row">'+l.map(function(x){return '<div class="fr-z"><span class="fr-t" title="'+esc(x.t.was)+'">'+esc(x.t.titel)+'</span>'+kachel(x.t,x.v)+'</div>'}).join('')+'</div>'}
+    el.innerHTML='<div class="card span6"><h3>Videos</h3><p class="hint">Video anklicken zum Ansehen mit Ton. „Freigeben“ heißt: Wir dürfen es posten.</p>'+(offen.length?gruppen(offen):'<div class="sp-empty">Alles freigegeben. Gerade wartet kein Video.</div>')+'</div>'
+      +(ok.length?'<details class="card span6 rp-fold"><summary><span class="cv" aria-hidden="true">›</span><h3>Schon freigegeben</h3><span class="sm">'+ok.length+(ok.length===1?' Video':' Videos')+'</span></summary>'+gruppen(ok)+'</details>':'');
+    fgButtons();
+  }
+  window.freiRender=freiRender;
+  /* Format-Ideen nach Themen (data/social/format_themen.json): Titel, was man sieht, zwei Videos als Reel-Mockup, Trennlinie. */
+  function themenRender(){
+    var el=document.getElementById('spfmt'); if(!el)return;
+    var M=window.WPMOCK;
+    if(!M){el.innerHTML='<p class="sub2">Format-Ideen werden geladen …</p>';setTimeout(themenRender,300);return}
+    fmtCss(M);
     var T=(FTH&&FTH.themen)||[];
     if(!T.length){el.innerHTML='<div class="sp-empty">Noch keine Format-Ideen.</div>';return}
     el.innerHTML='<p class="hint" style="margin:0 0 4px">Formate, die gut passen könnten, je Thema mit Videos oder Video-Ideen. Noch nicht im Redaktionsplan.</p><div id="spgast"></div>'
       +T.map(function(t,i){var b=M.bo(t.bo);
         return '<div class="ft-row"><div class="ft-tx"><span class="ft-nr">'+String(i+1).padStart(2,'0')+'</span><h4>'+esc(t.titel)+'</h4><p>'+esc(t.was)+'</p>'
           +'<span class="w-tg" style="--b:'+b.c+'">'+esc(b.n)+'</span></div>'
-          +(t.videos||[]).map(function(v){var p={};for(var k in v)p[k]=v[k];p.f=p.f||'reel';p.bo=p.bo||t.bo;p.st=p.st||'idee';if(p.v&&(p.st==='frei'||p.st==='ok')){p.st=fgSt(p.id,p.st);p._fg=1}p.ch=p.ch||'Instagram Reel';var dl=p.dl||p.v||p.img;if(p.feed&&p.v){var b2=M.bo(p.bo);return '<div class="wp-cell ft-vid ft-feed"><div class="w-ph"><video src="'+esc(p.v)+'" muted loop autoplay playsinline preload="metadata" style="aspect-ratio:'+esc(p.feed)+'"></video></div>'+'<div class="ft-fmeta"><span class="w-tg" style="--b:'+b2.c+'">'+esc(b2.n)+'</span><span class="ft-fch">'+esc(p.ch||'')+'</span></div><b class="ft-fhk">'+esc(p.hook||'')+'</b><p class="ft-fid">'+esc(p.idee||'')+'</p>'+(dl?'<a class="ft-dl" href="'+esc(dl)+'" download="'+esc(dl.split('/').pop())+'">&#8595; Video herunterladen</a>':'')+'</div>'}return '<div class="wp-cell'+(p.v||p.img?' ft-vid':'')+'"'+(p._fg?' data-fgid="'+esc(p.id)+'"':'')+'>'+M.item(p)+(dl?'<a class="ft-dl" href="'+esc(dl)+'" download="'+esc(dl.split('/').pop())+'">&#8595; '+(/\.(jpe?g|png)$/i.test(dl)?'Bild':'Video')+' herunterladen</a>':'')+'</div>'}).join('')+'</div>'}).join('');
+          +(t.videos||[]).map(function(v){return kachel(t,v)}).join('')+'</div>'}).join('');
     gastRender();
     fgButtons();
   }
@@ -446,7 +472,7 @@
           +((x.skript&&x.skript.length)?'<div><i>Skript</i><table>'+x.skript.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'}).join('')+'</table></div>':'')
           +((x.slides&&x.slides.length)?'<div><i>Slides</i><table>'+x.slides.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'}).join('')+'</table></div>':'')
           +(x.produktion?'<div><i>Produktion</i>'+esc(WEG[x.produktion.weg]||x.produktion.weg)+(x.produktion.notiz?': '+esc(x.produktion.notiz):'')+'</div>':'')
-          +(x.ar?'<div><i>Artikel</i>'+esc(x.ar)+'</div>':'')
+          +(x.ar?'<div><i>Artikel</i>'+esc([].concat(x.ar).join(' · '))+'</div>':'')
           +(x.format?'<div><i>Format</i>'+esc(x.format)+(x.regal==='testen'?' (Test)':'')+'</div>':'')
           +(x.warum?'<div><i>Warum</i>'+esc(x.warum)+'</div>':'')
           +((x.klaeren&&x.klaeren.length)?'<div><i>Zu klären</i>'+x.klaeren.map(esc).join(' · ')+'</div>':'')

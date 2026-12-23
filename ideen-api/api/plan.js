@@ -22,8 +22,10 @@ function pruefen(b) {
     const p = b.plan;
     if (!p || !Array.isArray(p.entries) || p.entries.length > 500) return { fehler: 'Plan ungültig' };
     if (typeof p.updated !== 'string' || !/^\d{4}-\d{2}-\d{2}T/.test(p.updated)) return { fehler: 'Zeitstempel fehlt' };
+    /* Schutz: Das Dashboard schickt den Stand mit, auf dem die Änderung beruht. Fehlt er, ist es eine alte offene Seite, die fremde Karten überschreiben würde. */
+    if (!('base' in b) || (b.base !== null && typeof b.base !== 'string')) return { status: 409, fehler: 'Alte Version des Dashboards, bitte Seite neu laden' };
     const plan = { entries: p.entries, weekNotes: p.weekNotes || {}, holidays: p.holidays || {}, updated: p.updated };
-    return { auftrag: { art: 'plan', plan } };
+    return { auftrag: { art: 'plan', base: b.base, plan } };
   }
   if (b.art === 'bild' || b.art === 'bild-weg') {
     if (!KARTE.test(b.id || '')) return { fehler: 'Karten-ID ungültig' };
@@ -51,7 +53,7 @@ module.exports = async (req, res) => {
   let b = req.body;
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = null; } }
   const p = pruefen(b);
-  if (p.fehler) return res.status(400).json({ fehler: p.fehler });
+  if (p.fehler) return res.status(p.status || 400).json({ fehler: p.fehler });
   const auftrag = JSON.stringify(p.auftrag);
   if (auftrag.length > MAX) return res.status(413).json({ fehler: 'Zu groß für einen Auftrag' });
 

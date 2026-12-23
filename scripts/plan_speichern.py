@@ -22,7 +22,7 @@ def fail(msg):
     sys.exit(1)
 
 
-def plan(p):
+def plan(p, base=''):
     if not isinstance(p, dict) or not isinstance(p.get('entries'), list) or len(p['entries']) > 500:
         fail('Plan ungültig')
     for e in p['entries']:
@@ -30,6 +30,11 @@ def plan(p):
             fail('Karte ungültig: %r' % (e.get('id') if isinstance(e, dict) else e))
     with open(PLAN, encoding='utf-8') as f:
         d = json.load(f)
+    # Zwischendurch hat jemand anders gespeichert: nichts überschreiben. Das Dashboard merkt es,
+    # führt beide Stände zusammen und schickt den Auftrag neu.
+    if base != '' and base != d.get('updated'):
+        print('Nicht gespeichert: beruht auf Stand %s, aktuell ist %s' % (base, d.get('updated')))
+        return
     for k in ('entries', 'weekNotes', 'holidays', 'updated'):
         if k in p:
             d[k] = p[k]
@@ -92,7 +97,7 @@ if __name__ == '__main__':
         fail('Auftrag ist kein JSON')
     art = a.get('art')
     if art == 'plan':
-        plan(a.get('plan'))
+        plan(a.get('plan'), a.get('base', ''))
     elif art == 'bild':
         bild(a.get('id'), a.get('bild') or '')
     elif art == 'bild-weg':
