@@ -593,6 +593,18 @@
    "st": "z",
    "o": null,
    "bo": "frequenz"
+  },
+  {
+   "id": "nmxzyd4z5mxr",
+   "d": "2027-01-15",
+   "t": "",
+   "ch": "reel",
+   "ti": "Starter Grüne Woche Video Vorstellung",
+   "de": "",
+   "src": "",
+   "st": "z",
+   "o": "2027-01-15",
+   "bo": null
   }
  ],
  "weekNotes": {
@@ -608,7 +620,7 @@
   "2026-12-26",
   "2027-01-01"
  ],
- "updated": "2026-12-23T09:47:13.046Z",
+ "updated": "2026-12-23T09:51:03.281Z",
  "campaigns": [
   {
    "id": "bw",
