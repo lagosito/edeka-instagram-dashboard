@@ -359,8 +359,8 @@
   function fgBadge(e,lang){var f=fgOf(e);return f?'<em class="rp-fg '+f+'" title="Video: '+FGN[f]+'">'+FGI[f]+(lang?' '+FGN[f]:'')+'</em>':''}
   function safeUrl(u){return /^https:\/\/[^\s"'<>]+$/.test(u||'')?u:''}
   function fgWann(t){if(!t)return '';var d=new Date(t);return d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})+', '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr'}
-  function fgList(){
-    var l=D.entries.filter(fgOf), ord={offen:0,aend:1,ok:2};
+  function fgList(nur){
+    var l=D.entries.filter(function(e){return fgOf(e)&&!(nur&&e.d&&e.d<today())}), ord={offen:0,aend:1,ok:2};
     if(!l.length)return '<p class="sub2" style="margin:0">Noch keine Videos zur Freigabe. make happen trägt den Frame.io-Link in der Karte ein, dann erscheint sie hier.</p>';
     l.sort(function(a,b){return ord[fgOf(a)]-ord[fgOf(b)]||String(a.d||'9').localeCompare(String(b.d||'9'))});
     return '<div class="rp-fgl">'+l.map(function(e){return '<button class="rp-fgr" data-rpi="'+esc(e.id)+'">'+fgBadge(e,true)+'<b>'+esc(e.ti)+'</b><small>'+(e.d?fmt(e.d):'ohne Termin')+'</small></button>'}).join('')+'</div>';
@@ -661,7 +661,7 @@
     var root=$('rp'); if(!root||!D)return;
     var cnt=function(c){return D.entries.filter(function(e){return e.ch===c&&inM(e)}).length};
     clipBar();
-    var fr=$('rpfrei'), fn=D.entries.filter(fgOf); if(fr)fr.innerHTML=fn.length?'<div class="card span6"><h3>Geplante Posts</h3><p class="hint">Post anklicken, Video ansehen, dann freigeben oder eine Änderung wünschen.</p>'+fgList()+'</div>':'';
+    var fr=$('rpfrei'), fn=D.entries.filter(function(e){return fgOf(e)&&!(e.d&&e.d<today())}); if(fr)fr.innerHTML=fn.length?'<div class="card span6"><h3>Geplante Posts</h3><p class="hint">Post anklicken, Video ansehen, dann freigeben oder eine Änderung wünschen.</p>'+fgList(true)+'</div>':'';
     if(window.freiZahl)window.freiZahl('plan',fn.filter(function(e){return fgOf(e)==='offen'}).length);
     root.innerHTML = (window.TEAM?acc('fg','Video-Freigaben',sumFg(),fgList()):'')
       + acc('ka','Kampagnen',sumKa(),campaigns())

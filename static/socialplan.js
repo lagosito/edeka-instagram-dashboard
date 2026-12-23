@@ -129,25 +129,28 @@
   /* Format-Ideen: Ideen aus dem Wochenplan (data/social/wochenplan.json → formate) und Testformate
      (data/social/formate.json, Regal „testen“), jeweils als Instagram-Mockup wie im Wochenplan. */
   var WPD=null;
-  /* Freigabe direkt am Video: „Zur Freigabe“ anklicken → „Freigegeben“. Gespeichert für alle über
+  /* Freigabe in zwei Schritten: Das Team schickt ein Video in der Ideen-Werkstatt mit „Zur Freigabe“ an den Kunden (frei → an),
+     erst dann steht es im Tab Freigabe; dort gibt der Kunde es frei (an → ok). Gespeichert für alle über
      edeka-ideen.vercel.app/api/plan (art: freigabe) → data/social/freigaben.json. Aufträge nacheinander, wie beim Redaktionsplan. */
   var FRG={}, FGQ=[], FGBUSY=false, FGMSG={}, PAPI2='https://edeka-ideen.vercel.app/api/plan';
   function fgSt(id,def){return (FRG[id]&&FRG[id].st)||def}
   function fgButtons(){
-    if(window.freiZahl)window.freiZahl('video',freiListe().filter(function(x){return x.st!=='ok'}).length);
+    if(window.freiZahl)window.freiZahl('video',freiListe().filter(function(x){return x.st==='an'}).length);
     document.querySelectorAll('#spfmt [data-fgid],#spfrei [data-fgid]').forEach(function(c){
       var id=c.getAttribute('data-fgid'), st=fgSt(id,'frei'), kd=!!c.closest('#spfrei'), tg=c.querySelector('.ft-fg')||c.querySelectorAll('.w-tags .w-tg')[2]; if(!tg)return;
       var b=document.createElement('button');b.type='button';b.className='w-tg o ft-fg'+(st==='ok'?' ok':'');b.setAttribute('data-fg',id);
       b.setAttribute('aria-pressed',st==='ok');
-      b.innerHTML='<span class="wp-dot" style="background:'+(st==='ok'?'#0CA678':'#2A60FF')+'"></span>'+(st==='ok'?'✓ Freigegeben':kd?'Freigeben':'Zur Freigabe');
-      b.title=st==='ok'?'Freigegeben. Klicken, um die Freigabe zurückzunehmen.':'Klicken zum Freigeben';
+      b.innerHTML='<span class="wp-dot" style="background:'+(st==='ok'?'#0CA678':'#2A60FF')+'"></span>'+(st==='ok'?'✓ Freigegeben':kd?'Freigeben':st==='an'?'Beim Kunden':'Zur Freigabe');
+      b.title=st==='ok'?'Freigegeben. Klicken, um die Freigabe zurückzunehmen.':kd?'Klicken zum Freigeben':st==='an'?'Liegt beim Kunden zur Freigabe. Klicken, um es zurückzuholen.':'An den Kunden zur Freigabe schicken';
+      if(!kd&&st==='an')b.classList.add('an');
       tg.replaceWith(b);
       var old=c.querySelector('.ft-fgm');if(old)old.remove();
       var m=FGMSG[id]; if(m){var n=document.createElement('div');n.className='ft-fgm';n.setAttribute('role','status');n.textContent=m;b.parentNode.after(n)}
     });
   }
+  function frgAlt(){try{return JSON.parse(FRGROH||'{}')||{}}catch(e){return {}}}
   function fgSet(id,st){
-    FRG[id]={st:st};FGMSG[id]='Wird für alle gespeichert …';FGQ.push({id:id,st:st});fgButtons();fgNext();
+    FRG[id]={st:st};FGMSG[id]='Wird für alle gespeichert …';FGQ.push({id:id,st:st,vor:JSON.stringify(frgAlt()[id]||null)});fgButtons();freiNeu();fgNext();
   }
   function fgNext(){
     if(FGBUSY||!FGQ.length)return; FGBUSY=true; var a=FGQ.shift();
@@ -161,13 +164,27 @@
     if(Date.now()-t0>8*60000){FGMSG[a.id]='Dauert länger als üblich. Seite später neu laden.';FGBUSY=false;fgButtons();fgNext();return}
     setTimeout(function(){fetch('data/social/freigaben.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
       var x=j&&j.freigaben&&j.freigaben[a.id];
-      if(x&&x.st===a.st){if(!FGQ.some(function(q){return q.id===a.id}))FGMSG[a.id]=a.st==='ok'?'Für alle gespeichert.':'Freigabe zurückgenommen.';FGBUSY=false;fgButtons();
-        setTimeout(function(){if(FGMSG[a.id]&&/gespeichert\.|zurückgenommen\./.test(FGMSG[a.id])){delete FGMSG[a.id];fgButtons()}},6000);fgNext()}
+      /* Fertig, sobald unser Stand da ist, oder jemand ihn schon weitergeführt hat (z. B. der Kunde hat gleich freigegeben) */
+      if(x&&x.st!==a.st&&JSON.stringify(x)!==a.vor&&!FGQ.some(function(q){return q.id===a.id})){FRG[a.id]=x;a.st=x.st}
+      if(x&&x.st===a.st){FRGROH=JSON.stringify(j.freigaben);if(!FGQ.some(function(q){return q.id===a.id}))FGMSG[a.id]=a.st==='frei'?'Zurückgeholt, für alle gespeichert.':'Für alle gespeichert.';FGBUSY=false;fgButtons();
+        setTimeout(function(){if(FGMSG[a.id]&&/gespeichert\./.test(FGMSG[a.id])){delete FGMSG[a.id];fgButtons()}},6000);fgNext()}
       else fgWait(a,t0)}).catch(function(){fgWait(a,t0)})},12000);
   }
   document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#spfmt [data-fg],#spfrei [data-fg]');if(!b)return;
-    var id=b.getAttribute('data-fg'), st=fgSt(id,'frei');
-    if(st==='ok'){if(!window.confirm('Freigabe für dieses Video zurücknehmen?'))return;fgSet(id,'frei')}else fgSet(id,'ok')});
+    var id=b.getAttribute('data-fg'), st=fgSt(id,'frei'), kd=!!b.closest('#spfrei');
+    if(st==='ok'){if(!window.confirm('Freigabe für dieses Video zurücknehmen?'))return;fgSet(id,'an')}
+    else if(kd)fgSet(id,'ok');
+    else if(st==='an'){if(!window.confirm('Video beim Kunden zurückholen? Es verschwindet dann aus dem Tab Freigabe.'))return;fgSet(id,'frei')}
+    else fgSet(id,'an')});
+  /* Stände der anderen nachladen, solange hier nichts gespeichert wird: so erscheint ein Video beim Kunden ohne Neuladen */
+  var FRGROH='';
+  function frgPull(){
+    if(document.hidden||FGBUSY||FGQ.length)return;
+    fetch('data/social/freigaben.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+      if(!j||!j.freigaben||FGBUSY||FGQ.length||JSON.stringify(j.freigaben)===FRGROH)return;
+      FRGROH=JSON.stringify(j.freigaben);FRG=j.freigaben;fgButtons();freiNeu()}).catch(function(){});
+  }
+  setInterval(frgPull,45000); window.addEventListener('focus',frgPull);
   /* Video anklicken: Pop-up mit nur diesem Video, groß, mit Ton und Steuerung. Schließen: ×, Klick daneben oder Esc. */
   function vpOpen(src){
     vpClose();
@@ -189,6 +206,51 @@
   var FTH=null;
 
   /* Gast-Ideen (data/social/gast_ideen.json): Ideen von außen, eingereicht über idee.html, oben in den Format-Ideen. */
+  /* Einreichen direkt in der Ideen-Werkstatt (Team-Ansicht). Gleicher Weg und gleicher Schlüsselspeicher wie idee.html:
+     jeder kann nur löschen, was er in diesem Browser eingereicht hat. */
+  var GAPI='https://edeka-ideen.vercel.app/api/gast', GKEY='edeka-gast-ideen';
+  function einStore(){try{return JSON.parse(localStorage.getItem(GKEY)||'{}')}catch(e){return {}}}
+  function einSave(o){try{localStorage.setItem(GKEY,JSON.stringify(o))}catch(e){}}
+  function einRnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,function(b){return 'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]}).join('')}
+  function einSend(b){return fetch(GAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.fehler||'Fehler '+r.status);return j})})}
+  function einRender(){
+    var el=document.getElementById('spein'); if(!el)return;
+    if(!document.getElementById('spein-css')){var c=document.createElement('style');c.id='spein-css';c.textContent=
+      '#spein{margin:12px 0 18px}#spein>button,#spein form button{font:600 15px/1.2 "Inter Tight",Inter,sans-serif;border:0;border-radius:999px;padding:13px 20px;min-height:46px;cursor:pointer;background:#2A60FF;color:#fff}#spein form button.o{background:#F2F0EB;color:#16150F}#spein button:disabled{opacity:.5}#spein button:focus-visible{outline:2px solid #2A60FF;outline-offset:2px}'
+      +'#spein form{background:#fff;border-radius:16px;padding:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;max-width:760px}#spein label{display:block;font-size:13px;font-weight:600;color:#5B574D}#spein .w{grid-column:1/-1}'
+      +'#spein input,#spein textarea,#spein select{display:block;width:100%;box-sizing:border-box;margin-top:5px;font:16px/1.4 "Inter Tight",Inter,sans-serif;min-height:44px;border:0;border-radius:10px;padding:9px 12px;background:#F2F0EB;color:#16150F}#spein textarea{min-height:90px;resize:vertical}#spein small{display:block;font-weight:500;margin-top:5px;color:#6E6A60}'
+      +'#spein .ms{font-weight:600;color:#2A60FF;margin:0}#spein .ms.err{color:#A3301B}#spgast .gd{background:#fff;font-family:inherit;cursor:pointer;border-color:#A3301B;color:#A3301B;margin-left:8px}@media(max-width:640px){#spein form{grid-template-columns:1fr}}';document.head.appendChild(c)}
+    el.innerHTML='<button type="button" data-einauf="1">+ Idee oder Video einreichen</button><div role="status"></div>';
+  }
+  function einForm(){
+    var el=document.getElementById('spein'), von='';try{von=localStorage.getItem(GKEY+'-von')||''}catch(e){}
+    el.innerHTML='<form autocomplete="off"><label>Dein Name<input name="von" maxlength="40" required value="'+esc(von)+'"></label>'
+      +'<label>Zu welchem Format?<select name="kategorie"><option value="">Neues Format</option>'+((FTH&&FTH.themen)||[]).map(function(t){return '<option>'+esc(t.titel)+'</option>'}).join('')+'</select></label>'
+      +'<label class="w">Titel<input name="titel" maxlength="120" required></label>'
+      +'<label class="w">Video-Link<input name="link" type="url" maxlength="500" placeholder="https://…"><small>Zum Beispiel aus Frame.io, Google Drive oder WeTransfer. Der Link muss für alle zu öffnen sein.</small></label>'
+      +'<label class="w">Die Idee<textarea name="idee" maxlength="1500" placeholder="Was sieht man? Wofür ist es gut?"></textarea></label>'
+      +'<div class="w"><button type="submit">Einreichen</button> <button type="button" class="o" data-einzu="1">Abbrechen</button></div><p class="w ms" role="status"></p></form>';
+    el.querySelector(von?'[name=titel]':'[name=von]').focus();
+  }
+  function einWarte(id,da,n){if(n<1)return;setTimeout(function(){fetch('data/social/gast_ideen.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+    if(((j&&j.ideen)||[]).some(function(i){return i.id===id})===da){gastRender();var m=document.querySelector('#spein [role=status]');if(m&&!document.querySelector('#spein form'))m.textContent='';if(!da){var S=einStore();delete S[id];einSave(S)}}else einWarte(id,da,n-1)}).catch(function(){einWarte(id,da,n-1)})},10000)}
+  document.addEventListener('submit',function(ev){
+    var f=ev.target.closest&&ev.target.closest('#spein form'); if(!f)return; ev.preventDefault();
+    var g=function(k){return f.elements[k].value.trim()}, ms=f.querySelector('.ms'), b={art:'neu',id:'g-'+einRnd(12),schluessel:einRnd(32),von:g('von'),titel:g('titel'),kategorie:g('kategorie'),idee:g('idee'),link:g('link')};
+    ms.className='w ms err';
+    if(!b.idee&&!b.link){ms.textContent='Bitte eine Idee schreiben oder einen Video-Link eintragen.';return}
+    if(b.link&&!/^https:\/\/[^\s"'<>]+$/.test(b.link)){ms.textContent='Der Link muss mit https:// beginnen.';return}
+    ms.className='w ms';ms.textContent='Wird gesendet …';var bt=f.querySelector('[type=submit]');bt.disabled=true;
+    einSend(b).then(function(){var S=einStore();S[b.id]={schluessel:b.schluessel,titel:b.titel};einSave(S);try{localStorage.setItem(GKEY+'-von',b.von)}catch(e){}
+      einRender();var m=document.querySelector('#spein [role=status]');m.style.cssText='margin-top:10px;font-weight:600;color:#1A7F37';m.textContent='Danke! „'+b.titel+'“ steht in 1 bis 2 Minuten hier, für alle im Team.';einWarte(b.id,true,30)})
+      .catch(function(e){bt.disabled=false;ms.className='w ms err';ms.textContent='Das hat nicht geklappt: '+e.message+'. Dein Text ist noch da, bitte noch einmal versuchen.'});
+  });
+  document.addEventListener('click',function(ev){
+    var t=ev.target.closest&&ev.target.closest('[data-einauf],[data-einzu],[data-einweg]'); if(!t)return;
+    if(t.hasAttribute('data-einauf')){einForm();return} if(t.hasAttribute('data-einzu')){einRender();return}
+    var id=t.getAttribute('data-einweg'), S=einStore(); if(!S[id]||!window.confirm('Diese Idee wirklich löschen?'))return;
+    t.disabled=true;t.textContent='Wird gelöscht …';einSend({art:'weg',id:id,schluessel:S[id].schluessel}).then(function(){einWarte(id,false,30)}).catch(function(){t.disabled=false;t.textContent='Löschen hat nicht geklappt, noch einmal';});
+  });
   function gastRender(){
     var el=document.getElementById('spgast');if(!el)return;
     fetch('data/social/gast_ideen.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():{ideen:[]}}).then(function(j){
@@ -198,9 +260,9 @@
         +'#spgast .gv{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#16150F;color:#fff}#spgast .gk{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:#F2F0EB;color:#45423A;margin-left:6px}'
         +'#spgast .gl{display:inline-flex;margin-top:10px;padding:7px 13px;border-radius:999px;border:1px solid #16150F;color:#16150F;font-size:12.5px;font-weight:600;text-decoration:none}#spgast .gl:hover{background:#16150F;color:#fff}';
         document.head.appendChild(s)}
-      el.innerHTML='<div class="ft-row"><div class="ft-tx"><span class="ft-nr">GÄSTE</span><h4>Ideen von außen</h4><p>Eingereicht von Partnern, noch nicht von uns geprüft.</p></div>'
+      el.innerHTML='<div class="ft-row"><div class="ft-tx"><span class="ft-nr">NEU</span><h4>Eingereichte Ideen</h4><p>Vom Team und von Partnern, noch nicht geprüft.</p></div>'
         +L.map(function(i){return '<div class="gi"><span class="gv">Idee von '+esc(i.von||'Gast')+'</span><span class="gk">'+esc(i.kategorie||'Neues Format')+'</span><b>'+esc(i.titel)+'</b>'
-          +(i.idee?'<p>'+esc(i.idee)+'</p>':'')+(/^https:\/\//.test(i.link||'')?'<a class="gl" href="'+esc(i.link)+'" target="_blank" rel="noopener">Link öffnen &#8599;</a>':'')+'</div>'}).join('')+'</div>';
+          +(i.idee?'<p>'+esc(i.idee)+'</p>':'')+(/^https:\/\//.test(i.link||'')?'<a class="gl" href="'+esc(i.link)+'" target="_blank" rel="noopener">Video / Link öffnen &#8599;</a>':'')+(einStore()[i.id]?'<button type="button" class="gl gd" data-einweg="'+esc(i.id)+'">Löschen</button>':'')+'</div>'}).join('')+'</div>';
     }).catch(function(){});
   }
   function fmtCss(M){
@@ -220,7 +282,7 @@
       +'#spfmt .ft-tx{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}#spfmt .ft-tx h4{font-size:22px;letter-spacing:-.4px;margin:0}#spfmt .ft-tx p{font-size:15px;line-height:1.4;margin:0;color:#16150F}#spfmt .ft-tx .w-tg{font-size:11px;padding:3px 8px;align-self:center}'
       +'#spfmt .wp-cell .w-hk{font-size:15px}#spfmt .wp-cell .w-id{font-size:13.5px}#spfmt .wp-cell .w-tg{font-size:11px;padding:3px 8px}#spfmt .ft-nr{font-size:12px;font-weight:700;color:#6E6A60;letter-spacing:.06em}'
       +'@media(max-width:860px){#spfmt .ft-row{grid-template-columns:repeat(2,minmax(0,1fr))}#spfmt .ft-tx{grid-column:1/-1}}').replace(/#spfmt/g,':is(#spfmt,#spfrei)')
-      +'#spfrei .ft-row{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));row-gap:36px}#spfrei .fr-t{display:block;font-size:13px;font-weight:700;color:#6E6A60;margin:0 0 8px}#spfrei .ft-fg{font-size:14px!important;padding:9px 18px!important;min-height:40px;background:#2A60FF;color:#fff}#spfrei .ft-fg .wp-dot{display:none}#spfrei .ft-fg:hover{background:#1D4FE0}#spfrei .ft-fg.ok{background:#0B7F5C;border-color:#0B7F5C}@media(max-width:560px){#spfrei .ft-row{grid-template-columns:minmax(0,1fr)}}';
+      +'#spfrei .ft-row{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));row-gap:36px}#spfmt .ft-fg.an{background:#2A60FF;color:#fff}#spfmt .ft-fg.an .wp-dot{background:#fff!important}#spfrei .fr-t{display:block;font-size:13px;font-weight:700;color:#6E6A60;margin:0 0 8px}#spfrei .ft-fg{font-size:14px!important;padding:9px 18px!important;min-height:40px;background:#2A60FF!important;color:#fff!important}#spfrei .w-tags,#spfrei .ft-fmeta{align-items:center}#spfrei .ft-fg .wp-dot{display:none}#spfrei .ft-fg:hover{background:#1D4FE0}#spfrei .ft-fg.ok{background:#0B7F5C!important;border-color:#0B7F5C}@media(max-width:560px){#spfrei .ft-row{grid-template-columns:minmax(0,1fr)}}';
       document.head.appendChild(s)}
   }
   function kachel(t,v){var M=window.WPMOCK;var p={};for(var k in v)p[k]=v[k];p.f=p.f||'reel';p.bo=p.bo||t.bo;p.st=p.st||'idee';if(p.v&&(p.st==='frei'||p.st==='ok')){p.st=fgSt(p.id,p.st);p._fg=1}p.ch=p.ch||'Instagram Reel';var dl=p.dl||p.v||p.img;if(p.feed&&p.v){var b2=M.bo(p.bo);return '<div class="wp-cell ft-vid ft-feed"'+(p._fg?' data-fgid="'+esc(p.id)+'"':'')+'><div class="w-ph"><video src="'+esc(p.v)+'" muted loop autoplay playsinline preload="metadata" style="aspect-ratio:'+esc(p.feed)+'"></video></div>'+'<div class="ft-fmeta"><span class="w-tg" style="--b:'+b2.c+'">'+esc(b2.n)+'</span><span class="ft-fch">'+esc(p.ch||'')+'</span>'+(p._fg?'<span class="ft-fg"></span>':'')+'</div><b class="ft-fhk">'+esc(p.hook||'')+'</b><p class="ft-fid">'+esc(p.idee||'')+'</p>'+(dl?'<a class="ft-dl" href="'+esc(dl)+'" download="'+esc(dl.split('/').pop())+'">&#8595; Video herunterladen</a>':'')+'</div>'}return '<div class="wp-cell'+(p.v||p.img?' ft-vid':'')+'"'+(p._fg?' data-fgid="'+esc(p.id)+'"':'')+'>'+M.item(p)+(dl?'<a class="ft-dl" href="'+esc(dl)+'" download="'+esc(dl.split('/').pop())+'">&#8595; '+(/\.(jpe?g|png)$/i.test(dl)?'Bild':'Video')+' herunterladen</a>':'')+'</div>'}
@@ -229,14 +291,16 @@
     var L=[];((FTH&&FTH.themen)||[]).forEach(function(t){(t.videos||[]).forEach(function(v){if(v.v&&(v.st==='frei'||v.st==='ok'))L.push({t:t,v:v,st:fgSt(v.id,v.st)})})});
     return L;
   }
-  var FREIDA=false;
+  var FREIDA=false, FRSIG='';
+  function freiSig(){return freiListe().filter(function(x){return x.st!=='frei'}).map(function(x){return x.v.id}).join()}
+  function freiNeu(){if(!FREIDA||freiSig()===FRSIG)return;FREIDA=false;var s=document.getElementById('s10');if(s&&s.offsetParent)freiRender()}
   function freiRender(){
     var el=document.getElementById('spfrei'); if(!el||FREIDA)return;
     var M=window.WPMOCK; if(!M||!FTH){setTimeout(freiRender,300);return}
-    FREIDA=true; fmtCss(M);
-    var L=freiListe(), offen=L.filter(function(x){return x.st!=='ok'}), ok=L.filter(function(x){return x.st==='ok'});
+    FREIDA=true; FRSIG=freiSig(); fmtCss(M);
+    var L=freiListe().filter(function(x){return x.st!=='frei'}), offen=L.filter(function(x){return x.st!=='ok'}), ok=L.filter(function(x){return x.st==='ok'});
     function gruppen(l){return '<div class="ft-row">'+l.map(function(x){return '<div class="fr-z"><span class="fr-t" title="'+esc(x.t.was)+'">'+esc(x.t.titel)+'</span>'+kachel(x.t,x.v)+'</div>'}).join('')+'</div>'}
-    el.innerHTML='<div class="card span6"><h3>Videos</h3><p class="hint">Video anklicken zum Ansehen mit Ton. „Freigeben“ heißt: Wir dürfen es posten.</p>'+(offen.length?gruppen(offen):'<div class="sp-empty">Alles freigegeben. Gerade wartet kein Video.</div>')+'</div>'
+    el.innerHTML='<div class="card span6"><h3>Videos</h3><p class="hint">Video anklicken zum Ansehen mit Ton. „Freigeben“ heißt: Wir dürfen es posten.</p>'+(offen.length?gruppen(offen):'<div class="sp-empty">'+(window.TEAM?'Gerade liegt nichts beim Kunden. In der Ideen-Werkstatt bei einem Video auf „Zur Freigabe“ klicken, dann erscheint es hier.':'Gerade wartet nichts auf eure Freigabe. Neue Videos erscheinen hier automatisch.')+'</div>')+'</div>'
       +(ok.length?'<details class="card span6 rp-fold"><summary><span class="cv" aria-hidden="true">›</span><h3>Schon freigegeben</h3><span class="sm">'+ok.length+(ok.length===1?' Video':' Videos')+'</span></summary>'+gruppen(ok)+'</details>':'');
     fgButtons();
   }
@@ -249,11 +313,12 @@
     fmtCss(M);
     var T=(FTH&&FTH.themen)||[];
     if(!T.length){el.innerHTML='<div class="sp-empty">Noch keine Format-Ideen.</div>';return}
-    el.innerHTML='<p class="hint" style="margin:0 0 4px">Formate, die gut passen könnten, je Thema mit Videos oder Video-Ideen. Noch nicht im Redaktionsplan.</p><div id="spgast"></div>'
+    el.innerHTML='<p class="hint" style="margin:0 0 4px">Formate, die gut passen könnten, je Thema mit Videos oder Video-Ideen. Noch nicht im Redaktionsplan.</p><div id="spein"></div><div id="spgast"></div>'
       +T.map(function(t,i){var b=M.bo(t.bo);
         return '<div class="ft-row"><div class="ft-tx"><span class="ft-nr">'+String(i+1).padStart(2,'0')+'</span><h4>'+esc(t.titel)+'</h4><p>'+esc(t.was)+'</p>'
           +'<span class="w-tg" style="--b:'+b.c+'">'+esc(b.n)+'</span></div>'
           +(t.videos||[]).map(function(v){return kachel(t,v)}).join('')+'</div>'}).join('');
+    einRender();
     gastRender();
     fgButtons();
   }
@@ -488,7 +553,7 @@
     if(!document.getElementById('sp'))return;
     var s=document.createElement('style'); s.textContent=CSS; document.head.appendChild(s);
     Promise.all(['data/social/analyse.json','data/social/woche_aktuell.json','data/social/formate.json','data/social/vorschlag_aktuell.json','data/social/stimme.json','data/feed_edeka_berlin.json','data/redaktionsplan.json','data/social/plan_bilder.json','data/social/ideen.json','data/social/konzepte.json','data/artikelplanung.json','data/social/wochenplan.json','data/social/format_themen.json','data/social/freigaben.json'].map(get))
-      .then(function(r){FEED=r[5];RP=r[6];PB=(r[7]&&r[7].bilder)||{};ID=r[8];KZ=r[9];ART=r[10];WPD=r[11];FTH=r[12];FRG=(r[13]&&r[13].freigaben)||{};render(r[0],r[1],r[2],r[3],r[4])});
+      .then(function(r){FEED=r[5];RP=r[6];PB=(r[7]&&r[7].bilder)||{};ID=r[8];KZ=r[9];ART=r[10];WPD=r[11];FTH=r[12];FRG=(r[13]&&r[13].freigaben)||{};FRGROH=JSON.stringify(FRG);render(r[0],r[1],r[2],r[3],r[4])});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();

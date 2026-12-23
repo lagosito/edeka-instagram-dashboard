@@ -5,7 +5,7 @@ Arten:
   plan      ersetzt entries, weekNotes, holidays, updated in data/redaktionsplan.json (Rest bleibt)
   bild      schreibt img/plan/<id>.jpg (base64-JPEG) und aktualisiert data/social/plan_bilder.json
   bild-weg  löscht img/plan/<id>.* und aktualisiert data/social/plan_bilder.json
-  freigabe  setzt in data/social/freigaben.json den Status eines Videos (ok = freigegeben, frei = zur Freigabe)
+  freigabe  setzt in data/social/freigaben.json den Status eines Videos (frei = nur intern, an = beim Kunden zur Freigabe, ok = freigegeben)
 """
 import base64, json, os, re, sys
 
@@ -75,7 +75,7 @@ def bild(i, b64):
 def freigabe(i, st):
     if not KARTE.match(i or ''):
         fail('Video-ID ungültig')
-    if st not in ('ok', 'frei'):
+    if st not in ('ok', 'frei', 'an'):
         fail('Status ungültig')
     import datetime
     d = {'freigaben': {}}

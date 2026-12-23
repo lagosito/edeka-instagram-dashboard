@@ -36,7 +36,7 @@ function pruefen(b) {
   }
   if (b.art === 'freigabe') {
     if (!KARTE.test(b.id || '')) return { fehler: 'Video-ID ungültig' };
-    if (!['ok', 'frei'].includes(b.st)) return { fehler: 'Status ungültig' };
+    if (!['ok', 'frei', 'an'].includes(b.st)) return { fehler: 'Status ungültig' };
     return { auftrag: { art: 'freigabe', id: b.id, st: b.st } };
   }
   return { fehler: 'Unbekannte Art' };
