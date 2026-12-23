@@ -1,9 +1,13 @@
 {
- "stand": "2026-12-20T19:16:53Z",
+ "stand": "2026-12-23T10:19:30Z",
  "freigaben": {
   "fmt-butter-v1-final": {
    "st": "ok",
    "zeit": "2026-12-20T19:16:53Z"
+  },
+  "fmt-app-v1": {
+   "st": "ok",
+   "zeit": "2026-12-23T10:19:30Z"
   }
  }
 }
