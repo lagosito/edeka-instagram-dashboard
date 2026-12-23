@@ -617,6 +617,18 @@
    "st": "z",
    "o": "2027-01-19",
    "bo": null
+  },
+  {
+   "id": "nmxzyltzujqt",
+   "d": "2026-12-28",
+   "t": "",
+   "ch": "reel",
+   "ti": "geflüster schatz thaileenderin",
+   "de": "",
+   "src": "",
+   "st": "z",
+   "o": "2026-12-28",
+   "bo": null
   }
  ],
  "weekNotes": {
@@ -632,7 +644,7 @@
   "2026-12-26",
   "2027-01-01"
  ],
- "updated": "2026-12-23T09:51:30.047Z",
+ "updated": "2026-12-23T09:57:48.955Z",
  "campaigns": [
   {
    "id": "bw",
