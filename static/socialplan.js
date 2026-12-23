@@ -107,7 +107,7 @@
        Kernsatz, Diese Woche, Monatsvorschlag und Markenstimme sind ausgeblendet (Code unten in alt() bleibt). */
     /* 18.12.2026 (Skizze): oben Format-Ideen als Themen mit je zwei Videos, darunter die Ideen-Werkstatt zugeklappt. */
     var h='<details class="card span6 rp-fold" open><summary><span class="cv" aria-hidden="true">›</span><h3>Format-Ideen</h3><span class="sm">Videos, noch nicht geplant</span></summary><div id="spfmt"></div></details>';
-    h+='<details class="card span6 rp-fold"><summary><span class="cv" aria-hidden="true">›</span><h3>Ideen-Werkstatt</h3><span class="sm">Ideen pro Woche</span></summary><div id="spideen"></div></details>';
+    h+='<details class="card span6 rp-fold"><summary><span class="cv" aria-hidden="true">›</span><h3>Ideen-Werkstatt: automatisch erzeugte Ideen</h3><span class="sm">jede Woche neu, von der KI</span></summary><div id="spideen"></div></details>';
     function fold(t,sm,body){return '<details class="card span6 rp-fold"><summary><span class="cv" aria-hidden="true">›</span><h3>'+t+'</h3>'+(sm?'<span class="sm">'+sm+'</span>':'')+'</summary>'+body+'</details>'}
     if(ohneA){el.innerHTML=h;ideenRender();themenRender();return}
     var wi=a.wirkt||{};
@@ -136,6 +136,7 @@
   function fgSt(id,def){return (FRG[id]&&FRG[id].st)||def}
   function fgButtons(){
     if(window.freiZahl)window.freiZahl('video',freiListe().filter(function(x){return x.st==='an'}).length);
+    fmtSicht();
     document.querySelectorAll('#spfmt [data-fgid],#spfrei [data-fgid]').forEach(function(c){
       var id=c.getAttribute('data-fgid'), st=fgSt(id,'frei'), kd=!!c.closest('#spfrei'), tg=c.querySelector('.ft-fg')||c.querySelectorAll('.w-tags .w-tg')[2]; if(!tg)return;
       var b=document.createElement('button');b.type='button';b.className='w-tg o ft-fg'+(st==='ok'?' ok':'');b.setAttribute('data-fg',id);
@@ -149,6 +150,25 @@
     });
   }
   function frgAlt(){try{return JSON.parse(FRGROH||'{}')||{}}catch(e){return {}}}
+  /* Was beim Kunden liegt oder freigegeben ist, steht im Tab Freigabe und nicht mehr in der Ideen-Werkstatt */
+  function fmtSicht(){
+    var n=0; document.querySelectorAll('#spfmt .ft-row').forEach(function(z){
+      if(z.closest('#spgast'))return;
+      var L=z.querySelectorAll('.wp-cell'), da=0;
+      L.forEach(function(c){var id=c.getAttribute('data-fgid'), weg=id&&/^(an|ok)$/.test(fgSt(id,'frei')); if(weg&&c.style.display!=='none'){var v=c.querySelector('video');if(v)v.pause()} c.style.display=weg?'none':''; if(!weg)da++});
+      z.style.display=da?'':'none'; if(da){n++;var nr=z.querySelector('.ft-nr');if(nr)nr.textContent=String(n).padStart(2,'0')}
+    });
+  }
+  var HIN=null;
+  function hinweis(){
+    var el=document.getElementById('sphin'); if(!el){el=document.createElement('div');el.id='sphin';el.setAttribute('role','status');document.body.appendChild(el);
+      el.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:70;display:none;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;background:#16150F;color:#fff;border-radius:16px;padding:10px 10px 10px 18px;font:500 14px/1.4 "Inter Tight",Inter,sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.28)'}
+    el.style.display=HIN?'flex':'none';
+    if(HIN)el.innerHTML='<span>'+esc(HIN.t)+'</span>'+(HIN.id?'<button type="button" data-frueck="'+esc(HIN.id)+'" style="flex:none;border:0;border-radius:999px;padding:9px 16px;min-height:38px;background:#fff;color:#16150F;font:600 13.5px inherit;font-family:inherit;cursor:pointer">Rückgängig</button>':'<span style="padding:9px 8px 9px 0"></span>');
+  }
+  function sag(t,id){clearTimeout(sag.t);HIN={t:t,id:id};hinweis();sag.t=setTimeout(function(){HIN=null;hinweis()},9000)}
+  function vName(id){var x=freiListe().filter(function(y){return y.v.id===id})[0];return x?'„'+(x.v.hook||x.t.titel)+'“':'Das Video'}
+  document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-frueck]');if(!t)return;var id=t.getAttribute('data-frueck');fgSet(id,'frei');sag(vName(id)+' ist zurück in der Ideen-Werkstatt.')});
   function fgSet(id,st){
     FRG[id]={st:st};FGMSG[id]='Wird für alle gespeichert …';FGQ.push({id:id,st:st,vor:JSON.stringify(frgAlt()[id]||null)});fgButtons();freiNeu();fgNext();
   }
@@ -156,7 +176,7 @@
     if(FGBUSY||!FGQ.length)return; FGBUSY=true; var a=FGQ.shift();
     fetch(PAPI2,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({art:'freigabe',id:a.id,st:a.st})})
       .then(function(r){if(r.status!==202)throw 0;fgWait(a,Date.now())})
-      .catch(function(){FGMSG[a.id]='Speichern hat nicht geklappt. Bitte später noch mal klicken.';FGBUSY=false;fgButtons();fgNext()});
+      .catch(function(){var alt=frgAlt()[a.id];if(alt)FRG[a.id]=alt;else delete FRG[a.id];FGMSG[a.id]='Speichern hat nicht geklappt. Bitte später noch mal klicken.';sag(vName(a.id)+': Speichern hat nicht geklappt, der alte Stand bleibt. Bitte noch einmal versuchen.');FGBUSY=false;fgButtons();freiNeu();fgNext()});
   }
   function fgWait(a,t0){
     /* GitHub hält nur einen wartenden Lauf: ist unser Auftrag nach 3 Minuten nicht da, einmal neu schicken */
@@ -175,7 +195,7 @@
     if(st==='ok'){if(!window.confirm('Freigabe für dieses Video zurücknehmen?'))return;fgSet(id,'an')}
     else if(kd)fgSet(id,'ok');
     else if(st==='an'){if(!window.confirm('Video beim Kunden zurückholen? Es verschwindet dann aus dem Tab Freigabe.'))return;fgSet(id,'frei')}
-    else fgSet(id,'an')});
+    else{fgSet(id,'an');sag(vName(id)+' liegt jetzt beim Kunden im Tab Freigabe.',id)}});
   /* Stände der anderen nachladen, solange hier nichts gespeichert wird: so erscheint ein Video beim Kunden ohne Neuladen */
   var FRGROH='';
   function frgPull(){
@@ -282,7 +302,7 @@
       +'#spfmt .ft-tx{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}#spfmt .ft-tx h4{font-size:22px;letter-spacing:-.4px;margin:0}#spfmt .ft-tx p{font-size:15px;line-height:1.4;margin:0;color:#16150F}#spfmt .ft-tx .w-tg{font-size:11px;padding:3px 8px;align-self:center}'
       +'#spfmt .wp-cell .w-hk{font-size:15px}#spfmt .wp-cell .w-id{font-size:13.5px}#spfmt .wp-cell .w-tg{font-size:11px;padding:3px 8px}#spfmt .ft-nr{font-size:12px;font-weight:700;color:#6E6A60;letter-spacing:.06em}'
       +'@media(max-width:860px){#spfmt .ft-row{grid-template-columns:repeat(2,minmax(0,1fr))}#spfmt .ft-tx{grid-column:1/-1}}').replace(/#spfmt/g,':is(#spfmt,#spfrei)')
-      +'#spfrei .ft-row{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));row-gap:36px}#spfmt .ft-fg.an{background:#2A60FF;color:#fff}#spfmt .ft-fg.an .wp-dot{background:#fff!important}#spfrei .fr-t{display:block;font-size:13px;font-weight:700;color:#6E6A60;margin:0 0 8px}#spfrei .ft-fg{font-size:14px!important;padding:9px 18px!important;min-height:40px;background:#2A60FF!important;color:#fff!important}#spfrei .w-tags,#spfrei .ft-fmeta{align-items:center}#spfrei .ft-fg .wp-dot{display:none}#spfrei .ft-fg:hover{background:#1D4FE0}#spfrei .ft-fg.ok{background:#0B7F5C!important;border-color:#0B7F5C}@media(max-width:560px){#spfrei .ft-row{grid-template-columns:minmax(0,1fr)}}';
+      +'#spfrei .ft-row{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));row-gap:36px}#spfmt .ft-fg.an{background:#2A60FF;color:#fff}#spfmt .ft-fg.an .wp-dot{background:#fff!important}#spfrei .fr-zu{margin-top:10px;border:1px solid #16150F;background:#fff;color:#16150F;border-radius:999px;padding:9px 14px;min-height:38px;font:600 13px inherit;font-family:inherit;cursor:pointer}#spfrei .fr-t{display:block;font-size:13px;font-weight:700;color:#6E6A60;margin:0 0 8px}#spfrei .ft-fg{font-size:14px!important;padding:9px 18px!important;min-height:40px;background:#2A60FF!important;color:#fff!important}#spfrei .w-tags,#spfrei .ft-fmeta{align-items:center}#spfrei .ft-fg .wp-dot{display:none}#spfrei .ft-fg:hover{background:#1D4FE0}#spfrei .ft-fg.ok{background:#0B7F5C!important;border-color:#0B7F5C}@media(max-width:560px){#spfrei .ft-row{grid-template-columns:minmax(0,1fr)}}';
       document.head.appendChild(s)}
   }
   function kachel(t,v){var M=window.WPMOCK;var p={};for(var k in v)p[k]=v[k];p.f=p.f||'reel';p.bo=p.bo||t.bo;p.st=p.st||'idee';if(p.v&&(p.st==='frei'||p.st==='ok')){p.st=fgSt(p.id,p.st);p._fg=1}p.ch=p.ch||'Instagram Reel';var dl=p.dl||p.v||p.img;if(p.feed&&p.v){var b2=M.bo(p.bo);return '<div class="wp-cell ft-vid ft-feed"'+(p._fg?' data-fgid="'+esc(p.id)+'"':'')+'><div class="w-ph"><video src="'+esc(p.v)+'" muted loop autoplay playsinline preload="metadata" style="aspect-ratio:'+esc(p.feed)+'"></video></div>'+'<div class="ft-fmeta"><span class="w-tg" style="--b:'+b2.c+'">'+esc(b2.n)+'</span><span class="ft-fch">'+esc(p.ch||'')+'</span>'+(p._fg?'<span class="ft-fg"></span>':'')+'</div><b class="ft-fhk">'+esc(p.hook||'')+'</b><p class="ft-fid">'+esc(p.idee||'')+'</p>'+(dl?'<a class="ft-dl" href="'+esc(dl)+'" download="'+esc(dl.split('/').pop())+'">&#8595; Video herunterladen</a>':'')+'</div>'}return '<div class="wp-cell'+(p.v||p.img?' ft-vid':'')+'"'+(p._fg?' data-fgid="'+esc(p.id)+'"':'')+'>'+M.item(p)+(dl?'<a class="ft-dl" href="'+esc(dl)+'" download="'+esc(dl.split('/').pop())+'">&#8595; '+(/\.(jpe?g|png)$/i.test(dl)?'Bild':'Video')+' herunterladen</a>':'')+'</div>'}
@@ -299,7 +319,7 @@
     var M=window.WPMOCK; if(!M||!FTH){setTimeout(freiRender,300);return}
     FREIDA=true; FRSIG=freiSig(); fmtCss(M);
     var L=freiListe().filter(function(x){return x.st!=='frei'}), offen=L.filter(function(x){return x.st!=='ok'}), ok=L.filter(function(x){return x.st==='ok'});
-    function gruppen(l){return '<div class="ft-row">'+l.map(function(x){return '<div class="fr-z"><span class="fr-t" title="'+esc(x.t.was)+'">'+esc(x.t.titel)+'</span>'+kachel(x.t,x.v)+'</div>'}).join('')+'</div>'}
+    function gruppen(l){return '<div class="ft-row">'+l.map(function(x){return '<div class="fr-z"><span class="fr-t" title="'+esc(x.t.was)+'">'+esc(x.t.titel)+'</span>'+kachel(x.t,x.v)+(window.TEAM?'<button type="button" class="fr-zu" data-frueck="'+esc(x.v.id)+'">Zurück in die Ideen-Werkstatt</button>':'')+'</div>'}).join('')+'</div>'}
     el.innerHTML='<div class="card span6"><h3>Videos</h3><p class="hint">Video anklicken zum Ansehen mit Ton. „Freigeben“ heißt: Wir dürfen es posten.</p>'+(offen.length?gruppen(offen):'<div class="sp-empty">'+(window.TEAM?'Gerade liegt nichts beim Kunden. In der Ideen-Werkstatt bei einem Video auf „Zur Freigabe“ klicken, dann erscheint es hier.':'Gerade wartet nichts auf eure Freigabe. Neue Videos erscheinen hier automatisch.')+'</div>')+'</div>'
       +(ok.length?'<details class="card span6 rp-fold"><summary><span class="cv" aria-hidden="true">›</span><h3>Schon freigegeben</h3><span class="sm">'+ok.length+(ok.length===1?' Video':' Videos')+'</span></summary>'+gruppen(ok)+'</details>':'');
     fgButtons();
@@ -470,7 +490,7 @@
     var ar=arch(w), dirty=list.some(function(i){return ISEL[i.id]&&ISEL[i.id]!==(i.status||'offen')})||ar.some(function(i){return ISEL[i.id]&&ISEL[i.id]!=='archiv'});
     var gepl=((RP&&RP.entries)||[]).filter(function(e){return e.d&&e.d>=tage[0]&&e.d<=tage[6]});
     var aw=ART&&ART.weeks&&ART.weeks[IW];
-    var h='<p class="hint" style="margin-top:0">Ideen aus unseren Konzepten, kombiniert mit dem, was bei @edeka.berlin wirkt, was andere zeigen und was in den Kommentaren gefragt wird. Gestrichelt = Idee, ausgegraut = schon im Redaktionsplan. Idee anklicken, fixieren oder verwerfen, dann neue erzeugen: Fixierte bleiben.</p>'
+    var h='<p class="hint" style="margin-top:0">Diese Ideen erzeugt die KI automatisch, jeden Montag für die nächste Woche oder sofort über „Neue Ideen“. Grundlage sind unsere Konzepte, kombiniert mit dem, was bei @edeka.berlin wirkt, was andere zeigen und was in den Kommentaren gefragt wird. Gestrichelt = Idee, ausgegraut = schon im Redaktionsplan. Idee anklicken, fixieren oder verwerfen, dann neue erzeugen: Fixierte bleiben.</p>'
       +'<div class="sp-wbar"><div class="rp-nav"><button type="button" data-iw="-1" aria-label="Vorige Woche">←</button><b aria-live="polite">KW '+kw+' · '+dmy(tage[0])+'–'+dmy(tage[6])+'</b><button type="button" data-iw="1" aria-label="Nächste Woche">→</button>'
       +(IW!==wshift(heute,1)?'<button type="button" data-iw="0">Nächste Woche</button>':'')+'</div>'
       +(IBUSY?'<button type="button" class="sp-pri" disabled aria-busy="true">'+(IBUSY.neu?'Ideen werden erzeugt …':'Wird gespeichert …')+'</button>':'<button type="button" class="sp-pri" data-ia="neu">Neue Ideen für KW '+kw+'</button>'+(dirty?'<button type="button" class="sp-sec" data-ia="save">Auswahl speichern</button>':''))+'</div>'
