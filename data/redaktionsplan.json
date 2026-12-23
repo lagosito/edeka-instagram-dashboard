@@ -338,7 +338,8 @@
    "o": "2026-12-17",
    "bo": "app",
    "fio": "https://f.io/p28DdtUn",
-   "fg": null
+   "fg": null,
+   "ar": null
   },
   {
    "id": "p30",
@@ -399,6 +400,102 @@
    "src": "Playpoint · Redaktionsplanung 27.11.2026",
    "st": "z",
    "o": "2026-12-20",
+   "bo": "app"
+  },
+  {
+   "id": "p35",
+   "d": "2026-12-21",
+   "t": "16:00",
+   "ch": "story",
+   "ti": "Adventskalender-Türchen",
+   "de": "Heutiges Türchen aus dem App-Adventskalender. Laufzeit prüfen.",
+   "src": "Playpoint · Redaktionsplanung 27.11.2026",
+   "st": "z",
+   "o": "2026-12-21",
+   "bo": "app"
+  },
+  {
+   "id": "p37",
+   "d": "2026-12-23",
+   "t": "14:00",
+   "ch": "aktion",
+   "ti": "Auslosung Weihnachtsgewinnspiel",
+   "de": "Vorweihnachtliche Auslosung des Weihnachtsgewinnspiels.",
+   "src": "Playpoint · Redaktionsplanung 27.11.2026",
+   "st": "g",
+   "o": "2026-12-23",
+   "bo": "frequenz"
+  },
+  {
+   "id": "p38",
+   "d": "2026-12-23",
+   "t": "16:00",
+   "ch": "story",
+   "ti": "Adventskalender-Türchen",
+   "de": "Heutiges Türchen aus dem App-Adventskalender. Laufzeit prüfen.",
+   "src": "Playpoint · Redaktionsplanung 27.11.2026",
+   "st": "z",
+   "o": "2026-12-23",
+   "bo": "app"
+  },
+  {
+   "id": "p39",
+   "d": "2026-12-24",
+   "t": "12:00",
+   "ch": "karussell",
+   "ti": "App-Angebote KW 52",
+   "de": "Digitaler Handzettel. Format im Plan noch offen (Reel / Story / Feed).",
+   "src": "Playpoint · Redaktionsplanung 27.11.2026",
+   "st": "z",
+   "o": "2026-12-24",
+   "bo": "app"
+  },
+  {
+   "id": "p40",
+   "d": "2026-12-24",
+   "t": "16:00",
+   "ch": "story",
+   "ti": "Adventskalender-Türchen",
+   "de": "Heutiges Türchen aus dem App-Adventskalender. Laufzeit prüfen.",
+   "src": "Playpoint · Redaktionsplanung 27.11.2026",
+   "st": "z",
+   "o": "2026-12-24",
+   "bo": "app"
+  },
+  {
+   "id": "p41",
+   "d": "2026-12-25",
+   "t": "16:00",
+   "ch": "story",
+   "ti": "Adventskalender-Türchen",
+   "de": "Heutiges Türchen aus dem App-Adventskalender. Laufzeit prüfen.",
+   "src": "Playpoint · Redaktionsplanung 27.11.2026",
+   "st": "z",
+   "o": "2026-12-25",
+   "bo": "app"
+  },
+  {
+   "id": "p42",
+   "d": "2026-12-26",
+   "t": "16:00",
+   "ch": "story",
+   "ti": "Adventskalender-Türchen",
+   "de": "Heutiges Türchen aus dem App-Adventskalender. Laufzeit prüfen.",
+   "src": "Playpoint · Redaktionsplanung 27.11.2026",
+   "st": "z",
+   "o": "2026-12-26",
+   "bo": "app"
+  },
+  {
+   "id": "p43",
+   "d": "2026-12-27",
+   "t": "16:00",
+   "ch": "story",
+   "ti": "Adventskalender-Türchen",
+   "de": "Heutiges Türchen aus dem App-Adventskalender. Laufzeit prüfen.",
+   "src": "Playpoint · Redaktionsplanung 27.11.2026",
+   "st": "z",
+   "o": "2026-12-27",
    "bo": "app"
   },
   {
@@ -496,81 +593,6 @@
    "st": "z",
    "o": null,
    "bo": "frequenz"
-  },
-  {
-   "id": "nmxyq4iag88e",
-   "d": "2026-12-24",
-   "t": "",
-   "ch": "reel",
-   "ti": "Weihnachtsgruß",
-   "de": "Weihnachtsmann landet mit seinen Rehtieren vor edeka,sorry habe was für meine Frau vergessen und geht noch einmal schnell etwas einkaufen. und wünscht dann frohe Weihnachten",
-   "src": "",
-   "st": "z",
-   "o": "2026-12-24",
-   "bo": "frequenz",
-   "ar": null
-  },
-  {
-   "id": "nmxyq6ln4ro9",
-   "d": "2026-12-21",
-   "t": "",
-   "ch": "story",
-   "ti": "Butter Angebot",
-   "de": "Butter Angebot 85 cent \"hast du dieses Video gesehen",
-   "src": "",
-   "st": "z",
-   "o": "2026-12-21",
-   "bo": "app",
-   "ar": null
-  },
-  {
-   "id": "nmxyq81rxhpa",
-   "d": "2026-12-22",
-   "t": "",
-   "ch": "story",
-   "ti": "Angebote",
-   "de": "KW52 Angebote einzeln 6 Stück in Stor",
-   "src": "",
-   "st": "g",
-   "o": "2026-12-22",
-   "bo": "app",
-   "ar": null
-  },
-  {
-   "id": "nmxyqa40a4y9",
-   "d": "2026-12-28",
-   "t": "",
-   "ch": "reel",
-   "ti": "Drama App Angebote",
-   "de": "",
-   "src": "",
-   "st": "z",
-   "o": "2026-12-28",
-   "bo": null
-  },
-  {
-   "id": "nmxyqczhbzom",
-   "d": "2027-01-15",
-   "t": "",
-   "ch": "reel",
-   "ti": "Grünewoche Start Video",
-   "de": "Eindrücke Besuche von Kunden usw.",
-   "src": "",
-   "st": "z",
-   "o": "2027-01-15",
-   "bo": null
-  },
-  {
-   "id": "nmxyqdprl0l5",
-   "d": "2027-01-18",
-   "t": "",
-   "ch": "reel",
-   "ti": "2 Kunden Vorstellen",
-   "de": "danach Angebot einbauen",
-   "src": "",
-   "st": "z",
-   "o": "2027-01-18",
-   "bo": null
   }
  ],
  "weekNotes": {
@@ -584,18 +606,9 @@
   "2026-12-24",
   "2026-12-25",
   "2026-12-26",
-  "2027-01-01",
-  "2027-03-08",
-  "2027-03-26",
-  "2027-03-29",
-  "2027-05-01",
-  "2027-05-06",
-  "2027-05-17",
-  "2027-10-03",
-  "2027-12-25",
-  "2027-12-26"
+  "2027-01-01"
  ],
- "updated": "2026-12-22T13:40:19.969Z",
+ "updated": "2026-12-23T07:26:26.777Z",
  "campaigns": [
   {
    "id": "bw",
