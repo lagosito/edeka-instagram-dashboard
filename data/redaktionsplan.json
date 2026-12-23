@@ -415,18 +415,6 @@
    "bo": "app"
   },
   {
-   "id": "p37",
-   "d": "2026-12-23",
-   "t": "14:00",
-   "ch": "aktion",
-   "ti": "Auslosung Weihnachtsgewinnspiel",
-   "de": "Vorweihnachtliche Auslosung des Weihnachtsgewinnspiels.",
-   "src": "Playpoint · Redaktionsplanung 27.11.2026",
-   "st": "g",
-   "o": "2026-12-23",
-   "bo": "frequenz"
-  },
-  {
    "id": "p38",
    "d": "2026-12-23",
    "t": "16:00",
@@ -669,7 +657,7 @@
   "2026-12-26",
   "2027-01-01"
  ],
- "updated": "2026-12-23T10:06:53.652Z",
+ "updated": "2026-12-23T12:52:28.377Z",
  "campaigns": [
   {
    "id": "bw",
