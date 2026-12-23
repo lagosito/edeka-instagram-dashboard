@@ -199,7 +199,12 @@
   + '.ig-t.real:hover img{filter:brightness(.9)}'
   + '.ig-lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#6E6A60;padding:12px 16px 4px}.ig-lg i{display:inline-block;width:10px;height:13px;border-radius:2px;vertical-align:-2px;margin-right:5px}'
   + '.ig-hint{font-size:12px;color:#6E6A60;line-height:1.45;padding:4px 16px 16px;margin:0}.ig-hint b{color:#16150F}.ig-msg{color:#A3301B;font-weight:600}'
-  + '.rp-ghost.ig-t{width:110px;height:auto}';
+  + '.rp-ghost.ig-t{width:110px;height:auto}'
+  + '.rp-ap{display:grid;gap:2px;max-height:232px;overflow:auto;background:#F2F0EB;border-radius:10px;padding:6px}'
+  + '.rp-panel .rp-apo{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:center;margin:0;padding:7px 8px;min-height:36px;box-sizing:border-box;border-radius:8px;font-size:14px;line-height:1.3;font-weight:500;color:#16150F;cursor:pointer}.rp-panel .rp-apo:hover{background:#fff}.rp-panel .rp-apo:has(input:checked){background:#E9EEFF}'
+  + '.rp-panel .rp-apo input{width:18px;height:18px;min-height:0;padding:0;margin:0;accent-color:#2A60FF}.rp-apo small{color:#6E6A60;white-space:nowrap}'
+  + '#rpclip{display:none}#rpclip.on{display:flex;align-items:center;gap:14px;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:55;width:max-content;max-width:min(680px,calc(100vw - 32px));box-sizing:border-box;background:#16150F;color:#fff;border-radius:16px;padding:10px 10px 10px 18px;font:500 14px/1.4 "Inter Tight",Inter,sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.28)}#rpclip .rp-btn{flex:none;color:#16150F}'
+  + '.rp-add.ein{opacity:1}.rp-add.ein:hover{background:#2A60FF;color:#fff}';
 
   var CH = {reel:'Instagram Reel',karussell:'Instagram Feed',story:'Instagram Story',tiktok:'TikTok',whatsapp:'WhatsApp',aktion:'Gewinnspiel / Aktion'};
   var CHD = {reel:'POV-Serie, Wein-Gewinnspiel, E center',karussell:'App-Angebote / digitaler Handzettel',story:'App-Adventskalender täglich, App-Angebote',tiktok:'im aktuellen Plan nicht belegt',whatsapp:'im aktuellen Plan nicht belegt',aktion:'Weihnachtsgewinnspiel: Start, Schluss, Auslosung'};
@@ -257,7 +262,7 @@
   /* Für alle speichern: 3 s nach der letzten Änderung geht der Stand an api/plan; danach wartet das Dashboard,
      bis data/redaktionsplan.json diesen Stand zeigt. Bis dahin bleibt er im Browser (geht also nicht verloren). */
   var PAPI='https://edeka-ideen.vercel.app/api/plan', SV={t:null,busy:null,err:'',ok:0};
-  function post(body){return fetch(PAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(r.status!==202)throw new Error('status '+r.status)})}
+  function post(body){return fetch(PAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(r.status===409)throw new Error('alt');if(r.status!==202)throw new Error('status '+r.status)})}
   /* Zusammenführen: Es zählt nur, was hier gegenüber BD geändert wurde, alles andere kommt aus der Datei.
      Gelöscht bleibt gelöscht, egal ob hier oder von jemand anderem: ein älterer offener Tab holt keine Karte zurück. */
   function snap(j){return JSON.parse(JSON.stringify({entries:j.entries,weekNotes:j.weekNotes||{},holidays:j.holidays||{}}))}
@@ -292,8 +297,8 @@
     getPlan().then(function(j){
       if((j.updated||null)!==BASE&&!mergeIn(j)){SV.busy=null;SV.ok=Date.now();render();return}
       SV.busy.stamp=D.updated;
-      return post({art:'plan',plan:{entries:D.entries,weekNotes:D.weekNotes||{},holidays:D.holidays||{},updated:D.updated}}).then(planWait);
-    }).catch(function(){SV.busy=null;SV.err='Speichern für alle hat gerade nicht geklappt. Deine Änderungen bleiben in diesem Browser, neuer Versuch in einer Minute.';render();clearTimeout(SV.t);SV.t=setTimeout(planSend,60000)});
+      return post({art:'plan',base:BASE,plan:{entries:D.entries,weekNotes:D.weekNotes||{},holidays:D.holidays||{},updated:D.updated}}).then(planWait);
+    }).catch(function(x){SV.busy=null;if(x&&x.message==='alt'){SV.err='Es gibt eine neue Version des Dashboards. Bitte die Seite neu laden, deine Änderungen bleiben erhalten.';render();return}SV.err='Speichern für alle hat gerade nicht geklappt. Deine Änderungen bleiben in diesem Browser, neuer Versuch in einer Minute.';render();clearTimeout(SV.t);SV.t=setTimeout(planSend,60000)});
   }
   function planWait(){
     if(!SV.busy)return;
@@ -435,7 +440,7 @@
     h+='<div class="rp-dv" data-rpdrop="'+d+'">'+(hol.indexOf(d)>-1?'<p class="sub2" style="margin:0;color:#2A60FF;font-weight:600">Feiertag</p>':'')+evtTag(d)
       +(evs.length?evs.map(function(e){
         return '<div class="rp-dr"><div class="rp-dt">'+(e.t?esc(e.t)+'<small>Uhr</small>':'<small>ohne Uhrzeit</small>')+'</div>'
-          +'<button class="rp-dc rp-'+e.ch+(e.st==='z'?' offen':'')+(moved(e)?' moved':'')+'" data-rpi="'+esc(e.id)+'"><span class="rp-tag rp-'+e.ch+'"><i></i>'+esc(CH[e.ch])+'</span> '+bo(e)+'<b>'+esc(e.ti)+'</b>'+(e.de?'<p>'+esc(e.de)+'</p>':'')+(e.ar?'<span class="rp-ar">Artikel: '+esc(e.ar)+'</span>':'')
+          +'<button class="rp-dc rp-'+e.ch+(e.st==='z'?' offen':'')+(moved(e)?' moved':'')+'" data-rpi="'+esc(e.id)+'"><span class="rp-tag rp-'+e.ch+'"><i></i>'+esc(CH[e.ch])+'</span> '+bo(e)+'<b>'+esc(e.ti)+'</b>'+(e.de?'<p>'+esc(e.de)+'</p>':'')+arTag(e)
           +'<span class="rp-dm"><span class="rp-st'+(e.st==='z'?' offen':'')+'">'+(e.st==='z'?'Zu klären':'Geplant')+'</span>'+(e.src?'<span>'+esc(e.src)+'</span>':'')+(moved(e)?'<span>verschoben, ursprünglich '+esc(fmt(e.o))+'</span>':'')+'</span></button></div>'}).join('')
       :'<p class="sub2" style="margin:0">An diesem Tag ist nichts geplant'+(d===td?' (heute)':'')+'. Karten aus „Noch ohne Termin“ hierher ziehen oder eine neue Idee anlegen.</p>')
       +addBtn(d)+'</div>';
@@ -482,7 +487,20 @@
     if(a.rabatt)t.push('<b>−'+a.rabatt+'&nbsp;%</b>');
     return (t.length?'<span class="pz">'+t.join(' · ')+'</span>':'')+(a.info?'<span class="kn">'+esc(a.info)+'</span>':'');
   }
-  function artUse(m,name){var e=add(m,6);return D.entries.filter(function(x){return x.d&&x.d>=m&&x.d<=e&&x.ar===name})}
+  /* Artikel einer Karte: leer, ein Name (Text) oder mehrere Namen (Liste) */
+  function ars(e){return [].concat((e&&e.ar)||[])}
+  function arVal(l){return l.length>1?l:l[0]||null}
+  function arRead(){return arVal([].map.call(document.querySelectorAll('#rpfar input:checked'),function(i){return i.value}))}
+  function arTag(e){var l=ars(e);return l.length?'<span class="rp-ar">Artikel: '+l.map(esc).join(' · ')+'</span>':''}
+  function arPick(d,sel){
+    var w=d?artWeek(mon(d)):null, L=w?w.arts:[], fremd=sel.filter(function(n){return !L.some(function(a){return a.n===n})});
+    if(!L.length&&!fremd.length)return '<label>Artikel der Woche</label><p class="sub2" id="rpfar" style="margin:2px 0 0">'+(d?'Für diese Woche liegt keine Artikelplanung vor.':'Erst ein Datum setzen.')+'</p>';
+    var z=function(n,p,x){return '<label class="rp-apo"><input type="checkbox" value="'+esc(n)+'"'+(sel.indexOf(n)>-1?' checked':'')+'><span>'+(p?'<b>'+p+'</b> ':'')+esc(n)+(x||'')+'</span></label>'};
+    return '<label id="rpfarl">Artikel der Woche <span id="rpfarn">'+arN(sel.length)+'</span></label><div class="rp-ap" id="rpfar" role="group" aria-labelledby="rpfarl">'
+      +L.map(function(a){return z(a.n,a.p,a.app||a.preis?' <small>'+esc(a.app||a.preis)+' €</small>':'')}).join('')+fremd.map(function(n){return z(n,'',' <small>nicht in dieser Woche</small>')}).join('')+'</div>';
+  }
+  function arN(n){return n?'· '+n+' ausgewählt':'· mehrere möglich'}
+  function artUse(m,name){var e=add(m,6);return D.entries.filter(function(x){return x.d&&x.d>=m&&x.d<=e&&ars(x).indexOf(name)>-1})}
   function articles(){
     var ws=artWeeks(); if(!ws.length)return '';
     var m=artPick(), w=artWeek(m);
@@ -493,7 +511,7 @@
     w.arts.forEach(function(a){var u=artUse(m,a.n), sc=a.k.indexOf('social')>-1;
       h+='<li><span class="pr">'+a.p+'</span><span>'+esc(a.n)+artPreis(a)+'<span class="kn">'+a.k.map(function(k){return ARK[k]}).join(' · ')+'</span></span>'
         +(sc?(u.length?'<span class="ok" title="'+esc(u.map(function(x){return fmt(x.d)+' '+CH[x.ch]}).join(', '))+'">✓ '+esc(fmt(u[0].d))+(u.length>1?' +'+(u.length-1):'')+'</span>':'<span class="no" title="Noch keine Karte im Plan zeigt diesen Artikel">noch ohne Post</span>'):'')+'</li>'});
-    return h+'</ol>'+(w.hz?'<p style="margin:8px 0 0"><b>Handzettel KW '+w.kw+':</b> '+(typeof w.hz==='string'?[{t:'PDF öffnen',u:w.hz}]:w.hz).map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a>'}).join(' · ')+'</p>':'')+'<p class="sub2" style="margin:10px 0 0">Artikel einer Karte zuordnen: Karte öffnen, „Bearbeiten“, Feld „Artikel der Woche“. Quelle: '+esc(D.artQuelle||'Artikelplanung EDEKA Minden-Hannover')+'.</p>';
+    return h+'</ol>'+(w.hz?'<p style="margin:8px 0 0"><b>Handzettel KW '+w.kw+':</b> '+(typeof w.hz==='string'?[{t:'PDF öffnen',u:w.hz}]:w.hz).map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a>'}).join(' · ')+'</p>':'')+'<p class="sub2" style="margin:10px 0 0">Artikel einer Karte zuordnen: Karte öffnen, unter „Artikel der Woche“ einen oder mehrere ankreuzen. Quelle: '+esc(D.artQuelle||'Artikelplanung EDEKA Minden-Hannover')+'.</p>';
   }
   function sumArt(){var m=artPick(), w=artWeek(m);return w?'KW '+w.kw+': '+w.arts.slice(0,3).map(function(a){return esc(a.n)}).join(', ')+(w.arts.length>3?' +'+(w.arts.length-3):''):'noch keine Planung für KW '+kw(m)}
   function monNav(){
@@ -642,7 +660,10 @@
   function render(){
     var root=$('rp'); if(!root||!D)return;
     var cnt=function(c){return D.entries.filter(function(e){return e.ch===c&&inM(e)}).length};
-    root.innerHTML = acc('fg','Video-Freigaben',sumFg(),fgList())
+    clipBar();
+    var fr=$('rpfrei'), fn=D.entries.filter(fgOf); if(fr)fr.innerHTML=fn.length?'<div class="card span6"><h3>Geplante Posts</h3><p class="hint">Post anklicken, Video ansehen, dann freigeben oder eine Änderung wünschen.</p>'+fgList()+'</div>':'';
+    if(window.freiZahl)window.freiZahl('plan',fn.filter(function(e){return fgOf(e)==='offen'}).length);
+    root.innerHTML = (window.TEAM?acc('fg','Video-Freigaben',sumFg(),fgList()):'')
       + acc('ka','Kampagnen',sumKa(),campaigns())
       + (evOn?acc('ev','Wichtige Tage',sumEvt(),events()):'')
       + acc('bo','Botschaften',sumBo(),bos())
@@ -656,14 +677,30 @@
     var bn=$('rpbackn'), bl0=D.entries.filter(function(e){return !e.d}).length; if(bn)bn.textContent=bl0?bl0+(bl0===1?' Karte':' Karten'):'alles eingeplant';
     if(b){var bl=D.entries.filter(function(e){return !e.d});b.innerHTML=bl.length?bl.map(function(e){return chip(e,true)}).join(''):'<p class="sub2" style="margin:0">Alles eingeplant.</p>'}
     var ae=document.activeElement, tippt=ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.closest('#rppc');
-    if(V.sel&&!tippt)show(V.sel);
+    if(V.sel&&!tippt&&!V.dirty)show(V.sel);
     feed();
   }
-  function addBtn(d){return '<button class="rp-add" data-rpnew="'+d+'" aria-label="Neue Idee am '+fmt(d)+' anlegen">+ Neue Idee</button>'}
+  /* Kopierte Karte: bleibt in der Zwischenablage, bis „Fertig“ geklickt wird; jeder Klick auf einen Tag fügt sie dort ein.
+     Freigabe, Frame.io-Link und Vorschaubild gehören zum alten Post und werden nicht mitkopiert. */
+  function clipBar(){
+    var b=$('rpclip'); if(!b){b=document.createElement('div');b.id='rpclip';b.setAttribute('role','status');document.body.appendChild(b)}
+    b.className=V.clip?'on':'';
+    b.innerHTML=V.clip?'<span><b>„'+esc(V.clip.ti)+'“ kopiert.</b> '+esc(V.clipm||'Jetzt auf den Tag klicken, an dem sie eingefügt werden soll.')+'</span><button class="rp-btn" data-rpa="kopx">Fertig</button>':'';
+  }
+  function paste(d){
+    var c=V.clip, w=artWeek(mon(d)), alt=ars(c), ar=alt.filter(function(n){return w&&w.arts.some(function(a){return a.n===n})});
+    var e={id:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),d:d,t:c.t||'',ch:c.ch,ti:c.ti,de:c.de||'',src:c.src||'',st:'z',o:d,bo:c.bo||null};
+    if(ar.length)e.ar=arVal(ar);
+    V.off[e.ch]=false; V.offB[e.bo||'none']=false; V.msg='';
+    V.clipm='Eingefügt am '+fmt(d)+(ar.length<alt.length?' Artikel, die in KW '+kw(d)+' nicht im Angebot sind, wurden weggelassen.':'')+' Weiteren Tag anklicken oder „Fertig“.';
+    D.entries.push(e); V.undo.push({id:e.id,_new:true}); changed();
+  }
+  function addBtn(d){if(V.clip)return '<button class="rp-add ein" data-rpnew="'+d+'" aria-label="Kopierte Karte am '+fmt(d)+' einfügen">Hier einfügen</button>';return '<button class="rp-add" data-rpnew="'+d+'" aria-label="Neue Idee am '+fmt(d)+' anlegen">+ Neue Idee</button>'}
   /* Neue Idee für einen Tag: wird erst mit „Idee speichern“ angelegt, Schließen verwirft sie */
   function showNew(d){
-    var alt=V.neu?{ti:$('rpfti').value,de:$('rpfde').value,ch:$('rpfch').value,t:$('rpft').value,bo:$('rpfbo').value}:{ti:'',de:'',ch:'reel',t:'',bo:''};
+    var alt=V.neu?{ti:$('rpfti').value,de:$('rpfde').value,ch:$('rpfch').value,t:$('rpft').value,bo:$('rpfbo').value,ar:[].concat(arRead()||[])}:{ti:'',de:'',ch:'reel',t:'',bo:'',ar:[]};
     V.sel=null; V.del=null; V.neu=d;
+    V.dirty=false;
     var w=artWeek(mon(d));
     $('rppc').innerHTML='<h4>Neue Idee</h4><div class="sub2"><b style="color:#16150F">'+fmt(d)+' '+d.slice(0,4)+'</b> · KW '+kw(d)+'</div>'
       +(kaOf(d)?'<p class="sub2" style="margin:8px 0 0">Kampagne: '+kaTag(d)+' „'+esc(kaOf(d).claim)+'“</p>':'')
@@ -671,7 +708,7 @@
       +'<label for="rpfde">Beschreibung</label><textarea id="rpfde" rows="3">'+esc(alt.de)+'</textarea>'
       +'<div class="rp-row"><div><label for="rpfch">Kanal</label><select id="rpfch">'+Object.keys(CH).map(function(c){return '<option value="'+c+'"'+(c===alt.ch?' selected':'')+'>'+CH[c]+'</option>'}).join('')+'</select></div><div><label for="rpft">Uhrzeit</label><input id="rpft" type="time" value="'+esc(alt.t)+'"></div></div>'
       +'<label for="rpfbo">Botschaft</label><select id="rpfbo"><option value="">ohne Botschaft</option>'+BOK.map(function(k){return '<option value="'+k+'"'+(alt.bo===k?' selected':'')+'>'+BO[k].n+'</option>'}).join('')+'</select>'
-      +(w?'<label for="rpfar">Artikel der Woche</label><select id="rpfar"><option value="">kein Artikel</option>'+w.arts.map(function(a){return '<option>'+esc(a.n)+'</option>'}).join('')+'</select>':'')
+      +(w?arPick(d,alt.ar.filter(function(n){return w.arts.some(function(a){return a.n===n})})):'')
       +'<div class="rp-row" style="margin-top:16px"><button class="rp-btn pri" data-rpa="neusv">Idee speichern</button><button class="rp-btn" data-rpa="neuweg">Abbrechen</button></div><p class="sub2" id="rpneum" aria-live="polite" style="margin:8px 0 0">Wird für alle gespeichert, die das Dashboard öffnen.</p>';
     var p=$('rppanel');p.classList.add('on');p.scrollTop=0;$('rpfti').focus();
   }
@@ -679,45 +716,48 @@
     var g=function(x){return $(x)?$(x).value:''}, ti=g('rpfti').trim(), d=V.neu;
     if(!ti){var m=$('rpneum');m.textContent='Bitte einen Titel eintragen.';m.style.color='#A3301B';$('rpfti').focus();return}
     var e={id:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),d:d,t:g('rpft'),ch:g('rpfch'),ti:ti,de:g('rpfde').trim(),src:'',st:'z',o:d,bo:g('rpfbo')||null};
-    if(g('rpfar'))e.ar=g('rpfar');
+    var ar=arRead(); if(ar)e.ar=ar;
     V.neu=null; V.off[e.ch]=false; V.offB[e.bo||'none']=false; V.msg='';
     D.entries.push(e); V.undo.push({id:e.id,_new:true}); changed(); feed(); show(e.id,'Gespeichert.');
   }
   function show(id,msg){
-    var e=byId(id); if(!e)return; V.sel=id; V.neu=null;
+    var e=byId(id); if(!e)return; V.sel=id; V.neu=null; V.dirty=false;
     var opts=Object.keys(CH).map(function(c){return '<option value="'+c+'"'+(c===e.ch?' selected':'')+'>'+CH[c]+'</option>'}).join('');
     $('rppc').innerHTML='<span class="rp-tag rp-'+e.ch+'"><i></i>'+esc(CH[e.ch])+'</span> '+bo(e)+'<h4>'+esc(e.ti)+'</h4>'
-      +'<div class="sub2"><b style="color:#16150F">'+fmt(e.d)+(e.d?' '+e.d.slice(0,4):'')+(e.t?' · '+esc(e.t)+' Uhr':'')+'</b>'+(e.d?' · KW '+kw(e.d):'')+(moved(e)?' · ursprünglich '+esc(fmt(e.o)):'')+'</div>'+(e.ar?'<span class="rp-ar">Artikel: '+esc(e.ar)+'</span>':'')+(kaOf(e.d)?'<p class="sub2" style="margin:8px 0 0">Kampagne: '+kaTag(e.d)+' „'+esc(kaOf(e.d).claim)+'“'+(kaOf(e.d).regel?'<br>'+esc(kaOf(e.d).regel):'')+'</p>':'')
+      +'<div class="sub2"><b style="color:#16150F">'+fmt(e.d)+(e.d?' '+e.d.slice(0,4):'')+(e.t?' · '+esc(e.t)+' Uhr':'')+'</b>'+(e.d?' · KW '+kw(e.d):'')+(moved(e)?' · ursprünglich '+esc(fmt(e.o)):'')+'</div>'+arTag(e)+(kaOf(e.d)?'<p class="sub2" style="margin:8px 0 0">Kampagne: '+kaTag(e.d)+' „'+esc(kaOf(e.d).claim)+'“'+(kaOf(e.d).regel?'<br>'+esc(kaOf(e.d).regel):'')+'</p>':'')
       +fgBox(e)
       +'<label for="rpfti">Titel</label><input id="rpfti" value="'+esc(e.ti)+'">'
       +'<label for="rpfde">Beschreibung</label><textarea id="rpfde" rows="3">'+esc(e.de)+'</textarea>'
       +'<div class="rp-row"><div><label for="rpfch">Kanal</label><select id="rpfch">'+opts+'</select></div><div><label for="rpft">Uhrzeit</label><input id="rpft" type="time" value="'+esc(e.t)+'"></div></div>'
       +'<label for="rpfbo">Botschaft</label><select id="rpfbo"><option value="">ohne Botschaft</option>'+BOK.map(function(k){return '<option value="'+k+'"'+(e.bo===k?' selected':'')+'>'+BO[k].n+'</option>'}).join('')+'</select>'
-      +(function(){var w=e.d?artWeek(mon(e.d)):null;return '<label for="rpfar">Artikel der Woche</label><select id="rpfar"><option value="">kein Artikel</option>'+(w?w.arts.map(function(a){return '<option'+(e.ar===a.n?' selected':'')+'>'+esc(a.n)+'</option>'}).join(''):'')+(e.ar&&!(w&&w.arts.some(function(a){return a.n===e.ar}))?'<option selected>'+esc(e.ar)+'</option>':'')+'</select>'+(w?'':'<p class="sub2" style="margin:2px 0 0">'+(e.d?'Für diese Woche liegt keine Artikelplanung vor.':'Erst ein Datum setzen.')+'</p>')})()
+      +arPick(e.d,ars(e))
       +'<label for="rpfsrc">Baustein</label><input id="rpfsrc" value="'+esc(e.src)+'">'
       +(FEEDCH[e.ch]?'<label for="rpfimg">Vorschaubild für den Feed</label><div class="rp-row">'+(imgSrc(e.id)?'<img src="'+esc(imgSrc(e.id))+'" alt="" style="width:54px;height:72px;object-fit:cover;border-radius:6px;flex:none">':'')+'<input id="rpfimg" type="file" accept="image/*" style="padding:8px 12px;flex:1 1 160px">'+(imgSrc(e.id)?'<button class="rp-btn" data-rpa="imgdel">Bild entfernen</button>':'')+'</div>':'')
       +'<div class="rp-row" style="margin-top:12px"><button class="rp-btn pri" data-rpa="sv">Text speichern</button><span class="sub2" aria-live="polite">'+esc(msg||'')+'</span></div>'
-      +'<label for="rpnd">Verschieben auf</label><div class="rp-row"><input type="date" id="rpnd" min="2026-11-30" max="2027-01-31" value="'+(e.d||'')+'"><button class="rp-btn" data-rpa="go">Übernehmen</button><button class="rp-btn" data-rpa="unplan">Ohne Termin</button></div>'
+      +'<label for="rpnd">Verschieben auf</label><div class="rp-row"><input type="date" id="rpnd" min="'+MIN+'" max="'+MAX+'" value="'+(e.d||'')+'"><button class="rp-btn" data-rpa="go">Übernehmen</button><button class="rp-btn" data-rpa="unplan">Ohne Termin</button></div>'
       +(e.d?'<div class="rp-row"><button class="rp-btn" data-rpa="dm">← Vortag</button><button class="rp-btn" data-rpa="dp">Folgetag →</button></div>':'')
       +'<label>Status</label><div class="rp-row"><button class="rp-btn" data-rpa="stt">'+(e.st==='z'?'Als geplant markieren':'Als „zu klären“ markieren')+'</button>'+(moved(e)?'<button class="rp-btn" data-rpa="orig">Zurück auf ursprünglich</button>':'')+'</div>'
+      +'<label>Wiederverwenden</label><div class="rp-row"><button class="rp-btn" data-rpa="kop">Kopieren und an anderem Tag einfügen</button></div>'
       +'<div class="rp-row" style="margin-top:16px">'+(V.del===id?'<button class="rp-btn del" data-rpa="delok">Ja, Karte löschen</button><button class="rp-btn" data-rpa="delno">Abbrechen</button>':'<button class="rp-btn del" data-rpa="del">Karte löschen</button>')+'</div>';
     $('rppanel').classList.add('on');
   }
-  function closePanel(){var had=V.sel;V.sel=null;V.neu=null;V.del=null;var p=$('rppanel');if(p)p.classList.remove('on');if(had)feed()}
+  function closePanel(){var had=V.sel;V.sel=null;V.neu=null;V.del=null;V.dirty=false;var p=$('rppanel');if(p)p.classList.remove('on');if(had)feed()}
   function change(id,patch,msg){
     var e=byId(id); if(!e)return;
-    if(Object.keys(patch).every(function(k){return e[k]===patch[k]})){if(msg)show(id,'Keine Änderung.');return}
-    V.undo.push(Object.assign({},e)); Object.assign(e,patch); V.msg=''; changed(); if(msg&&V.sel===id)show(id,msg);
+    if(Object.keys(patch).every(function(k){return (e[k]==null&&patch[k]==null)||same(e[k],patch[k])})){if(msg)show(id,'Keine Änderung.');return}
+    V.undo.push(Object.assign({},e)); Object.assign(e,patch); V.msg=''; V.dirty=false; changed(); if(msg&&V.sel===id)show(id,msg);
   }
   function saveText(){
     if(V.neu){saveNew();return} if(!V.sel)return;
     var g=function(x){return $(x).value};
-    change(V.sel,{ti:g('rpfti').trim()||'Ohne Titel',de:g('rpfde').trim(),ch:g('rpfch'),t:g('rpft'),bo:g('rpfbo')||null,ar:g('rpfar')||null,src:g('rpfsrc').trim()},'Übernommen.');
+    change(V.sel,{ti:g('rpfti').trim()||'Ohne Titel',de:g('rpfde').trim(),ch:g('rpfch'),t:g('rpft'),bo:g('rpfbo')||null,ar:arRead(),src:g('rpfsrc').trim()},'Übernommen.');
   }
   function action(a){
     var e=V.sel&&byId(V.sel);
     if(a==='sv'||a==='neusv')saveText();
     else if(a==='neuweg')closePanel();
+    else if(a==='kop'){if(e){if(V.dirty)saveText();V.clip=JSON.parse(JSON.stringify(e));V.clipm='';closePanel();render()}}
+    else if(a==='kopx'){V.clip=null;render()}
     else if(a==='go'){var v=$('rpnd').value;if(v)change(V.sel,{d:v})}
     else if(a==='unplan')change(V.sel,{d:null});
     else if(a==='dm'||a==='dp'){if(e&&e.d)change(V.sel,{d:add(e.d,a==='dp'?1:-1)})}
@@ -800,8 +840,8 @@
   document.addEventListener('click',function(ev){
     if(justDragged)return;
     var t=ev.target.closest&&ev.target.closest('[data-rpacc],[data-rpevt],[data-rparw],[data-rpm],[data-rpv],[data-rpc],[data-rpb],[data-rpk],[data-rpi],[data-rpa],[data-rpday],[data-rpnav],[data-rpnew],#rpx');
-    if(!t){var z=ev.target.closest&&ev.target.closest('#rp [data-rpdrop]');if(z&&z.dataset.rpdrop!=='none'&&!ev.target.closest('a,button,input,select,summary'))showNew(z.dataset.rpdrop);return}
-    if(t.dataset.rpnew){showNew(t.dataset.rpnew);return}
+    if(!t){var z=ev.target.closest&&ev.target.closest('#rp [data-rpdrop]');if(z&&z.dataset.rpdrop!=='none'&&!ev.target.closest('a,button,input,select,summary')){if(V.clip)paste(z.dataset.rpdrop);else showNew(z.dataset.rpdrop)}return}
+    if(t.dataset.rpnew){if(V.clip)paste(t.dataset.rpnew);else showNew(t.dataset.rpnew);return}
     if(t.id==='rpx'){closePanel();return}
     if(t.dataset.rpacc){var a=t.dataset.rpacc;V.acc[a]=!(V.acc[a]===undefined?a==='ar':V.acc[a]);try{localStorage.setItem(AKEY,JSON.stringify(V.acc))}catch(e3){}render()}
     else if(t.dataset.rparw){V.arw=t.dataset.rparw;render()}
@@ -818,9 +858,11 @@
   });
   document.addEventListener('keydown',function(ev){
     if(ev.key==='Enter'&&ev.target.matches&&ev.target.matches('#rpfti,#rpfsrc,#rpft')){ev.preventDefault();saveText();return}
-    if(ev.key==='Escape'){if(drag)endDrag(false);else closePanel()}
+    if(ev.key==='Escape'){if(drag)endDrag(false);else if(V.clip&&!V.sel&&!V.neu){V.clip=null;render()}else closePanel()}
     if((ev.key==='ArrowLeft'||ev.key==='ArrowRight')&&(V.v==='woche'||V.v==='tag')&&ev.target.closest&&ev.target.closest('.rp-nav')){ev.preventDefault();go(ev.key==='ArrowLeft'?-1:1)}
   });
+  document.addEventListener('input',function(ev){if(ev.target.closest&&ev.target.closest('#rppc')&&ev.target.type!=='file')V.dirty=true});
+  document.addEventListener('change',function(ev){if(!ev.target.closest||!ev.target.closest('#rpfar'))return;V.dirty=true;var n=$('rpfarn');if(n)n.textContent=arN(document.querySelectorAll('#rpfar input:checked').length)});
   var mq=window.matchMedia('(max-width:760px)'); if(mq.addEventListener)mq.addEventListener('change',render);
 
   /* Ein Kalender für „Übersicht“ und „Redaktionsplan“: der Block wandert in den sichtbaren Bereich */
