@@ -630,6 +630,30 @@
    "o": "2026-12-28",
    "bo": null,
    "ar": null
+  },
+  {
+   "id": "nmxzyx0o7sya",
+   "d": "2027-01-04",
+   "t": "",
+   "ch": "reel",
+   "ti": "geflüster Nutella",
+   "de": "",
+   "src": "",
+   "st": "z",
+   "o": "2027-01-04",
+   "bo": null
+  },
+  {
+   "id": "nmxzyxiacupq",
+   "d": "2027-01-11",
+   "t": "",
+   "ch": "reel",
+   "ti": "Geflüster KW2 Angebotew",
+   "de": "",
+   "src": "",
+   "st": "z",
+   "o": "2027-01-11",
+   "bo": null
   }
  ],
  "weekNotes": {
@@ -645,7 +669,7 @@
   "2026-12-26",
   "2027-01-01"
  ],
- "updated": "2026-12-23T10:05:25.530Z",
+ "updated": "2026-12-23T10:06:53.652Z",
  "campaigns": [
   {
    "id": "bw",
