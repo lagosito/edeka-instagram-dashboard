@@ -605,6 +605,18 @@
    "st": "z",
    "o": "2027-01-15",
    "bo": null
+  },
+  {
+   "id": "nmxzydpmnw17",
+   "d": "2027-01-19",
+   "t": "",
+   "ch": "reel",
+   "ti": "Milka Interview + Angebot Milka hinten dran",
+   "de": "",
+   "src": "",
+   "st": "z",
+   "o": "2027-01-19",
+   "bo": null
   }
  ],
  "weekNotes": {
@@ -620,7 +632,7 @@
   "2026-12-26",
   "2027-01-01"
  ],
- "updated": "2026-12-23T09:51:03.281Z",
+ "updated": "2026-12-23T09:51:30.047Z",
  "campaigns": [
   {
    "id": "bw",
