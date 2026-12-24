@@ -1,7 +1,7 @@
 {
  "handle": "edeka.berlin",
- "follower": 27330,
- "stand": "2026-12-23",
+ "follower": 27252,
+ "stand": "2026-12-24",
  "posts": [
   {
    "code": "DgkqIrTCmo3",
@@ -20,8 +20,8 @@
    "kind": "reel",
    "pin": false,
    "img": "img/feed/DhSeiNLq2YM.jpg",
-   "likes": 1,
-   "kommentare": 0
+   "likes": 25,
+   "kommentare": 2
   },
   {
    "code": "DhPafjclKq3",
@@ -30,7 +30,7 @@
    "kind": "carousel",
    "pin": false,
    "img": "img/feed/DhPafjclKq3.jpg",
-   "likes": 113,
+   "likes": 124,
    "kommentare": 34
   },
   {
@@ -40,7 +40,7 @@
    "kind": "photo",
    "pin": false,
    "img": "img/feed/DhNX9UDCBWF.jpg",
-   "likes": 15,
+   "likes": 16,
    "kommentare": 4
   },
   {
