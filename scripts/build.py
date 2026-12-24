@@ -2579,6 +2579,10 @@ details[open]>summary .chev::after{transform:translate(-50%,-20%) rotate(225deg)
 /* Kein Rahmen: volle Breite auf allen Geräten */
 body{padding:0!important;background:#fff!important}
 .main{border-radius:0!important}
+/* Kanal-Pitch in einem Satz unter dem Redaktionsplan (24.12.2026) */
+.card.dna{background:#F7E65A;padding:32px 34px}.card.dna h3{font-size:15px;letter-spacing:0;font-weight:600;margin:0 0 10px}
+.dna p{margin:0;max-width:1080px;font-size:34px;line-height:1.18;font-weight:700;letter-spacing:-1px;text-wrap:pretty}
+@media(max-width:860px){.card.dna{padding:24px 22px}.dna p{font-size:24px;letter-spacing:-.5px}}
 .top,.top.scrolled{border-radius:0!important}
 """
 
@@ -2628,6 +2632,10 @@ TEMPLATE = """<!DOCTYPE html>
             <aside class="rp-feedcol" id="rpfeed" aria-label="Feed-Vorschau @edeka.berlin"></aside>
           </div>
         </div>
+        <section class="card span6 dna">
+          <h3>Wofür @edeka.berlin steht</h3>
+          <p>Der Kanal, der weiß, was in Berlin los ist, der die besten Angebote der Woche zeigt und dabei so gut unterhält, dass man ihn gern weiterschickt.</p>
+        </section>
         <details class="card span3 rp-fold" id="rpfold-back">
           <summary data-rpdrop="none"><span class="cv" aria-hidden="true">›</span><h3>Noch ohne Termin</h3><span class="sm" id="rpbackn"></span></summary>
           <p class="hint">Karten hierher ziehen, um sie aus dem Kalender zu nehmen, oder von hier auf einen Tag. Auch zugeklappt kann man eine Karte auf diese Zeile ziehen.</p>
