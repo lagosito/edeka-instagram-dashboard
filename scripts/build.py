@@ -1175,6 +1175,8 @@ function sec(id, el){
   for(var k in TABLINK){if(TABLINK[k]===id){if(location.hash!=='#'+k&&history.replaceState)history.replaceState(null,'','#'+k);break}}
   /* Ideen-Werkstatt (s8): eigene Überschrift, damit niemand die Ideen für fertig hält */
   var h1=document.querySelector('.hero .h1'), sl=document.querySelector('.hero .subline');
+  /* Kanal-Pitch nur über dem Redaktionsplan */
+  var dn=document.querySelector('.hero .dna'); if(dn)dn.hidden=id!=='s7';
   if(h1){if(!h1.dataset.orig){h1.dataset.orig=h1.textContent;sl.dataset.orig=sl.textContent}
     var wip=id==='s8', fr=id==='s10'; h1.textContent=fr?'Bitte freigeben.':wip?'Work in Progress: Ideen.':h1.dataset.orig;
     sl.textContent=fr?'Was hier freigegeben ist, darf gepostet werden.':wip?'Ideen und Formate in Arbeit. Noch nicht freigegeben, noch nicht geplant.':sl.dataset.orig;}
@@ -2579,8 +2581,8 @@ details[open]>summary .chev::after{transform:translate(-50%,-20%) rotate(225deg)
 /* Kein Rahmen: volle Breite auf allen Geräten */
 body{padding:0!important;background:#fff!important}
 .main{border-radius:0!important}
-/* Kanal-Pitch in einem Satz unter dem Redaktionsplan (24.12.2026) */
-.card.dna{background:#F7E65A;padding:32px 34px}.card.dna h3{font-size:15px;letter-spacing:0;font-weight:600;margin:0 0 10px}
+/* Kanal-Pitch in einem Satz unter der Überschrift (24.12.2026) */
+.card.dna{margin:26px 0 0;background:#F7E65A;padding:32px 34px}.card.dna h3{font-size:15px;letter-spacing:0;font-weight:600;margin:0 0 10px}
 .dna p{margin:0;max-width:1080px;font-size:34px;line-height:1.18;font-weight:700;letter-spacing:-1px;text-wrap:pretty}
 @media(max-width:860px){.card.dna{padding:24px 22px}.dna p{font-size:24px;letter-spacing:-.5px}}
 .top,.top.scrolled{border-radius:0!important}
@@ -2616,6 +2618,10 @@ TEMPLATE = """<!DOCTYPE html>
     <div class="hero">
       <span class="eyb">Social Check · EDEKA · EDEKA Berlin<span class="eybst"> · {STAND}</span></span>
       <h1 class="h1">Jeder Post mit Plan.</h1>
+      <section class="card dna">
+        <h3>Wofür @edeka.berlin steht</h3>
+        <p>Der Kanal, der weiß, was in Berlin los ist, der die besten Angebote der Woche zeigt und dabei so gut unterhält, dass man ihn gern weiterschickt.</p>
+      </section>
       <p class="subline">@edeka.berlin: Kampagnen, Botschaften und Artikel der Woche an einem Ort.</p>
     </div>
 
@@ -2626,16 +2632,11 @@ TEMPLATE = """<!DOCTYPE html>
       <div class="rp-slot" data-for="s0"><div class="grid" id="rpwrap">
         <div class="card span6">
           <h3>Redaktionsplan @edeka.berlin</h3>
-          <p class="hint">Links der Plan, rechts wie der Feed von @edeka.berlin damit aussieht. Karten auf einen anderen Tag ziehen (am Handy: kurz gedrückt halten und ziehen), der Feed rechts ordnet sich sofort neu. Kacheln im Feed aufeinander ziehen tauscht ihre Termine; ein Bild auf eine geplante Kachel ziehen zeigt den Look. Gestreift = noch zu klären, blau umrandet = verschoben. Stand: Redaktionsplanung von Playpoint (27.11.2026), keine Freigabe.</p>
           <div class="rp-split">
             <div id="rp"><p class="sub2">Redaktionsplan wird geladen …</p></div>
             <aside class="rp-feedcol" id="rpfeed" aria-label="Feed-Vorschau @edeka.berlin"></aside>
           </div>
         </div>
-        <section class="card span6 dna">
-          <h3>Wofür @edeka.berlin steht</h3>
-          <p>Der Kanal, der weiß, was in Berlin los ist, der die besten Angebote der Woche zeigt und dabei so gut unterhält, dass man ihn gern weiterschickt.</p>
-        </section>
         <details class="card span3 rp-fold" id="rpfold-back">
           <summary data-rpdrop="none"><span class="cv" aria-hidden="true">›</span><h3>Noch ohne Termin</h3><span class="sm" id="rpbackn"></span></summary>
           <p class="hint">Karten hierher ziehen, um sie aus dem Kalender zu nehmen, oder von hier auf einen Tag. Auch zugeklappt kann man eine Karte auf diese Zeile ziehen.</p>
