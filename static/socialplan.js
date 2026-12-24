@@ -287,7 +287,7 @@
   }
   function fmtCss(M){
     if(!document.getElementById('spfmt-css')){var s=document.createElement('style');s.id='spfmt-css';s.textContent=(M.css
-      +'#spfmt .ft-row{display:grid;grid-template-columns:repeat(3,minmax(0,310px)) minmax(0,1fr);column-gap:28px;row-gap:18px;padding:24px 0;border-top:1px solid #E1DED6;align-items:start}'
+      +'#spfmt .ft-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:28px;row-gap:18px;padding:24px 0;border-top:1px solid #E1DED6;align-items:start}'
       +'#spfmt .ft-vid .w-sc{aspect-ratio:9/16;border-radius:14px;background:#000}#spfmt .ft-vid .w-fr{background:none;padding:0;box-shadow:0 8px 22px rgba(22,21,15,.16);border-radius:14px}#spfmt .ft-vid .w-med video{object-fit:contain;background:#000}'
       +'#spfmt .ft-fg{cursor:pointer;font:inherit;border:1px solid #2A60FF;color:#2A60FF;background:#fff;font-weight:600}#spfmt .ft-fg:hover{background:#E9EEFF}#spfmt .ft-fg.ok{border-color:#0CA678;color:#fff;background:#0CA678}#spfmt .ft-fg.ok .wp-dot{background:#fff!important}#spfmt .ft-fg:focus-visible{outline:2px solid #2A60FF;outline-offset:2px}#spfmt .ft-fgm{font-size:12px;color:#2A60FF;font-weight:600;margin-top:-2px}'
       +'#spfmt .ft-vid .w-ph{cursor:zoom-in}#spfmt .ft-vid .w-ph:hover .w-fr{box-shadow:0 12px 30px rgba(22,21,15,.28)}'
