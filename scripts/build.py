@@ -2614,7 +2614,7 @@ TEMPLATE = """<!DOCTYPE html>
       <a class="teamtag" href="./">Kundenansicht ↗</a><span class="meta">{META_TEXT}</span>
     </nav>
     <div class="hero">
-      <span class="eyb">Social Check · EDEKA<span class="eybst"> · {STAND}</span></span>
+      <span class="eyb">Social Check · EDEKA · EDEKA Berlin<span class="eybst"> · {STAND}</span></span>
       <h1 class="h1">Jeder Post mit Plan.</h1>
       <p class="subline">@edeka.berlin: Kampagnen, Botschaften und Artikel der Woche an einem Ort.</p>
     </div>
