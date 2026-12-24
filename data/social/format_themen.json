@@ -4,10 +4,10 @@
   "hinweis": "Format-Ideen: nur Videos, noch nicht geplant und nicht produziert. Reihenfolge = Reihenfolge auf der Seite. Je Thema zwei Videos.",
   "themen": [
     {
-      "id": "marktgefluester-die-andere",
-      "titel": "Marktgeflüster: Die Andere",
+      "id": "marktgefluester",
+      "titel": "Marktgeflüster",
       "bo": "frequenz",
-      "was": "Micro-Drama aus dem Markt mit Produkten aus dem Handzettel, als Telenovela mit Cliffhanger. Test mit KI-Video.",
+      "was": "Micro-Drama-Serie aus dem Markt: Telenovela mit Preis-Pointe, Folge für Folge. Test mit KI-Video.",
       "videos": [
         {
           "id": "fmt-mg-andere-ep01",
@@ -19,6 +19,39 @@
           "idee": "30 s: Intro mit Jingle „Marktgeflüster – Große Gefühle. Kleine Preise. Ep. 01“. Thomas kauft Freixenet, seine Frau freut sich auf Besuch – bis die junge Frau mit funny-frisch Chips kommt: „Schatz?!“ Cliffhanger: „Wer ist die Andere?“, Schwarz-Weiß, „Fortsetzung folgt …“",
           "cta": "Fortsetzung folgt",
           "ch": "Reel · 30 s · Ep. 01"
+        },
+        {
+          "id": "fmt-marktgefluester-ep01",
+          "f": "reel",
+          "v": "video/format/EDEKA_Marktgefluester_EP01_Die_letzte_Butter_36s.mp4",
+          "dl": "video/download/EDEKA_Marktgefluester_EP01_Die_letzte_Butter_9x16_720p.mp4",
+          "st": "frei",
+          "hook": "Ep. 01: Die letzte Butter",
+          "idee": "36 s, Telenovela: Zwei Hände greifen nach der letzten Butter. „Es gibt Dinge, die sind wichtiger als Butter.“ – „Auch bei diesem Preis?“ Fast ein Kuss, dann: „Schatz? Hast du die Butter gefunden?“ – „Du hast eine Frau?!“ Titelkarte und „Fortsetzung folgt.“",
+          "cta": "Fortsetzung folgt",
+          "ch": "Reel · 36 s · Ep. 01"
+        },
+        {
+          "id": "fmt-marktgefluester-ep02",
+          "f": "reel",
+          "v": "video/format/EDEKA_Marktgefluester_EP02_Der_doppelte_Bon_36s.mp4",
+          "dl": "video/download/EDEKA_Marktgefluester_EP02_Der_doppelte_Bon_9x16_720p.mp4",
+          "st": "frei",
+          "hook": "Ep. 02: Der doppelte Bon",
+          "idee": "36 s, Telenovela: Julia findet einen Kassenbon in Michaels Sakko. „Champagner. Erdbeeren. Zwei Steaks.“ – „Ich bin doch Vegetarierin.“ Sie folgt ihm in den Markt, er kauft rote Rosen. „Für wen sind die Blumen, Michael?“ – „Ich kann das erklären!“ Dann ruft ein kleines Mädchen: „Papa!“ Titelkarte und „Fortsetzung folgt.“",
+          "cta": "Fortsetzung folgt",
+          "ch": "Reel · 36 s · Ep. 02"
+        },
+        {
+          "id": "fmt-marktgefluester-ep03",
+          "f": "reel",
+          "v": "video/format/EDEKA_Marktgefluester_EP03_Windeln.mp4",
+          "dl": "video/download/EDEKA_Marktgefluester_EP03_Windeln_9x16_720p.mp4",
+          "st": "frei",
+          "hook": "Ep. 03: Seit wann brauchen wir Windeln?",
+          "idee": "30 s, Telenovela, Test ohne Titelkarte: Julia trifft Michael im Markt. „Du hast gesagt, du bist auf Geschäftsreise!“ Im Wagen: Babynahrung, Feuchttücher, Fläschchen. „Seit wann brauchen wir Windeln?“ – „Julia, bitte. Nicht hier.“ Eine junge Frau mit Kinderwagen: „Schatz, hast du alles?“ … „Wer ist das?“",
+          "cta": "Fortsetzung folgt",
+          "ch": "Reel · 30 s · Ep. 03"
         }
       ]
     },
@@ -60,47 +93,6 @@
           "hook": "Feed 3:4 · 1080×1440",
           "idee": "Gleiches Video wie Version 1 final, für den Instagram-Feed im Format 3:4. Gültig bis 24.12.2026.",
           "ch": "Feed · 13 s · 3:4"
-        }
-      ]
-    },
-    {
-      "id": "marktgefluester",
-      "titel": "Marktgeflüster",
-      "bo": "frequenz",
-      "was": "Micro-Drama-Serie aus dem Markt: Telenovela mit Preis-Pointe, Folge für Folge. Test mit KI-Video.",
-      "videos": [
-        {
-          "id": "fmt-marktgefluester-ep01",
-          "f": "reel",
-          "v": "video/format/EDEKA_Marktgefluester_EP01_Die_letzte_Butter_36s.mp4",
-          "dl": "video/download/EDEKA_Marktgefluester_EP01_Die_letzte_Butter_9x16_720p.mp4",
-          "st": "frei",
-          "hook": "Ep. 01: Die letzte Butter",
-          "idee": "36 s, Telenovela: Zwei Hände greifen nach der letzten Butter. „Es gibt Dinge, die sind wichtiger als Butter.“ – „Auch bei diesem Preis?“ Fast ein Kuss, dann: „Schatz? Hast du die Butter gefunden?“ – „Du hast eine Frau?!“ Titelkarte und „Fortsetzung folgt.“",
-          "cta": "Fortsetzung folgt",
-          "ch": "Reel · 36 s · Ep. 01"
-        },
-        {
-          "id": "fmt-marktgefluester-ep02",
-          "f": "reel",
-          "v": "video/format/EDEKA_Marktgefluester_EP02_Der_doppelte_Bon_36s.mp4",
-          "dl": "video/download/EDEKA_Marktgefluester_EP02_Der_doppelte_Bon_9x16_720p.mp4",
-          "st": "frei",
-          "hook": "Ep. 02: Der doppelte Bon",
-          "idee": "36 s, Telenovela: Julia findet einen Kassenbon in Michaels Sakko. „Champagner. Erdbeeren. Zwei Steaks.“ – „Ich bin doch Vegetarierin.“ Sie folgt ihm in den Markt, er kauft rote Rosen. „Für wen sind die Blumen, Michael?“ – „Ich kann das erklären!“ Dann ruft ein kleines Mädchen: „Papa!“ Titelkarte und „Fortsetzung folgt.“",
-          "cta": "Fortsetzung folgt",
-          "ch": "Reel · 36 s · Ep. 02"
-        },
-        {
-          "id": "fmt-marktgefluester-ep03",
-          "f": "reel",
-          "v": "video/format/EDEKA_Marktgefluester_EP03_Windeln.mp4",
-          "dl": "video/download/EDEKA_Marktgefluester_EP03_Windeln_9x16_720p.mp4",
-          "st": "frei",
-          "hook": "Ep. 03: Seit wann brauchen wir Windeln?",
-          "idee": "30 s, Telenovela, Test ohne Titelkarte: Julia trifft Michael im Markt. „Du hast gesagt, du bist auf Geschäftsreise!“ Im Wagen: Babynahrung, Feuchttücher, Fläschchen. „Seit wann brauchen wir Windeln?“ – „Julia, bitte. Nicht hier.“ Eine junge Frau mit Kinderwagen: „Schatz, hast du alles?“ … „Wer ist das?“",
-          "cta": "Fortsetzung folgt",
-          "ch": "Reel · 30 s · Ep. 03"
         }
       ]
     },
