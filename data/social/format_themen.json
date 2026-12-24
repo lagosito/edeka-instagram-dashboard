@@ -1,403 +1,403 @@
 {
- "stand": "2026-12-21",
- "quelle": "Skizze und Angaben Gabriel 18.12.2026: Butter, Super App + PAYBACK, Frische Theke, Gute Vorsätze, Macro, Das Essen – der Preis",
- "hinweis": "Format-Ideen: nur Videos, noch nicht geplant und nicht produziert. Reihenfolge = Reihenfolge auf der Seite. Je Thema zwei Videos.",
- "themen": [
-  {
-   "id": "marktgefluester-angebote",
-   "titel": "Marktgeflüster + Angebote",
-   "bo": "frequenz",
-   "was": "Micro-Drama mit Produkten aus dem Handzettel, danach direkt die Angebote der Woche. Test mit KI-Video und Angebots-Vorlage.",
-   "videos": [
+  "stand": "2026-12-21",
+  "quelle": "Skizze und Angaben Gabriel 18.12.2026: Butter, Super App + PAYBACK, Frische Theke, Gute Vorsätze, Macro, Das Essen – der Preis",
+  "hinweis": "Format-Ideen: nur Videos, noch nicht geplant und nicht produziert. Reihenfolge = Reihenfolge auf der Seite. Je Thema zwei Videos.",
+  "themen": [
     {
-     "id": "fmt-mg-andere-kw53",
-     "f": "reel",
-     "v": "video/format/EDEKA_Marktgefluester_Die_Andere_Angebote_KW53_52s.mp4",
-     "dl": "video/download/EDEKA_Marktgefluester_Die_Andere_Angebote_KW53_9x16_1080p.mp4",
-     "st": "frei",
-     "hook": "Die Andere + Angebote KW53",
-     "idee": "52 s: „Marktgeflüster – Große Gefühle. Kleine Preise.“ Thomas kauft Freixenet, seine Frau freut sich auf Besuch – bis die junge Frau mit funny-frisch Chips kommt: „Schatz?!“ Dann: „Mit wem du feierst, entscheidest du selbst.“ – „Was diese Woche im Angebot ist, sagen wir dir jetzt.“ und die 10 Angebote der KW53.",
-     "cta": "Angebote der Woche",
-     "ch": "Reel · 52 s · KW53"
+      "id": "marktgefluester-die-andere",
+      "titel": "Marktgeflüster: Die Andere",
+      "bo": "frequenz",
+      "was": "Micro-Drama aus dem Markt mit Produkten aus dem Handzettel, als Telenovela mit Cliffhanger. Test mit KI-Video.",
+      "videos": [
+        {
+          "id": "fmt-mg-andere-ep01",
+          "f": "reel",
+          "v": "video/format/EDEKA_Marktgefluester_Die_Andere_EP01_30s.mp4",
+          "dl": "video/download/EDEKA_Marktgefluester_Die_Andere_EP01_9x16_1080p.mp4",
+          "st": "frei",
+          "hook": "Ep. 01: Die Andere",
+          "idee": "30 s: Intro mit Jingle „Marktgeflüster – Große Gefühle. Kleine Preise. Ep. 01“. Thomas kauft Freixenet, seine Frau freut sich auf Besuch – bis die junge Frau mit funny-frisch Chips kommt: „Schatz?!“ Cliffhanger: „Wer ist die Andere?“, Schwarz-Weiß, „Fortsetzung folgt …“",
+          "cta": "Fortsetzung folgt",
+          "ch": "Reel · 30 s · Ep. 01"
+        }
+      ]
+    },
+    {
+      "id": "butter",
+      "titel": "Butter",
+      "bo": "frequenz",
+      "was": "Markenbutter und Gut&Günstig zum selben kleinen Preis, der Preis ist der Star.",
+      "videos": [
+        {
+          "id": "fmt-butter-v1-final",
+          "f": "reel",
+          "v": "video/format/EDEKA_Butter_KW52_Version1_final_13s_v2.mp4",
+          "st": "frei",
+          "hook": "Wir können beides. 0.85 €",
+          "idee": "13 s, Kinetic Type, Version 1 final: „Nur günstig BEI Eigenmarken“ über der Butter, dann „Wir können beides 0.85 €“ mit Gut&Günstig und Kerrygold, Preis-Störer (0.85, 1.19, App-Preis 0.85) und „Nur mit der App“. Gültig bis 24.12.2026.",
+          "cta": "Nur mit der App",
+          "ch": "Reel · 13 s · Version 1 final",
+          "dl": "video/download/EDEKA_Butter_KW52_Video_9x16_Version1_final_v2.mp4"
+        },
+        {
+          "id": "fmt-butter-feed-4x5",
+          "f": "post",
+          "feed": "4/5",
+          "v": "video/format/EDEKA_Butter_KW52_Feed_4x5_13s_v2.mp4",
+          "dl": "video/download/EDEKA_Butter_KW52_Video_Feed_4x5_1080x1350_v2.mp4",
+          "st": "frei",
+          "hook": "Feed 4:5 · 1080×1350",
+          "idee": "Gleiches Video wie Version 1 final, für den Instagram-Feed im Format 4:5. Gültig bis 24.12.2026.",
+          "ch": "Feed · 13 s · 4:5"
+        },
+        {
+          "id": "fmt-butter-feed-3x4",
+          "f": "post",
+          "feed": "3/4",
+          "v": "video/format/EDEKA_Butter_KW52_Feed_3x4_13s_v2.mp4",
+          "dl": "video/download/EDEKA_Butter_KW52_Video_Feed_3x4_1080x1440_v2.mp4",
+          "st": "frei",
+          "hook": "Feed 3:4 · 1080×1440",
+          "idee": "Gleiches Video wie Version 1 final, für den Instagram-Feed im Format 3:4. Gültig bis 24.12.2026.",
+          "ch": "Feed · 13 s · 3:4"
+        }
+      ]
+    },
+    {
+      "id": "marktgefluester",
+      "titel": "Marktgeflüster",
+      "bo": "frequenz",
+      "was": "Micro-Drama-Serie aus dem Markt: Telenovela mit Preis-Pointe, Folge für Folge. Test mit KI-Video.",
+      "videos": [
+        {
+          "id": "fmt-marktgefluester-ep01",
+          "f": "reel",
+          "v": "video/format/EDEKA_Marktgefluester_EP01_Die_letzte_Butter_36s.mp4",
+          "dl": "video/download/EDEKA_Marktgefluester_EP01_Die_letzte_Butter_9x16_720p.mp4",
+          "st": "frei",
+          "hook": "Ep. 01: Die letzte Butter",
+          "idee": "36 s, Telenovela: Zwei Hände greifen nach der letzten Butter. „Es gibt Dinge, die sind wichtiger als Butter.“ – „Auch bei diesem Preis?“ Fast ein Kuss, dann: „Schatz? Hast du die Butter gefunden?“ – „Du hast eine Frau?!“ Titelkarte und „Fortsetzung folgt.“",
+          "cta": "Fortsetzung folgt",
+          "ch": "Reel · 36 s · Ep. 01"
+        },
+        {
+          "id": "fmt-marktgefluester-ep02",
+          "f": "reel",
+          "v": "video/format/EDEKA_Marktgefluester_EP02_Der_doppelte_Bon_36s.mp4",
+          "dl": "video/download/EDEKA_Marktgefluester_EP02_Der_doppelte_Bon_9x16_720p.mp4",
+          "st": "frei",
+          "hook": "Ep. 02: Der doppelte Bon",
+          "idee": "36 s, Telenovela: Julia findet einen Kassenbon in Michaels Sakko. „Champagner. Erdbeeren. Zwei Steaks.“ – „Ich bin doch Vegetarierin.“ Sie folgt ihm in den Markt, er kauft rote Rosen. „Für wen sind die Blumen, Michael?“ – „Ich kann das erklären!“ Dann ruft ein kleines Mädchen: „Papa!“ Titelkarte und „Fortsetzung folgt.“",
+          "cta": "Fortsetzung folgt",
+          "ch": "Reel · 36 s · Ep. 02"
+        },
+        {
+          "id": "fmt-marktgefluester-ep03",
+          "f": "reel",
+          "v": "video/format/EDEKA_Marktgefluester_EP03_Windeln.mp4",
+          "dl": "video/download/EDEKA_Marktgefluester_EP03_Windeln_9x16_720p.mp4",
+          "st": "frei",
+          "hook": "Ep. 03: Seit wann brauchen wir Windeln?",
+          "idee": "30 s, Telenovela, Test ohne Titelkarte: Julia trifft Michael im Markt. „Du hast gesagt, du bist auf Geschäftsreise!“ Im Wagen: Babynahrung, Feuchttücher, Fläschchen. „Seit wann brauchen wir Windeln?“ – „Julia, bitte. Nicht hier.“ Eine junge Frau mit Kinderwagen: „Schatz, hast du alles?“ … „Wer ist das?“",
+          "cta": "Fortsetzung folgt",
+          "ch": "Reel · 30 s · Ep. 03"
+        }
+      ]
+    },
+    {
+      "id": "temptation-markt",
+      "titel": "Temptation Markt",
+      "bo": "frequenz",
+      "was": "Reality-TV-Parodie: Ein ganz normaler Einkauf im anderen Supermarkt wird zum großen Vertrauensbruch. Alle nehmen es todernst. Test mit KI-Video.",
+      "videos": [
+        {
+          "id": "fmt-temptation-ep01",
+          "f": "reel",
+          "v": "video/format/EDEKA_Temptation_Markt_EP01_Vertrauensbruch.mp4",
+          "dl": "video/download/EDEKA_Temptation_Markt_EP01_Vertrauensbruch_9x16_720p.mp4",
+          "st": "frei",
+          "hook": "Ep. 01: Der Vertrauensbruch",
+          "idee": "26 s, Reality-TV am Lagerfeuer: Sandra weint, die Moderatorin zeigt auf dem Tablet heimliche Aufnahmen: Thomas kauft Butter in einem anderen Supermarkt. „Nein. Bitte nicht.“ Im Interview: „Wir haben immer zusammen bei EDEKA eingekauft.“ – „Es gibt noch weitere Bilder.“ – „Das war nicht das erste Mal?“",
+          "cta": "Fortsetzung folgt",
+          "ch": "Reel · 26 s · Ep. 01"
+        }
+      ]
+    },
+    {
+      "id": "frag-deinen-kaufmann",
+      "titel": "Frag deinen Kaufmann",
+      "bo": "frequenz",
+      "was": "Ein echter Kommentar wird zur Frage, der Kaufmann antwortet direkt am Regal. Ehrlich, kurz, mit Gesicht.",
+      "videos": [
+        {
+          "id": "fmt-fdk-milch",
+          "f": "reel",
+          "v": "video/format/EDEKA_Frag_deinen_Kaufmann_Milch_19s.mp4",
+          "dl": "video/download/EDEKA_Frag_deinen_Kaufmann_Milch_9x16_720p.mp4",
+          "st": "frei",
+          "hook": "Warum ist EDEKA eigentlich teurer?",
+          "idee": "19 s, Test: Ein Kommentar fragt „Warum ist EDEKA eigentlich teurer als Aldi?“. Der Kaufmann am Milchregal: „Diese Frage kriege ich jede Woche“, zeigt dieselbe Milch zum selben Preis wie beim Discounter. „Und ich bin näher, das reicht mir.“ Endkarte „Frag deinen Kaufmann.“",
+          "cta": "Schreib deine Frage in die Kommentare",
+          "ch": "Reel · 19 s · Test"
+        }
+      ]
+    },
+    {
+      "id": "podcast-preischeck",
+      "titel": "Podcast: Preis-Check",
+      "bo": "frequenz",
+      "was": "Interview im Markt: Eine Frage zum Preis, die Antwort kommt aus dem Markt, der Kassenbon wechselt über den Tisch. Test mit KI-Personen, später mit echten Leuten aus dem Markt.",
+      "videos": [
+        {
+          "id": "fmt-podcast-maenner",
+          "f": "reel",
+          "v": "video/format/EDEKA_Podcast_Preischeck_Maenner_15s_v2.mp4",
+          "dl": "video/download/EDEKA_Podcast_Preischeck_Maenner_9x16_720p_v2.mp4",
+          "st": "frei",
+          "hook": "Wer bei EDEKA einkauft, zahlt doch drauf?",
+          "idee": "15 s, Test mit KI-Video: „Ganz ehrlich: Wer bei EDEKA einkauft, zahlt doch drauf, oder?“ – „Nicht bei Gut und Günstig.“ Der Marktleiter schiebt den gefalteten Bon rüber: „Gleicher Preis wie beim Discounter. Steht auf dem Bon.“ – „Okay, überzeugt.“ Grafiken (Waage, Bon) kommen noch dazu.",
+          "cta": "Prüf den Bon",
+          "ch": "Reel · 15 s · Test"
+        },
+        {
+          "id": "fmt-podcast-frauen",
+          "f": "reel",
+          "v": "video/format/EDEKA_Podcast_Preischeck_Frauen_15s_v2.mp4",
+          "dl": "video/download/EDEKA_Podcast_Preischeck_Frauen_9x16_720p_v2.mp4",
+          "st": "frei",
+          "hook": "Der Discounter ist günstiger. Oder?",
+          "idee": "15 s, Test mit KI-Video an der Frischetheke: „Der Discounter ist günstiger. Das weiß doch jeder, oder?“ – „Beim Wocheneinkauf? Kaum ein Unterschied.“ Bon über den Tisch: „Und unsere Frischetheke gibt’s obendrauf.“ – „Okay, das teste ich.“ Grafiken kommen noch dazu.",
+          "cta": "Überzeug dich selbst",
+          "ch": "Reel · 15 s · Test"
+        }
+      ]
+    },
+    {
+      "id": "einkaufszettel",
+      "titel": "Einkaufszettel",
+      "bo": "frequenz",
+      "was": "Die meisten wissen nicht, was sie heute kochen sollen. Hier bekommen sie die Antwort gleich mit Preis: ein „Menü für heute“, jemand isst es, darüber jede Zutat von Gut & Günstig in der Menge, die wirklich drin ist, unten im gelben Balken, was der Teller kostet. Für vier, für zwei oder für mich. Inspiration und Preisbeweis in einem Bild.",
+      "videos": [
+        {
+          "id": "fmt-ez-carbonara",
+          "f": "reel",
+          "img": "img/format/EDEKA_Einkaufszettel_Carbonara_Menue_9x16.jpg",
+          "st": "idee",
+          "hook": "Spaghetti Carbonara für vier: 5,37 €",
+          "idee": "500 g Spaghetti, 240 g Schinkenwürfel, 6 Eier, 100 g Reibekäse. Preise anteilig aus Gut & Günstig-Packungen (zuletzt gemeldete Regalpreise, SupermarktCheck). Vor Veröffentlichung mit dem Markt prüfen.",
+          "cta": "Rezept in der App",
+          "ch": "Reel/Story · Entwurf"
+        },
+        {
+          "id": "fmt-ez-sandwich",
+          "f": "reel",
+          "img": "img/format/EDEKA_Einkaufszettel_Sandwich_Menue_9x16.jpg",
+          "st": "idee",
+          "hook": "Spiegelei-Sandwich für zwei: 1,92 €",
+          "idee": "4 Scheiben Toast, 2 Eier, 4 Scheiben Gouda, 4 Scheiben Kochschinken. Preise anteilig aus Gut & Günstig-Packungen (zuletzt gemeldete Regalpreise, SupermarktCheck). Vor Veröffentlichung mit dem Markt prüfen.",
+          "cta": "Rezept in der App",
+          "ch": "Reel/Story · Entwurf"
+        },
+        {
+          "id": "fmt-ez-bagel",
+          "f": "reel",
+          "img": "img/format/EDEKA_Einkaufszettel_Bagel_Menue_9x16.jpg",
+          "st": "idee",
+          "hook": "Lachs-Bagel für mich: 1,70 €",
+          "idee": "1 Bagel, 30 g Frischkäse, 50 g Räucherlachs. Preise anteilig aus Gut & Günstig-Packungen (zuletzt gemeldete Regalpreise, SupermarktCheck). Vor Veröffentlichung mit dem Markt prüfen.",
+          "cta": "Rezept in der App",
+          "ch": "Reel/Story · Entwurf"
+        }
+      ]
+    },
+    {
+      "id": "super-app-payback",
+      "titel": "Super App + PAYBACK",
+      "bo": "app",
+      "was": "Zwei Apps, ein Team: die Pointees führen durch die EDEKA App.",
+      "videos": [
+        {
+          "id": "fmt-app-v1",
+          "f": "reel",
+          "v": "video/format/EDEKA_App_Payback_Spot_30s.mp4",
+          "st": "frei",
+          "hook": "Teuer? Nicht mit der App.",
+          "idee": "30 s: Der Kassenbon „Milch teuer, Brot teuer“ ist der Bösewicht, die App mit dem PAYBACK-Regler (1x, 5x, 10x) schnippt ihn weg. Am Ende steht die App-Figur vor dem Markt: „Hol dir die EDEKA App, 10 % Rabatt“.",
+          "cta": "Hol dir die EDEKA App",
+          "ch": "Reel · 30 s"
+        },
+        {
+          "id": "fmt-app-v2",
+          "f": "reel",
+          "v": "video/format/EDEKA_App_Figur_Markt_10s.mp4",
+          "st": "frei",
+          "hook": "Hol dir die EDEKA App",
+          "idee": "10 s: Die App-Figur läuft durch den Gang im Markt und zeigt auf ihrem Display „10 % Rabatt“.",
+          "cta": "Hol dir die EDEKA App",
+          "ch": "Reel · 10 s"
+        }
+      ]
+    },
+    {
+      "id": "wrapped",
+      "titel": "EDEKA Wrapped",
+      "bo": "marke",
+      "was": "Der Jahresrückblick im Wrapped-Stil: eure Zahlen 2026, groß und laut erzählt.",
+      "videos": [
+        {
+          "id": "fmt-wrapped-kinetic",
+          "f": "reel",
+          "v": "video/format/EDEKA_Wrapped_Kinetic_78s.mp4",
+          "st": "frei",
+          "hook": "So schmeckt euer 2026.",
+          "idee": "78 s, Kinetic Type: große Zahlen auf Gelb und Blau („39 Mio.“, „9 Mio. kg“), Schluss „Danke für 2026. Nächstes Jahr wieder? Samstag, 12 Uhr?“",
+          "ch": "Reel · 78 s · Kinetic"
+        },
+        {
+          "id": "fmt-wrapped-blau",
+          "f": "reel",
+          "v": "video/format/EDEKA_Wrapped_B_Blau_61s.mp4",
+          "st": "frei",
+          "hook": "So schmeckt euer 2026.",
+          "idee": "61 s, Version B auf Blau: Lieblingszeit „Sa, 12 Uhr“, 61.740.246 Gurken, 4,7 Mrd. °Punkte, Schluss „Danke für 2026“.",
+          "ch": "Reel · 61 s · Version B Blau"
+        },
+        {
+          "id": "fmt-wrapped-schwarz",
+          "f": "reel",
+          "v": "video/format/EDEKA_Wrapped_A_Schwarz_61s.mp4",
+          "st": "frei",
+          "hook": "So schmeckt euer 2026.",
+          "idee": "61 s, Version A auf Schwarz ohne Kopf- und Fußzeile: dieselben Zahlen wie Version B.",
+          "ch": "Reel · 61 s · Version A Schwarz"
+        }
+      ]
+    },
+    {
+      "id": "frische-theke",
+      "titel": "Frische Theke",
+      "bo": "frische",
+      "was": "Echte Gesichter hinter der Theke zeigen, was heute frisch ist.",
+      "videos": [
+        {
+          "id": "fmt-theke-dorade",
+          "f": "reel",
+          "v": "video/format/EDEKA_Frische_Theke_Dorade_17s.mp4",
+          "st": "frei",
+          "hook": "So filetiert die Theke eine Dorade",
+          "idee": "17 s von oben auf Schiefer: Hände schuppen, schneiden und filetieren eine ganze Dorade, bis das saubere Filet liegt.",
+          "ch": "Reel · 17 s"
+        },
+        {
+          "id": "fmt-theke-rouladen",
+          "f": "reel",
+          "v": "video/format/EDEKA_Frische_Theke_Rouladen_30s.mp4",
+          "dl": "video/download/EDEKA_Frische_Theke_Rouladen_30s.mp4",
+          "st": "frei",
+          "hook": "So rollt die Theke eine Roulade",
+          "idee": "30 s an der Fleischtheke: Die Mitarbeiterin klopft das Fleisch, bestreicht es mit Senf, legt Speck und Gurke darauf, rollt es auf und zeigt die fertige Roulade in die Kamera.",
+          "ch": "Reel · 30 s"
+        }
+      ]
+    },
+    {
+      "id": "gute-vorsaetze",
+      "titel": "Gute Vorsätze",
+      "bo": "frische",
+      "was": "Die typischen Vorsätze zum Jahresstart, mit EDEKA einfach gemacht.",
+      "videos": [
+        {
+          "id": "fmt-vorsatz-filmabende",
+          "f": "post",
+          "feed": "16/9",
+          "img": "img/format/EDEKA_Gute_Vorsaetze_Filmabende_16x9.jpg",
+          "dl": "img/format/EDEKA_Gute_Vorsaetze_Filmabende_16x9.png",
+          "st": "frei",
+          "hook": "0.29 Mehr Filmabende",
+          "idee": "Ein Paar auf dem blauen Sofa, dahinter groß der Preis 0.29. Headline: „Gute Vorsätze kosten jetzt weniger“, mit App-Download-Label.",
+          "ch": "Motiv 16:9"
+        },
+        {
+          "id": "fmt-vorsatz-dinner",
+          "f": "post",
+          "feed": "16/9",
+          "img": "img/format/EDEKA_Gute_Vorsaetze_Dinner_mit_Freunden_16x9.jpg",
+          "dl": "img/format/EDEKA_Gute_Vorsaetze_Dinner_mit_Freunden_16x9.png",
+          "st": "frei",
+          "hook": "5.00 Dinner mit Freunden",
+          "idee": "Eine Freundesgruppe lachend auf dem blauen Sofa, dahinter groß der Preis 5.00. Headline: „Gute Vorsätze kosten jetzt weniger“, mit App-Download-Label.",
+          "ch": "Motiv 16:9"
+        },
+        {
+          "id": "fmt-vorsatz-gesund",
+          "f": "post",
+          "feed": "16/9",
+          "img": "img/format/EDEKA_Gute_Vorsaetze_Gesund_essen_16x9.jpg",
+          "dl": "img/format/EDEKA_Gute_Vorsaetze_Gesund_essen_16x9.png",
+          "st": "frei",
+          "hook": "0.51 Gesund essen",
+          "idee": "Ein Mann genießt auf dem blauen Sofa seinen Salat, dahinter groß der Preis 0.51. Headline: „Gute Vorsätze kosten jetzt weniger“, mit App-Download-Label.",
+          "ch": "Motiv 16:9"
+        },
+        {
+          "id": "fmt-vorsatz-1",
+          "f": "reel",
+          "hook": "Vorsatz: gesünder. Realität: …",
+          "idee": "Gegenüberstellung Vorsatz und Alltag, am Ende die einfache Lösung aus dem Markt: Protein, Obst, Gemüse der Woche.",
+          "cta": "Gut ins Jahr"
+        },
+        {
+          "id": "fmt-vorsatz-2",
+          "f": "reel",
+          "hook": "Vorsatz Nr. 1: mehr sparen",
+          "idee": "Team aus dem Markt zeigt drei Spartipps fürs neue Jahr: App-Coupons, °Punkte, Preishelden der Woche.",
+          "cta": "App laden"
+        }
+      ]
+    },
+    {
+      "id": "macro",
+      "titel": "Macro",
+      "bo": "frische",
+      "was": "Extreme Nahaufnahmen: erst Textur, dann Produkt und Preis.",
+      "videos": [
+        {
+          "id": "fmt-macro-1",
+          "f": "reel",
+          "hook": "Was ist das?",
+          "idee": "Macro-Fahrt über eine Oberfläche, man rätselt, was es ist. Zoom raus: Brötchen, Erdbeere oder Käse aus der Theke.",
+          "cta": "Schreib's in die Kommentare"
+        },
+        {
+          "id": "fmt-macro-2",
+          "f": "reel",
+          "hook": "So frisch sieht das aus",
+          "idee": "Drei Macro-Shots im Takt der Musik, harte Schnitte, am Ende das Produkt im Regal mit Preis.",
+          "cta": "Diese Woche im Angebot"
+        }
+      ]
+    },
+    {
+      "id": "essen-preis",
+      "titel": "Das Essen – der Preis",
+      "bo": "frequenz",
+      "was": "Geteilter Bildschirm: oben das Gericht, unten der Preis.",
+      "videos": [
+        {
+          "id": "fmt-essen-1",
+          "f": "reel",
+          "hook": "Was kostet das?",
+          "idee": "Oben wird das Gericht angerichtet, unten zählen die Zutatenpreise hoch bis zur Summe. Split-Screen die ganze Zeit.",
+          "cta": "Rezept in der App"
+        },
+        {
+          "id": "fmt-essen-2",
+          "f": "reel",
+          "hook": "Abendessen für 4 unter 10 €",
+          "idee": "Oben die Familie am Tisch, unten der Kassenbon, der Zeile für Zeile aufgeht.",
+          "cta": "Rechne nach"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "butter",
-   "titel": "Butter",
-   "bo": "frequenz",
-   "was": "Markenbutter und Gut&Günstig zum selben kleinen Preis, der Preis ist der Star.",
-   "videos": [
-    {
-     "id": "fmt-butter-v1-final",
-     "f": "reel",
-     "v": "video/format/EDEKA_Butter_KW52_Version1_final_13s_v2.mp4",
-     "st": "frei",
-     "hook": "Wir können beides. 0.85 €",
-     "idee": "13 s, Kinetic Type, Version 1 final: „Nur günstig BEI Eigenmarken“ über der Butter, dann „Wir können beides 0.85 €“ mit Gut&Günstig und Kerrygold, Preis-Störer (0.85, 1.19, App-Preis 0.85) und „Nur mit der App“. Gültig bis 24.12.2026.",
-     "cta": "Nur mit der App",
-     "ch": "Reel · 13 s · Version 1 final",
-     "dl": "video/download/EDEKA_Butter_KW52_Video_9x16_Version1_final_v2.mp4"
-    },
-    {
-     "id": "fmt-butter-feed-4x5",
-     "f": "post",
-     "feed": "4/5",
-     "v": "video/format/EDEKA_Butter_KW52_Feed_4x5_13s_v2.mp4",
-     "dl": "video/download/EDEKA_Butter_KW52_Video_Feed_4x5_1080x1350_v2.mp4",
-     "st": "frei",
-     "hook": "Feed 4:5 · 1080×1350",
-     "idee": "Gleiches Video wie Version 1 final, für den Instagram-Feed im Format 4:5. Gültig bis 24.12.2026.",
-     "ch": "Feed · 13 s · 4:5"
-    },
-    {
-     "id": "fmt-butter-feed-3x4",
-     "f": "post",
-     "feed": "3/4",
-     "v": "video/format/EDEKA_Butter_KW52_Feed_3x4_13s_v2.mp4",
-     "dl": "video/download/EDEKA_Butter_KW52_Video_Feed_3x4_1080x1440_v2.mp4",
-     "st": "frei",
-     "hook": "Feed 3:4 · 1080×1440",
-     "idee": "Gleiches Video wie Version 1 final, für den Instagram-Feed im Format 3:4. Gültig bis 24.12.2026.",
-     "ch": "Feed · 13 s · 3:4"
-    }
-   ]
-  },
-  {
-   "id": "marktgefluester",
-   "titel": "Marktgeflüster",
-   "bo": "frequenz",
-   "was": "Micro-Drama-Serie aus dem Markt: Telenovela mit Preis-Pointe, Folge für Folge. Test mit KI-Video.",
-   "videos": [
-    {
-     "id": "fmt-marktgefluester-ep01",
-     "f": "reel",
-     "v": "video/format/EDEKA_Marktgefluester_EP01_Die_letzte_Butter_36s.mp4",
-     "dl": "video/download/EDEKA_Marktgefluester_EP01_Die_letzte_Butter_9x16_720p.mp4",
-     "st": "frei",
-     "hook": "Ep. 01: Die letzte Butter",
-     "idee": "36 s, Telenovela: Zwei Hände greifen nach der letzten Butter. „Es gibt Dinge, die sind wichtiger als Butter.“ – „Auch bei diesem Preis?“ Fast ein Kuss, dann: „Schatz? Hast du die Butter gefunden?“ – „Du hast eine Frau?!“ Titelkarte und „Fortsetzung folgt.“",
-     "cta": "Fortsetzung folgt",
-     "ch": "Reel · 36 s · Ep. 01"
-    },
-    {
-     "id": "fmt-marktgefluester-ep02",
-     "f": "reel",
-     "v": "video/format/EDEKA_Marktgefluester_EP02_Der_doppelte_Bon_36s.mp4",
-     "dl": "video/download/EDEKA_Marktgefluester_EP02_Der_doppelte_Bon_9x16_720p.mp4",
-     "st": "frei",
-     "hook": "Ep. 02: Der doppelte Bon",
-     "idee": "36 s, Telenovela: Julia findet einen Kassenbon in Michaels Sakko. „Champagner. Erdbeeren. Zwei Steaks.“ – „Ich bin doch Vegetarierin.“ Sie folgt ihm in den Markt, er kauft rote Rosen. „Für wen sind die Blumen, Michael?“ – „Ich kann das erklären!“ Dann ruft ein kleines Mädchen: „Papa!“ Titelkarte und „Fortsetzung folgt.“",
-     "cta": "Fortsetzung folgt",
-     "ch": "Reel · 36 s · Ep. 02"
-    },
-    {
-     "id": "fmt-marktgefluester-ep03",
-     "f": "reel",
-     "v": "video/format/EDEKA_Marktgefluester_EP03_Windeln.mp4",
-     "dl": "video/download/EDEKA_Marktgefluester_EP03_Windeln_9x16_720p.mp4",
-     "st": "frei",
-     "hook": "Ep. 03: Seit wann brauchen wir Windeln?",
-     "idee": "30 s, Telenovela, Test ohne Titelkarte: Julia trifft Michael im Markt. „Du hast gesagt, du bist auf Geschäftsreise!“ Im Wagen: Babynahrung, Feuchttücher, Fläschchen. „Seit wann brauchen wir Windeln?“ – „Julia, bitte. Nicht hier.“ Eine junge Frau mit Kinderwagen: „Schatz, hast du alles?“ … „Wer ist das?“",
-     "cta": "Fortsetzung folgt",
-     "ch": "Reel · 30 s · Ep. 03"
-    }
-   ]
-  },
-  {
-   "id": "temptation-markt",
-   "titel": "Temptation Markt",
-   "bo": "frequenz",
-   "was": "Reality-TV-Parodie: Ein ganz normaler Einkauf im anderen Supermarkt wird zum großen Vertrauensbruch. Alle nehmen es todernst. Test mit KI-Video.",
-   "videos": [
-    {
-     "id": "fmt-temptation-ep01",
-     "f": "reel",
-     "v": "video/format/EDEKA_Temptation_Markt_EP01_Vertrauensbruch.mp4",
-     "dl": "video/download/EDEKA_Temptation_Markt_EP01_Vertrauensbruch_9x16_720p.mp4",
-     "st": "frei",
-     "hook": "Ep. 01: Der Vertrauensbruch",
-     "idee": "26 s, Reality-TV am Lagerfeuer: Sandra weint, die Moderatorin zeigt auf dem Tablet heimliche Aufnahmen: Thomas kauft Butter in einem anderen Supermarkt. „Nein. Bitte nicht.“ Im Interview: „Wir haben immer zusammen bei EDEKA eingekauft.“ – „Es gibt noch weitere Bilder.“ – „Das war nicht das erste Mal?“",
-     "cta": "Fortsetzung folgt",
-     "ch": "Reel · 26 s · Ep. 01"
-    }
-   ]
-  },
-  {
-   "id": "frag-deinen-kaufmann",
-   "titel": "Frag deinen Kaufmann",
-   "bo": "frequenz",
-   "was": "Ein echter Kommentar wird zur Frage, der Kaufmann antwortet direkt am Regal. Ehrlich, kurz, mit Gesicht.",
-   "videos": [
-    {
-     "id": "fmt-fdk-milch",
-     "f": "reel",
-     "v": "video/format/EDEKA_Frag_deinen_Kaufmann_Milch_19s.mp4",
-     "dl": "video/download/EDEKA_Frag_deinen_Kaufmann_Milch_9x16_720p.mp4",
-     "st": "frei",
-     "hook": "Warum ist EDEKA eigentlich teurer?",
-     "idee": "19 s, Test: Ein Kommentar fragt „Warum ist EDEKA eigentlich teurer als Aldi?“. Der Kaufmann am Milchregal: „Diese Frage kriege ich jede Woche“, zeigt dieselbe Milch zum selben Preis wie beim Discounter. „Und ich bin näher, das reicht mir.“ Endkarte „Frag deinen Kaufmann.“",
-     "cta": "Schreib deine Frage in die Kommentare",
-     "ch": "Reel · 19 s · Test"
-    }
-   ]
-  },
-  {
-   "id": "podcast-preischeck",
-   "titel": "Podcast: Preis-Check",
-   "bo": "frequenz",
-   "was": "Interview im Markt: Eine Frage zum Preis, die Antwort kommt aus dem Markt, der Kassenbon wechselt über den Tisch. Test mit KI-Personen, später mit echten Leuten aus dem Markt.",
-   "videos": [
-    {
-     "id": "fmt-podcast-maenner",
-     "f": "reel",
-     "v": "video/format/EDEKA_Podcast_Preischeck_Maenner_15s_v2.mp4",
-     "dl": "video/download/EDEKA_Podcast_Preischeck_Maenner_9x16_720p_v2.mp4",
-     "st": "frei",
-     "hook": "Wer bei EDEKA einkauft, zahlt doch drauf?",
-     "idee": "15 s, Test mit KI-Video: „Ganz ehrlich: Wer bei EDEKA einkauft, zahlt doch drauf, oder?“ – „Nicht bei Gut und Günstig.“ Der Marktleiter schiebt den gefalteten Bon rüber: „Gleicher Preis wie beim Discounter. Steht auf dem Bon.“ – „Okay, überzeugt.“ Grafiken (Waage, Bon) kommen noch dazu.",
-     "cta": "Prüf den Bon",
-     "ch": "Reel · 15 s · Test"
-    },
-    {
-     "id": "fmt-podcast-frauen",
-     "f": "reel",
-     "v": "video/format/EDEKA_Podcast_Preischeck_Frauen_15s_v2.mp4",
-     "dl": "video/download/EDEKA_Podcast_Preischeck_Frauen_9x16_720p_v2.mp4",
-     "st": "frei",
-     "hook": "Der Discounter ist günstiger. Oder?",
-     "idee": "15 s, Test mit KI-Video an der Frischetheke: „Der Discounter ist günstiger. Das weiß doch jeder, oder?“ – „Beim Wocheneinkauf? Kaum ein Unterschied.“ Bon über den Tisch: „Und unsere Frischetheke gibt’s obendrauf.“ – „Okay, das teste ich.“ Grafiken kommen noch dazu.",
-     "cta": "Überzeug dich selbst",
-     "ch": "Reel · 15 s · Test"
-    }
-   ]
-  },
-  {
-   "id": "einkaufszettel",
-   "titel": "Einkaufszettel",
-   "bo": "frequenz",
-   "was": "Die meisten wissen nicht, was sie heute kochen sollen. Hier bekommen sie die Antwort gleich mit Preis: ein „Menü für heute“, jemand isst es, darüber jede Zutat von Gut & Günstig in der Menge, die wirklich drin ist, unten im gelben Balken, was der Teller kostet. Für vier, für zwei oder für mich. Inspiration und Preisbeweis in einem Bild.",
-   "videos": [
-    {
-     "id": "fmt-ez-carbonara",
-     "f": "reel",
-     "img": "img/format/EDEKA_Einkaufszettel_Carbonara_Menue_9x16.jpg",
-     "st": "idee",
-     "hook": "Spaghetti Carbonara für vier: 5,37 €",
-     "idee": "500 g Spaghetti, 240 g Schinkenwürfel, 6 Eier, 100 g Reibekäse. Preise anteilig aus Gut & Günstig-Packungen (zuletzt gemeldete Regalpreise, SupermarktCheck). Vor Veröffentlichung mit dem Markt prüfen.",
-     "cta": "Rezept in der App",
-     "ch": "Reel/Story · Entwurf"
-    },
-    {
-     "id": "fmt-ez-sandwich",
-     "f": "reel",
-     "img": "img/format/EDEKA_Einkaufszettel_Sandwich_Menue_9x16.jpg",
-     "st": "idee",
-     "hook": "Spiegelei-Sandwich für zwei: 1,92 €",
-     "idee": "4 Scheiben Toast, 2 Eier, 4 Scheiben Gouda, 4 Scheiben Kochschinken. Preise anteilig aus Gut & Günstig-Packungen (zuletzt gemeldete Regalpreise, SupermarktCheck). Vor Veröffentlichung mit dem Markt prüfen.",
-     "cta": "Rezept in der App",
-     "ch": "Reel/Story · Entwurf"
-    },
-    {
-     "id": "fmt-ez-bagel",
-     "f": "reel",
-     "img": "img/format/EDEKA_Einkaufszettel_Bagel_Menue_9x16.jpg",
-     "st": "idee",
-     "hook": "Lachs-Bagel für mich: 1,70 €",
-     "idee": "1 Bagel, 30 g Frischkäse, 50 g Räucherlachs. Preise anteilig aus Gut & Günstig-Packungen (zuletzt gemeldete Regalpreise, SupermarktCheck). Vor Veröffentlichung mit dem Markt prüfen.",
-     "cta": "Rezept in der App",
-     "ch": "Reel/Story · Entwurf"
-    }
-   ]
-  },
-  {
-   "id": "super-app-payback",
-   "titel": "Super App + PAYBACK",
-   "bo": "app",
-   "was": "Zwei Apps, ein Team: die Pointees führen durch die EDEKA App.",
-   "videos": [
-    {
-     "id": "fmt-app-v1",
-     "f": "reel",
-     "v": "video/format/EDEKA_App_Payback_Spot_30s.mp4",
-     "st": "frei",
-     "hook": "Teuer? Nicht mit der App.",
-     "idee": "30 s: Der Kassenbon „Milch teuer, Brot teuer“ ist der Bösewicht, die App mit dem PAYBACK-Regler (1x, 5x, 10x) schnippt ihn weg. Am Ende steht die App-Figur vor dem Markt: „Hol dir die EDEKA App, 10 % Rabatt“.",
-     "cta": "Hol dir die EDEKA App",
-     "ch": "Reel · 30 s"
-    },
-    {
-     "id": "fmt-app-v2",
-     "f": "reel",
-     "v": "video/format/EDEKA_App_Figur_Markt_10s.mp4",
-     "st": "frei",
-     "hook": "Hol dir die EDEKA App",
-     "idee": "10 s: Die App-Figur läuft durch den Gang im Markt und zeigt auf ihrem Display „10 % Rabatt“.",
-     "cta": "Hol dir die EDEKA App",
-     "ch": "Reel · 10 s"
-    }
-   ]
-  },
-  {
-   "id": "wrapped",
-   "titel": "EDEKA Wrapped",
-   "bo": "marke",
-   "was": "Der Jahresrückblick im Wrapped-Stil: eure Zahlen 2026, groß und laut erzählt.",
-   "videos": [
-    {
-     "id": "fmt-wrapped-kinetic",
-     "f": "reel",
-     "v": "video/format/EDEKA_Wrapped_Kinetic_78s.mp4",
-     "st": "frei",
-     "hook": "So schmeckt euer 2026.",
-     "idee": "78 s, Kinetic Type: große Zahlen auf Gelb und Blau („39 Mio.“, „9 Mio. kg“), Schluss „Danke für 2026. Nächstes Jahr wieder? Samstag, 12 Uhr?“",
-     "ch": "Reel · 78 s · Kinetic"
-    },
-    {
-     "id": "fmt-wrapped-blau",
-     "f": "reel",
-     "v": "video/format/EDEKA_Wrapped_B_Blau_61s.mp4",
-     "st": "frei",
-     "hook": "So schmeckt euer 2026.",
-     "idee": "61 s, Version B auf Blau: Lieblingszeit „Sa, 12 Uhr“, 61.740.246 Gurken, 4,7 Mrd. °Punkte, Schluss „Danke für 2026“.",
-     "ch": "Reel · 61 s · Version B Blau"
-    },
-    {
-     "id": "fmt-wrapped-schwarz",
-     "f": "reel",
-     "v": "video/format/EDEKA_Wrapped_A_Schwarz_61s.mp4",
-     "st": "frei",
-     "hook": "So schmeckt euer 2026.",
-     "idee": "61 s, Version A auf Schwarz ohne Kopf- und Fußzeile: dieselben Zahlen wie Version B.",
-     "ch": "Reel · 61 s · Version A Schwarz"
-    }
-   ]
-  },
-  {
-   "id": "frische-theke",
-   "titel": "Frische Theke",
-   "bo": "frische",
-   "was": "Echte Gesichter hinter der Theke zeigen, was heute frisch ist.",
-   "videos": [
-    {
-     "id": "fmt-theke-dorade",
-     "f": "reel",
-     "v": "video/format/EDEKA_Frische_Theke_Dorade_17s.mp4",
-     "st": "frei",
-     "hook": "So filetiert die Theke eine Dorade",
-     "idee": "17 s von oben auf Schiefer: Hände schuppen, schneiden und filetieren eine ganze Dorade, bis das saubere Filet liegt.",
-     "ch": "Reel · 17 s"
-    },
-    {
-     "id": "fmt-theke-rouladen",
-     "f": "reel",
-     "v": "video/format/EDEKA_Frische_Theke_Rouladen_30s.mp4",
-     "dl": "video/download/EDEKA_Frische_Theke_Rouladen_30s.mp4",
-     "st": "frei",
-     "hook": "So rollt die Theke eine Roulade",
-     "idee": "30 s an der Fleischtheke: Die Mitarbeiterin klopft das Fleisch, bestreicht es mit Senf, legt Speck und Gurke darauf, rollt es auf und zeigt die fertige Roulade in die Kamera.",
-     "ch": "Reel · 30 s"
-    }
-   ]
-  },
-  {
-   "id": "gute-vorsaetze",
-   "titel": "Gute Vorsätze",
-   "bo": "frische",
-   "was": "Die typischen Vorsätze zum Jahresstart, mit EDEKA einfach gemacht.",
-   "videos": [
-    {
-     "id": "fmt-vorsatz-filmabende",
-     "f": "post",
-     "feed": "16/9",
-     "img": "img/format/EDEKA_Gute_Vorsaetze_Filmabende_16x9.jpg",
-     "dl": "img/format/EDEKA_Gute_Vorsaetze_Filmabende_16x9.png",
-     "st": "frei",
-     "hook": "0.29 Mehr Filmabende",
-     "idee": "Ein Paar auf dem blauen Sofa, dahinter groß der Preis 0.29. Headline: „Gute Vorsätze kosten jetzt weniger“, mit App-Download-Label.",
-     "ch": "Motiv 16:9"
-    },
-    {
-     "id": "fmt-vorsatz-dinner",
-     "f": "post",
-     "feed": "16/9",
-     "img": "img/format/EDEKA_Gute_Vorsaetze_Dinner_mit_Freunden_16x9.jpg",
-     "dl": "img/format/EDEKA_Gute_Vorsaetze_Dinner_mit_Freunden_16x9.png",
-     "st": "frei",
-     "hook": "5.00 Dinner mit Freunden",
-     "idee": "Eine Freundesgruppe lachend auf dem blauen Sofa, dahinter groß der Preis 5.00. Headline: „Gute Vorsätze kosten jetzt weniger“, mit App-Download-Label.",
-     "ch": "Motiv 16:9"
-    },
-    {
-     "id": "fmt-vorsatz-gesund",
-     "f": "post",
-     "feed": "16/9",
-     "img": "img/format/EDEKA_Gute_Vorsaetze_Gesund_essen_16x9.jpg",
-     "dl": "img/format/EDEKA_Gute_Vorsaetze_Gesund_essen_16x9.png",
-     "st": "frei",
-     "hook": "0.51 Gesund essen",
-     "idee": "Ein Mann genießt auf dem blauen Sofa seinen Salat, dahinter groß der Preis 0.51. Headline: „Gute Vorsätze kosten jetzt weniger“, mit App-Download-Label.",
-     "ch": "Motiv 16:9"
-    },
-    {
-     "id": "fmt-vorsatz-1",
-     "f": "reel",
-     "hook": "Vorsatz: gesünder. Realität: …",
-     "idee": "Gegenüberstellung Vorsatz und Alltag, am Ende die einfache Lösung aus dem Markt: Protein, Obst, Gemüse der Woche.",
-     "cta": "Gut ins Jahr"
-    },
-    {
-     "id": "fmt-vorsatz-2",
-     "f": "reel",
-     "hook": "Vorsatz Nr. 1: mehr sparen",
-     "idee": "Team aus dem Markt zeigt drei Spartipps fürs neue Jahr: App-Coupons, °Punkte, Preishelden der Woche.",
-     "cta": "App laden"
-    }
-   ]
-  },
-  {
-   "id": "macro",
-   "titel": "Macro",
-   "bo": "frische",
-   "was": "Extreme Nahaufnahmen: erst Textur, dann Produkt und Preis.",
-   "videos": [
-    {
-     "id": "fmt-macro-1",
-     "f": "reel",
-     "hook": "Was ist das?",
-     "idee": "Macro-Fahrt über eine Oberfläche, man rätselt, was es ist. Zoom raus: Brötchen, Erdbeere oder Käse aus der Theke.",
-     "cta": "Schreib's in die Kommentare"
-    },
-    {
-     "id": "fmt-macro-2",
-     "f": "reel",
-     "hook": "So frisch sieht das aus",
-     "idee": "Drei Macro-Shots im Takt der Musik, harte Schnitte, am Ende das Produkt im Regal mit Preis.",
-     "cta": "Diese Woche im Angebot"
-    }
-   ]
-  },
-  {
-   "id": "essen-preis",
-   "titel": "Das Essen – der Preis",
-   "bo": "frequenz",
-   "was": "Geteilter Bildschirm: oben das Gericht, unten der Preis.",
-   "videos": [
-    {
-     "id": "fmt-essen-1",
-     "f": "reel",
-     "hook": "Was kostet das?",
-     "idee": "Oben wird das Gericht angerichtet, unten zählen die Zutatenpreise hoch bis zur Summe. Split-Screen die ganze Zeit.",
-     "cta": "Rezept in der App"
-    },
-    {
-     "id": "fmt-essen-2",
-     "f": "reel",
-     "hook": "Abendessen für 4 unter 10 €",
-     "idee": "Oben die Familie am Tisch, unten der Kassenbon, der Zeile für Zeile aufgeht.",
-     "cta": "Rechne nach"
-    }
-   ]
-  }
- ]
+  ]
 }
