@@ -7,11 +7,10 @@
       "id": "marktgefluester",
       "titel": "Marktgeflüster",
       "bo": "frequenz",
-      "was": "Micro-Drama-Serie aus dem Markt: Telenovela mit Preis-Pointe, Folge für Folge. Test mit KI-Video.",
+      "was": "Telenovela aus dem Markt mit Cliffhanger, damit man die nächste Folge sehen will und EDEKA zur Bühne wird statt zur Werbung.",
       "saeule": [
         "Unterhaltung"
       ],
-      "warum": "Geschichten aus dem Markt mit Cliffhanger: Man will wissen, wie es weitergeht, und schaut die nächste Folge. EDEKA ist dabei die Bühne, nicht die Werbung.",
       "videos": [
         {
           "id": "fmt-mg-andere-ep01",
@@ -57,17 +56,17 @@
           "cta": "Fortsetzung folgt",
           "ch": "Reel · 31 s · Ep. 03"
         }
-      ]
+      ],
+      "ki": true
     },
     {
       "id": "butter",
       "titel": "Butter",
       "bo": "frequenz",
-      "was": "Markenbutter und Gut&Günstig zum selben kleinen Preis, der Preis ist der Star.",
+      "was": "Markenbutter zum Preis der Eigenmarke, weil jeder Butter kauft und sofort versteht: Marke und günstig geht bei EDEKA zusammen.",
       "saeule": [
         "Angebote"
       ],
-      "warum": "Ein Produkt, das jeder kauft, und ein Preis, den jeder einordnen kann. So zeigt EDEKA in Sekunden: Marke und günstig geht zusammen.",
       "videos": [
         {
           "id": "fmt-butter-v1-final",
@@ -108,11 +107,10 @@
       "id": "temptation-markt",
       "titel": "Temptation Markt",
       "bo": "frequenz",
-      "was": "Reality-TV-Parodie: Ein ganz normaler Einkauf im anderen Supermarkt wird zum großen Vertrauensbruch. Alle nehmen es todernst. Test mit KI-Video.",
+      "was": "Reality-TV-Parodie, in der der Einkauf bei der Konkurrenz zum Vertrauensbruch wird, damit man lacht und EDEKA treu bleibt.",
       "saeule": [
         "Unterhaltung"
       ],
-      "warum": "Jeder kennt das Reality-TV-Muster, der Witz sitzt sofort. Und die Botschaft bleibt hängen: Fremdgehen beim Einkaufen lohnt sich nicht.",
       "videos": [
         {
           "id": "fmt-temptation-ep01",
@@ -125,18 +123,18 @@
           "cta": "Fortsetzung folgt",
           "ch": "Reel · 26 s · Ep. 01"
         }
-      ]
+      ],
+      "ki": true
     },
     {
       "id": "frag-deinen-kaufmann",
       "titel": "Frag deinen Kaufmann",
       "bo": "frequenz",
-      "was": "Ein echter Kommentar wird zur Frage, der Kaufmann antwortet direkt am Regal. Ehrlich, kurz, mit Gesicht.",
+      "was": "Der Kaufmann beantwortet echte Kommentare direkt am Regal, um das Vorurteil „EDEKA ist teuer“ ehrlich und mit Gesicht zu entkräften.",
       "saeule": [
         "Angebote",
         "Unterhaltung"
       ],
-      "warum": "Echte Fragen aus den Kommentaren, ehrlich beantwortet. Das nimmt das Vorurteil „EDEKA ist teuer“ direkt auf und gibt dem Markt ein Gesicht.",
       "videos": [
         {
           "id": "fmt-fdk-milch",
@@ -155,12 +153,11 @@
       "id": "podcast-preischeck",
       "titel": "Podcast: Preis-Check",
       "bo": "frequenz",
-      "was": "Interview im Markt: Eine Frage zum Preis, die Antwort kommt aus dem Markt, der Kassenbon wechselt über den Tisch. Test mit KI-Personen, später mit echten Leuten aus dem Markt.",
+      "was": "Gespräch im Markt, bei dem der Kassenbon den Beweis liefert, weil ein ehrlicher Dialog mehr überzeugt als ein Preisschild.",
       "saeule": [
         "Angebote",
         "Unterhaltung"
       ],
-      "warum": "Der Zweifel am Preis kommt offen auf den Tisch, der Bon liefert den Beweis. Ein Gespräch überzeugt mehr als ein Preisschild.",
       "videos": [
         {
           "id": "fmt-podcast-maenner",
@@ -184,17 +181,17 @@
           "cta": "Überzeug dich selbst",
           "ch": "Reel · 15 s · Test"
         }
-      ]
+      ],
+      "ki": true
     },
     {
       "id": "einkaufszettel",
       "titel": "Einkaufszettel",
       "bo": "frequenz",
-      "was": "Die meisten wissen nicht, was sie heute kochen sollen. Hier bekommen sie die Antwort gleich mit Preis: ein „Menü für heute“, jemand isst es, darüber jede Zutat von Gut & Günstig in der Menge, die wirklich drin ist, unten im gelben Balken, was der Teller kostet. Für vier, für zwei oder für mich. Inspiration und Preisbeweis in einem Bild.",
+      "was": "Ein Menü für heute mit allen Zutaten und dem Preis pro Gericht, damit die Frage „Was koche ich heute?“ gleich beantwortet ist.",
       "saeule": [
         "Angebote"
       ],
-      "warum": "Beantwortet die tägliche Frage „Was koche ich heute?“ und zeigt gleich, was der Teller kostet. Nützlich genug, um es zu speichern.",
       "videos": [
         {
           "id": "fmt-ez-carbonara",
@@ -232,12 +229,11 @@
       "id": "super-app-payback",
       "titel": "Super App + PAYBACK",
       "bo": "app",
-      "was": "Zwei Apps, ein Team: die Pointees führen durch die EDEKA App.",
+      "was": "Die Pointees führen durch die EDEKA App, damit aus einem technischen Thema ein klarer Vorteil wird: laden und sparen.",
       "saeule": [
         "Angebote",
-        "App und PAYBACK"
+        "PAYBACK"
       ],
-      "warum": "App und PAYBACK sind Priorität 1. Die Figuren machen aus einem technischen Thema eine kleine Geschichte mit klarem Vorteil: laden und sparen.",
       "videos": [
         {
           "id": "fmt-app-v1",
@@ -265,11 +261,10 @@
       "id": "wrapped",
       "titel": "EDEKA Wrapped",
       "bo": "marke",
-      "was": "Der Jahresrückblick im Wrapped-Stil: eure Zahlen 2026, groß und laut erzählt.",
+      "was": "Der Jahresrückblick in großen Zahlen, weil man überraschende Fakten über den eigenen Einkauf gern weiterschickt.",
       "saeule": [
         "Unterhaltung"
       ],
-      "warum": "Den Jahresrückblick kennt jeder, hier geht es um den eigenen Einkauf. Überraschende Zahlen schickt man gern weiter.",
       "videos": [
         {
           "id": "fmt-wrapped-kinetic",
@@ -304,12 +299,11 @@
       "id": "frische-theke",
       "titel": "Frische Theke",
       "bo": "frische",
-      "was": "Echte Gesichter hinter der Theke zeigen, was heute frisch ist.",
+      "was": "Echtes Handwerk an der Bedientheke, dem man gern zuschaut und das zeigt, was EDEKA vom Discounter unterscheidet.",
       "saeule": [
-        "Unterhaltung",
-        "Regionalität"
+        "Regionalität",
+        "Unterhaltung"
       ],
-      "warum": "Handwerk, dem man gern zuschaut. Die Bedientheke zeigt, was EDEKA vom Discounter unterscheidet: Menschen, die ihr Fach können.",
       "videos": [
         {
           "id": "fmt-theke-dorade",
@@ -336,12 +330,11 @@
       "id": "gute-vorsaetze",
       "titel": "Gute Vorsätze",
       "bo": "frische",
-      "was": "Die typischen Vorsätze zum Jahresstart, mit EDEKA einfach gemacht.",
+      "was": "Typische Vorsätze zum Jahresstart mit kleinem Preis, weil im Januar alle darüber sprechen und EDEKA sie einfach macht.",
       "saeule": [
         "Angebote",
         "Thema des Moments"
       ],
-      "warum": "Im Januar spricht jeder über Vorsätze. EDEKA greift das Thema auf und macht daraus einen guten Grund für den Einkauf, mit kleinem Preis.",
       "videos": [
         {
           "id": "fmt-vorsatz-filmabende",
@@ -396,11 +389,10 @@
       "id": "macro",
       "titel": "Macro",
       "bo": "frische",
-      "was": "Extreme Nahaufnahmen: erst Textur, dann Produkt und Preis.",
+      "was": "Extreme Nahaufnahmen als Rätsel, damit man bis zur Auflösung dranbleibt und die Frische selbst sieht.",
       "saeule": [
         "Unterhaltung"
       ],
-      "warum": "Das Rätsel „Was ist das?“ hält die Leute im Video. Die Auflösung zeigt Frische, ohne sie behaupten zu müssen.",
       "videos": [
         {
           "id": "fmt-macro-1",
@@ -422,11 +414,10 @@
       "id": "essen-preis",
       "titel": "Das Essen – der Preis",
       "bo": "frequenz",
-      "was": "Geteilter Bildschirm: oben das Gericht, unten der Preis.",
+      "was": "Oben das Gericht, unten der Preis, damit man auf einen Blick sieht, dass gutes Essen bezahlbar ist.",
       "saeule": [
         "Angebote"
       ],
-      "warum": "Oben Appetit, unten der Preis: Man sieht auf einen Blick, dass gutes Essen bezahlbar ist.",
       "videos": [
         {
           "id": "fmt-essen-1",
