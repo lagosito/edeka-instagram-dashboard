@@ -367,39 +367,6 @@
           "ch": "Reel · 10 s"
         },
         {
-          "id": "fmt-vorsatz-filmabende",
-          "f": "post",
-          "feed": "16/9",
-          "img": "img/format/EDEKA_Gute_Vorsaetze_Filmabende_16x9.jpg",
-          "dl": "img/format/EDEKA_Gute_Vorsaetze_Filmabende_16x9.png",
-          "st": "frei",
-          "hook": "0.29 Mehr Filmabende",
-          "idee": "Ein Paar auf dem blauen Sofa, dahinter groß der Preis 0.29. Headline: „Gute Vorsätze kosten jetzt weniger“, mit App-Download-Label.",
-          "ch": "Motiv 16:9"
-        },
-        {
-          "id": "fmt-vorsatz-dinner",
-          "f": "post",
-          "feed": "16/9",
-          "img": "img/format/EDEKA_Gute_Vorsaetze_Dinner_mit_Freunden_16x9.jpg",
-          "dl": "img/format/EDEKA_Gute_Vorsaetze_Dinner_mit_Freunden_16x9.png",
-          "st": "frei",
-          "hook": "5.00 Dinner mit Freunden",
-          "idee": "Eine Freundesgruppe lachend auf dem blauen Sofa, dahinter groß der Preis 5.00. Headline: „Gute Vorsätze kosten jetzt weniger“, mit App-Download-Label.",
-          "ch": "Motiv 16:9"
-        },
-        {
-          "id": "fmt-vorsatz-gesund",
-          "f": "post",
-          "feed": "16/9",
-          "img": "img/format/EDEKA_Gute_Vorsaetze_Gesund_essen_16x9.jpg",
-          "dl": "img/format/EDEKA_Gute_Vorsaetze_Gesund_essen_16x9.png",
-          "st": "frei",
-          "hook": "0.51 Gesund essen",
-          "idee": "Ein Mann genießt auf dem blauen Sofa seinen Salat, dahinter groß der Preis 0.51. Headline: „Gute Vorsätze kosten jetzt weniger“, mit App-Download-Label.",
-          "ch": "Motiv 16:9"
-        },
-        {
           "id": "fmt-vorsatz-1",
           "f": "reel",
           "hook": "Vorsatz: gesünder. Realität: …",
