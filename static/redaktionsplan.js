@@ -713,7 +713,7 @@
       + '<div class="rp-bar"><div class="rp-seg">'+[['ausblick','Ausblick'],['monat','Monat'],['woche','Woche'],['tag','Tag'],['liste','Liste']].map(function(x){return '<button data-rpv="'+x[0]+'" class="'+(V.v===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'
       + (V.v==='woche'||V.v==='tag'?nav():V.v==='ausblick'?'':monNav())+evSwitch()
       + '<div class="rp-chips" style="display:none" aria-hidden="true">'+Object.keys(CH).map(function(c){return '<button class="rp-chip rp-'+c+(V.off[c]?' off':'')+'" data-rpc="'+c+'"><i></i>'+esc(CH[c])+' '+cnt(c)+'</button>'}).join('')+'</div>'+saveTag()+'</div>'
-      + (V.v==='liste'?table():V.v==='woche'?week():V.v==='tag'?dayView():narrow()?agenda():grid()) + (KD?'<div style="margin-top:18px">'+infos+'</div>':'');
+      + (V.v==='liste'?table():V.v==='woche'?week():V.v==='tag'?dayView():narrow()?agenda():grid());
     var b=$('rpback');
     var bn=$('rpbackn'), bl0=D.entries.filter(function(e){return !e.d}).length; if(bn)bn.textContent=bl0?bl0+(bl0===1?' Karte':' Karten'):'alles eingeplant';
     if(b){var bl=D.entries.filter(function(e){return !e.d});b.innerHTML=bl.length?bl.map(function(e){return chip(e,true)}).join(''):'<p class="sub2" style="margin:0">Alles eingeplant.</p>'}

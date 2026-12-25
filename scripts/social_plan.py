@@ -214,7 +214,7 @@ def analyse():
                         'messung': 'Trend-Monitor (Reichweite im Verhältnis zu Followern)'})
 
     # Kernsatz ohne LLM: das stärkste belastbare Muster
-    kern = 'Ein normaler Beitrag von @edeka.berlin holt %s Interaktionen.' % (('%g' % med) if med else '–')
+    kern = 'Ein normaler Beitrag von @edeka.berlin holt %s Interaktionen.' % (('%g' % med).replace('.', ',') if med else '–')
     kandid = [g for g in kz['je_format'] if g['belastbar'] and g['multiple'] and g['multiple'] >= 1.5]
     if kandid:
         g = kandid[0]

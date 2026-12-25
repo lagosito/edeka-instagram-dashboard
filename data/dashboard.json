@@ -1,6 +1,6 @@
 {
- "generated_at": "25.12.2026 12:25",
- "generated_iso": "2026-12-25T12:25:23+01:00",
+ "generated_at": "25.12.2026 18:33",
+ "generated_iso": "2026-12-25T18:33:39+01:00",
  "stand": "25.12.2026",
  "ads_abfrage": "15.12.2026",
  "kpi": {
@@ -18,7 +18,7 @@
  },
  "snapshots": 69,
  "views": {
-  "v0": "<span class=\"tab2\" data-s=\"s6\" onclick=\"sec('s6',this)\">04 Trends &amp; Stimmen<small class=\"tabd\">Was gerade läuft &amp; was Kunden sagen</small></span>",
+  "v0": "<span class=\"tab2\" data-s=\"s6\" onclick=\"sec('s6',this)\">Trends &amp; Stimmen<small class=\"tabd\">Was gerade läuft &amp; was Kunden sagen</small></span>",
   "v1": "<span class=\"tab2\" data-s=\"s3\" onclick=\"sec('s3',this)\">06 Kampagnen<small class=\"tabd\">Was Social schon bewirkt hat</small></span>",
   "v2": "Stand 25.12.2026 · 203 Profile",
   "v3": "25.12.2026",

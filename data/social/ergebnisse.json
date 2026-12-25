@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23",
+ "stand": "2026-12-25",
  "posts": {
   "DfrGSaHBOEk": {
    "url": "https://www.instagram.com/p/DfrGSaHBOEk/",
@@ -26,7 +26,7 @@
    "url": "https://www.instagram.com/p/DgkqIrTCmo3/",
    "ts": "2026-12-05T16:00:35Z",
    "kind": "photo",
-   "likes": 15,
+   "likes": 16,
    "kommentare": 0
   },
   "DgiFWmBG5Wb": {
@@ -131,7 +131,7 @@
    "url": "https://www.instagram.com/p/Dg0N0wBJHxy/",
    "ts": "2026-12-11T17:01:38Z",
    "kind": "reel",
-   "likes": 10,
+   "likes": 11,
    "kommentare": 0
   },
   "DhDqoAnO175": {
@@ -145,29 +145,36 @@
    "url": "https://www.instagram.com/p/DhGZoM0Cslt/",
    "ts": "2026-12-18T18:30:32Z",
    "kind": "photo",
-   "likes": 9,
+   "likes": 10,
    "kommentare": 0
   },
   "DhPafjclKq3": {
    "url": "https://www.instagram.com/p/DhPafjclKq3/",
    "ts": "2026-12-22T06:31:11Z",
    "kind": "carousel",
-   "likes": 113,
-   "kommentare": 34
+   "likes": 133,
+   "kommentare": 37
   },
   "DhNX9UDCBWF": {
    "url": "https://www.instagram.com/p/DhNX9UDCBWF/",
    "ts": "2026-12-21T11:30:38Z",
    "kind": "photo",
-   "likes": 15,
+   "likes": 17,
    "kommentare": 4
   },
   "DhSeiNLq2YM": {
    "url": "https://www.instagram.com/p/DhSeiNLq2YM/",
    "ts": "2026-12-23T11:05:10Z",
    "kind": "reel",
-   "likes": 1,
-   "kommentare": 0
+   "likes": 32,
+   "kommentare": 3
+  },
+  "DhVDY2azNul": {
+   "url": "https://www.instagram.com/p/DhVDY2azNul/",
+   "ts": "2026-12-24T11:05:42Z",
+   "kind": "reel",
+   "likes": 9,
+   "kommentare": 2
   }
  }
 }
