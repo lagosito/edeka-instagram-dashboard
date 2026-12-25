@@ -383,6 +383,105 @@
       ]
     },
     {
+      "id": "animationen",
+      "titel": "Animationen",
+      "bo": "frequenz",
+      "was": "Animierte Vorlagen für Angebote und App, weil wir sie jede Woche schnell mit neuen Produkten und Preisen füllen können. Bei Platzhaltern gilt die Freigabe nur für das Format.",
+      "saeule": [
+        "Angebote"
+      ],
+      "videos": [
+        {
+          "id": "fmt-anim-karussell-platzhalter",
+          "f": "reel",
+          "feed": "9/16",
+          "img": "img/format/EDEKA_Animation_karussell_Platzhalter.jpg",
+          "platz": true,
+          "st": "frei",
+          "hook": "Karussell: Rolodex",
+          "idee": "Karten klappen wie bei einem Rolodex nach vorn, in Endlosschleife. Auf jeder Karte ein Produkt oder Angebot.",
+          "ch": "Platzhalter"
+        },
+        {
+          "id": "fmt-anim-lieblinge-platzhalter",
+          "f": "reel",
+          "feed": "9/16",
+          "img": "img/format/EDEKA_Animation_lieblinge_Platzhalter.jpg",
+          "platz": true,
+          "st": "frei",
+          "hook": "Unsere Lieblinge der Woche",
+          "idee": "Intro, dann läuft ein Angebot nach dem anderen von rechts nach links durch, jedes mit seinem App-Preis.",
+          "ch": "Platzhalter"
+        },
+        {
+          "id": "fmt-anim-drip-platzhalter",
+          "f": "reel",
+          "feed": "9/16",
+          "img": "img/format/EDEKA_Animation_drip_Platzhalter.jpg",
+          "platz": true,
+          "st": "frei",
+          "hook": "Angebots-Slider mit Tropfen",
+          "idee": "Die Farbe läuft in Tropfen über das Bild und bringt das nächste Produkt.",
+          "ch": "Platzhalter"
+        },
+        {
+          "id": "fmt-anim-topdeals-platzhalter",
+          "f": "reel",
+          "feed": "9/16",
+          "img": "img/format/EDEKA_Animation_topdeals_Platzhalter.jpg",
+          "platz": true,
+          "st": "frei",
+          "hook": "Top-Deals der Woche",
+          "idee": "Schneller Zusammenschnitt der besten Angebote mit den offiziellen Preis-Störern, am Ende alle Preise auf einen Blick.",
+          "ch": "Platzhalter"
+        },
+        {
+          "id": "fmt-anim-labels-platzhalter",
+          "f": "reel",
+          "feed": "9/16",
+          "img": "img/format/EDEKA_Animation_labels_Platzhalter.jpg",
+          "platz": true,
+          "st": "frei",
+          "hook": "Preis-Labels im Video",
+          "idee": "Produktname, Preis und App-Preis kommen als animierte Labels über ein fertiges Video.",
+          "ch": "Platzhalter"
+        },
+        {
+          "id": "fmt-anim-frische-platzhalter",
+          "f": "reel",
+          "feed": "9/16",
+          "img": "img/format/EDEKA_Animation_frische_Platzhalter.jpg",
+          "platz": true,
+          "st": "frei",
+          "hook": "Frische neu geladen",
+          "idee": "Der Schriftzug wird zum App-Icon, das Icon öffnet sich zum Foto, dann die Headline.",
+          "ch": "Platzhalter"
+        },
+        {
+          "id": "fmt-anim-outro-platzhalter",
+          "f": "reel",
+          "feed": "9/16",
+          "img": "img/format/EDEKA_Animation_outro_Platzhalter.jpg",
+          "platz": true,
+          "st": "frei",
+          "hook": "Outro: App-Mittwoch",
+          "idee": "Kurzer Abbinder von 4 s mit Ton, der hinter jedes Video passt.",
+          "ch": "Platzhalter"
+        },
+        {
+          "id": "fmt-anim-wahl-platzhalter",
+          "f": "reel",
+          "feed": "9/16",
+          "img": "img/format/EDEKA_Animation_wahl_Platzhalter.jpg",
+          "platz": true,
+          "st": "frei",
+          "hook": "Du hast die Wahl",
+          "idee": "Erst die Marke, dann wischt die Eigenmarke diagonal ins Bild. Beide mit Preis.",
+          "ch": "Platzhalter"
+        }
+      ]
+    },
+    {
       "id": "macro",
       "titel": "Macro",
       "bo": "frische",
