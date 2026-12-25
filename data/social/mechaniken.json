@@ -1,5 +1,5 @@
 {
- "erstellt": "2026-12-25T17:50",
+ "erstellt": "2026-12-25T20:48",
  "mechaniken": {
   "https://www.instagram.com/p/Df5QrBNqebt/": {
    "mechanik": "Hook als Gegensatzpaar in Sekunde eins, danach im Text eine Häkchen-Liste, ein Produkt pro Zeile, als Beweisliste statt als Fließtext.",
@@ -83,6 +83,11 @@
   },
   "https://www.instagram.com/reel/DgZqUZAN_-4/": {
    "mechanik": "Ein-Satz-Pointe: Gegensatzpaar im Parallelbau, dann kurzer Nachsatz mit Anspielung als Signatur. Minimaler Text trägt den Beitrag.",
+   "botschaft": "frequenz",
+   "gesehen": "2026-12-25"
+  },
+  "https://www.instagram.com/p/DhIYct_BbVw/": {
+   "mechanik": "Tagesaktuelle Einladung: Der Einstieg nennt Datum, Ort und Uhrzeitende, der Aufbau stellt den Familienmoment ins Zentrum, der Schluss wiederholt die Aufforderung vorbeizukommen.",
    "botschaft": "frequenz",
    "gesehen": "2026-12-25"
   }
