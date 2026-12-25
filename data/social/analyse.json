@@ -1,26 +1,39 @@
 {
  "stand": "2026-12-24",
- "erstellt": "2026-12-24T11:16",
+ "erstellt": "2026-12-25T11:25",
  "konto": "edeka.berlin",
  "follower": 27252,
  "basis": "Likes + Kommentare (öffentlich); bei Gewinnspielen nur Likes",
  "normal": 20,
  "beitraege": 47,
  "fruehes_signal": false,
- "kernsatz": "Ein normaler Beitrag von @edeka.berlin holt 20 Interaktionen.",
+ "kernsatz": "Reels holen bei @edeka.berlin 1,8x so viel wie ein normaler Beitrag.",
  "woche": {
   "von": "2026-12-18",
   "bis": "2026-12-24",
   "posts": [
+   {
+    "url": "https://www.instagram.com/p/DhVDY2azNul/",
+    "img": "img/feed/DhVDY2azNul.jpg",
+    "datum": "2026-12-24T11:05:42Z",
+    "format": "Reel",
+    "thema": "nicht zugeordnet",
+    "wert": null,
+    "multiple": null,
+    "urteil": "unbekannt",
+    "gewinnspiel": false,
+    "pruefen": false,
+    "caption_anfang": "Wer ist euer größtes Geschenk am Tisch? "
+   },
    {
     "url": "https://www.instagram.com/p/DhSeiNLq2YM/",
     "img": "img/feed/DhSeiNLq2YM.jpg",
     "datum": "2026-12-23T11:05:10Z",
     "format": "Reel",
     "thema": "Humor/Team/Azubi",
-    "wert": 27,
-    "multiple": 1.35,
-    "urteil": "normal",
+    "wert": 35,
+    "multiple": 1.75,
+    "urteil": "über normal",
     "gewinnspiel": false,
     "pruefen": false,
     "caption_anfang": "Morgen früh noch schnell Sahne holen? Du und halb Berlin. 😂"
@@ -71,8 +84,8 @@
    {
     "gruppe": "Reel",
     "beitraege": 5,
-    "median": 27,
-    "multiple": 1.35,
+    "median": 35,
+    "multiple": 1.75,
     "belastbar": true
    },
    {
@@ -84,9 +97,9 @@
    },
    {
     "gruppe": "Einzelbild",
-    "beitraege": 4,
-    "median": 14.0,
-    "multiple": 0.7,
+    "beitraege": 3,
+    "median": 15,
+    "multiple": 0.75,
     "belastbar": true
    }
   ],
@@ -136,8 +149,8 @@
    {
     "gruppe": "Rezept/Food",
     "beitraege": 8,
-    "median": 15.5,
-    "multiple": 0.78,
+    "median": 12.5,
+    "multiple": 0.62,
     "belastbar": true
    },
    {
@@ -186,9 +199,9 @@
    },
    {
     "gruppe": "abends (17-21)",
-    "beitraege": 6,
-    "median": 14.0,
-    "multiple": 0.7,
+    "beitraege": 5,
+    "median": 15,
+    "multiple": 0.75,
     "belastbar": true
    }
   ],
@@ -210,8 +223,8 @@
    {
     "gruppe": "Mi",
     "beitraege": 1,
-    "median": 27,
-    "multiple": 1.35,
+    "median": 35,
+    "multiple": 1.75,
     "belastbar": false
    },
    {
@@ -237,9 +250,9 @@
    },
    {
     "gruppe": "Fr",
-    "beitraege": 3,
-    "median": 10,
-    "multiple": 0.5,
+    "beitraege": 2,
+    "median": 9.5,
+    "multiple": 0.47,
     "belastbar": false
    }
   ],
@@ -247,8 +260,8 @@
    {
     "gruppe": "1-3 Emoji",
     "beitraege": 6,
-    "median": 43.5,
-    "multiple": 2.17,
+    "median": 47.5,
+    "multiple": 2.38,
     "belastbar": true
    },
    {
@@ -274,8 +287,8 @@
    }
   ],
   "mix": {
-   "photo": 0.33,
-   "reel": 0.42,
+   "photo": 0.25,
+   "reel": 0.5,
    "carousel": 0.25,
    "beitraege": 12
   },
@@ -295,7 +308,7 @@
   {
    "botschaft": "frische",
    "beitraege": 13,
-   "multiple": 0.55
+   "multiple": 0.42
   },
   {
    "botschaft": "region",
@@ -303,7 +316,7 @@
    "multiple": 2.25
   }
  ],
- "ohne_botschaft": 21,
+ "ohne_botschaft": 22,
  "pruefen": [
   {
    "url": "https://www.instagram.com/p/DfrGSaHBOEk/",
@@ -364,42 +377,32 @@
  "referenz": [
   {
    "gruppe": "EDEKA-Konten",
-   "handle": "ecenter_schuettorf",
-   "url": "https://www.instagram.com/p/DhDCfLIRWmc/",
-   "format": "Reel",
-   "thema": "Rezept/Food",
-   "multiple": 9.75,
-   "caption_anfang": "🎄 Speichern, bevor der Weihnachtsbraten im Ofen landet! 👀",
-   "messung": "gegen den eigenen Median des Kontos"
-  },
-  {
-   "gruppe": "EDEKA-Konten",
-   "handle": "ecenter.wuerzburg",
-   "url": "https://www.instagram.com/p/DgS2UAaC9gN/",
-   "format": "Reel",
-   "thema": "Sonstiges",
-   "multiple": 9.7,
-   "caption_anfang": "Pssst … habt ihr das auch gehört? 👀 Was könnte das nur sein? 🤫",
-   "messung": "gegen den eigenen Median des Kontos"
-  },
-  {
-   "gruppe": "EDEKA-Konten",
-   "handle": "edeka_niemerszein",
-   "url": "https://www.instagram.com/p/DhP_d7hhZ6S/",
-   "format": "Einzelbild",
-   "thema": "Region/Lieferant",
-   "multiple": 9.58,
-   "caption_anfang": "Wir haben es wieder geschafft! 😍 Auch 2026 konnten wir weitere 20.000 Alster-Schlaufentaschen in unseren Geschäften verk",
-   "messung": "gegen den eigenen Median des Kontos"
-  },
-  {
-   "gruppe": "EDEKA-Konten",
    "handle": "edeka",
    "url": "https://www.instagram.com/p/DhQHUr7hEpd/",
    "format": "Reel",
    "thema": "Event/Aktion",
-   "multiple": 9.57,
+   "multiple": 9.92,
    "caption_anfang": "Louis Oppie und Martijn Kaars tauschen den Fußballplatz gegen die Weihnachtsbäckerei und zeigen, was sie beim Lebkuchenh",
+   "messung": "gegen den eigenen Median des Kontos"
+  },
+  {
+   "gruppe": "EDEKA-Konten",
+   "handle": "edekabueto",
+   "url": "https://www.instagram.com/p/Dg12YySo8Oo/",
+   "format": null,
+   "thema": "Sonstiges",
+   "multiple": 9.89,
+   "caption_anfang": "",
+   "messung": "gegen den eigenen Median des Kontos"
+  },
+  {
+   "gruppe": "EDEKA-Konten",
+   "handle": "ecenter_schuettorf",
+   "url": "https://www.instagram.com/p/DhDCfLIRWmc/",
+   "format": "Reel",
+   "thema": "Rezept/Food",
+   "multiple": 9.88,
+   "caption_anfang": "🎄 Speichern, bevor der Weihnachtsbraten im Ofen landet! 👀",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
@@ -408,7 +411,7 @@
    "url": "https://www.instagram.com/p/DhKsV20zSo6/",
    "format": "Reel",
    "thema": "Humor/Team/Azubi",
-   "multiple": 9.37,
+   "multiple": 9.42,
    "caption_anfang": "Wenn alle merken, dass die Feiertage vor der Tür stehen und bald 3 Tage geschlossen ist … 🫣😂",
    "messung": "gegen den eigenen Median des Kontos"
   },
@@ -424,12 +427,32 @@
   },
   {
    "gruppe": "EDEKA-Konten",
+   "handle": "edeka_niemerszein",
+   "url": "https://www.instagram.com/p/DhP_d7hhZ6S/",
+   "format": "Einzelbild",
+   "thema": "Region/Lieferant",
+   "multiple": 9.28,
+   "caption_anfang": "Wir haben es wieder geschafft! 😍 Auch 2026 konnten wir weitere 20.000 Alster-Schlaufentaschen in unseren Geschäften verk",
+   "messung": "gegen den eigenen Median des Kontos"
+  },
+  {
+   "gruppe": "EDEKA-Konten",
    "handle": "edeka_center_kuever",
-   "url": "https://www.instagram.com/p/DhKimT-h2Lu/",
+   "url": "https://www.instagram.com/p/DhUdNAwh3kK/",
+   "format": "Reel",
+   "thema": "nicht zugeordnet",
+   "multiple": 9.18,
+   "caption_anfang": "Wir sind heute noch bis 13 Uhr f⁠⁠⁠ür euch da. Falls wir uns heute ⁠nicht mehr sehen sollten, wünsch⁠en wir euch allen f",
+   "messung": "gegen den eigenen Median des Kontos"
+  },
+  {
+   "gruppe": "EDEKA-Konten",
+   "handle": "edekasuedbayern",
+   "url": "https://www.instagram.com/p/DhH72_CRiE-/",
    "format": "Reel",
    "thema": "Humor/Team/Azubi",
-   "multiple": 8.6,
-   "caption_anfang": "🎅🎄 Unsere Wunschliste für den Weihnachtsmann ist abgegeben,",
+   "multiple": 8.95,
+   "caption_anfang": "⚽ Banks vs. Gregoritsch ",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
@@ -438,7 +461,7 @@
    "url": "https://www.instagram.com/p/DgMusfvOTuP/",
    "format": "Reel",
    "thema": "Humor/Team/Azubi",
-   "multiple": 8.33,
+   "multiple": 8.7,
    "caption_anfang": "CYBORG SEASON ODER WAS?!👀",
    "messung": "gegen den eigenen Median des Kontos"
   },
@@ -448,18 +471,8 @@
    "url": "https://www.instagram.com/p/DhQSCuZgP9Q/",
    "format": "Karussell",
    "thema": "Sonstiges",
-   "multiple": 8.0,
+   "multiple": 8.25,
    "caption_anfang": "💛 Täter gesucht ",
-   "messung": "gegen den eigenen Median des Kontos"
-  },
-  {
-   "gruppe": "EDEKA-Konten",
-   "handle": "edeka_baur",
-   "url": "https://www.instagram.com/p/DgIQcewDpoW/",
-   "format": null,
-   "thema": "Event/Aktion",
-   "multiple": 7.64,
-   "caption_anfang": "",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
