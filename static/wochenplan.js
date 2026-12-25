@@ -86,7 +86,7 @@
   +'#wp .wp-note{font-size:12.5px;color:var(--mut);margin-top:6px;line-height:1.45}#wp .wp-note b{color:var(--ink)}#wp .wp-msg{color:#2A60FF;font-weight:600}'
   /* Botschaften & Hooks */
   +'#wp .wp-bo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}'
-  +'#wp .wp-bc{border-radius:14px;padding:14px;background:#F5F3EE;border-top:5px solid var(--b);display:flex;flex-direction:column;gap:8px;min-width:0}'
+  +'#wp .wp-bc{border-radius:14px;padding:14px;background:#F5F3EE;display:flex;flex-direction:column;gap:8px;min-width:0}'
   +'#wp .wp-bc h4{margin:0;font-size:18px;letter-spacing:-.3px;color:var(--b)}#wp .wp-bc p{margin:0;font-size:13px;color:var(--mut)}'
   +'#wp .wp-hl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}#wp .wp-hl li{font-size:13px;line-height:1.35}'
   +'#wp .wp-hl em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.05em;color:var(--b);display:block}#wp .wp-hl .w-st{color:#A3301B;font-weight:700}'
