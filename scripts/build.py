@@ -1027,10 +1027,11 @@ body{margin:0;background:#E7E4DC;color:#16150F;font:500 15px/1.45 'Inter Tight',
 .tabd{font-size:11px;color:#6E6A60;font-weight:500;margin-top:2px}
 .tab2.on .tabd{color:#6E6A60}
 .tab2.dim{opacity:.6}
-/* Kundenansicht (06.12.2026): Reihenfolge: Redaktionsplan, Wochenplan, Inhalte, Wettbewerb, Ideen-Werkstatt (Tab s8, früher Social-Plan). Ausgeblendet: Uebersicht, 01, 04, 05, 06. Zum Einblenden den Selektor aus dieser Liste loeschen. */
-.tab2[data-s="s0"],.tab2[data-s="s1"],.tab2[data-s="s6"],.tab2[data-s="s5"],.tab2[data-s="s3"]{display:none!important}
+/* Kundenansicht (06.12.2026): Reihenfolge: Redaktionsplan, Wochenplan, Inhalte, Wettbewerb, Ideen-Werkstatt (Tab s8, früher Social-Plan). Ausgeblendet: Uebersicht, 01, 05, 06. Trends &amp; Stimmen (s6) seit 25.12.2026 nur im Team. Zum Einblenden den Selektor aus dieser Liste loeschen. */
+.tab2[data-s="s0"],.tab2[data-s="s1"],.tab2[data-s="s5"],.tab2[data-s="s3"]{display:none!important}
 .tab2[data-s="s7"]{order:-3}.tab2[data-s="s10"]{order:-2}
 .kunde .tab2:not([data-s="s7"]):not([data-s="s10"]),.kunde .teamtag,.kunde #rpfold-back,.kunde #rpfold-lg,.kunde details.footer{display:none!important}
+.kunde #rp .rp-ev,.kunde .ig-t.plan{cursor:pointer}
 .tab2[data-s="s10"]{flex-direction:row!important;align-items:center!important}
 .tabz{display:inline-block;min-width:20px;box-sizing:border-box;margin-left:7px;padding:2px 6px;border-radius:999px;background:#E0482B;color:#fff;font-size:12px;line-height:16px;text-align:center}.tabz[hidden]{display:none}
 .teamtag{margin-left:auto;font-size:13px;font-weight:600;color:#2A60FF;text-decoration:none;white-space:nowrap;padding:8px 12px}
@@ -1158,7 +1159,7 @@ a:hover{text-decoration:underline}
 JS = """
 /* Kundenansicht: Start im Redaktionsplan */
 /* Direktlinks: edeka-dashboard.makehappen.de/#ideen öffnet die Ideen-Werkstatt (auch #wochenplan, #redaktionsplan, #inhalte, #wettbewerb). */
-var TABLINK={freigabe:'s10',ideen:'s8','ideen-werkstatt':'s8',wochenplan:'s9',redaktionsplan:'s7',inhalte:'s2',wettbewerb:'s4'};
+var TABLINK={freigabe:'s10',ideen:'s8','ideen-werkstatt':'s8',wochenplan:'s9',redaktionsplan:'s7',inhalte:'s2',wettbewerb:'s4',trends:'s6'};
 function tabAusLink(){var k=decodeURIComponent((location.hash||'').slice(1)).toLowerCase(),id=TABLINK[k];if(id&&document.getElementById(id)){sec(id);return true}return false}
 document.addEventListener('DOMContentLoaded',function(){if(tabAusLink())return;var t=document.querySelector('.tab2[data-s="s0"]');if(t&&getComputedStyle(t).display==='none'&&document.getElementById('s7'))sec('s7');});
 window.addEventListener('hashchange',tabAusLink);
@@ -1167,6 +1168,7 @@ var FREIN={};
 function freiZahl(k,n){FREIN[k]=n;var s=(FREIN.plan||0)+(FREIN.video||0),z=document.getElementById('freiz');if(z){z.textContent=s;z.hidden=!s;z.title=s+' warten auf Freigabe'}}
 function sec(id, el){
   if(!window.TEAM&&id!=='s7'&&id!=='s10')id=id==='s8'?'s10':'s7';
+  if(id!=='s7'&&window.rpZu)window.rpZu();
   if(id==='s10'&&window.freiRender)window.freiRender();
   document.querySelectorAll('.sec').forEach(s=>s.style.display='none');
   document.getElementById(id).style.display='block';
@@ -1179,7 +1181,7 @@ function sec(id, el){
   var dn=document.querySelector('.hero .dna'); if(dn)dn.hidden=id!=='s7';
   if(h1){if(!h1.dataset.orig){h1.dataset.orig=h1.textContent;sl.dataset.orig=sl.textContent}
     var wip=id==='s8', fr=id==='s10'; h1.textContent=fr?'Bitte freigeben.':wip?'Work in Progress: Ideen.':h1.dataset.orig;
-    sl.textContent=fr?'Was hier freigegeben ist, darf gepostet werden.':wip?'Ideen und Formate in Arbeit. Noch nicht freigegeben, noch nicht geplant.':sl.dataset.orig;}
+    sl.textContent=fr?'Video ansehen, Text lesen, freigeben oder eine Änderung wünschen.':wip?'Ideen und Formate in Arbeit. Noch nicht freigegeben, noch nicht geplant.':sl.dataset.orig;}
   var on=document.querySelector('.tab2.on'); if(on&&on.scrollIntoView){on.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}
   window.scrollTo(0,0);
 }
@@ -1788,7 +1790,7 @@ def _dts(s):
     return out + (', ' + h[:5] if h else '')
 
 TS_TAB = ('<span class="tab2" data-s="s6" onclick="sec(\'s6\',this)">'
-          '04 Trends &amp; Stimmen<small class="tabd">'
+          'Trends &amp; Stimmen<small class="tabd">'
           'Was gerade läuft &amp; was Kunden sagen</small></span>')
 
 # -- 1-Zeiler je Block für die Übersicht (s0) --

@@ -55,7 +55,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -63,13 +63,21 @@ jobs:
         with:
           python-version: '3.12'
 
+      # Nachholen statt ausfallen lassen: prueft, ob Wochencheck, Ideen oder Monatsvorschlag noch fehlen
+      - name: Was ist faellig?
+        id: faellig
+        run: python3 scripts/social_plan.py faellig | tee -a "$GITHUB_OUTPUT"
+
       - name: treg installieren
         run: pip install --quiet tools-registry
 
       - name: treg anmelden
         run: treg login --token "${{ secrets.TREG_TOKEN }}"
 
+      # Scheitert die Abfrage, bleibt der letzte Stand und der Rest laeuft trotzdem
       - name: Beitraege und Follower holen
+        id: scrape
+        continue-on-error: true
         run: python3 scripts/scrape.py
 
       - name: Nur neue Beitraege klassifizieren (LLM-Cache)
@@ -78,25 +86,25 @@ jobs:
         run: python3 scripts/classify_themes.py
 
       - name: Wettbewerbs-Anzeigen (montags oder auf Wunsch)
-        if: github.event.schedule == '0 5 * * 1' || inputs.ads == true
+        if: steps.faellig.outputs.woche == 'true' || inputs.ads == true
         env:
           TREG_TOKEN: ${{ secrets.TREG_TOKEN }}
         run: python3 scripts/scrape_ads.py
 
       - name: Trends in der Nische (montags oder auf Wunsch)
-        if: github.event.schedule == '0 5 * * 1' || inputs.trends == true
+        if: steps.faellig.outputs.woche == 'true' || inputs.trends == true
         env:
           TREG_TOKEN: ${{ secrets.TREG_TOKEN }}
         run: python3 scripts/scrape_trends.py
 
       - name: Haendler-Benchmark international (montags oder auf Wunsch)
-        if: github.event.schedule == '0 5 * * 1' || inputs.retailers == true
+        if: steps.faellig.outputs.woche == 'true' || inputs.retailers == true
         env:
           TREG_TOKEN: ${{ secrets.TREG_TOKEN }}
         run: python3 scripts/scrape_retailers.py
 
       - name: Kommentare der Top-Posts (montags oder auf Wunsch)
-        if: github.event.schedule == '0 5 * * 1' || inputs.kommentare == true
+        if: steps.faellig.outputs.woche == 'true' || inputs.kommentare == true
         env:
           TREG_TOKEN: ${{ secrets.TREG_TOKEN }}
           ORCAROUTER_API_KEY: ${{ secrets.ORCAROUTER_API_KEY }}
@@ -106,14 +114,20 @@ jobs:
         run: python3 scripts/social_plan.py analyse
 
       - name: 'Social-Plan: Wochencheck mit Lektion (montags oder auf Wunsch)'
-        if: github.event.schedule == '0 5 * * 1' || inputs.social_lektion == true
+        if: steps.faellig.outputs.woche == 'true' || inputs.social_lektion == true
         continue-on-error: true
         env:
           ORCAROUTER_API_KEY: ${{ secrets.ORCAROUTER_API_KEY }}
         run: python3 scripts/social_plan.py lektion
 
+      - name: 'Social-Plan: Machart fuer Bei anderen abschauen (taeglich, nur neue Beitraege)'
+        continue-on-error: true
+        env:
+          ORCAROUTER_API_KEY: ${{ secrets.ORCAROUTER_API_KEY }}
+        run: python3 scripts/social_plan.py mechanik
+
       - name: 'Social-Plan: Ideen-Werkstatt (montags oder auf Wunsch)'
-        if: github.event.schedule == '0 5 * * 1' || inputs.social_ideen == true
+        if: steps.faellig.outputs.ideen == 'true' || inputs.social_ideen == true
         continue-on-error: true
         env:
           ORCAROUTER_API_KEY: ${{ secrets.ORCAROUTER_API_KEY }}
@@ -127,8 +141,8 @@ jobs:
           ORCAROUTER_API_KEY: ${{ secrets.ORCAROUTER_API_KEY }}
         run: python3 scripts/social_plan.py stimme
 
-      - name: 'Social-Plan: Monatsvorschlag (am 20. fuer den Folgemonat oder auf Wunsch)'
-        if: github.event.schedule == '0 4 * * *' || inputs.social_monatsplan != ''
+      - name: 'Social-Plan: Monatsvorschlag (ab dem 20. fuer den Folgemonat, bis er da ist, oder auf Wunsch)'
+        if: steps.faellig.outputs.monat == 'true' || inputs.social_monatsplan != ''
         continue-on-error: true
         env:
           ORCAROUTER_API_KEY: ${{ secrets.ORCAROUTER_API_KEY }}
@@ -136,10 +150,8 @@ jobs:
         run: |
           if [ -n "$MONAT" ]; then
             python3 scripts/social_plan.py monatsplan "$MONAT"
-          elif [ "$(TZ=Europe/Berlin date +%d)" = "20" ]; then
-            python3 scripts/social_plan.py monatsplan
           else
-            echo "Heute kein Planungstag"
+            python3 scripts/social_plan.py monatsplan
           fi
 
       - name: 'Social-Plan: Vorschlag in den Redaktionsplan uebernehmen (nur auf Wunsch)'
@@ -163,11 +175,12 @@ jobs:
             echo "Keine Aenderungen"
           else
             git commit -m "Automatischer Lauf $(date -u +%F) (GitHub Actions)"
-            git push
+            for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep 5; done
+            echo '::error::Push fehlgeschlagen'; exit 1
           fi
 
       - name: Fehlschlag melden
-        if: failure()
+        if: failure() || steps.scrape.outcome == 'failure'
         env:
           WEBHOOK: ${{ secrets.SLACK_WEBHOOK_URL }}
         run: |
@@ -176,4 +189,4 @@ jobs:
               -d "{\"text\":\"EDEKA-Dashboard: automatischer Lauf fehlgeschlagen (${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}) - der letzte gute Stand bleibt online.\"}" \
               "$WEBHOOK" >/dev/null || true
           fi
-          echo "::error::Lauf fehlgeschlagen, nichts gepusht."
+          echo "::error::Lauf ganz oder teilweise fehlgeschlagen, der letzte gute Stand bleibt online."

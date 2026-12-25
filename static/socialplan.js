@@ -104,12 +104,14 @@
     var ohneA=!a; a=a||{};
     /* Seite ab 18.12.2026: Ideen-Werkstatt zuerst, dann Format-Ideen (Raster wie im Wochenplan),
        danach Was wirkt, Botschaften und Bei anderen abschauen als Akkordeons.
-       Kernsatz, Diese Woche, Monatsvorschlag und Markenstimme sind ausgeblendet (Code unten in alt() bleibt). */
+       25.12.2026: Diese Woche, Format zum Testen, Monatsvorschlag und Markenstimme sind zurück, zugeklappt und nur im Team
+       (die Kundenansicht baut diesen Tab gar nicht auf). */
     /* 18.12.2026 (Skizze): oben Format-Ideen als Themen mit je zwei Videos, darunter die Ideen-Werkstatt zugeklappt. */
     var h='<details class="card span6 rp-fold" open><summary><span class="cv" aria-hidden="true">›</span><h3>Format-Ideen</h3><span class="sm">Videos, noch nicht geplant</span></summary><div id="spfmt"></div></details>';
     h+='<details class="card span6 rp-fold"><summary><span class="cv" aria-hidden="true">›</span><h3>Ideen-Werkstatt: automatisch erzeugte Ideen</h3><span class="sm">jede Woche neu, von der KI</span></summary><div id="spideen"></div></details>';
     function fold(t,sm,body){return '<details class="card span6 rp-fold"><summary><span class="cv" aria-hidden="true">›</span><h3>'+t+'</h3>'+(sm?'<span class="sm">'+sm+'</span>':'')+'</summary>'+body+'</details>'}
     if(ohneA){el.innerHTML=h;ideenRender();themenRender();return}
+    h+=wocheHtml(a,w,fold);
     var wi=a.wirkt||{};
     h+=fold('Was wirkt','Format · Tageszeit · Thema','<p class="hint">Balken = Vielfaches eines normalen Beitrags, Strich = normal. Blau = mindestens 1,5x. Grau = zu wenige Beiträge für eine Aussage.</p>'
       +'<div class="sp-cols"><div><h4>Format</h4>'+bars(wi.format||[])+'<h4>Tageszeit</h4>'+bars(wi.tageszeit||[])+'</div><div><h4>Thema</h4>'+bars(wi.thema||[],5)
@@ -117,14 +119,45 @@
     var bb=(a.botschaften||[]).map(function(b){return {gruppe:(BO[b.botschaft]||[b.botschaft])[0],multiple:b.multiple,beitraege:b.beitraege,belastbar:b.beitraege>=2}});
     h+=fold('Botschaften 2027','letzte 90 Tage','<p class="hint">Wie oft jede Botschaft in den letzten 90 Tagen vorkam und wie sie lief. Automatisch zugeordnet; '+num(a.ohne_botschaft)+' Beiträge ohne klare Botschaft.</p>'+bars(bb));
     var mech={}; ((w&&w.mechaniken)||[]).forEach(function(m){mech[m.url]=m.mechanik});
+    var MM=(MECH&&MECH.mechaniken)||{}; Object.keys(MM).forEach(function(u){mech[u]=MM[u].mechanik});
     var refs=a.referenz||[];
-    h+=fold('Bei anderen abschauen',refs.length?Math.min(refs.length,12)+' Beispiele':'','<p class="hint">Beiträge anderer Konten, die für ihre Verhältnisse stark waren. Übernommen wird nur die Machart, nie Inhalt oder Bilder.</p><div class="sp-refs">'
+    h+=fold('Bei anderen abschauen',refs.length?Math.min(refs.length,12)+' Beispiele':'','<p class="hint">Beiträge anderer Konten, die für ihre Verhältnisse stark waren. Im blauen Feld steht, was wir uns abschauen können, abgeleitet aus Text und Format des Beitrags. Übernommen wird nur die Machart, nie Inhalt oder Bilder.</p><div class="sp-refs">'
       +refs.slice(0,12).map(function(r){return '<div class="sp-ref"><div class="hd"><b>@'+esc(r.handle)+'</b><span class="sp-chip'+(r.multiple?' blue':'')+'">'+(r.multiple?xs(r.multiple)+' ihr Normal':esc(r.gruppe))+'</span></div>'
         +'<span>'+esc(r.caption_anfang||'')+'</span>'+(mech[r.url]?'<span class="sp-mech">'+esc(mech[r.url])+'</span>':'')
         +'<span class="sub2">'+esc(r.format||'')+' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">ansehen</a></span></div>'}).join('')+'</div>');
+    h+=testHtml(w,f,fold);
+    var vm=v&&v.monat?new Date(+v.monat.slice(0,4),+v.monat.slice(5)-1,1).toLocaleDateString('de-DE',{month:'long',year:'numeric'}):'';
+    h+=fold('Monatsvorschlag'+(vm?' '+vm:''),v?(v.entries||[]).length+' Ideen von der KI, noch nicht im Plan':'noch keiner da','<div id="spplan">'+plan(v).replace(/^<h3>.*?<\/h3>/,'')+'</div>');
+    if(st)h+=fold('Markenstimme',st.status==='entwurf'?'Entwurf, aus '+esc(st.quelle):esc(st.quelle||''),stimmeHtml(st));
     el.innerHTML=h;
     ideenRender();
     themenRender();
+  }
+  var MECH=null;
+  /* Diese Woche: eigene Beiträge mit Grund, Lektionen und Post-Ideen aus den Kommentaren */
+  function wocheHtml(a,w,fold){
+    if(!a.woche)return '';
+    var posts=a.woche.posts||[], why={}; ((w&&w.eigen)||[]).forEach(function(e){why[e.url]=e.warum});
+    var stand=w&&w.woche?'Wochencheck vom '+dt(w.erstellt||w.woche):'', li=function(l){return '<ul class="sp-l">'+l.join('')+'</ul>'};
+    return fold('Diese Woche',posts.length+(posts.length===1?' Beitrag':' Beiträge')+' · was wir daraus lernen','<p class="hint">'+esc(dt(a.woche.von))+' bis '+esc(dt(a.woche.bis))+' · Die Zahl zeigt das Vielfache eines normalen Beitrags von @edeka.berlin ('+num(a.normal)+' Likes und Kommentare). Gelb = auffällig hoch, prüfen, ob beworben.</p>'
+      +(posts.length?'<div class="sp-tiles">'+posts.map(function(p){
+        return '<a class="sp-tile" href="'+esc(p.url)+'" target="_blank" rel="noopener"><div class="im" style="'+(p.img?'background-image:url('+esc(p.img)+')':'')+'"><span class="sp-u '+(p.urteil==='prüfen'?'pruefen':esc(p.urteil))+'">'+xs(p.multiple)+' · '+esc(ulabel(p.urteil))+'</span></div>'
+          +'<div class="tx"><b>'+esc(dt(p.datum))+' · '+esc(p.format)+'</b>'+esc(why[p.url]||p.caption_anfang)+'</div></a>'}).join('')+'</div>':'<div class="sp-empty">Diese Woche noch keine Beiträge erfasst.</div>')
+      +((w&&(w.erkenntnisse||[]).length)?'<h4>Was wir daraus mitnehmen</h4><p class="hint">'+esc(stand)+'</p>'+li(w.erkenntnisse.map(function(e){return '<li>'+esc(e.text)+' '+bo(e.botschaft)+'</li>'})):'')
+      +((w&&(w.post_ideen_aus_kommentaren||[]).length)?'<h4>Post-Ideen aus den Kommentaren</h4>'+li(w.post_ideen_aus_kommentaren.map(function(t){return '<li>'+esc(t)+'</li>'})):''));
+  }
+  /* Format zum Testen: neueste Kandidaten aus dem Wochencheck, mit Ablauf */
+  function testHtml(w,f,fold){
+    var L=((f&&f.formate)||[]).filter(function(x){return x.regal==='testen'&&x.status==='kandidat'}).reverse().slice(0,3);
+    if(!L.length)return '';
+    return fold('Format zum Testen',esc(L[0].name),L.map(function(x){return '<div class="sp-f"><b>'+esc(x.name)+'</b>'+esc(x.warum||'')
+      +(x.quelle?' <a href="'+esc(x.quelle)+'" target="_blank" rel="noopener">Vorbild ansehen</a>':'')
+      +((x.rezept||[]).length?'<ul class="sp-l">'+x.rezept.map(function(z){return '<li><b>'+esc(z[0])+'</b> '+esc(z[1])+'</li>'}).join('')+'</ul>':'')+'</div>'}).join(''));
+  }
+  function stimmeHtml(st){
+    var li=function(l){return '<ul class="sp-l">'+(l||[]).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>'};
+    return '<p>'+esc(st.zusammenfassung)+'</p><div class="sp-cols"><div><h4>Klingt so</h4>'+li(st.klingt_so)+'</div><div><h4>Klingt nie so</h4>'+li(st.klingt_nie)+'</div></div>'
+      +'<h4>Muster mit echten Beispielen</h4>'+(st.muster||[]).map(function(m){return '<div class="sp-f"><b>'+esc(m.stueck)+'</b>'+esc(m.struktur)+'<small>'+(m.beispiele||[]).map(function(b){return '<br>„'+esc(b)+'“'}).join('')+'</small></div>'}).join('');
   }
   /* Format-Ideen: Ideen aus dem Wochenplan (data/social/wochenplan.json → formate) und Testformate
      (data/social/formate.json, Regal „testen“), jeweils als Instagram-Mockup wie im Wochenplan. */
@@ -139,12 +172,16 @@
     fmtSicht();
     document.querySelectorAll('#spfmt [data-fgid],#spfrei [data-fgid]').forEach(function(c){
       var id=c.getAttribute('data-fgid'), st=fgSt(id,'frei'), kd=!!c.closest('#spfrei'), tg=c.querySelector('.ft-fg')||c.querySelectorAll('.w-tags .w-tg')[2]; if(!tg)return;
-      var b=document.createElement('button');b.type='button';b.className='w-tg o ft-fg'+(st==='ok'?' ok':'');b.setAttribute('data-fg',id);
+      var b=document.createElement('button');b.type='button';b.className='w-tg o ft-fg'+(st==='ok'?' ok':st==='aend'?' ae':'');b.setAttribute('data-fg',id);
       b.setAttribute('aria-pressed',st==='ok');
-      b.innerHTML='<span class="wp-dot" style="background:'+(st==='ok'?'#0CA678':'#2A60FF')+'"></span>'+(st==='ok'?'✓ Freigegeben':kd?'Freigeben':st==='an'?'Beim Kunden':'Zur Freigabe');
-      b.title=st==='ok'?'Freigegeben. Klicken, um die Freigabe zurückzunehmen.':kd?'Klicken zum Freigeben':st==='an'?'Liegt beim Kunden zur Freigabe. Klicken, um es zurückzuholen.':'An den Kunden zur Freigabe schicken';
+      b.innerHTML='<span class="wp-dot" style="background:'+(st==='ok'?'#0CA678':'#2A60FF')+'"></span>'+(st==='ok'?'✓ Freigegeben':st==='aend'?(window.TEAM?'✎ Neue Version schicken':'✎ Änderung gewünscht'):kd?'Freigeben':st==='an'?'Beim Kunden':'Zur Freigabe');
+      b.title=st==='ok'?'Freigegeben. Klicken, um die Freigabe zurückzunehmen.':st==='aend'?(window.TEAM?'Neue Version ist online: wieder zur Freigabe an den Kunden':'Änderungswunsch zurücknehmen'):kd?'Klicken zum Freigeben':st==='an'?'Liegt beim Kunden zur Freigabe. Klicken, um es zurückzuholen.':'An den Kunden zur Freigabe schicken';
       if(!kd&&st==='an')b.classList.add('an');
       tg.replaceWith(b);
+      var ab=c.querySelector('.fr-ab'); if(ab&&ab.getAttribute('data-st')!==st){ab.setAttribute('data-st',st);
+        ab.innerHTML=st==='an'?'<button type="button" class="fr-ae" data-frauf="'+esc(id)+'">✎ Änderung wünschen</button>':''}
+      var kt=c.querySelector('.fr-k'); if(!kt){kt=document.createElement('p');kt.className='fr-k';c.appendChild(kt)}
+      var kv=st==='aend'?'„'+((FRG[id]&&FRG[id].k)||'')+'“':''; kt.textContent=kv; kt.hidden=!kv;
       var old=c.querySelector('.ft-fgm');if(old)old.remove();
       var m=FGMSG[id]; if(m){var n=document.createElement('div');n.className='ft-fgm';n.setAttribute('role','status');n.textContent=m;b.parentNode.after(n)}
     });
@@ -169,42 +206,58 @@
   function sag(t,id){clearTimeout(sag.t);HIN={t:t,id:id};hinweis();sag.t=setTimeout(function(){HIN=null;hinweis()},9000)}
   function vName(id){var x=freiListe().filter(function(y){return y.v.id===id})[0];return x?'„'+(x.v.hook||x.t.titel)+'“':'Das Video'}
   document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-frueck]');if(!t)return;var id=t.getAttribute('data-frueck');fgSet(id,'frei');sag(vName(id)+' ist zurück in der Ideen-Werkstatt.')});
-  function fgSet(id,st){
-    FRG[id]={st:st};FGMSG[id]='Wird für alle gespeichert …';FGQ.push({id:id,st:st,vor:JSON.stringify(frgAlt()[id]||null)});fgButtons();freiNeu();fgNext();
+  function fgSet(id,st,k){
+    k=st==='aend'?(k||'').trim().slice(0,1000):'';
+    FRG[id]=k?{st:st,k:k}:{st:st};FGMSG[id]='Wird für alle gespeichert …';FGQ.push({id:id,st:st,k:k,vor:JSON.stringify(frgAlt()[id]||null)});fgButtons();freiNeu();if(window.rpNeu)window.rpNeu();fgNext();
   }
   function fgNext(){
     if(FGBUSY||!FGQ.length)return; FGBUSY=true; var a=FGQ.shift();
-    fetch(PAPI2,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({art:'freigabe',id:a.id,st:a.st})})
+    fetch(PAPI2,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({art:'freigabe',id:a.id,st:a.st,k:a.k||undefined})})
       .then(function(r){if(r.status!==202)throw 0;fgWait(a,Date.now())})
       .catch(function(){var alt=frgAlt()[a.id];if(alt)FRG[a.id]=alt;else delete FRG[a.id];FGMSG[a.id]='Speichern hat nicht geklappt. Bitte später noch mal klicken.';sag(vName(a.id)+': Speichern hat nicht geklappt, der alte Stand bleibt. Bitte noch einmal versuchen.');FGBUSY=false;fgButtons();freiNeu();fgNext()});
   }
   function fgWait(a,t0){
     /* GitHub hält nur einen wartenden Lauf: ist unser Auftrag nach 3 Minuten nicht da, einmal neu schicken */
-    if(Date.now()-t0>3*60000&&!a.neu){a.neu=1;fetch(PAPI2,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({art:'freigabe',id:a.id,st:a.st})}).catch(function(){})}
+    if(Date.now()-t0>3*60000&&!a.neu){a.neu=1;fetch(PAPI2,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({art:'freigabe',id:a.id,st:a.st,k:a.k||undefined})}).catch(function(){})}
     if(Date.now()-t0>8*60000){FGMSG[a.id]='Dauert länger als üblich. Seite später neu laden.';FGBUSY=false;fgButtons();fgNext();return}
     setTimeout(function(){fetch('data/social/freigaben.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
       var x=j&&j.freigaben&&j.freigaben[a.id];
       /* Fertig, sobald unser Stand da ist, oder jemand ihn schon weitergeführt hat (z. B. der Kunde hat gleich freigegeben) */
-      if(x&&x.st!==a.st&&JSON.stringify(x)!==a.vor&&!FGQ.some(function(q){return q.id===a.id})){FRG[a.id]=x;a.st=x.st}
-      if(x&&x.st===a.st){FRGROH=JSON.stringify(j.freigaben);if(!FGQ.some(function(q){return q.id===a.id}))FGMSG[a.id]=a.st==='frei'?'Zurückgeholt, für alle gespeichert.':'Für alle gespeichert.';FGBUSY=false;fgButtons();
+      if(x&&(x.st!==a.st||(x.k||'')!==(a.k||''))&&JSON.stringify(x)!==a.vor&&!FGQ.some(function(q){return q.id===a.id})){FRG[a.id]=x;a.st=x.st;a.k=x.k||''}
+      if(x&&x.st===a.st&&(x.k||'')===(a.k||'')){FRGROH=JSON.stringify(j.freigaben);if(!FGQ.some(function(q){return q.id===a.id}))FGMSG[a.id]=a.st==='frei'?'Zurückgeholt, für alle gespeichert.':'Für alle gespeichert.';FGBUSY=false;fgButtons();
         setTimeout(function(){if(FGMSG[a.id]&&/gespeichert\./.test(FGMSG[a.id])){delete FGMSG[a.id];fgButtons()}},6000);fgNext()}
       else fgWait(a,t0)}).catch(function(){fgWait(a,t0)})},12000);
   }
   document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#spfmt [data-fg],#spfrei [data-fg]');if(!b)return;
     var id=b.getAttribute('data-fg'), st=fgSt(id,'frei'), kd=!!b.closest('#spfrei');
-    if(st==='ok'){if(!window.confirm('Freigabe für dieses Video zurücknehmen?'))return;fgSet(id,'an')}
+    if(st==='aend'){if(!window.confirm(window.TEAM?'Ist die neue Version online? Dann geht das Video wieder zur Freigabe an den Kunden.':'Änderungswunsch zurücknehmen?'))return;fgSet(id,'an')}
+    else if(st==='ok'){if(!window.confirm('Freigabe für dieses Video zurücknehmen?'))return;fgSet(id,'an')}
     else if(kd)fgSet(id,'ok');
     else if(st==='an'){if(!window.confirm('Video beim Kunden zurückholen? Es verschwindet dann aus dem Tab Freigabe.'))return;fgSet(id,'frei')}
     else{fgSet(id,'an');sag(vName(id)+' liegt jetzt beim Kunden im Tab Freigabe.',id)}});
+  /* Änderung wünschen: Kommentar direkt unter dem Video */
+  document.addEventListener('click',function(ev){
+    var t=ev.target.closest&&ev.target.closest('[data-frauf],[data-frzu],[data-frsend]'); if(!t)return;
+    var ab=t.closest('.fr-ab'), id=t.getAttribute('data-frauf')||t.getAttribute('data-frzu')||t.getAttribute('data-frsend');
+    if(t.hasAttribute('data-frauf')){ab.innerHTML='<label>Was soll geändert werden?<textarea rows="3" placeholder="z. B. Preis größer, Musik leiser"></textarea></label><button type="button" class="fr-ae pri" data-frsend="'+esc(id)+'">Senden</button> <button type="button" class="fr-ae" data-frzu="'+esc(id)+'">Abbrechen</button>';ab.querySelector('textarea').focus();return}
+    if(t.hasAttribute('data-frzu')){ab.removeAttribute('data-st');fgButtons();return}
+    var ta=ab.querySelector('textarea'); if(!ta.value.trim()){ta.focus();ta.placeholder='Bitte kurz schreiben, was geändert werden soll.';return}
+    fgSet(id,'aend',ta.value);
+  });
   /* Stände der anderen nachladen, solange hier nichts gespeichert wird: so erscheint ein Video beim Kunden ohne Neuladen */
   var FRGROH='';
   function frgPull(){
     if(document.hidden||FGBUSY||FGQ.length)return;
     fetch('data/social/freigaben.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
       if(!j||!j.freigaben||FGBUSY||FGQ.length||JSON.stringify(j.freigaben)===FRGROH)return;
-      FRGROH=JSON.stringify(j.freigaben);FRG=j.freigaben;fgButtons();freiNeu()}).catch(function(){});
+      FRGROH=JSON.stringify(j.freigaben);FRG=j.freigaben;fgButtons();freiNeu();if(window.rpNeu)window.rpNeu()}).catch(function(){});
   }
   setInterval(frgPull,45000); window.addEventListener('focus',frgPull);
+  /* Schnittstelle für den Redaktionsplan: Video einer Karte, Freigabestand, Abspielen */
+  window.FREI={
+    list:function(){return freiListe().map(function(x){return {id:x.v.id,name:x.t.titel+': '+(x.v.hook||x.v.id)}})},
+    get:function(id){var x=freiListe().filter(function(y){return y.v.id===id})[0];return x?{st:x.st,src:x.v.v,img:x.v.v?'':x.v.img,k:(FRG[id]&&FRG[id].k)||''}:null},
+    set:function(id,st,k){fgSet(id,st,k)}, play:function(src,bild){vpOpen(src,bild)}};
   /* Video anklicken: Pop-up mit nur diesem Video, groß, mit Ton und Steuerung. Schließen: ×, Klick daneben oder Esc. */
   function vpOpen(src,bild){
     vpClose();
@@ -303,7 +356,7 @@
       +'#spfmt .wp-cell .w-hk{font-size:15px}#spfmt .wp-cell .w-id{font-size:13.5px}#spfmt .wp-cell .w-tg{font-size:11px;padding:3px 8px}#spfmt .ft-nr{font-size:12px;font-weight:700;color:#6E6A60;letter-spacing:.06em}'
       +'#spfmt .ft-pl{display:inline-flex;flex-wrap:wrap;gap:6px;align-self:center}#spfmt .ft-pl .w-tg{font-size:12px;padding:4px 10px}#spfmt .ft-pl .ft-sl{background:#F7E65A;color:#16150F}#spfmt .ft-pl .ft-ki{background:#E1DED6;color:#45423A}#spfmt .ft-tx p{flex-basis:100%}#spfrei .fr-z .ft-wa{margin-top:12px}#spfrei .fr-z .ft-wa p{font-size:14px;line-height:1.45;margin:8px 0 0;color:#45423A}'
       +'@media(max-width:860px){#spfmt .ft-row{grid-template-columns:repeat(2,minmax(0,1fr))}#spfmt .ft-tx{grid-column:1/-1}}').replace(/#spfmt/g,':is(#spfmt,#spfrei)')
-      +'#spfrei .ft-row{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));row-gap:36px}#spfmt .ft-fg.an{background:#2A60FF;color:#fff}#spfmt .ft-fg.an .wp-dot{background:#fff!important}#spfrei .fr-zu{margin-top:10px;border:1px solid #16150F;background:#fff;color:#16150F;border-radius:999px;padding:9px 14px;min-height:38px;font:600 13px inherit;font-family:inherit;cursor:pointer}#spfrei .fr-t{display:block;font-size:13px;font-weight:700;color:#6E6A60;margin:0 0 8px}#spfrei .ft-fg{font-size:14px!important;padding:9px 18px!important;min-height:40px;background:#2A60FF!important;color:#fff!important}#spfrei .w-tags,#spfrei .ft-fmeta{align-items:center}#spfrei .ft-fg .wp-dot{display:none}#spfrei .ft-fg:hover{background:#1D4FE0}#spfrei .ft-fg.ok{background:#0B7F5C!important;border-color:#0B7F5C}@media(max-width:560px){#spfrei .ft-row{grid-template-columns:minmax(0,1fr)}}';
+      +'#spfrei .ft-row{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));row-gap:36px}#spfrei .fr-i{font-size:13px;line-height:1.45;color:#5B574D;margin-top:12px;padding-top:12px;border-top:1px solid #E1DED6}#spfrei .fr-i b{display:block;color:#16150F}#spfrei .fr-i .bis{display:block;color:#A3301B;font-weight:600}#spfrei .fr-i p{white-space:pre-line;margin:4px 0 0;color:#16150F}#spfrei .fr-i summary{cursor:pointer;font-weight:600;margin-top:6px}:is(#spfmt,#spfrei) .fr-k{font-size:13px;line-height:1.4;color:#A3301B;margin:8px 0 0;white-space:pre-wrap}#spfrei .fr-ab{margin-top:8px;font-size:13px}#spfrei .fr-ab textarea{display:block;width:100%;box-sizing:border-box;margin:6px 0 8px;border:1px solid #8A8577;border-radius:10px;padding:9px 11px;font:16px/1.4 inherit;font-family:inherit}#spfrei .fr-ae{border:1px solid #A3301B;background:#fff;color:#A3301B;border-radius:999px;font:600 13px/1.2 inherit;font-family:inherit;padding:9px 14px;min-height:38px;cursor:pointer}#spfrei .fr-ae.pri{background:#A3301B;color:#fff}:is(#spfmt,#spfrei) .ft-fg.ae{background:#FDE4DE!important;border-color:#A3301B!important;color:#A3301B!important}#spfrei .fr-t{display:block;font-size:13px;font-weight:700;color:#6E6A60;margin:0 0 8px}#spfrei .ft-fg{font-size:14px!important;padding:9px 18px!important;min-height:40px;background:#2A60FF!important;color:#fff!important}#spfrei .w-tags,#spfrei .ft-fmeta{align-items:center}#spfrei .ft-fg .wp-dot{display:none}#spfrei .ft-fg:hover{background:#1D4FE0}#spfrei .ft-fg.ok{background:#0B7F5C!important;border-color:#0B7F5C}@media(max-width:560px){#spfrei .ft-row{grid-template-columns:minmax(0,1fr)}}#spfmt .ft-fg.an{background:#2A60FF;color:#fff}#spfmt .ft-fg.an .wp-dot{background:#fff!important}#spfrei .fr-zu{margin-top:10px;border:1px solid #16150F;background:#fff;color:#16150F;border-radius:999px;padding:9px 14px;min-height:38px;font:600 13px inherit;font-family:inherit;cursor:pointer}';
       document.head.appendChild(s)}
   }
   /* Pastillen je Format: Botschaft (bo) plus Säulen aus der Kanal-DNA (saeule); der Satz dazu steht in was */
@@ -320,13 +373,23 @@
   function freiRender(){
     var el=document.getElementById('spfrei'); if(!el||FREIDA)return;
     var M=window.WPMOCK; if(!M||!FTH){setTimeout(freiRender,300);return}
+    if(!window.RPLAN||!window.RPLAN.bereit()){setTimeout(freiRender,300);return}
     FREIDA=true; FRSIG=freiSig(); fmtCss(M);
     var L=freiListe().filter(function(x){return x.st!=='frei'}), offen=L.filter(function(x){return x.st!=='ok'}), ok=L.filter(function(x){return x.st==='ok'});
-    function gruppen(l){return '<div class="ft-row">'+l.map(function(x){return '<div class="fr-z"><span class="fr-t" title="'+esc(x.t.was)+'">'+esc(x.t.titel)+'</span>'+kachel(x.t,x.v)+'<div class="ft-wa">'+pillen(x.t)+'<p>'+esc(x.t.was)+'</p></div>'+(window.TEAM?'<button type="button" class="fr-zu" data-frueck="'+esc(x.v.id)+'">Zurück in die Ideen-Werkstatt</button>':'')+'</div>'}).join('')+'</div>'}
+    function gruppen(l){return '<div class="ft-row">'+l.map(function(x){return '<div class="fr-z"><span class="fr-t" title="'+esc(x.t.was)+'">'+esc(x.t.titel)+'</span>'+kachel(x.t,x.v).replace(/<\/div>$/,'<div class="fr-ab"></div></div>')+'<div class="fr-i" data-fi="'+esc(x.v.id)+'"></div><div class="ft-wa">'+pillen(x.t)+'<p>'+esc(x.t.was)+'</p></div>'+(window.TEAM?'<button type="button" class="fr-zu" data-frueck="'+esc(x.v.id)+'">Zurück in die Ideen-Werkstatt</button>':'')+'</div>'}).join('')+'</div>'}
+    function rang(x){var p=window.RPLAN.zu(x.v.id);return p?(p.fb||p.d||'8'):'9'}
+    offen=offen.map(function(x,i){return {x:x,i:i,r:rang(x)}}).sort(function(a,b){return a.r<b.r?-1:a.r>b.r?1:a.i-b.i}).map(function(y){return y.x});
     el.innerHTML='<div class="card span6"><h3>Videos und Motive</h3><p class="hint">Anklicken zum Vergrößern, Videos mit Ton. „Freigeben“ heißt: Wir dürfen es posten.</p>'+(offen.length?gruppen(offen):'<div class="sp-empty">'+(window.TEAM?'Gerade liegt nichts beim Kunden. In der Ideen-Werkstatt bei einem Video auf „Zur Freigabe“ klicken, dann erscheint es hier.':'Gerade wartet nichts auf eure Freigabe. Neue Videos erscheinen hier automatisch.')+'</div>')+'</div>'
       +(ok.length?'<details class="card span6 rp-fold"><summary><span class="cv" aria-hidden="true">›</span><h3>Schon freigegeben</h3><span class="sm">'+ok.length+(ok.length===1?' Video':' Videos')+'</span></summary>'+gruppen(ok)+'</details>':'');
-    fgButtons();
+    fgButtons(); window.freiInfo();
   }
+  /* Termin, Frist und Text zum Post aus der Karte im Redaktionsplan */
+  window.freiInfo=function(){
+    if(!window.RPLAN)return;
+    document.querySelectorAll('#spfrei [data-fi]').forEach(function(el){
+      var p=window.RPLAN.zu(el.getAttribute('data-fi')), h=p?'<b>'+(p.wann?'Geplant: '+esc(p.wann):'Im Plan, noch ohne Termin')+'</b>'+(p.bis?'<span class="bis">'+esc(p.bis)+'</span>':'')+(p.cap?'<details open><summary>Text zum Post</summary><p>'+esc(p.cap)+'</p></details>':'<span>Text zum Post folgt.</span>'):'<span>Noch ohne Termin im Plan.</span>';
+      if(el._h!==h){el._h=h;el.innerHTML=h}});
+  };
   window.freiRender=freiRender;
   /* Format-Ideen nach Themen (data/social/format_themen.json): Titel, was man sieht, zwei Videos als Reel-Mockup, Trennlinie. */
   function themenRender(){
@@ -357,54 +420,6 @@
     el.innerHTML='<p class="hint" style="margin:0">'+L.length+' Formate, die gut passen könnten. Noch nicht geplant und nicht produziert: als Anregung für neue Ideen.</p>'
       +'<div class="wp-wk">'+L.map(function(p){return '<div class="wp-cell'+(p.v?' ft-vid':'')+'">'+M.item(p)+'</div>'}).join('')+'</div>';
   }
-  function alt(a, w, f, v, st){
-    var posts=a.woche.posts||[], n=function(u){return posts.filter(function(p){return p.urteil===u}).length};
-    var h='';
-    // 1. Kernsatz
-    h+='<div class="card blue span6"><h3>Was bei @edeka.berlin wirkt</h3><p class="hint">Jeder Beitrag wird mit einem normalen Beitrag von @edeka.berlin verglichen, nicht mit anderen Konten. Stand: '+esc(dt(a.stand))+'</p>'
-      +'<div class="sp-big">'+esc((w&&w.kernsatz)||a.kernsatz)+'</div><div class="sp-stats">'
-      +'<div class="sp-st"><b>'+num(a.normal)+'</b><span>Interaktionen hat ein normaler Beitrag (Median, Likes + Kommentare). Das ist der Maßstab „1x“.</span></div>'
-      +'<div class="sp-st"><b>'+num(a.beitraege)+'</b><span>Beiträge der letzten 90 Tage ausgewertet'+(a.fruehes_signal?' (frühes Signal)':'')+'.</span></div>'
-      +'<div class="sp-st"><b>'+n('stark')+' / '+posts.length+'</b><span>Beiträge dieser Woche mit mindestens 2x normal.</span></div>'
-      +'<div class="sp-st"><b>'+n('schwach')+' / '+posts.length+'</b><span>Beiträge dieser Woche mit höchstens halb so viel wie normal.</span></div>'
-      +'</div></div>';
-    // 2. Diese Woche
-    var why={}; ((w&&w.eigen)||[]).forEach(function(e){why[e.url]=e.warum});
-    h+='<div class="card span6"><h3>Diese Woche</h3><p class="hint">'+esc(dt(a.woche.von))+' bis '+esc(dt(a.woche.bis))+' · Die Zahl zeigt das Vielfache eines normalen Beitrags. Gelb = auffällig hoch, prüfen, ob beworben.</p>'
-      +(posts.length?'<div class="sp-tiles">'+posts.map(function(p){
-        return '<a class="sp-tile" href="'+esc(p.url)+'" target="_blank" rel="noopener"><div class="im" style="'+(p.img?'background-image:url('+esc(p.img)+')':'')+'"><span class="sp-u '+(p.urteil==='prüfen'?'pruefen':esc(p.urteil))+'">'+xs(p.multiple)+' · '+esc(ulabel(p.urteil))+'</span></div>'
-          +'<div class="tx"><b>'+esc(dt(p.datum))+' · '+esc(p.format)+'</b>'+esc(why[p.url]||p.caption_anfang)+'</div></a>'}).join('')+'</div>':'<div class="sp-empty">Diese Woche noch keine Beiträge erfasst.</div>')
-      +((w&&w.erkenntnisse&&w.erkenntnisse.length)?'<h4>Was wir daraus mitnehmen</h4><ul class="sp-l">'+w.erkenntnisse.map(function(e){return '<li>'+esc(e.text)+' '+bo(e.botschaft)+'</li>'}).join('')+'</ul>':'')
-      +((w&&w.post_ideen_aus_kommentaren&&w.post_ideen_aus_kommentaren.length)?'<h4>Post-Ideen aus den Kommentaren</h4><ul class="sp-l">'+w.post_ideen_aus_kommentaren.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>':'')
-      +'</div>';
-    // 3. Was wirkt + Botschaften
-    var wi=a.wirkt||{};
-    h+='<div class="card span3"><h3>Was wirkt</h3><p class="hint">Balken = Vielfaches eines normalen Beitrags, Strich = normal. Blau = mindestens 1,5x. Grau = zu wenige Beiträge für eine Aussage.</p>'
-      +'<h4>Format</h4>'+bars(wi.format||[])+'<h4>Tageszeit</h4>'+bars(wi.tageszeit||[])+'<h4>Thema</h4>'+bars(wi.thema||[],5)
-      +((wi.caption&&wi.caption.length)?'<h4>Caption</h4>'+bars(wi.caption,4):'')+'</div>';
-    var bb=(a.botschaften||[]).map(function(b){return {gruppe:(BO[b.botschaft]||[b.botschaft])[0],multiple:b.multiple,beitraege:b.beitraege,belastbar:b.beitraege>=2}});
-    h+='<div class="card span3"><h3>Botschaften 2027</h3><p class="hint">Wie oft jede Botschaft in den letzten 90 Tagen vorkam und wie sie lief. Automatisch zugeordnet; '+num(a.ohne_botschaft)+' Beiträge ohne klare Botschaft.</p>'+bars(bb)
-      +'<h4>Formate</h4><div class="sp-cols"><div><small class="sub2">Bewährt bei uns</small>'+((f&&f.formate)||[]).filter(function(x){return x.regal==='bewaehrt'}).map(function(x){return '<div class="sp-f"><b>'+esc(x.name)+'</b><small>'+(x.multiple?xs(x.multiple)+' normal · '+x.beitraege+' Beiträge':esc(x.herkunft||''))+'</small></div>'}).join('')
-      +'</div><div><small class="sub2">Zum Testen</small>'+((f&&f.formate)||[]).filter(function(x){return x.regal==='testen'&&x.status!=='pausiert'}).map(function(x){return '<div class="sp-f"><b>'+esc(x.name)+'</b><small>'+esc({kandidat:'Kandidat aus dem Wochencheck',startformat:'Startformat',im_test:'im Test'}[x.status]||x.status)+(x.quelle?' · <a href="'+esc(x.quelle)+'" target="_blank" rel="noopener">Vorbild</a>':'')+'</small></div>'}).join('')+'</div></div></div>';
-    // 4. Bei anderen abschauen
-    var mech={}; ((w&&w.mechaniken)||[]).forEach(function(m){mech[m.url]=m.mechanik});
-    var refs=a.referenz||[];
-    h+='<div class="card span6"><h3>Bei anderen abschauen</h3><p class="hint">Beiträge anderer Konten, die für ihre Verhältnisse stark waren. Übernommen wird nur die Machart, nie Inhalt oder Bilder.</p><div class="sp-refs">'
-      +refs.slice(0,12).map(function(r){return '<div class="sp-ref"><div class="hd"><b>@'+esc(r.handle)+'</b><span class="sp-chip'+(r.multiple?' blue':'')+'">'+(r.multiple?xs(r.multiple)+' ihr Normal':esc(r.gruppe))+'</span></div>'
-        +'<span>'+esc(r.caption_anfang||'')+'</span>'+(mech[r.url]?'<span class="sp-mech">'+esc(mech[r.url])+'</span>':'')
-        +'<span class="sub2">'+esc(r.format||'')+' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">ansehen</a></span></div>'}).join('')+'</div></div>';
-    // Ideen-Werkstatt
-    h+='<div class="card span6" id="spideen"></div>';
-    // 5. Monatsvorschlag
-    h+='<div class="card span6" id="spplan">'+plan(v)+'</div>';
-    // 6. Stimme
-    if(st){h+='<details class="card span6 rp-fold"><summary><span class="cv" aria-hidden="true">›</span><h3>Markenstimme</h3><span class="sm">'+esc(st.status==='entwurf'?'Entwurf, aus '+st.quelle:st.quelle)+'</span></summary>'
-      +'<p>'+esc(st.zusammenfassung)+'</p><div class="sp-cols"><div><h4>Klingt so</h4><ul class="sp-l">'+(st.klingt_so||[]).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div><div><h4>Klingt nie so</h4><ul class="sp-l">'+(st.klingt_nie||[]).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div></div>'
-      +'<h4>Muster mit echten Beispielen</h4>'+(st.muster||[]).map(function(m){return '<div class="sp-f"><b>'+esc(m.stueck)+'</b>'+esc(m.struktur)+'<small>'+(m.beispiele||[]).map(function(b){return '<br>„'+esc(b)+'“'}).join('')+'</small></div>'}).join('')+'</details>'}
-    el.innerHTML=h;
-    ideenRender();
-  }
-
   /* So sieht der Feed mit dem Vorschlag aus: angeheftet, Vorschlag (gestrichelt), schon geplant, schon online */
   function feedGrid(v){
     if(!FEED||!FEED.posts)return '';
@@ -574,8 +589,8 @@
   function start(){
     if(!document.getElementById('sp'))return;
     var s=document.createElement('style'); s.textContent=CSS; document.head.appendChild(s);
-    Promise.all(['data/social/analyse.json','data/social/woche_aktuell.json','data/social/formate.json','data/social/vorschlag_aktuell.json','data/social/stimme.json','data/feed_edeka_berlin.json','data/redaktionsplan.json','data/social/plan_bilder.json','data/social/ideen.json','data/social/konzepte.json','data/artikelplanung.json','data/social/wochenplan.json','data/social/format_themen.json','data/social/freigaben.json'].map(get))
-      .then(function(r){FEED=r[5];RP=r[6];PB=(r[7]&&r[7].bilder)||{};ID=r[8];KZ=r[9];ART=r[10];WPD=r[11];FTH=r[12];FRG=(r[13]&&r[13].freigaben)||{};FRGROH=JSON.stringify(FRG);render(r[0],r[1],r[2],r[3],r[4])});
+    Promise.all(['data/social/analyse.json','data/social/woche_aktuell.json','data/social/formate.json','data/social/vorschlag_aktuell.json','data/social/stimme.json','data/feed_edeka_berlin.json','data/redaktionsplan.json','data/social/plan_bilder.json','data/social/ideen.json','data/social/konzepte.json','data/artikelplanung.json','data/social/wochenplan.json','data/social/format_themen.json','data/social/freigaben.json','data/social/mechaniken.json'].map(get))
+      .then(function(r){FEED=r[5];RP=r[6];PB=(r[7]&&r[7].bilder)||{};ID=r[8];KZ=r[9];ART=r[10];WPD=r[11];FTH=r[12];FRG=(r[13]&&r[13].freigaben)||{};FRGROH=JSON.stringify(FRG);MECH=r[14];if(window.rpNeu)window.rpNeu();render(r[0],r[1],r[2],r[3],r[4])});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();

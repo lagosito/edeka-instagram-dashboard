@@ -5,9 +5,10 @@ Arten:
   plan      ersetzt entries, weekNotes, holidays, updated in data/redaktionsplan.json (Rest bleibt)
   bild      schreibt img/plan/<id>.jpg (base64-JPEG) und aktualisiert data/social/plan_bilder.json
   bild-weg  löscht img/plan/<id>.* und aktualisiert data/social/plan_bilder.json
-  freigabe  setzt in data/social/freigaben.json den Status eines Videos (frei = nur intern, an = beim Kunden zur Freigabe, ok = freigegeben)
+  freigabe  setzt in data/social/freigaben.json den Status eines Videos (frei = nur intern, an = beim Kunden zur Freigabe,
+            ok = freigegeben, aend = Änderung gewünscht mit Kommentar k)
 """
-import base64, json, os, re, sys
+import base64, gzip, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLAN = os.path.join(ROOT, 'data', 'redaktionsplan.json')
@@ -72,10 +73,10 @@ def bild(i, b64):
     print('Bild gespeichert: img/plan/%s.jpg (%d Bytes)' % (i, len(raw)))
 
 
-def freigabe(i, st):
+def freigabe(i, st, k=''):
     if not KARTE.match(i or ''):
         fail('Video-ID ungültig')
-    if st not in ('ok', 'frei', 'an'):
+    if st not in ('ok', 'frei', 'an', 'aend'):
         fail('Status ungültig')
     import datetime
     d = {'freigaben': {}}
@@ -83,6 +84,8 @@ def freigabe(i, st):
         with open(FREI, encoding='utf-8') as f:
             d = json.load(f)
     d.setdefault('freigaben', {})[i] = {'st': st, 'zeit': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
+    if st == 'aend':
+        d['freigaben'][i]['k'] = str(k or '')[:1000]
     d['stand'] = d['freigaben'][i]['zeit']
     with open(FREI, 'w', encoding='utf-8') as f:
         json.dump(d, f, ensure_ascii=False, indent=1)
@@ -97,7 +100,8 @@ if __name__ == '__main__':
         fail('Auftrag ist kein JSON')
     art = a.get('art')
     if art == 'plan':
-        plan(a.get('plan'), a.get('base', ''))
+        p = json.loads(gzip.decompress(base64.b64decode(a['gz']))) if a.get('gz') else a.get('plan')
+        plan(p, a.get('base', ''))
     elif art == 'bild':
         bild(a.get('id'), a.get('bild') or '')
     elif art == 'bild-weg':
@@ -107,6 +111,6 @@ if __name__ == '__main__':
         bilder_liste()
         print('Bild entfernt: ' + a['id'])
     elif art == 'freigabe':
-        freigabe(a.get('id'), a.get('st'))
+        freigabe(a.get('id'), a.get('st'), a.get('k'))
     else:
         fail('Unbekannte Art')
