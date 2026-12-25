@@ -337,6 +337,36 @@
       ],
       "videos": [
         {
+          "id": "fmt-vorsatz-reel-filmabende",
+          "f": "reel",
+          "v": "video/format/EDEKA_Gute_Vorsaetze_Filmabende_10s.mp4",
+          "dl": "video/download/EDEKA_Gute_Vorsaetze_Filmabende_9x16_1080p.mp4",
+          "st": "frei",
+          "hook": "Mehr Filmabende",
+          "idee": "10 s: Erst das leere blaue Sofa, dann kommt die Familie mit Chips-Tüten und Schüsseln dazu. Dann „Gute Vorsätze kosten jetzt weniger“, groß der Preis und das EDEKA Logo. Preis noch vorläufig.",
+          "ch": "Reel · 10 s"
+        },
+        {
+          "id": "fmt-vorsatz-reel-dinner",
+          "f": "reel",
+          "v": "video/format/EDEKA_Gute_Vorsaetze_Dinner_mit_Freunden_10s.mp4",
+          "dl": "video/download/EDEKA_Gute_Vorsaetze_Dinner_mit_Freunden_9x16_1080p.mp4",
+          "st": "frei",
+          "hook": "Dinner mit Freunden",
+          "idee": "10 s: Erst das leere blaue Sofa, dann kommen sechs Freunde mit Pizza und Cola dazu. Dann „Gute Vorsätze kosten jetzt weniger“, groß der Preis und das EDEKA Logo. Preis noch vorläufig.",
+          "ch": "Reel · 10 s"
+        },
+        {
+          "id": "fmt-vorsatz-reel-gesund",
+          "f": "reel",
+          "v": "video/format/EDEKA_Gute_Vorsaetze_Gesund_essen_10s.mp4",
+          "dl": "video/download/EDEKA_Gute_Vorsaetze_Gesund_essen_9x16_1080p.mp4",
+          "st": "frei",
+          "hook": "Gesund essen",
+          "idee": "10 s: Erst das leere blaue Sofa, dann setzt sich ein Mann mit seinem Salat hin. Dann „Gute Vorsätze kosten jetzt weniger“, groß der Preis und das EDEKA Logo. Preis noch vorläufig.",
+          "ch": "Reel · 10 s"
+        },
+        {
           "id": "fmt-vorsatz-filmabende",
           "f": "post",
           "feed": "16/9",
