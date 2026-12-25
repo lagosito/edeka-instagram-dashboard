@@ -407,6 +407,8 @@ JSON-Schema: {"mechaniken": [{"nr": 0, "mechanik": "...", "botschaft": "frequenz
     for r in refs:
         if r['url'] in sp:
             sp[r['url']]['gesehen'] = heute().isoformat()
+    for m in sp.values():  # das Vielfache steht schon auf der Karte
+        m['mechanik'] = re.sub(r'\s*\([^()]*Medians\)', '', m['mechanik'])
     grenze = (heute() - timedelta(days=60)).isoformat()
     schreibe(MECH, {'erstellt': jetzt(), 'mechaniken': {u: m for u, m in sp.items() if m.get('gesehen', '') >= grenze}})
     print('Machart: %d von %d Karten' % (sum(r['url'] in sp for r in refs), len(refs)))
