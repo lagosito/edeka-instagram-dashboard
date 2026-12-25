@@ -1,0 +1,1976 @@
+{
+ "monat": "2027-01",
+ "erstellt": "2026-12-25T17:57",
+ "modell": "anthropic/claude-sonnet-5.5",
+ "status": "vorschlag",
+ "ziel": "Der Januar 2027 bringt die Kampagne Jahresstart mit Claim \"Günstiger woanders? Glauben wir nicht.\" in den Feed: Beweis über den Regalpreis, dazu ein gesunder Start über Obst und Gemüse. Social soll Menschen in den Markt bringen (frequenz) und jeden Inhalt in die EDEKA App führen (app). Frische und Region sind die Beweisbotschaften, Frische über sichtbare Tipps, Region über echte Herkunft. Alle Formate aus dem Regal testen werden einmal getestet oder mit Grund verworfen, und die Humor- und Team-Lektion vom 22.12. wird im Karussell angewendet.",
+ "aenderung": "Statt Weihnachten (Wert zeigen, kein Preisvergleich) gilt jetzt der Regalpreis-Beweis, und weil alle Reel-Plätze durch Playpoint belegt sind, laufen die neuen Videotests (3 Fehler, Kompetenz-Treffen, Markt-Duell) als TikTok.",
+ "soll_je_kanal": {
+  "reel": 10,
+  "karussell": 8,
+  "story": 35,
+  "tiktok": 9,
+  "whatsapp": 0,
+  "aktion": 4
+ },
+ "bereits_geplant_je_kanal": {
+  "reel": 16,
+  "karussell": 5,
+  "story": 0,
+  "tiktok": 0,
+  "whatsapp": 0,
+  "aktion": 0
+ },
+ "bereits_geplant": [
+  "nmxzyd4z5mxr",
+  "nmxzydpmnw17",
+  "nmxzyx0o7sya",
+  "nmxzyxiacupq",
+  "vj04",
+  "vj05",
+  "vj06",
+  "vj07",
+  "vj08",
+  "vj09",
+  "vj10",
+  "vj11",
+  "vj12",
+  "vj13",
+  "vj14",
+  "vj15",
+  "vj16",
+  "vj17",
+  "vj18",
+  "vj19",
+  "vj20"
+ ],
+ "wochen": [
+  {
+   "montag": "2026-12-28",
+   "schwerpunkt": "Neujahr: Kampagnenstart ohne Zahlen, der Einstieg in die App und der Einkauf am Vortag, weil am 01.01. die Märkte zu sind.",
+   "anlaesse": [
+    "Neujahr (Einkauf am Vortag 31.12., Post am 01.01. [klären: Öffnungszeiten 31.12. und 01.01.])"
+   ],
+   "testformate": [],
+   "lektion": "Angebots-Reel ohne Nutzen im Hook landete bei 0,21x. Deshalb nennt jeder Hook Nutzen oder Pointe in den ersten zwei Sekunden, auch in der App-Story vom 02.01."
+  },
+  {
+   "montag": "2027-01-04",
+   "schwerpunkt": "Abrechnen: Regalpreis als Beweis (Planung Playpoint) plus erste Wochenformate rund um die Angebote KW 1. Dazu der gesunde Start über Obst und Gemüse als Frische-Test.",
+   "anlaesse": [
+    "Neujahr (Vorsätze, gesunder Start über Obst und Gemüse)"
+   ],
+   "testformate": [
+    "Handzettel in 15 Sek. (Story)",
+    "Top 5 der Woche (Karussell, Artikel KW 1)",
+    "Deal-Duell (Story)",
+    "3 Fehler, die ...: Theken-Tipp zum Speichern (TikTok, Obst & Gemüse)"
+   ],
+   "lektion": "Mit Beteiligung statt Produkt (Casting-Aufruf, 2,27x): Deal-Duell lässt die Community entscheiden, am Ende steht eine Kommentarfrage."
+  },
+  {
+   "montag": "2027-01-11",
+   "schwerpunkt": "Humor und Team im Berliner Ton als Gegengewicht zu den Preisthemen. Dazu der Wochenendformat-Test und die Hinführung zur Grünen Woche (Playpoint).",
+   "anlaesse": [
+    "Internationale Grüne Woche [klären: Datum 2027]"
+   ],
+   "testformate": [
+    "Gut gespart ins Wochenende (Story, Artikel KW 2 [klären: Artikel])",
+    "Humor-Karussell im Berliner Alltagston (Anwendung der stärksten Lektion)"
+   ],
+   "lektion": "Das Humor-Karussell vom 22.12. erreichte 8,72x. Berliner Alltagshumor (\"wa\", \"is\") am Markt-Alltag wird als Karussell angewendet. Das ist eine Woche mit 4 Beiträgen, also ein Hinweis und keine Regel. [klären: Slide-Inhalte des Originals prüfen]"
+  },
+  {
+   "montag": "2027-01-18",
+   "schwerpunkt": "Region als Beweis: Herkunft rund um die Grüne Woche, Wintergemüse und ein Rezeptformat mit transparentem Preis.",
+   "anlaesse": [
+    "Internationale Grüne Woche [klären: Datum 2027]",
+    "Grünkohl und Wintergemüse (Saison-Check vom 24.01. Playpoint)"
+   ],
+   "testformate": [
+    "Super-Samstag (Story, Artikel KW 3 [klären: Artikel])",
+    "10-Euro-Rezept (Karussell, Rezept und belegte Preise [klären])",
+    "Markt gegen Markt: Wer hat mehr Berlin im Regal? (TikTok, Duell-Mechanik)"
+   ],
+   "lektion": "Region lag bei 2,31x, aber nur bei 2 Beiträgen. Der Duell-Test mit echten Berliner Lieferanten sammelt mehr Beiträge, bevor ein Urteil fällt."
+  },
+  {
+   "montag": "2027-01-25",
+   "schwerpunkt": "App als Ausgang: Kompetenz-Treffen mit Häkchen-Liste und Endbild in die EDEKA App. Zum Schluss Auswertung der Tests und Wiederholung der besten Story-Form.",
+   "anlaesse": [],
+   "testformate": [
+    "Kompetenz-Treffen (TikTok, O-Ton und Freigabe [klären])",
+    "Wiederholung des stärksten Story-Formats aus den Wochen davor"
+   ],
+   "lektion": "Menschen und Abläufe bekommen Reaktionen (Lob für Content 56, Markt/Service 32), Sortiment weniger. Das Team kommt deshalb in Bild und O-Ton vor, nicht nur das Produkt."
+  }
+ ],
+ "entries": [
+  {
+   "d": "2027-01-01",
+   "t": "09:00",
+   "ch": "story",
+   "ti": "Neujahrsvorsatz: Günstiger woanders?",
+   "de": "Kampagnenstart auf einem Frame mit Text im Bild und ohne Zahlen. Der Claim steht groß, die Signatur lädt zum Nachrechnen ein.",
+   "bo": "frequenz",
+   "ar": null,
+   "format": "Story · Kampagnenstart Jahresstart",
+   "regal": "bewaehrt",
+   "hook": "Unser Neujahrsvorsatz: Günstiger woanders?",
+   "caption": "Unser Neujahrsvorsatz: Günstiger woanders? Glauben wir nicht.\nGlaubst du nicht? Rechne nach.",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "design",
+    "notiz": "1080x1920, Farbe #D62D20, Claim groß, Signatur darunter, keine Zahlen und keine Preise. Frage-Sticker optional: Rechnest du nach? Ja / Nein."
+   },
+   "warum": "Die Lektion der Woche (Angebots-Reel ohne Nutzen im Hook: 0,21x) verlangt Nutzen oder Pointe in den ersten zwei Sekunden, deshalb steht die Pointe als Hook im Bild.",
+   "klaeren": [
+    "Öffnungszeiten 01.01. und 31.12. bestätigen",
+    "Quelle für die 99 Prozent Preisgleichheit fehlt, deshalb keine Zahl"
+   ],
+   "id": "m202701-1",
+   "o": "2027-01-01",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-01",
+   "t": "17:30",
+   "ch": "tiktok",
+   "ti": "Markt zu? Dein Einkauf nicht.",
+   "de": "POV-Clip als KI-Video: Eine Berlinerin plant am Feiertag ihren Wocheneinkauf in der EDEKA App. Eigener Einstieg und eigener Schnitt, kein Reel-Zweitverwerter.",
+   "bo": "app",
+   "ar": null,
+   "format": "POV Einkaufsplanung (Mechanik POV-Hook)",
+   "regal": "testen",
+   "hook": "Markt zu? Dein Einkauf nicht.",
+   "caption": "Markt zu, Sofa offen. Plan jetzt schon deinen Einkauf in der EDEKA App 📱\n\n#edekaberlin",
+   "skript": [
+    [
+     "0-2s",
+     "Harter Schnitt: Hand mit Handy, Blick auf einen leeren Kühlschrank im Hintergrund. On screen: Markt zu? Dein Einkauf nicht."
+    ],
+    [
+     "2-6s",
+     "Schnelle Fahrt um die Person, Daumen scrollt durch die App. On screen: Zettel fertig, bevor der Markt aufmacht."
+    ],
+    [
+     "6-10s",
+     "Nahaufnahme Handy, Häkchen werden gesetzt, drei harte Schnitte. On screen: Haken. Haken. Haken."
+    ],
+    [
+     "10-13s",
+     "Person grinst, steckt das Handy ein. On screen: Glaubst du nicht? Rechne nach."
+    ],
+    [
+     "13-15s",
+     "Endbild mit Logo. On screen: EDEKA App. Jetzt laden."
+    ]
+   ],
+   "slides": [],
+   "produktion": {
+    "weg": "ki-video",
+    "notiz": "Seedance 2.5 in Dreamina, dynamische Kamera (Orbit, schneller Push-in). Referenzbild 1: Figur (Berliner Alltagstyp, frei erstellt). Referenzbild 2: Küche als Ort. Referenzbild 3: neutraler App-Screen als Design-Overlay, später im Schnitt ersetzen. Kein Preis und keine Zahl im Bild. Hook als Text im Bild und anders geschnitten als der Reel vom 03.01."
+   },
+   "warum": "Die App ist mit 0,69x bei nur 2 Beiträgen die schwächste Botschaft, deshalb führt dieser Clip direkt in die App.",
+   "klaeren": [
+    "Welche App-Funktion zuerst gezeigt wird (Einkaufszettel, Angebote o. Ä.)",
+    "Öffnungszeiten 01.01.",
+    "Freigabe der KI-Figur und der Referenzbilder"
+   ],
+   "id": "m202701-2",
+   "o": "2027-01-01",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-02",
+   "t": "09:00",
+   "ch": "karussell",
+   "ti": "Dein Vorsatz fängt im Regal an",
+   "de": "Fünf Slides zum gesunden Start über Obst und Gemüse, Protein und Bio. Der letzte Slide führt mit der Kampagnen-Signatur in die EDEKA App.",
+   "bo": "frische",
+   "ar": null,
+   "format": "Karussell · Gesunder Start",
+   "regal": "bewaehrt",
+   "hook": "Dein Vorsatz fängt im Regal an",
+   "caption": "Neues Jahr, neuer Plan 🥬 Fünf Ideen für deinen gesunden Start.\n\nSpeicher dir das Karussell und hol dir die EDEKA App für deinen nächsten Einkauf.\n\n#edekaberlin #gesunderstart",
+   "skript": [],
+   "slides": [
+    [
+     "1",
+     "Hook: Dein Vorsatz fängt im Regal an. Bild: bunte Obst- und Gemüseauslage im Markt"
+    ],
+    [
+     "2",
+     "Mehr Obst. Bild: frisches Obst nah, Frische im Feed sichtbar"
+    ],
+    [
+     "3",
+     "Mehr Gemüse, knackig statt kompliziert. Bild: Gemüse im Regal"
+    ],
+    [
+     "4",
+     "Protein und Bio, ein Satz je Thema. Bild: Protein- und Bio-Sortiment"
+    ],
+    [
+     "5",
+     "Günstiger woanders? Glauben wir nicht. Glaubst du nicht? Rechne nach. Endbild mit Hinweis auf die EDEKA App"
+    ]
+   ],
+   "produktion": {
+    "weg": "design",
+    "notiz": "1080x1350, Farbe #D62D20, Fotos aus Bestand oder Fotos nach dem Dreh am 04.01., dann Posting verschieben. Keine Zahlen und keine Preise. Maximal ein Emoji in der Hook-Zeile."
+   },
+   "warum": "Gesund/Bio/Protein liegt mit 0,41x unter dem Median, das Reel-Format dazu bei 1,82x. Das Karussell zeigt deshalb nur Beweis aus dem Regal und keine Behauptung.",
+   "klaeren": [
+    "Bestandsfotos Obst und Gemüse mit Freigabe oder Posting nach Dreh 04.01.",
+    "Protein- und Bio-Produkte für Slide 4 abstimmen"
+   ],
+   "id": "m202701-3",
+   "o": "2027-01-02",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-02",
+   "t": "17:30",
+   "ch": "story",
+   "ti": "App als Einkaufszettel",
+   "de": "Eine Frage vorab, ein Frame mit Mehrwert: Der Einkaufszettel liegt in der EDEKA App bereit, bevor der Markt wieder öffnet.",
+   "bo": "app",
+   "ar": null,
+   "format": "Story · App-Einstieg",
+   "regal": "bewaehrt",
+   "hook": "Einkaufszettel fertig, bevor du losgehst",
+   "caption": "Einkaufszettel fertig, bevor du losgehst 📱 Jetzt EDEKA App laden.",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "design",
+    "notiz": "1080x1920, ein Gedanke, Nutzen in der ersten Zeile, CTA am Frame: Jetzt App laden. Link-Sticker zur App [klären: Link]."
+   },
+   "warum": "Die Lektion verlangt Nutzen im Hook, und die App liegt bei 0,69x, daher steht der Nutzen vorne und genau ein CTA.",
+   "klaeren": [
+    "App-Link für den Sticker",
+    "Welche Funktion genannt werden darf"
+   ],
+   "id": "m202701-4",
+   "o": "2027-01-02",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-03",
+   "t": "09:00",
+   "ch": "story",
+   "ti": "Was soll Berlin im Januar zeigen?",
+   "de": "Community-Frage zur Herkunft: Welches Produkt aus Berlin und Umland soll im Januar im Markt gezeigt werden? Die Antworten steuern spätere Region-Beiträge.",
+   "bo": "region",
+   "ar": null,
+   "format": "Story · Frage-Sticker Herkunft",
+   "regal": "testen",
+   "hook": "Welches Produkt soll Berlin beweisen?",
+   "caption": "Welches Produkt aus Berlin und Umland sollen wir im Januar zeigen? Schreib es uns 👇",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "design",
+    "notiz": "1080x1920, Frage-Sticker mit offenem Textfeld, Hintergrund #D62D20, keine Produktbehauptung, keine Lieferantennamen."
+   },
+   "warum": "Region liegt mit 2,31x über der Schwelle, aber bei nur 1 bis 2 Beiträgen, die Frage sammelt belegbare Themen für weitere Beiträge.",
+   "klaeren": [
+    "Welche Berliner und Brandenburger Lieferanten freigegeben sind"
+   ],
+   "id": "m202701-5",
+   "o": "2027-01-03",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-03",
+   "t": "17:30",
+   "ch": "reel",
+   "ti": "POV: Du rechnest an der Kasse nach",
+   "de": "KI-Video mit Figur: Eine Berlinerin rechnet im Markt kurz nach, bleibt entspannt und grinst. Pointe in den ersten zwei Sekunden, Ausgang in den Markt am Montag.",
+   "bo": "frequenz",
+   "ar": null,
+   "format": "POV Reel · Nachrechnen",
+   "regal": "testen",
+   "hook": "Günstiger woanders? Rechne kurz nach.",
+   "caption": "Günstiger woanders? Glauben wir nicht. 😏 Rechne nach, wir warten.\n\nAb Montag im Markt.\n\n#edekaberlin",
+   "skript": [
+    [
+     "0-2s",
+     "Figur steht am Regal, Taschenrechner in der Hand, Kamera fährt schnell heran. On screen: Günstiger woanders? Rechne kurz nach."
+    ],
+    [
+     "2-5s",
+     "Schnitt auf das Regalpreisschild als Bild, ohne lesbare Zahl, Figur nickt. On screen: Regalpreis zählt."
+    ],
+    [
+     "5-9s",
+     "Figur geht mit dem Korb durch den Gang, Kamera folgt von der Seite. On screen: Obst, Gemüse, Alltag."
+    ],
+    [
+     "9-12s",
+     "Grinsen in die Kamera, Taschenrechner weg. On screen: Glaubst du nicht? Rechne nach."
+    ],
+    [
+     "12-15s",
+     "Endbild mit Logo und Standort-Hinweis. On screen: Ab Montag im Markt."
+    ]
+   ],
+   "slides": [],
+   "produktion": {
+    "weg": "ki-video",
+    "notiz": "Seedance 2.5 in Dreamina, dynamische Kamera: Push-in, Seitenfahrt, Whip-Pan. Referenzbild 1: Figur. Referenzbild 2: Marktgang als Ort. Referenzbild 3: Preisschild-Platzhalter ohne lesbaren Preis. Nur der Regalpreis wird thematisiert, kein App-Preis."
+   },
+   "warum": "Reels liegen bei 1,36x des Kontomedians und der POV-Hook zeigt als Mechanik 8,0x beim Referenzkonto; der Hook enthält die Pointe, weil der Angebots-Reel ohne Nutzen nur 0,21x erreichte.",
+   "klaeren": [
+    "Öffnungszeiten am Montag 04.01.",
+    "Quelle für Preisgleichheit fehlt, keine Zahl im Reel",
+    "Freigabe von KI-Figur und Referenzbildern"
+   ],
+   "id": "m202701-6",
+   "o": "2027-01-03",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-04",
+   "t": "09:00",
+   "ch": "story",
+   "ti": "Handzettel in 15 Sek.",
+   "de": "Schneller Rundblick über die Social-Artikel der KW 1: Bananen, Ananas, Eier, Müsli. Test des Startformats Handzettel in 15 Sek. mit Nutzen im ersten Frame.",
+   "bo": "frequenz",
+   "ar": "GUT&GÜNSTIG WWF-Bananen 1kg",
+   "format": "Handzettel in 15 Sek.",
+   "regal": "testen",
+   "hook": "Diese Woche im Regal: dein Obstkorb",
+   "caption": "Diese Woche im Regal: Bananen, Ananas, Eier. Alles in 15 Sekunden. Regalpreise stehen im Markt, den App-Preis gibt's obendrauf.",
+   "skript": [],
+   "slides": [
+    [
+     "1",
+     "Hook: Diese Woche im Regal. Bild: Bananen und Ananas im Markt gedreht"
+    ],
+    [
+     "2",
+     "Bananen 1kg mit Regalpreis 1,11 € (statt 1,29 €)"
+    ],
+    [
+     "3",
+     "Ananas Extra sweet mit Regalpreis 1,49 €"
+    ],
+    [
+     "4",
+     "Eier Freiland 10er mit Regalpreis 2,49 €. Endkarte: Glaubst du nicht? Rechne nach. Sticker: Link zur EDEKA App"
+    ]
+   ],
+   "produktion": {
+    "weg": "dreh",
+    "notiz": "Material vom Drehtag 04.01. (Obst & Gemüse), Hochkant 1080x1920, je Artikel ein Frame mit Preis als großem Text. Nur Regalpreis als Argument, App-Preis höchstens kleiner Bonus-Hinweis."
+   },
+   "warum": "Angebots-Reel ohne Nutzen im Hook landete bei 0,21x, deshalb steht der Nutzen in Frame 1.",
+   "klaeren": [
+    "Markt und Termin des Drehs",
+    "Preise und Gültigkeit KW 1 final freigeben"
+   ],
+   "id": "m202701-7",
+   "o": "2027-01-04",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-04",
+   "t": "18:00",
+   "ch": "tiktok",
+   "ti": "Speichern, bevor du Bananen falsch lagerst",
+   "de": "3-Fehler-TikTok aus dem Markt Obst & Gemüse mit eigenem Einstieg und Schnitt. Test der Mechanik Speichern-Hook, Liste, Kommentarfrage.",
+   "bo": "frische",
+   "ar": "GUT&GÜNSTIG WWF-Bananen 1kg",
+   "format": "3 Fehler, die ...: Theken-Tipp zum Speichern",
+   "regal": "testen",
+   "hook": "Speichern, bevor die Bananen braun sind",
+   "caption": "3 Fehler bei Obst, die dich Geld kosten. Welcher ist dir schon mal passiert? 👇\n\n#edekaberlin #obstundgemüse #frischetipp",
+   "skript": [
+    [
+     "0-2s",
+     "Bananen im Markt, Hände greifen zu. On screen: Speichern, bevor sie braun sind"
+    ],
+    [
+     "2-8s",
+     "Fehler 1 im Bild. On screen: 1"
+    ],
+    [
+     "8-14s",
+     "Fehler 2 im Bild. On screen: 2"
+    ],
+    [
+     "14-20s",
+     "Fehler 3 im Bild. On screen: 3"
+    ],
+    [
+     "20-25s",
+     "Auflösung: so gelingt es richtig. On screen: Frisch bleibt, was richtig liegt"
+    ]
+   ],
+   "slides": [],
+   "produktion": {
+    "weg": "dreh",
+    "notiz": "Echter Dreh am 04.01. im Markt Obst & Gemüse, hochkant, harte Schnitte pro Fehler, Zahl eingeblendet. Fachaussagen vom Team freigeben lassen. Kein Reel-Schnitt wiederverwenden."
+   },
+   "warum": "Frische liegt bei nur 0,44x, die Mechanik erreichte bei Schüttorf 8,78x des eigenen Medians.",
+   "klaeren": [
+    "Fachaussagen für die drei Fehler vom Markt-Team freigeben",
+    "Markt und Termin"
+   ],
+   "id": "m202701-8",
+   "o": "2027-01-04",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-05",
+   "t": "12:00",
+   "ch": "story",
+   "ti": "Deal-Duell: Bananen oder Ananas?",
+   "de": "Community entscheidet per Abstimmungssticker zwischen zwei Social-Artikeln der KW 1. Ende mit Kommentarfrage.",
+   "bo": "frische",
+   "ar": "Ananas „Extra sweet“ Stück",
+   "format": "Deal-Duell",
+   "regal": "testen",
+   "hook": "Bananen oder Ananas? Du entscheidest.",
+   "caption": "Bananen oder Ananas? Du entscheidest. Stimm ab und sag uns, was in deinen Korb wandert.",
+   "skript": [],
+   "slides": [
+    [
+     "1",
+     "Hook: Bananen oder Ananas? Split-Bild beider Früchte im Markt"
+    ],
+    [
+     "2",
+     "Abstimmungssticker, darunter Regalpreise 1,11 € und 1,49 €"
+    ],
+    [
+     "3",
+     "Auflösung am nächsten Tag im Story-Text, Hinweis auf die EDEKA App"
+    ]
+   ],
+   "produktion": {
+    "weg": "dreh",
+    "notiz": "Fotos vom Drehtag 04.01., 1080x1920, Split-Layout, Sticker in der Story-App ergänzen."
+   },
+   "warum": "Beteiligung statt Produkt brachte beim Casting-Aufruf 2,27x.",
+   "klaeren": [],
+   "id": "m202701-9",
+   "o": "2027-01-05",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "g"
+  },
+  {
+   "d": "2027-01-06",
+   "t": "08:30",
+   "ch": "story",
+   "ti": "Deal-Duell: Ergebnis",
+   "de": "Auflösung der Abstimmung vom Vortag mit sichtbarem Ergebnis und Weg in die EDEKA App.",
+   "bo": "app",
+   "ar": null,
+   "format": "Deal-Duell",
+   "regal": "testen",
+   "hook": "Ihr habt entschieden: Das Ergebnis",
+   "caption": "Ihr habt entschieden. Alle Angebote der Woche findest du in der EDEKA App.",
+   "skript": [],
+   "slides": [
+    [
+     "1",
+     "Ergebnis der Abstimmung als große Prozentzahl [klären: echtes Ergebnis]"
+    ],
+    [
+     "2",
+     "App-Sticker: Einkaufsliste in der EDEKA App anlegen"
+    ]
+   ],
+   "produktion": {
+    "weg": "design",
+    "notiz": "Template 1080x1920, Ergebnis nach Auswertung eintragen, ein CTA, nur App."
+   },
+   "warum": "Der Ausgang in die App fehlt bisher, nur 2 Beiträge liegen bei 0,69x.",
+   "klaeren": [
+    "Ergebnis der Abstimmung"
+   ],
+   "id": "m202701-10",
+   "o": "2027-01-06",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-06",
+   "t": "18:30",
+   "ch": "tiktok",
+   "ti": "POV: Du rechnest nach",
+   "de": "TikTok mit eigenem Einstieg als KI-Video: Figur vergleicht im Markt Regalpreise und staunt. Kein Schnitt aus einem Reel.",
+   "bo": "frequenz",
+   "ar": "Kölln Müsli 500g",
+   "format": "POV Nachrechnen (Mechanik POV-Hook)",
+   "regal": "bewaehrt",
+   "hook": "POV: Du rechnest nach und staunst",
+   "caption": "Günstiger woanders? Glauben wir nicht. Glaubst du nicht? Rechne nach.\n\n#edekaberlin #regalpreis",
+   "skript": [
+    [
+     "0-2s",
+     "Figur steht mit Zettel im Gang. On screen: POV: Du rechnest nach"
+    ],
+    [
+     "2-6s",
+     "Fahrt am Regal entlang, Finger tippt auf Regalpreis. On screen: Regalpreis zählt"
+    ],
+    [
+     "6-10s",
+     "Figur lächelt, Kopfschütteln. On screen: Doch nicht woanders"
+    ],
+    [
+     "10-14s",
+     "Endbild Markt. On screen: Glaubst du nicht? Rechne nach."
+    ]
+   ],
+   "slides": [],
+   "produktion": {
+    "weg": "ki-video",
+    "notiz": "Seedance 2.5 in Dreamina: Referenzbild 1 = Figur (Berliner Kundin), Referenzbild 2 = Regal im EDEKA-Markt, dynamische Kamera, Handkamera-Fahrt. Preise im Bild nur mit freigegebenem Regalpreis einsetzen, in der Postproduktion ergänzen."
+   },
+   "warum": "Wiederkehrende Pointe in den ersten zwei Sekunden, Kampagnenclaim als Beweis über den Regalpreis.",
+   "klaeren": [
+    "Regalpreis des Artikels bestätigen"
+   ],
+   "id": "m202701-11",
+   "o": "2027-01-06",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-07",
+   "t": "11:30",
+   "ch": "story",
+   "ti": "Frische-Frage: Was kommt in deinen Obstkorb?",
+   "de": "Frage-Sticker zum gesunden Start mit Obst und Gemüse, Bild aus dem Markt.",
+   "bo": "frische",
+   "ar": null,
+   "format": "Story · Frage-Sticker",
+   "regal": "bewaehrt",
+   "hook": "Dein Obstkorb im Januar: Was muss rein?",
+   "caption": "Was muss in deinen Obstkorb? Schreib's uns.",
+   "skript": [],
+   "slides": [
+    [
+     "1",
+     "Frage-Sticker über Foto Obst und Gemüse im Markt"
+    ]
+   ],
+   "produktion": {
+    "weg": "dreh",
+    "notiz": "Foto vom Drehtag 04.01., Hochkant, Antworten im Folgemonat nutzen."
+   },
+   "warum": "Frische braucht sichtbaren Beweis, Beteiligung brachte 2,27x.",
+   "klaeren": [],
+   "id": "m202701-12",
+   "o": "2027-01-07",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "g"
+  },
+  {
+   "d": "2027-01-08",
+   "t": "09:00",
+   "ch": "story",
+   "ti": "Region: Was soll Berlin zeigen?",
+   "de": "Quiz-Story zur Herkunft eines Gemüses als Vorbereitung auf die Grüne Woche. Nur mit belegter Herkunft.",
+   "bo": "region",
+   "ar": null,
+   "format": "Story · Quiz Herkunft",
+   "regal": "testen",
+   "hook": "Woher kommt das? Rate mal.",
+   "caption": "Woher kommt das? Rate mal, die Antwort kommt morgen.",
+   "skript": [],
+   "slides": [
+    [
+     "1",
+     "Produktfoto ohne Herkunft, Quiz-Sticker mit drei Optionen"
+    ],
+    [
+     "2",
+     "Auflösung mit Herkunftsangabe [klären: Herkunft und Lieferant belegen]"
+    ]
+   ],
+   "produktion": {
+    "weg": "dreh",
+    "notiz": "Foto am Markt, Herkunft vom Lieferanten schriftlich bestätigen lassen."
+   },
+   "warum": "Region liegt bei 2,31x, aber nur bei 2 Beiträgen, mehr Belege nötig.",
+   "klaeren": [
+    "Produkt, Herkunft, Lieferant und Freigabe"
+   ],
+   "id": "m202701-13",
+   "o": "2027-01-08",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-09",
+   "t": "10:00",
+   "ch": "story",
+   "ti": "Gut gespart ins Wochenende",
+   "de": "Highlights Donnerstag bis Samstag mit Regalpreisen als Argument, Eier, Müsli und Saft. App als Bonus.",
+   "bo": "frequenz",
+   "ar": "EDEKA Herzstücke 10 Frische Eier aus Freilandhaltung",
+   "format": "Gut gespart ins Wochenende",
+   "regal": "testen",
+   "hook": "Dein Wochenende, entspannt eingekauft",
+   "caption": "Dein Wochenende, entspannt eingekauft. Regalpreise im Markt, mehr in der App.",
+   "skript": [],
+   "slides": [
+    [
+     "1",
+     "Hook: Entspannt ins Wochenende, Marktbild"
+    ],
+    [
+     "2",
+     "Eier 10er Regalpreis 2,49 €"
+    ],
+    [
+     "3",
+     "Kölln Müsli 500g Regalpreis 2,49 €"
+    ],
+    [
+     "4",
+     "Herzstücke Saft 1l Regalpreis 1,11 €. CTA: EDEKA App öffnen"
+    ]
+   ],
+   "produktion": {
+    "weg": "design",
+    "notiz": "Templates 1080x1920, Produktfotos aus dem Markt, ein Preis pro Frame."
+   },
+   "warum": "Der Bereich Angebot/Preis liegt bei 0,49x, deshalb Nutzen im Hook und Regalpreis als Beweis.",
+   "klaeren": [
+    "Gültigkeit der Preise bis Samstag"
+   ],
+   "id": "m202701-14",
+   "o": "2027-01-09",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-10",
+   "t": "11:00",
+   "ch": "story",
+   "ti": "Sonntagsfrage: Rechnest du nach?",
+   "de": "Umfrage-Story mit Kampagnensignatur zum Wochenabschluss, Hinweis auf Einkaufsliste in der App.",
+   "bo": "app",
+   "ar": null,
+   "format": "Story · Umfrage",
+   "regal": "bewaehrt",
+   "hook": "Rechnest du nach? Ja oder Nein",
+   "caption": "Glaubst du nicht? Rechne nach. Deine Einkaufsliste für die neue Woche gibt's in der EDEKA App.",
+   "skript": [],
+   "slides": [
+    [
+     "1",
+     "Umfragesticker Ja/Nein, Markthintergrund"
+    ],
+    [
+     "2",
+     "App-Sticker: Einkaufsliste anlegen"
+    ]
+   ],
+   "produktion": {
+    "weg": "design",
+    "notiz": "Template 1080x1920 in Kampagnenfarbe #D62D20."
+   },
+   "warum": "Beteiligung brachte 2,27x, App-Ausgang fehlt bisher.",
+   "klaeren": [],
+   "id": "m202701-15",
+   "o": "2027-01-10",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "g"
+  },
+  {
+   "d": "2027-01-09",
+   "t": "11:00",
+   "ch": "aktion",
+   "ti": "Top 5 Frische-Start in KW 1: Mitmachen und Abstimmen",
+   "de": "Aktion: Community wählt aus den fünf Social-Artikeln ihren Favoriten per Kommentar. Kein Gewinn.",
+   "bo": "frequenz",
+   "ar": "Nutella 450g",
+   "format": "Aktion · Community-Voting",
+   "regal": "testen",
+   "hook": "Dein Favorit der Woche? Kommentier.",
+   "caption": "Fünf Angebote, ein Favorit. Welcher landet bei dir im Korb? Schreib's in die Kommentare 👇\n\n#edekaberlin",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "design",
+    "notiz": "Feed-Static 1080x1350 mit fünf Artikeln und Regalpreisen: Nutella, Bananen, Kaffee, Saft, Ananas, Preise nach Freigabe."
+   },
+   "warum": "Kommentare zählen, Beteiligung brachte 2,27x.",
+   "klaeren": [
+    "Preise freigeben",
+    "Aktionsmechanik und rechtliche Prüfung, kein Gewinn zugesagt"
+   ],
+   "id": "m202701-16",
+   "o": "2027-01-09",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-12",
+   "t": "",
+   "ch": "karussell",
+   "ti": "Berlin im Markt-Alltag, wa?",
+   "de": "Humor-Karussell im Berliner Alltagston mit dem Markt-Team als Gesichter. Wendet die Lektion vom 22.12. an (8,72x) und endet mit einem Schritt in die EDEKA App.",
+   "bo": "app",
+   "ar": null,
+   "format": "Humor-Karussell im Berliner Alltagston",
+   "regal": "bewaehrt",
+   "hook": "Is nur kurz einkaufen, wa?",
+   "caption": "Is nur kurz einkaufen, wa? 😅\n\nEin Markt, ein Team, sechs Momente, die jeder kennt. Welcher bist du?\n\nDeine Liste hast du in der EDEKA App immer dabei. Jetzt App herunterladen, Link in der BIO!\n\n#edekaberlin #berlin",
+   "skript": [],
+   "slides": [
+    [
+     "1",
+     "Is nur kurz einkaufen, wa? Teammitglied mit vollem Wagen, Foto aus dem Markt"
+    ],
+    [
+     "2",
+     "Beobachtung 1 im Berliner Ton, Gesicht aus der Obst-und-Gemüse-Abteilung [klären: Text nach Teamabstimmung]"
+    ],
+    [
+     "3",
+     "Beobachtung 2, Gesicht von der Kasse"
+    ],
+    [
+     "4",
+     "Beobachtung 3, Gesicht von der Theke"
+    ],
+    [
+     "5",
+     "Beobachtung 4, Marktleitung als wiederkehrender Gag"
+    ],
+    [
+     "6",
+     "Auflösung: Wir? Bleiben entspannt. Liste in der EDEKA App. Endbild mit App-Hinweis"
+    ]
+   ],
+   "produktion": {
+    "weg": "design",
+    "notiz": "Fotos vom Drehtag 12.01. im Markt, Design 1080x1350, ein Gedanke pro Slide, max. 8 Wörter pro Slide, Farbe neutral, keine Preise. Teamfreigabe für Gesichter und Sprüche einholen."
+   },
+   "warum": "Das Humor-Karussell vom 22.12. erreichte 8,72x, Humor/Team liegt bei 2,31x (5 Beiträge).",
+   "klaeren": [
+    "Slide-Inhalte des Originals prüfen",
+    "Freigabe der Teammitglieder und Sprüche",
+    "Markt für den Dreh"
+   ],
+   "id": "m202701-17",
+   "o": "2027-01-12",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-13",
+   "t": "",
+   "ch": "tiktok",
+   "ti": "POV: Der Chef hat wieder recht",
+   "de": "POV-Szene im Markt-Alltag als KI-Video, Pointe in den ersten zwei Sekunden. Eigener Einstieg und Schnitt, kein Reel.",
+   "bo": "frequenz",
+   "ar": null,
+   "format": "POV-Hook Markt-Alltag (Mechanik Pointe in 2 Sek.)",
+   "regal": "bewaehrt",
+   "hook": "POV: Nur Brot holen. Dann das.",
+   "caption": "POV: Nur Brot holen 🛒 und mit vollem Wagen raus.\n\nKommt dir bekannt vor? Dann rechne nach, wie es an der Kasse aussieht.\n\n#edekaberlin #pov",
+   "skript": [
+    [
+     "0-2s",
+     "Figur steht mit einem Brot vor einem Regal, Wagen schon voll. On screen: POV: Nur Brot holen."
+    ],
+    [
+     "2-6s",
+     "Schneller Schnitt, Figur greift bei Obst und Gemüse zu. On screen: Nur kurz."
+    ],
+    [
+     "6-11s",
+     "Kasse, Figur staunt über den Bon, Mitarbeiterin lächelt. On screen: Glaubst du nicht? Rechne nach."
+    ],
+    [
+     "11-14s",
+     "Endbild EDEKA Berlin, Hinweis auf Einkaufsliste in der EDEKA App. On screen: Liste in der App"
+    ]
+   ],
+   "slides": [],
+   "produktion": {
+    "weg": "ki-video",
+    "notiz": "Seedance 2.5 in Dreamina, dynamische Kamera, Hochformat. Referenzbild 1: Figur (Kundin oder Kunde), Referenzbild 2: Markt-Regal Obst und Gemüse, Referenzbild 3: Kasse. Keine Preise im Bild, Logo und Endbild im Schnitt ergänzen."
+   },
+   "warum": "Reels liegen bei 1,36x, Humor/Team bei 2,31x, Angebot/Preis nur bei 0,49x, deshalb Pointe statt Preis.",
+   "klaeren": [
+    "Referenzbilder und Markt für die KI-Szene freigeben"
+   ],
+   "id": "m202701-18",
+   "o": "2027-01-13",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-15",
+   "t": "",
+   "ch": "tiktok",
+   "ti": "Frisch erkannt: 3 Zeichen am Salat",
+   "de": "Frische-Tipp zum Speichern mit eigenem Einstieg und Schnitt. Echter Dreh im Markt, Obst und Gemüse. Mechanik: Listenversprechen und Kommentarfrage.",
+   "bo": "frische",
+   "ar": null,
+   "format": "3 Fehler, die ...: Theken-Tipp zum Speichern (Variante Frische erkennen)",
+   "regal": "testen",
+   "hook": "Speichern, bevor du Salat kaufst",
+   "caption": "Speichern, bevor du Salat kaufst 🥬\n\nDrei Zeichen, an denen du Frische im Regal siehst. Welches hast du schon mal übersehen? 👇\n\n#edekaberlin #frische",
+   "skript": [
+    [
+     "0-2s",
+     "Hand hält Salatkopf vor dem Regal. On screen: Speichern, bevor du Salat kaufst"
+    ],
+    [
+     "2-8s",
+     "Zeichen 1, Nahaufnahme Blattrand. On screen: 1 Knackige Blätter"
+    ],
+    [
+     "8-14s",
+     "Zeichen 2, Schnittstelle am Strunk. On screen: 2 Frischer Schnitt"
+    ],
+    [
+     "14-20s",
+     "Zeichen 3, Gewicht in der Hand. On screen: 3 Schwer für die Größe"
+    ],
+    [
+     "20-25s",
+     "Auflösung, fertiger Teller. On screen: Welches kanntest du?"
+    ]
+   ],
+   "slides": [],
+   "produktion": {
+    "weg": "dreh",
+    "notiz": "Shotlist: Totale Regal, Nahaufnahme Blätter, Strunk, Hände mit Waage, Teller. Hochformat, harte Schnitte, kein Sprecher. Fachaussagen vom Team freigeben lassen."
+   },
+   "warum": "Frische ist mit 13 Beiträgen bei nur 0,44x, die Mechanik erreichte beim Original 8,78x des eigenen Medians.",
+   "klaeren": [
+    "Fachaussagen vom Obst-und-Gemüse-Team freigeben",
+    "Produktthema bestätigen (Salat als Vorschlag)"
+   ],
+   "id": "m202701-19",
+   "o": "2027-01-15",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-11",
+   "t": "",
+   "ch": "story",
+   "ti": "Wochenstart im Markt",
+   "de": "Frage-Sticker zum Humor der Woche. Bereitet das Karussell vor.",
+   "bo": "frequenz",
+   "ar": null,
+   "format": "Story · Frage-Sticker",
+   "regal": "bewaehrt",
+   "hook": "Was nervt dich beim Einkaufen?",
+   "caption": "Was nervt dich beim Einkaufen? Wir antworten im Berliner Ton.",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "design",
+    "notiz": "1080x1920, Foto Markt-Eingang, Frage-Sticker."
+   },
+   "warum": "Beteiligung wie beim Casting-Aufruf erreichte 2,27x.",
+   "klaeren": [],
+   "id": "m202701-20",
+   "o": "2027-01-11",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "g"
+  },
+  {
+   "d": "2027-01-12",
+   "t": "",
+   "ch": "story",
+   "ti": "Team-Moment: Wer ist heute dran?",
+   "de": "Kurzer Blick hinter die Kulissen vom Drehtag mit dem Markt-Team.",
+   "bo": "frequenz",
+   "ar": null,
+   "format": "Story · Team-Einblick",
+   "regal": "bewaehrt",
+   "hook": "Heute drehen wir. Ihr seht uns.",
+   "caption": "Heute drehen wir im Markt. Wer ist dabei? Rate mit.",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "dreh",
+    "notiz": "Handyclip vom Drehtag, 1080x1920, Umfrage-Sticker."
+   },
+   "warum": "Menschen und Abläufe bekommen mehr Reaktionen (Lob 56, Markt/Service 32).",
+   "klaeren": [
+    "Freigabe Teammitglieder"
+   ],
+   "id": "m202701-21",
+   "o": "2027-01-12",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-13",
+   "t": "",
+   "ch": "story",
+   "ti": "Deine Liste in der App",
+   "de": "Zeigt, wie die Einkaufsliste in der EDEKA App funktioniert.",
+   "bo": "app",
+   "ar": null,
+   "format": "Story · App-Einstieg",
+   "regal": "bewaehrt",
+   "hook": "Nie wieder die Hälfte vergessen",
+   "caption": "Nie wieder die Hälfte vergessen. Liste in der EDEKA App, dann ab in den Markt. [klären: App-Funktion bestätigen]",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "design",
+    "notiz": "1080x1920, Screenshot App [klären: Funktion], Link-Sticker."
+   },
+   "warum": "app ist mit 0,69x die schwächste Botschaft und wird kaum bespielt.",
+   "klaeren": [
+    "Welche App-Funktion gezeigt wird"
+   ],
+   "id": "m202701-22",
+   "o": "2027-01-13",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-14",
+   "t": "",
+   "ch": "story",
+   "ti": "Gut gespart ins Wochenende",
+   "de": "Test des Wochenformats mit Highlights Donnerstag bis Samstag, nur Regalpreis als Argument.",
+   "bo": "frequenz",
+   "ar": "Artikel KW 2 [klären: Artikel]",
+   "format": "Gut gespart ins Wochenende",
+   "regal": "testen",
+   "hook": "Das Wochenende fängt im Regal an",
+   "caption": "Das Wochenende fängt im Regal an. Glaubst du nicht? Rechne nach. [klären: Artikel und Regalpreis KW 2]",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "design",
+    "notiz": "1080x1920, drei Frames, Artikelfoto [klären], letzter Frame App-Hinweis."
+   },
+   "warum": "Testformat laut Plan, Angebot/Preis liegt bei 0,49x, daher Nutzen im Hook.",
+   "klaeren": [
+    "Artikel und Regalpreis KW 2"
+   ],
+   "id": "m202701-23",
+   "o": "2027-01-14",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-15",
+   "t": "",
+   "ch": "story",
+   "ti": "Von hier: Grüne Woche",
+   "de": "Greift den Playpoint-Starter zur Grünen Woche auf und fragt nach Berliner Herkunft.",
+   "bo": "region",
+   "ar": null,
+   "format": "Story · Quiz Herkunft",
+   "regal": "bewaehrt",
+   "hook": "Was kommt aus Berlin und Umland?",
+   "caption": "Was kommt aus Berlin und Umland? Tipp mit dem Sticker. [klären: Termin Grüne Woche]",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "design",
+    "notiz": "1080x1920, Quiz-Sticker, Bild aus Starter-Reel."
+   },
+   "warum": "Region liegt bei 2,31x, wird aber am seltensten bespielt.",
+   "klaeren": [
+    "Termin der Messe, Quizantworten"
+   ],
+   "id": "m202701-24",
+   "o": "2027-01-15",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-16",
+   "t": "",
+   "ch": "story",
+   "ti": "Bananen, die lange halten",
+   "de": "Frische-Tipp aus dem Markt als kurzer Clip. Artikel der Woche mit Social-Kanal.",
+   "bo": "frische",
+   "ar": "GUT&GÜNSTIG WWF-Bananen 1kg",
+   "format": "Story · Frische-Tipp",
+   "regal": "bewaehrt",
+   "hook": "So bleiben Bananen länger gelb",
+   "caption": "So bleiben Bananen länger gelb. Tipp vom Team, [klären: Fachaussage freigeben].",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "dreh",
+    "notiz": "Handyclip Obst und Gemüse, 1080x1920, kein Preis im Bild."
+   },
+   "warum": "Frische liegt bei 0,44x, sichtbarer Beweis statt Menge.",
+   "klaeren": [
+    "Fachaussage vom Team"
+   ],
+   "id": "m202701-25",
+   "o": "2027-01-16",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-17",
+   "t": "",
+   "ch": "story",
+   "ti": "Sonntagsfrage: Wer kauft ein?",
+   "de": "Beteiligung zum Wochenabschluss, leitet in die Woche und den Markt.",
+   "bo": "frequenz",
+   "ar": null,
+   "format": "Story · Umfrage",
+   "regal": "bewaehrt",
+   "hook": "Wer plant den Einkauf der Woche?",
+   "caption": "Wer plant den Einkauf der Woche? Du oder die Liste in der App?",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "design",
+    "notiz": "1080x1920, Umfrage-Sticker."
+   },
+   "warum": "Beteiligung statt Produkt erreichte 2,27x.",
+   "klaeren": [],
+   "id": "m202701-26",
+   "o": "2027-01-17",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "g"
+  },
+  {
+   "d": "2027-01-16",
+   "t": "",
+   "ch": "aktion",
+   "ti": "Berlin-Quiz zur Grünen Woche",
+   "de": "Community-Aktion: Welche Zutat im Regal kommt aus der Region? Antworten in den Kommentaren, ohne Gewinn.",
+   "bo": "region",
+   "ar": null,
+   "format": "Aktion · Community-Quiz",
+   "regal": "testen",
+   "hook": "Erkennst du die Berliner Zutat?",
+   "caption": "Erkennst du die Berliner Zutat? 🧐 Schreib deinen Tipp in die Kommentare. Die Auflösung gibt es in der Story. [klären: Zutaten und Herkunft belegen]\n\n#edekaberlin",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "design",
+    "notiz": "Feed-Static 1080x1350, drei Zutatenfotos, Auflösung als Story."
+   },
+   "warum": "Region 2,31x und Beteiligung 2,27x.",
+   "klaeren": [
+    "Zutaten mit belegter Herkunft",
+    "Kein Gewinn ohne Freigabe"
+   ],
+   "id": "m202701-27",
+   "o": "2027-01-16",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-18",
+   "t": "",
+   "ch": "story",
+   "ti": "Wintergemüse: Was jetzt aus der Region kommt",
+   "de": "Auftakt der Story-Serie zum Wintergemüse am Markt. Gedreht wird am 18.01. im Obst-und-Gemüse-Bereich.",
+   "bo": "region",
+   "ar": null,
+   "format": "Story · Wintergemüse-Serie",
+   "regal": "bewaehrt",
+   "hook": "Grünkohl im Januar: Woher kommt er?",
+   "caption": "Grünkohl, Wirsing, Rote Bete: Jetzt ist ihre Zeit. Woher sie bei uns kommen, zeigen wir dir diese Woche. [klären: Sorten und Herkunft mit dem Markt abstimmen]",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "dreh",
+    "notiz": "Drehtag 18.01.: Wintergemüse im Regal, Hände greifen Grünkohl, Herkunftsschild lesbar im Bild. Text im Bild, 1080x1920."
+   },
+   "warum": "Region lag bei 2,31x, aber nur bei 2 Beiträgen, die Serie sammelt mehr Belege.",
+   "klaeren": [
+    "Sorten",
+    "Herkunftsangaben pro Sorte"
+   ],
+   "id": "m202701-28",
+   "o": "2027-01-18",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-19",
+   "t": "",
+   "ch": "story",
+   "ti": "Frage: Welches Wintergemüse darf nicht fehlen?",
+   "de": "Frage-Sticker mit drei Wintergemüsen zur Abstimmung. Holt die Community in die Serie.",
+   "bo": "frische",
+   "ar": null,
+   "format": "Story · Frage-Sticker",
+   "regal": "bewaehrt",
+   "hook": "Grünkohl, Wirsing oder Rote Bete?",
+   "caption": "Dein Favorit im Winter? Sag es uns, wir zeigen ihn morgen im Markt.",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "design",
+    "notiz": "Design 1080x1920, drei Optionen mit Foto vom Drehtag 18.01., Umfrage-Sticker."
+   },
+   "warum": "Beteiligung statt Produkt: der Casting-Aufruf lag bei 2,27x.",
+   "klaeren": [
+    "Sorten abstimmen"
+   ],
+   "id": "m202701-29",
+   "o": "2027-01-19",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-20",
+   "t": "",
+   "ch": "story",
+   "ti": "Mega App Mittwoch: Deine Liste in der App",
+   "de": "Zeigt, wie die Einkaufsliste in der EDEKA App entsteht. Nutzen steht im ersten Frame.",
+   "bo": "app",
+   "ar": null,
+   "format": "Story · App-Einstieg",
+   "regal": "bewaehrt",
+   "hook": "Einkaufsliste fertig, bevor du losgehst",
+   "caption": "Liste in der App schreiben, im Markt abhaken. Jetzt App 📱 herunterladen, Link in der BIO!",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "design",
+    "notiz": "Design 1080x1920, Screenshot App-Liste [klären: Funktion und Freigabe Screenshot]."
+   },
+   "warum": "App ist mit 0,69x bei 2 Beiträgen schwach, jeder Inhalt braucht einen klaren Weg in die App.",
+   "klaeren": [
+    "App-Funktion bestätigen"
+   ],
+   "id": "m202701-30",
+   "o": "2027-01-20",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-21",
+   "t": "",
+   "ch": "story",
+   "ti": "Von hier: Der Hof hinter dem Ei",
+   "de": "Verlängert das Herkunfts-Reel des Tages in die Story mit Abstimmungsfrage.",
+   "bo": "region",
+   "ar": "EDEKA Herzstücke 10 Frische Eier aus Freilandhaltung",
+   "format": "Story · Quiz Herkunft",
+   "regal": "bewaehrt",
+   "hook": "Wo legt dein Ei seinen Anfang?",
+   "caption": "Herkunft ist unser Beweis. Dein Tipp? [klären: Hof und Region freigeben]",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "design",
+    "notiz": "Design 1080x1920 mit Standbild aus dem Reel, Quiz-Sticker."
+   },
+   "warum": "Region liegt bei 2,31x, das Herkunfts-Thema bekommt mehr Beiträge.",
+   "klaeren": [
+    "Hof",
+    "Freigabe",
+    "Antwortoptionen"
+   ],
+   "id": "m202701-31",
+   "o": "2027-01-21",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-22",
+   "t": "",
+   "ch": "story",
+   "ti": "Regalpreis: Rechnest du nach?",
+   "de": "Verlängert den Podcast-Reel in die Story. Nur der Regalpreis zählt, App-Preis bleibt Bonus.",
+   "bo": "frequenz",
+   "ar": null,
+   "format": "Story · Kampagnen-Frage",
+   "regal": "bewaehrt",
+   "hook": "Günstiger woanders? Glauben wir nicht.",
+   "caption": "Glaubst du nicht? Rechne nach. Beim nächsten Einkauf im Markt.",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "design",
+    "notiz": "Design 1080x1920, Claim groß, Farbe #D62D20, Umfrage Ja/Nein. Keine Zahl ohne Quelle."
+   },
+   "warum": "Frequenz liegt bei 0,72x, deshalb Pointe und Beteiligung statt Angebotsliste.",
+   "klaeren": [
+    "Quelle 99 Prozent"
+   ],
+   "id": "m202701-32",
+   "o": "2027-01-22",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-23",
+   "t": "",
+   "ch": "story",
+   "ti": "Super-Samstag: Das Angebot für morgen",
+   "de": "Test des Formats Super-Samstag, ein Artikel als kurzer Clip mit Nutzen im Hook.",
+   "bo": "frequenz",
+   "ar": "Ananas „Extra sweet“ Stück",
+   "format": "Super-Samstag",
+   "regal": "testen",
+   "hook": "Morgen: Ananas extra sweet im Markt",
+   "caption": "Samstag, Ananas, Markt. App-Preis 1,00 € als Bonus, Regalpreis 1,49 €. Gültigkeit [klären: Artikel der KW 3, Aktionszeitraum]",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "dreh",
+    "notiz": "Clip Ananas in Hand, Schnitt, Preisschild. Artikelpreise stammen aus KW 1 [klären: KW 3]."
+   },
+   "warum": "Angebots-Reel ohne Nutzen im Hook lag bei 0,21x, deshalb Nutzen zuerst.",
+   "klaeren": [
+    "Artikel KW 3",
+    "Preise KW 3"
+   ],
+   "id": "m202701-33",
+   "o": "2027-01-23",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-23",
+   "t": "",
+   "ch": "story",
+   "ti": "Wintergemüse im Markt: Das Team zeigt es",
+   "de": "Zweiter Teil der Serie mit Markt-Team vor dem Regal.",
+   "bo": "frische",
+   "ar": null,
+   "format": "Story · Wintergemüse-Serie",
+   "regal": "bewaehrt",
+   "hook": "Das Team zeigt: So sieht frisch aus",
+   "caption": "Knackig, frisch, aus der Saison. Das Team zeigt, worauf du achten kannst.",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "dreh",
+    "notiz": "Drehtag 18.01.: Team-Mitglied hält Grünkohl, zeigt Blattfarbe. Freigabe Fachaussage."
+   },
+   "warum": "Menschen bekommen Reaktionen (Lob für Content 56).",
+   "klaeren": [
+    "Freigabe Aussagen"
+   ],
+   "id": "m202701-34",
+   "o": "2027-01-23",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-24",
+   "t": "",
+   "ch": "story",
+   "ti": "Saison-Check: Schwenk zum Karussell",
+   "de": "Verweist auf das Karussell vom Sonntag und führt in die App.",
+   "bo": "app",
+   "ar": null,
+   "format": "Story · Verweis Karussell",
+   "regal": "bewaehrt",
+   "hook": "Was schmeckt jetzt am besten?",
+   "caption": "Alle Saison-Tipps im Karussell. Mehr in der EDEKA App, Link in der BIO.",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "design",
+    "notiz": "Design 1080x1920, erste Karussell-Slide als Teaser."
+   },
+   "warum": "Die App kommt in den Daten kaum vor, daher als Ausgang.",
+   "klaeren": [],
+   "id": "m202701-35",
+   "o": "2027-01-24",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "g"
+  },
+  {
+   "d": "2027-01-23",
+   "t": "17:00",
+   "ch": "karussell",
+   "ti": "10-Euro-Rezept: Winterfrisch und mit Preis",
+   "de": "Test des Formats 10-Euro-Rezept mit transparentem Preis pro Zutat. Nur Zutaten mit belegtem Preis.",
+   "bo": "frische",
+   "ar": null,
+   "format": "10-Euro-Rezept",
+   "regal": "testen",
+   "hook": "Ein Gericht. Unter 10 Euro. Alles belegt.",
+   "caption": "Winterliches Gericht, jede Zutat mit Preis. Welches Gemüse kommt bei dir rein? Kommentier es. 👇\n\n#edekaberlin #10EuroRezept",
+   "skript": [],
+   "slides": [
+    [
+     "1",
+     "Hook: Ein Gericht. Unter 10 Euro. Foto fertiges Gericht"
+    ],
+    [
+     "2",
+     "Zutatenliste mit Regalpreis je Zutat [klären: Preise]"
+    ],
+    [
+     "3",
+     "Schritt 1 und 2 mit Foto"
+    ],
+    [
+     "4",
+     "Schritt 3 mit Foto"
+    ],
+    [
+     "5",
+     "Summe Regalpreis [klären: Rechnung belegen]"
+    ],
+    [
+     "6",
+     "Frage in die Kommentare und Hinweis auf EDEKA App"
+    ]
+   ],
+   "produktion": {
+    "weg": "design",
+    "notiz": "Design 1080x1350 mit Fotos vom Drehtag 12.01. [klären: Rezept]."
+   },
+   "warum": "Rezept/Food liegt bei 0,64x, Kommentarfrage und Preisbeweis testen den Hebel; 10 Rezept-Kommentare in den Daten.",
+   "klaeren": [
+    "Rezept",
+    "Preise je Zutat",
+    "Gesamtsumme"
+   ],
+   "id": "m202701-36",
+   "o": "2027-01-23",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-20",
+   "t": "",
+   "ch": "tiktok",
+   "ti": "Markt gegen Markt: Wer hat mehr Berlin im Regal?",
+   "de": "Duell zweier Märkte mit Berliner Lieferanten. Eigener Einstieg, anderer Schnitt als jedes Reel.",
+   "bo": "region",
+   "ar": null,
+   "format": "Markt-Duell",
+   "regal": "testen",
+   "hook": "Wer hat mehr Berlin im Regal?",
+   "caption": "Zwei Märkte, ein Regal, ein Ergebnis. Welcher Markt gewinnt? 👇\n\n#edekaberlin",
+   "skript": [
+    [
+     "0-2s",
+     "Schnitt auf Regal. On screen: Wer hat mehr Berlin im Regal?"
+    ],
+    [
+     "2-8s",
+     "Markt A zeigt Berliner Produkte, Zähler im Bild"
+    ],
+    [
+     "8-14s",
+     "Markt B zeigt seine, Zähler im Bild"
+    ],
+    [
+     "14-18s",
+     "Ergebnis, Team beider Märkte. On screen: Ergebnis"
+    ],
+    [
+     "18-20s",
+     "Endbild: Frage in die Kommentare, Hinweis App"
+    ]
+   ],
+   "slides": [],
+   "produktion": {
+    "weg": "dreh",
+    "notiz": "Drehtag 18.01. mit Berliner Lieferanten. Handkamera, harte Schnitte [klären: Märkte, Lieferanten, Freigabe]."
+   },
+   "warum": "Region liegt bei 2,31x bei nur 2 Beiträgen, das Duell sammelt mehr Belege.",
+   "klaeren": [
+    "Märkte",
+    "Lieferanten",
+    "Freigabe"
+   ],
+   "id": "m202701-37",
+   "o": "2027-01-20",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-23",
+   "t": "",
+   "ch": "tiktok",
+   "ti": "POV: Du suchst den Grünkohl",
+   "de": "KI-Video mit Figur im Markt, Pointe in 2 Sekunden. Kein Reel-Duplikat.",
+   "bo": "frische",
+   "ar": null,
+   "format": "POV-Hook Markt-Alltag",
+   "regal": "bewaehrt",
+   "hook": "POV: Du willst nur Grünkohl",
+   "caption": "Kennt jeder. Und dann steht er direkt vorn im Regal. 🥬\n\n#edekaberlin",
+   "skript": [
+    [
+     "0-2s",
+     "Figur steht ratlos im Gang. On screen: POV: Du willst nur Grünkohl"
+    ],
+    [
+     "2-6s",
+     "Kamera folgt durch den Gang, Schild Frisch"
+    ],
+    [
+     "6-10s",
+     "Figur greift Grünkohl, das Regal ist voll"
+    ],
+    [
+     "10-12s",
+     "Endbild: Wintergemüse im Markt, App"
+    ]
+   ],
+   "slides": [],
+   "produktion": {
+    "weg": "ki-video",
+    "notiz": "Seedance 2.5 in Dreamina: Referenzbild 1 Figur (Kundin), Referenzbild 2 Markt-Gang, Referenzbild 3 Grünkohl-Regal. Dynamische Kamera [klären: Referenzbilder]."
+   },
+   "warum": "Pointe in 2 Sekunden: Markt-Alltag-Hook lag bei 8,0x beim Original.",
+   "klaeren": [
+    "Referenzbilder"
+   ],
+   "id": "m202701-38",
+   "o": "2027-01-23",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-24",
+   "t": "",
+   "ch": "aktion",
+   "ti": "Wintergemüse-Quiz: Woher kommt dein Grünkohl?",
+   "de": "Community-Quiz zur Herkunft des Wintergemüses. Gewinn nur nach Freigabe.",
+   "bo": "region",
+   "ar": null,
+   "format": "Aktion · Community-Quiz",
+   "regal": "testen",
+   "hook": "Woher kommt dein Grünkohl?",
+   "caption": "Rate mit und sag uns, woher er kommt. [klären: Gewinn, Teilnahmebedingungen]",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "design",
+    "notiz": "Design 1080x1350, Quiz mit drei Antworten."
+   },
+   "warum": "Gewinnspiele lagen bei 2,92x, Region bleibt die stärkste Botschaft.",
+   "klaeren": [
+    "Gewinn",
+    "Bedingungen",
+    "Herkunft"
+   ],
+   "id": "m202701-39",
+   "o": "2027-01-24",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-25",
+   "t": "12:00",
+   "ch": "story",
+   "ti": "Deine Frage an den Kaufmann",
+   "de": "Frage-Sticker zum Reel am Abend: Die Community stellt ihre Preisfrage. Das Team beantwortet sie in den nächsten Tagen.",
+   "bo": "frequenz",
+   "ar": null,
+   "format": "Story · Frage-Sticker Kampagne",
+   "regal": "bewaehrt",
+   "hook": "Günstiger woanders? Deine Frage.",
+   "caption": "Günstiger woanders? Glauben wir nicht. Was willst du vom Kaufmann wissen? Glaubst du nicht? Rechne nach.",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "design",
+    "notiz": "1080x1920, Kampagnenfarbe #D62D20, Frage-Sticker, ein Gedanke pro Frame. Foto vom Kaufmann aus dem Reel-Material [klären: Freigabe Foto]."
+   },
+   "warum": "Menschen und Abläufe bekommen mehr Reaktionen (Lob für Content 56, Markt/Service 32) als Sortiment, deshalb steht die Frage an eine Person im Zentrum.",
+   "klaeren": [
+    "Freigabe Foto Kaufmann"
+   ],
+   "id": "m202701-40",
+   "o": "2027-01-25",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-26",
+   "t": "18:00",
+   "ch": "story",
+   "ti": "Frische-Check: Was liegt bei dir im Korb?",
+   "de": "Ein echtes Foto aus Obst und Gemüse im Markt, dazu eine Umfrage mit zwei Optionen. So wird Frische im Feed sichtbar.",
+   "bo": "frische",
+   "ar": null,
+   "format": "Story · Umfrage Frische",
+   "regal": "bewaehrt",
+   "hook": "Obstkorb: Apfel oder Orange?",
+   "caption": "Frisch aus dem Markt. Was kommt bei dir diese Woche in den Korb?",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "dreh",
+    "notiz": "Foto am Drehtag 26.01 im Obst-und-Gemüse-Bereich, Hochformat 1080x1920, Umfrage-Sticker. Sorten [klären: Sorten mit dem Markt abstimmen]."
+   },
+   "warum": "Frische ist mit 0,44x die schwächste Botschaft und braucht sichtbaren Beweis statt Menge.",
+   "klaeren": [
+    "Sorten mit dem Markt abstimmen"
+   ],
+   "id": "m202701-41",
+   "o": "2027-01-26",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-27",
+   "t": "12:00",
+   "ch": "story",
+   "ti": "Mega App Mittwoch: Deine Liste",
+   "de": "Story zum Reel von heute: Eine App-Funktion wird gezeigt, mit Tipp-Sticker in die EDEKA App.",
+   "bo": "app",
+   "ar": null,
+   "format": "Story · App-Einstieg",
+   "regal": "bewaehrt",
+   "hook": "Deine Liste. In der App.",
+   "caption": "Mega App Mittwoch: Liste in der EDEKA App anlegen, im Markt abhaken. Jetzt App 📱 herunterladen, Link in der BIO!",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "design",
+    "notiz": "1080x1920, Screenrecord der App-Funktion [klären: welche App-Funktion gezeigt wird], letzter Frame mit CTA."
+   },
+   "warum": "App liegt bei 0,69x mit nur 2 Beiträgen, jeder Inhalt soll deshalb einen klaren Ausgang in die App haben.",
+   "klaeren": [
+    "App-Funktion für den Mittwoch"
+   ],
+   "id": "m202701-42",
+   "o": "2027-01-27",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-28",
+   "t": "12:00",
+   "ch": "karussell",
+   "ti": "Gesichter hinter dem Regal",
+   "de": "Ein Karussell mit Menschen aus verschiedenen Abteilungen, je ein Begriff pro Slide. Der letzte Slide führt in die EDEKA App.",
+   "bo": "app",
+   "ar": null,
+   "format": "Karussell · Team-Gesichter mit Begriff (Mechanik Abteilungs-Workshop)",
+   "regal": "testen",
+   "hook": "Wer steckt hinter deinem Regal?",
+   "caption": "Das Team, das du im Markt triffst 💛 Jede*r mit einem Begriff, der für den Job steht. Welche Abteilung fehlt dir hier?\n\nDie Liste für deinen Einkauf findest du in der EDEKA App.\n\n#edekaberlin",
+   "skript": [],
+   "slides": [
+    [
+     "1",
+     "Titel: Wer steckt hinter deinem Regal? Bild: Team gemeinsam vor dem Markt"
+    ],
+    [
+     "2",
+     "Obst & Gemüse: ein Begriff, Gesicht der Abteilung, [klären: Begriff vom Team]"
+    ],
+    [
+     "3",
+     "Theke: ein Begriff, Gesicht der Abteilung, [klären: Begriff vom Team]"
+    ],
+    [
+     "4",
+     "Backstation oder Kasse: ein Begriff, Gesicht, [klären: Abteilung und Begriff]"
+    ],
+    [
+     "5",
+     "Marktleitung: ein Begriff im Berliner Ton, [klären: O-Ton]"
+    ],
+    [
+     "6",
+     "Wir sehen uns im Markt. Deine Liste ist schon in der EDEKA App. Endbild mit App-Hinweis"
+    ]
+   ],
+   "produktion": {
+    "weg": "dreh",
+    "notiz": "Porträts am Drehtag 26.01, Design 1080x1350, ruhiger Hintergrund, Kampagnenfarbe #D62D20 sparsam. Nur Mechanik übernommen, Begriffe wörtlich vom eigenen Team."
+   },
+   "warum": "Das Humor- und Team-Karussell vom 22.12. erreichte 8,72x, und Menschen bekommen mehr Reaktionen als Sortiment.",
+   "klaeren": [
+    "Namen und Freigaben der Teammitglieder",
+    "Begriffe pro Abteilung vom Team",
+    "Markt und Ort"
+   ],
+   "id": "m202701-43",
+   "o": "2027-01-28",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-28",
+   "t": "18:00",
+   "ch": "story",
+   "ti": "Theke antwortet: Frag zur Dorade",
+   "de": "Zum Reel mit der Dorade: Frage-Sticker, das Theken-Team beantwortet Fragen zu Fisch und Zubereitung.",
+   "bo": "frische",
+   "ar": null,
+   "format": "Story · Frage-Sticker Theke",
+   "regal": "bewaehrt",
+   "hook": "Frag die Theke. Sie weiß es.",
+   "caption": "Frisch von der Theke. Was wolltest du schon immer über Fisch wissen?",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "dreh",
+    "notiz": "Standbild aus dem Dorade-Reel-Material, 1080x1920, Frage-Sticker. Fachaussagen vom Theken-Team freigeben lassen."
+   },
+   "warum": "Von 246 Kommentaren zielen 32 auf Markt/Service, eine Frage ans Team greift das auf.",
+   "klaeren": [
+    "Fachaussagen Theken-Team freigeben"
+   ],
+   "id": "m202701-44",
+   "o": "2027-01-28",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-29",
+   "t": "12:00",
+   "ch": "story",
+   "ti": "Gleich: Das Team zeigt, was es kann",
+   "de": "Teaser zum TikTok von heute Abend, ein kurzer Blick auf das Kompetenz-Treffen mit Link-Sticker.",
+   "bo": "frequenz",
+   "ar": null,
+   "format": "Story · Teaser TikTok",
+   "regal": "bewaehrt",
+   "hook": "Heute Abend: Das Team am Tisch.",
+   "caption": "Heute Abend auf TikTok: unser Team beim Kompetenz-Treffen. Günstig und gut? Wir zeigen es.",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "dreh",
+    "notiz": "Standbild aus dem Dreh vom 26.01, 1080x1920, Text im Bild, Link-Sticker zu TikTok."
+   },
+   "warum": "Das Kompetenz-Treffen steht in dieser Woche zum Test an, der Teaser lenkt Reichweite auf das Video.",
+   "klaeren": [
+    "TikTok-Link und Freigabe Material"
+   ],
+   "id": "m202701-45",
+   "o": "2027-01-29",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-29",
+   "t": "18:00",
+   "ch": "tiktok",
+   "ti": "Günstig und gut? Beides am Tisch.",
+   "de": "Kompetenz-Treffen: Das Markt-Team trifft sich, Häkchen-Liste als Beweis, Endbild mit Hinweis in die EDEKA App. Eigener Einstieg und Schnitt für TikTok.",
+   "bo": "app",
+   "ar": null,
+   "format": "Kompetenz-Treffen",
+   "regal": "testen",
+   "hook": "Günstig UND gut? Beides.",
+   "caption": "Das Team am Tisch, die Liste im Bild 🧾 Alles Weitere in der EDEKA App.\n\nGlaubst du nicht? Rechne nach.\n\n#edekaberlin",
+   "skript": [
+    [
+     "0-2s",
+     "Nahaufnahme Produkt oder Tisch, ohne Sprecher. On screen: Günstig UND gut? Beides."
+    ],
+    [
+     "2-5s",
+     "Hände im Bild, zwei harte Schnitte, Geräusche vom Tisch. On screen: Das Team trifft sich"
+    ],
+    [
+     "5-9s",
+     "Gastgeber und Team im Bild, kurzer O-Ton [klären: O-Ton und Freigabe]. On screen: Name, Abteilung"
+    ],
+    [
+     "9-14s",
+     "Häkchen-Liste, pro Sekunde eine Zeile, höchstens drei Wörter, nur belegte Fakten [klären: Inhalt der Liste]. On screen: ✓ je Zeile"
+    ],
+    [
+     "14-18s",
+     "Gruppenmoment am Tisch, Genuss statt Erklärung"
+    ],
+    [
+     "18-20s",
+     "Endbild mit Standort. On screen: Alles in der EDEKA App"
+    ]
+   ],
+   "slides": [],
+   "produktion": {
+    "weg": "dreh",
+    "notiz": "Dreh am 26.01 laut Drehtagen. Hochformat 1080x1920, Schnitt härter und kürzer als ein Reel. Nur Mechanik des Originals (Gegensatz-Hook, Häkchen-Liste, App-Ausgang), kein Inhalt oder Bild."
+   },
+   "warum": "Der stärkste Referenzbeitrag lag bei 9,91x des eigenen Medians, die Mechanik ist ohne Inhalt übertragbar.",
+   "klaeren": [
+    "Ort, Gastgeber, O-Ton und Freigabe",
+    "Inhalt der Häkchen-Liste mit Belegen"
+   ],
+   "id": "m202701-46",
+   "o": "2027-01-29",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-30",
+   "t": "12:00",
+   "ch": "tiktok",
+   "ti": "Danke, Berlin. Nächster Besuch: [Datum]",
+   "de": "Herkunfts-Dank an einen echten Lieferanten, im selben Clip der nächste Termin als feste Serien-Signatur. Eigener Einstieg als Dank, nicht als Reel-Kopie.",
+   "bo": "region",
+   "ar": null,
+   "format": "Herkunfts-Dank mit Serien-Signatur (Mechanik Dank plus nächster Termin)",
+   "regal": "testen",
+   "hook": "Danke an den Hof. Bis bald.",
+   "caption": "Von hier, für hier 🌱 Danke an [klären: Lieferant]. Nächster Besuch: [klären: Datum und Ort].\n\n#edekaberlin",
+   "skript": [
+    [
+     "0-2s",
+     "Lieferant bei der Arbeit, Nahaufnahme Hände. On screen: Danke, [klären: Lieferant]"
+    ],
+    [
+     "2-6s",
+     "Produkt im Markt-Regal, dann beim Lieferanten. On screen: Von hier. Für hier."
+    ],
+    [
+     "6-11s",
+     "Marktmitarbeiter übergibt oder nimmt Ware an, kurzer O-Ton [klären: O-Ton und Freigabe]"
+    ],
+    [
+     "11-15s",
+     "Kunde nimmt das Produkt aus dem Regal"
+    ],
+    [
+     "15-18s",
+     "On screen: Nächster Besuch: [klären: Datum und Ort]"
+    ]
+   ],
+   "slides": [],
+   "produktion": {
+    "weg": "dreh",
+    "notiz": "Echter Lieferant und echter Markt, kein KI-Video. Material vom Markt-Duell-Dreh 18.01 prüfen [klären: Material und Freigabe]."
+   },
+   "warum": "Region liegt bei 2,31x, aber nur bei 2 Beiträgen, mehr Beiträge mit echter Herkunft liefern die nötige Datenbasis.",
+   "klaeren": [
+    "Lieferant, Ort, Termin und Freigabe"
+   ],
+   "id": "m202701-47",
+   "o": "2027-01-30",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-30",
+   "t": "18:00",
+   "ch": "story",
+   "ti": "Super-Samstag: Das Angebot für morgen",
+   "de": "Wiederholung der Story-Form Super-Samstag mit einem Angebot. Das Angebot muss aus der Wochenliste kommen.",
+   "bo": "frequenz",
+   "ar": null,
+   "format": "Super-Samstag (Wiederholung)",
+   "regal": "testen",
+   "hook": "Samstag lohnt sich. Warum?",
+   "caption": "Super-Samstag im Markt. Regalpreis im Blick, App-Preis als Bonus. Glaubst du nicht? Rechne nach.",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "dreh",
+    "notiz": "Kurzer Clip 1080x1920 im Markt. Artikel und Preise erst nach Freigabe der KW-5-Liste einsetzen."
+   },
+   "warum": "Das stärkste Story-Format ist in den Daten nicht ausgewertet, deshalb wird Super-Samstag ohne Wertung wiederholt.",
+   "klaeren": [
+    "Artikel der Woche KW 5",
+    "Welches Story-Format hat am besten gewirkt"
+   ],
+   "id": "m202701-48",
+   "o": "2027-01-30",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-31",
+   "t": "12:00",
+   "ch": "story",
+   "ti": "Von hier: Wintergemüse im Markt",
+   "de": "Rückblick auf die Wintergemüse-Serie: ein echtes Foto aus dem Regal, die Herkunft als Beweis und ein Quiz-Sticker.",
+   "bo": "region",
+   "ar": null,
+   "format": "Story · Quiz Herkunft",
+   "regal": "bewaehrt",
+   "hook": "Wo wächst dein Wintergemüse?",
+   "caption": "Von hier? Rate mit: Woher kommt das Gemüse im Regal?",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "dreh",
+    "notiz": "Foto aus dem Wintergemüse-Regal, 1080x1920, Quiz-Sticker. Herkunft nur mit Beleg [klären: Herkunft und Sorten]."
+   },
+   "warum": "Region ist mit 2,31x die stärkste Botschaft und wird am seltensten bespielt.",
+   "klaeren": [
+    "Herkunft und Sorten mit dem Markt"
+   ],
+   "id": "m202701-49",
+   "o": "2027-01-31",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-31",
+   "t": "18:00",
+   "ch": "story",
+   "ti": "Welche Story war deine Nummer eins?",
+   "de": "Abschluss des Monats: Umfrage, welche Story-Form bleiben soll. Auswertung für die Februarplanung.",
+   "bo": "frequenz",
+   "ar": null,
+   "format": "Story · Umfrage Formate",
+   "regal": "bewaehrt",
+   "hook": "Welche Story soll bleiben?",
+   "caption": "Januar geschafft. Welche Form soll bleiben: Handzettel, Duell oder Super-Samstag?",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "design",
+    "notiz": "1080x1920, Umfrage mit zwei bis vier Optionen, Kampagnenfarbe #D62D20."
+   },
+   "warum": "Alle Testformate im Regal werden einmal getestet, die Community-Stimme ergänzt die fehlende Auswertung.",
+   "klaeren": [
+    "Stand der Formatauswertung"
+   ],
+   "id": "m202701-50",
+   "o": "2027-01-31",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  },
+  {
+   "d": "2027-01-31",
+   "t": "11:00",
+   "ch": "aktion",
+   "ti": "Dein Januar-Check: Rechne nach",
+   "de": "Community-Aktion ohne Gewinn: Die Community teilt in den Kommentaren, welchen Regalpreis sie nachgerechnet hat. Das Team antwortet auf Beispiele.",
+   "bo": "frequenz",
+   "ar": null,
+   "format": "Aktion · Community-Kommentare",
+   "regal": "testen",
+   "hook": "Hast du nachgerechnet?",
+   "caption": "Günstiger woanders? Glauben wir nicht. Du auch nicht? Schreib uns, was du nachgerechnet hast. Verglichen wird nur der Regalpreis, App-Preis und Aktionen sind der Bonus.\n\nGlaubst du nicht? Rechne nach.\n\n#edekaberlin",
+   "skript": [],
+   "slides": [],
+   "produktion": {
+    "weg": "design",
+    "notiz": "Feed-Static 1080x1350 in #D62D20, großer Hook, kleine Zeile mit Regalpreis-Regel. Kommentare moderieren, keine Zahlen ohne Quelle nennen."
+   },
+   "warum": "Beteiligung statt Produkt hat 2,27x erreicht, und Gewinnspiele lagen mit 2,92x über der Schwelle.",
+   "klaeren": [
+    "Quelle für 99 Prozent Preisgleichheit (nicht nennen bis geklärt)",
+    "Moderationsregeln für Preisvergleiche in Kommentaren"
+   ],
+   "id": "m202701-51",
+   "o": "2027-01-31",
+   "src": "make happen · Monatsvorschlag 2027-01",
+   "st": "z"
+  }
+ ],
+ "anlaesse": [
+  {
+   "datum": "2027-01-01",
+   "name": "Neujahr",
+   "plan": "Woche vom 2026-12-28: Märkte zu, deshalb Einkauf am Vortag (31.12.) als Anlass [klären: Öffnungszeiten]. Am 01.01. Story \"Unser Neujahrsvorsatz: Günstiger woanders?\" mit Text im Bild, ohne Zahlen, Signatur \"Glaubst du nicht? Rechne nach.\" (Botschaft frequenz). Die Quelle für die 99 Prozent Preisgleichheit fehlt, daher keine Zahl."
+  },
+  {
+   "datum": "2027-02-08",
+   "name": "Rosenmontag (Karneval)",
+   "plan": "verworfen: Termin liegt im Februar, in Berlin kaum Thema und kein echter EDEKA-Sortimentsbezug in den Daten."
+  },
+  {
+   "datum": "2027-02-14",
+   "name": "Valentinstag",
+   "plan": "verworfen: für den Januar. Der Anlass gehört in die Februarplanung (Sonntag, also Einkauf am Samstag 13.02.), der Sortimentsbezug zu Blumen und Pralinen ist in den Daten nicht belegt [klären: Sortiment]."
+  },
+  {
+   "datum": "ganzer Monat",
+   "name": "Grünkohl und Wintergemüse (Januar)",
+   "plan": "Woche vom 2027-01-18: Story-Serie zum Wintergemüse, verknüpft mit dem Saison-Check vom 24.01. (Playpoint, unverändert). Botschaft frische, Sorten [klären: Sorten mit dem Markt abstimmen]."
+  },
+  {
+   "datum": "ganzer Monat",
+   "name": "Grünkohl und Wintergemüse (Februar)",
+   "plan": "verworfen: für diesen Januarplan, wird in der Februarplanung neu entschieden."
+  },
+  {
+   "datum": "[klären: Datum 2027]",
+   "name": "Internationale Grüne Woche Berlin",
+   "plan": "Woche vom 2027-01-11: bleibt bei den Playpoint-Assets (Starter 15.01., \"Von hier. Für hier.\", Ei-Code). Woche vom 2027-01-18: TikTok-Duell \"Wer hat mehr Berlin im Regal?\" mit Berliner Lieferanten (Botschaft region) [klären: Termin der Messe, Lieferanten, Freigabe]."
+  },
+  {
+   "datum": "[klären: Datum 2027]",
+   "name": "Berlinale",
+   "plan": "verworfen: liegt im Februar, kein belegter Sortimentsbezug in den Daten."
+  },
+  {
+   "datum": "[klären: Datum 2027]",
+   "name": "Ramadan-Beginn",
+   "plan": "verworfen: liegt im Februar, ohne belegten Sortimentsbezug nicht respektvoll umsetzbar."
+  }
+ ],
+ "drehtage": [
+  {
+   "datum": "2027-01-04",
+   "was": "Markt Obst & Gemüse: 3-Fehler-TikTok (Fachaussagen vom Team freigeben lassen), Material für Handzettel in 15 Sek. und Deal-Duell mit Bananen und Ananas aus KW 1 [klären: Markt und Termin]"
+  },
+  {
+   "datum": "2027-01-12",
+   "was": "Fotos und Clips Markt-Team für das Humor-Karussell im Berliner Ton, dazu Fotos fürs 10-Euro-Rezept [klären: Rezept und Preise]"
+  },
+  {
+   "datum": "2027-01-18",
+   "was": "Wintergemüse und Grünkohl für den Story-Block, Dreh Markt-Duell mit Berliner Lieferanten [klären: beteiligte Märkte, Lieferanten, Freigabe]"
+  },
+  {
+   "datum": "2027-01-26",
+   "was": "Kompetenz-Treffen: Markt-Team, Häkchen-Liste und App-Endbild [klären: Ort, Gastgeber, O-Ton und Freigabe]"
+  }
+ ],
+ "formate_entscheidung": [
+  {
+   "format": "Handzettel in 15 Sek.",
+   "entscheidung": "testen in Woche vom 2027-01-04"
+  },
+  {
+   "format": "Top 5 der Woche",
+   "entscheidung": "testen in Woche vom 2027-01-04"
+  },
+  {
+   "format": "Deal-Duell",
+   "entscheidung": "testen in Woche vom 2027-01-04"
+  },
+  {
+   "format": "Gut gespart ins Wochenende",
+   "entscheidung": "testen in Woche vom 2027-01-11"
+  },
+  {
+   "format": "Super-Samstag",
+   "entscheidung": "testen in Woche vom 2027-01-18"
+  },
+  {
+   "format": "10-Euro-Rezept",
+   "entscheidung": "testen in Woche vom 2027-01-18"
+  },
+  {
+   "format": "Kompetenz-Treffen",
+   "entscheidung": "testen in Woche vom 2027-01-25"
+  },
+  {
+   "format": "3 Fehler, die ...: Theken-Tipp zum Speichern",
+   "entscheidung": "testen in Woche vom 2027-01-04"
+  }
+ ],
+ "verworfen_bei_pruefung": 0
+}

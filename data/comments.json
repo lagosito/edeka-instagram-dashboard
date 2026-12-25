@@ -1,42 +1,42 @@
 {
- "stand": "2026-12-14 22:34",
- "n_posts": 17,
- "n_kommentare": 246,
- "kosten_usd": 0.026281,
+ "stand": "2026-12-25 17:47",
+ "n_posts": 18,
+ "n_kommentare": 542,
+ "kosten_usd": 0.02691,
  "ton": {
-  "positiv": 75,
-  "neutral": 8,
-  "negativ": 17
+  "positiv": 76,
+  "neutral": 13,
+  "negativ": 11
  },
  "n_ton": {
-  "positiv": 185,
-  "neutral": 19,
-  "negativ": 42
+  "positiv": 414,
+  "neutral": 70,
+  "negativ": 58
  },
  "themen": [
   {
    "thema": "Sonstiges",
-   "anzahl": 115
+   "anzahl": 230
   },
   {
    "thema": "Lob für Content",
-   "anzahl": 56
+   "anzahl": 139
   },
   {
    "thema": "Markt/Service",
-   "anzahl": 32
-  },
-  {
-   "thema": "Produkt/Qualität",
-   "anzahl": 30
+   "anzahl": 68
   },
   {
    "thema": "Rezept/Idee",
-   "anzahl": 10
+   "anzahl": 52
+  },
+  {
+   "thema": "Produkt/Qualität",
+   "anzahl": 41
   },
   {
    "thema": "Preis",
-   "anzahl": 2
+   "anzahl": 11
   },
   {
    "thema": "App/Angebote",
@@ -46,171 +46,177 @@
  "offene_fragen": 0,
  "beispiele": [
   {
-   "text": "… deine Bühne ✌️🙃🥳",
+   "text": "Äi Theo, zu wenig Mett ma sieht jo nur de weg!",
    "ton": "negativ",
-   "thema": "Sonstiges"
-  },
-  {
-   "text": "Alles was sich nicht scannen lässt, bekommt der Kunde umsonst mit🤷‍♀️😂",
-   "ton": "negativ",
-   "thema": "Preis"
-  },
-  {
-   "text": "Wenn ich in 3 Sekunden 1 scannbares Produkt rüberziehe würde ich den Ball ganz ganz flach halten und die Kassierer sind nirgendwo so langsam wie bei Edeka",
-   "ton": "negativ",
-   "thema": "Markt/Service"
-  },
-  {
-   "text": "Kann ich gebrauchen für die Weihnachtszeit",
-   "ton": "neutral",
-   "thema": "Sonstiges"
-  },
-  {
-   "text": "… bis jetzt war Edeka immer unser Laden",
-   "ton": "neutral",
-   "thema": "Markt/Service"
-  },
-  {
-   "text": "Drei mal Meister und der Statue vom Fuß gehört Uwe Seeler",
-   "ton": "neutral",
-   "thema": "Sonstiges"
-  },
-  {
-   "text": "… du brauchst eine PS5, … dein Stuhl ist bestimmt wiede kaputt und ich könnte dann GTA zocken",
-   "ton": "positiv",
    "thema": "Produkt/Qualität"
   },
   {
-   "text": "… … Das wäre ein tolles Weihnachtsgeschenk für die Kids... 😃 Ich drücke mir mal selbst die Daumen! 🙏🏻😉",
-   "ton": "positiv",
+   "text": "Blasphemie. Zum Mettbrötchen gehört Kakao.!",
+   "ton": "negativ",
+   "thema": "Rezept/Idee"
+  },
+  {
+   "text": "Ich sehe steigende Krankenkassenbeiträge. …",
+   "ton": "negativ",
    "thema": "Sonstiges"
+  },
+  {
+   "text": "W Theo",
+   "ton": "neutral",
+   "thema": "Sonstiges"
+  },
+  {
+   "text": "Qualitätssicherung ist das A und O bei einem einem wo wichtigen Produkt ☝️",
+   "ton": "neutral",
+   "thema": "Produkt/Qualität"
+  },
+  {
+   "text": "Bei uns auf dem Weihnachtsmarkt gab es letzte Woche einen Stand mit Mettwatte.",
+   "ton": "neutral",
+   "thema": "Markt/Service"
+  },
+  {
+   "text": "Viel bessere Werbung . Völlig authentisch 👍",
+   "ton": "positiv",
+   "thema": "Lob für Content"
+  },
+  {
+   "text": "Ehren-Theo❤️🔥",
+   "ton": "positiv",
+   "thema": "Lob für Content"
   }
  ],
  "posts": [
   {
-   "url": "https://www.instagram.com/p/DgpzZErIdgy/",
+   "url": "https://www.instagram.com/p/DhI3HnJAg3m/",
+   "profil": "edeka.ziegler",
+   "n": 40,
+   "anteil_positiv": 75,
+   "anteil_negativ": 12
+  },
+  {
+   "url": "https://www.instagram.com/p/DhItVLQo0m7/",
    "profil": "edeka.fleck",
-   "n": 10,
+   "n": 13,
    "anteil_positiv": 100,
    "anteil_negativ": 0
   },
   {
-   "url": "https://www.instagram.com/p/DgqIUdxmqg8/",
-   "profil": "edeka.harburg",
-   "n": 15,
-   "anteil_positiv": 87,
-   "anteil_negativ": 0
+   "url": "https://www.instagram.com/p/DhC_p0kh96O/",
+   "profil": "edeka.birol",
+   "n": 39,
+   "anteil_positiv": 59,
+   "anteil_negativ": 36
   },
   {
-   "url": "https://www.instagram.com/p/Dg71mgPIzMC/",
-   "profil": "edeka.fleck",
-   "n": 3,
-   "anteil_positiv": 100,
-   "anteil_negativ": 0
+   "url": "https://www.instagram.com/p/DhFR25kMhUW/",
+   "profil": "edeka.ziegler",
+   "n": 43,
+   "anteil_positiv": 77,
+   "anteil_negativ": 12
   },
   {
-   "url": "https://www.instagram.com/p/DguKealoNzW/",
-   "profil": "edeka_hayunga",
-   "n": 21,
-   "anteil_positiv": 90,
-   "anteil_negativ": 5
-  },
-  {
-   "url": "https://www.instagram.com/p/Dg14S5_u3zD/",
-   "profil": "edekasuedwest",
-   "n": 10,
-   "anteil_positiv": 100,
-   "anteil_negativ": 0
-  },
-  {
-   "url": "https://www.instagram.com/p/DgzrdA0hFxH/",
-   "profil": "edekafischer",
-   "n": 11,
-   "anteil_positiv": 27,
-   "anteil_negativ": 55
-  },
-  {
-   "url": "https://www.instagram.com/p/Dgc4YRrzanI/",
-   "profil": "edekaernst",
-   "n": 22,
-   "anteil_positiv": 95,
-   "anteil_negativ": 5
-  },
-  {
-   "url": "https://www.instagram.com/p/Dg4jAm7RvtO/",
-   "profil": "edekasuedbayern",
-   "n": 18,
+   "url": "https://www.instagram.com/p/DhQbtV6h_wH/",
+   "profil": "edeka_gebauer",
+   "n": 6,
    "anteil_positiv": 83,
    "anteil_negativ": 0
   },
   {
-   "url": "https://www.instagram.com/p/Dgad27Gq8Gq/",
-   "profil": "edeka.nst",
-   "n": 12,
-   "anteil_positiv": 100,
+   "url": "https://www.instagram.com/p/DhUncMcDVpr/",
+   "profil": "ecenter_brawopark",
+   "n": 42,
+   "anteil_positiv": 98,
    "anteil_negativ": 0
   },
   {
-   "url": "https://www.instagram.com/p/DgzUEZ2zAyf/",
-   "profil": "edeka_gashi",
-   "n": 22,
-   "anteil_positiv": 27,
-   "anteil_negativ": 68
+   "url": "https://www.instagram.com/p/DhSfNgsmqEe/",
+   "profil": "edeka_struve",
+   "n": 42,
+   "anteil_positiv": 81,
+   "anteil_negativ": 0
   },
   {
-   "url": "https://www.instagram.com/p/DgvDrA3o-3d/",
-   "profil": "edekawiele",
-   "n": 22,
-   "anteil_positiv": 64,
-   "anteil_negativ": 32
+   "url": "https://www.instagram.com/p/DhSaD_GI_4L/",
+   "profil": "edeka.schneidermarkt",
+   "n": 29,
+   "anteil_positiv": 69,
+   "anteil_negativ": 17
   },
   {
-   "url": "https://www.instagram.com/p/DgZzNXIBqI8/",
-   "profil": "ecenter.sulingen",
-   "n": 15,
-   "anteil_positiv": 40,
-   "anteil_negativ": 53
-  },
-  {
-   "url": "https://www.instagram.com/p/Dg4ZmVJSRxf/",
-   "profil": "edeka_gebauer",
-   "n": 9,
-   "anteil_positiv": 67,
-   "anteil_negativ": 22
-  },
-  {
-   "url": "https://www.instagram.com/p/Dgrr9OpOaJp/",
-   "profil": "edeka.minden.hannover",
+   "url": "https://www.instagram.com/p/DhKJ1JulLj2/",
+   "profil": "edekakochschule",
    "n": 16,
-   "anteil_positiv": 88,
+   "anteil_positiv": 94,
    "anteil_negativ": 0
   },
   {
-   "url": "https://www.instagram.com/p/Dg101hUyt4V/",
-   "profil": "edeka_gebauer",
-   "n": 14,
+   "url": "https://www.instagram.com/p/DhPpu2jsrJ8/",
+   "profil": "edeka.ziegler",
+   "n": 44,
+   "anteil_positiv": 82,
+   "anteil_negativ": 14
+  },
+  {
+   "url": "https://www.instagram.com/p/DhU8RhjAob8/",
+   "profil": "edeka.nordwest",
+   "n": 2,
    "anteil_positiv": 100,
    "anteil_negativ": 0
+  },
+  {
+   "url": "https://www.instagram.com/p/DhKo9pfhmHa/",
+   "profil": "edeka.nordwest",
+   "n": 47,
+   "anteil_positiv": 77,
+   "anteil_negativ": 0
+  },
+  {
+   "url": "https://www.instagram.com/p/DhM_9JVBlEx/",
+   "profil": "edeka_gebauer",
+   "n": 8,
+   "anteil_positiv": 100,
+   "anteil_negativ": 0
+  },
+  {
+   "url": "https://www.instagram.com/p/DhNXhRrBpVU/",
+   "profil": "ecenterschleswig",
+   "n": 36,
+   "anteil_positiv": 100,
+   "anteil_negativ": 0
+  },
+  {
+   "url": "https://www.instagram.com/p/DhDTlTMNHgC/",
+   "profil": "edeka",
+   "n": 33,
+   "anteil_positiv": 70,
+   "anteil_negativ": 6
   },
   {
    "url": "https://www.instagram.com/p/DRpeeUciIGE/",
    "profil": "edeka_nolte",
-   "n": 10,
-   "anteil_positiv": 50,
-   "anteil_negativ": 20
+   "n": 34,
+   "anteil_positiv": 59,
+   "anteil_negativ": 32
   },
   {
    "url": "https://www.instagram.com/p/Df69VMWjHBo/",
    "profil": "edeka.fromm",
-   "n": 16,
-   "anteil_positiv": 88,
-   "anteil_negativ": 0
+   "n": 43,
+   "anteil_positiv": 56,
+   "anteil_negativ": 2
+  },
+  {
+   "url": "https://www.instagram.com/p/DRnJbtFiPvL/",
+   "profil": "edeka_nolte",
+   "n": 25,
+   "anteil_positiv": 60,
+   "anteil_negativ": 36
   }
  ],
- "fazit": "Die Mehrheit der Kommentare zu EDEKA-Instagram-Posts ist positiv, wobei Lob für den Content und die Produktqualität besonders häufig erwähnt wird. Negative Rückmeldungen beziehen sich hauptsächlich auf den Service und die Preise. Es gibt keine offenen Fragen, was auf ein hohes Engagement der Community hinweist.",
+ "fazit": "Von 542 bewerteten Kommentaren sind 76% positiv und 11% negativ. Es warten keine offenen Fragen auf eine Antwort.",
  "aktionen": [
-  "EDEKA könnte gezielte Aktionen zur Verbesserung des Kassendienstes und der Scanning-Geschwindigkeit in den Märkten initiieren.",
-  "Eine Kampagne zur Preistransparenz könnte helfen, negative Kommentare zu den Preisen zu adressieren.",
-  "EDEKA sollte weiterhin hochwertigen Content erstellen, um das positive Feedback zu fördern und die Community zu engagieren."
+  "Thema „Sonstiges“ in den nächsten Beiträgen aufgreifen — es kommt am häufigsten vor.",
+  "Bei Preis-Kommentaren sachlich mit Angeboten antworten statt verkaufen."
  ]
 }

@@ -1,5 +1,5 @@
 {
- "erstellt": "2026-12-25T18:29",
+ "erstellt": "2026-12-25T17:50",
  "mechaniken": {
   "https://www.instagram.com/p/Df5QrBNqebt/": {
    "mechanik": "Hook als Gegensatzpaar in Sekunde eins, danach im Text eine Häkchen-Liste, ein Produkt pro Zeile, als Beweisliste statt als Fließtext.",
@@ -28,6 +28,61 @@
   },
   "https://www.instagram.com/reel/DgzW8V_Pt2-/": {
    "mechanik": "Wiederkehrende Figur mit Spitznamen und identischem Aufbau, damit das Publikum die Serie nach zwei Sekunden erkennt.",
+   "botschaft": "frequenz",
+   "gesehen": "2026-12-25"
+  },
+  "https://www.instagram.com/p/DhKsV20zSo6/": {
+   "mechanik": "Zweiteiliger Hook: erst die Beobachtung \"Wenn alle merken, dass ...\" (Reel, 9,51x des eigenen Medians), dann die ruhige Auflösung \"Wir? Bleiben ganz entspannt.\", die sich auf den Berliner Markt-Alltag übertragen lässt.",
+   "botschaft": "frequenz",
+   "gesehen": "2026-12-25"
+  },
+  "https://www.instagram.com/p/DhDCfLIRWmc/": {
+   "mechanik": "Speichern-Hook (\"Speichern, bevor ...\") mit Listenversprechen \"3 Fehler\" und einer Kommentarfrage als Abschluss (Reel, 8,78x des eigenen Medians), übertragbar auf Theke und Frische.",
+   "botschaft": "frische",
+   "gesehen": "2026-12-25"
+  },
+  "https://www.instagram.com/p/DgMusfvOTuP/": {
+   "mechanik": "POV-Hook \"POV: Man wollte nur einkaufen und bekommt an der Kasse direkt ...\" mit gerufenem Opener in Großbuchstaben (Reel, 8,0x des eigenen Medians), als KI-Video mit Figuren umsetzbar.",
+   "botschaft": "frequenz",
+   "gesehen": "2026-12-25"
+  },
+  "https://www.instagram.com/p/DhH72_CRiE-/": {
+   "mechanik": "Duell-Titel \"A vs. B, wer hat mehr auf Lager?\" als Zuruf-Challenge (Reel, 9,79x des eigenen Medians) mit Kommentar-CTA \"Welche Kategorie wäre euer Heimspiel? 👇\", übertragbar auf Markt-Team gegen Markt-Team; [klären: wer in Berlin antritt].",
+   "botschaft": "frequenz",
+   "gesehen": "2026-12-25"
+  },
+  "https://www.instagram.com/p/DhP_d7hhZ6S/": {
+   "mechanik": "Erfolgsmeldung im Wir-Ton mit Einstieg 'Wir haben es wieder geschafft', Zahlenpaar als Schlusszeile und Dank an die Kundschaft als Beweis der Gemeinschaft.",
+   "botschaft": "region",
+   "gesehen": "2026-12-25"
+  },
+  "https://www.instagram.com/p/DhVbpKAOyo-/": {
+   "mechanik": "Persönlicher Saisongruß in Du-Ansprache: Dank für Treue, dann Teams namentlich nach Standort würdigen, Abschluss mit Familienwunsch und Absender 'Euer ...'.",
+   "botschaft": "frequenz",
+   "gesehen": "2026-12-25"
+  },
+  "https://www.instagram.com/p/Dgh3O8LIL4b/": {
+   "mechanik": "Ankündigung mit Aufmerksamkeits-Einstieg 'kurz aufpassen', dann Änderung, Nutzen in Kurzsätzen und Entwarnung 'Keine Sorge' mit Verweis auf Alternativen im Sortiment.",
+   "botschaft": "frequenz",
+   "gesehen": "2026-12-25"
+  },
+  "https://www.instagram.com/p/DhQSCuZgP9Q/": {
+   "mechanik": "Fahndungsplakat als Parodie: Steckbrief mit Aufzählung von Merkmalen und ernst gespieltem Hinweis-Aufruf per Telefon oder WhatsApp als Call to Action.",
+   "botschaft": "frequenz",
+   "gesehen": "2026-12-25"
+  },
+  "https://www.instagram.com/p/DhU8KqHpJmi/": {
+   "mechanik": "Grußbeitrag mit Dank an die Stammkundschaft, der das Sortiment im Festessen verankert, Team als Absender und gestaffelte Wünsche an die Familie.",
+   "botschaft": "frische",
+   "gesehen": "2026-12-25"
+  },
+  "https://www.instagram.com/p/DhFtFvhii5j/": {
+   "mechanik": "Saisonale Figur als wiederkehrender Gast im Markt, Einstieg mit Alarm-Ansage und Mitmachfrage 'Wer hat ihn entdeckt?' als Call to Action.",
+   "botschaft": "frequenz",
+   "gesehen": "2026-12-25"
+  },
+  "https://www.instagram.com/reel/DgZqUZAN_-4/": {
+   "mechanik": "Ein-Satz-Pointe: Gegensatzpaar im Parallelbau, dann kurzer Nachsatz mit Anspielung als Signatur. Minimaler Text trägt den Beitrag.",
    "botschaft": "frequenz",
    "gesehen": "2026-12-25"
   }

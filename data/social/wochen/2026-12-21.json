@@ -1,0 +1,88 @@
+{
+ "kernsatz": "Das Humor-Karussell vom 22.12. erreichte 170 Likes und Kommentare, das 8,72-Fache des normalen Werts von 19,5, und trug damit die Woche, in der die anderen drei Beiträge zwischen 0,56x und 1,79x lagen.",
+ "eigen": [
+  {
+   "url": "https://www.instagram.com/p/DhPafjclKq3/",
+   "warum": "Wahrscheinlich trägt der Alltagshumor im Berliner Ton (\"wa\", \"is\") über wegfliegendes Geld kurz vor Weihnachten, nicht das Format, denn der Karussell-Median liegt nur bei 0,92x; [klären: Slide-Inhalte prüfen, die Daten zeigen nur den Caption-Anfang]."
+  }
+ ],
+ "mechaniken": [
+  {
+   "url": "https://www.instagram.com/p/DhKsV20zSo6/",
+   "handle": "edeka_fedele",
+   "mechanik": "Zweiteiliger Hook: erst die Beobachtung \"Wenn alle merken, dass ...\" (Reel, 9,51x des eigenen Medians), dann die ruhige Auflösung \"Wir? Bleiben ganz entspannt.\", die sich auf den Berliner Markt-Alltag übertragen lässt.",
+   "botschaft": "frequenz"
+  },
+  {
+   "url": "https://www.instagram.com/p/DhDCfLIRWmc/",
+   "handle": "ecenter_schuettorf",
+   "mechanik": "Speichern-Hook (\"Speichern, bevor ...\") mit Listenversprechen \"3 Fehler\" und einer Kommentarfrage als Abschluss (Reel, 8,78x des eigenen Medians), übertragbar auf Theke und Frische.",
+   "botschaft": "frische"
+  },
+  {
+   "url": "https://www.instagram.com/p/DgMusfvOTuP/",
+   "handle": "edekalippstadt",
+   "mechanik": "POV-Hook \"POV: Man wollte nur einkaufen und bekommt an der Kasse direkt ...\" mit gerufenem Opener in Großbuchstaben (Reel, 8,0x des eigenen Medians), als KI-Video mit Figuren umsetzbar.",
+   "botschaft": "frequenz"
+  },
+  {
+   "url": "https://www.instagram.com/p/DhH72_CRiE-/",
+   "handle": "edekasuedbayern",
+   "mechanik": "Duell-Titel \"A vs. B, wer hat mehr auf Lager?\" als Zuruf-Challenge (Reel, 9,79x des eigenen Medians) mit Kommentar-CTA \"Welche Kategorie wäre euer Heimspiel? 👇\", übertragbar auf Markt-Team gegen Markt-Team; [klären: wer in Berlin antritt].",
+   "botschaft": "frequenz"
+  }
+ ],
+ "erkenntnisse": [
+  {
+   "text": "Humor und Team-Alltag waren die Gewinner: die beiden Humor-Beiträge lagen bei 8,72x und 1,79x, die Beiträge zu Rezept (1,08x) und ohne Themenzuordnung (0,56x) lagen darunter. Das ist nur eine Woche mit 4 Beiträgen, also als Hinweis zu lesen, nicht als Regel.",
+   "botschaft": "frequenz"
+  },
+  {
+   "text": "Frische ist die schwächste Botschaft: 13 Beiträge liegen im Schnitt bei nur 0,44x des Medians. Die Daten nennen keinen Grund. Als Test bietet sich an, Frische mit einer Hook-Struktur wie \"3 Fehler\" (siehe Schüttorf) zu verpacken.",
+   "botschaft": "frische"
+  },
+  {
+   "text": "Region liegt mit 2,31x über der Schwelle, aber es sind nur 2 Beiträge. Für ein Urteil braucht es mehr Beiträge mit Herkunft als Beweis, [klären: welche Lieferanten und Quellen für Berlin freigegeben sind].",
+   "botschaft": "region"
+  },
+  {
+   "text": "Die App kommt kaum vor: 2 Beiträge liegen bei 0,69x, und von 542 Kommentaren sind nur 1 dem Thema App/Angebote zugeordnet. Kein Inhalt führt bisher erkennbar in die App; [klären: welche App-Funktion als Erstes gezeigt werden soll].",
+   "botschaft": "app"
+  },
+  {
+   "text": "Reels tragen das Konto: der Reel-Median liegt bei 26,5 (1,36x, 6 Beiträge), Karussell bei 18 (0,92x), Einzelbild bei 16 (0,82x), alle drei belastbar. Der Wochenbestwert war trotzdem ein Karussell, das Format allein erklärt es also nicht.",
+   "botschaft": "frequenz"
+  }
+ ],
+ "post_ideen_aus_kommentaren": [
+  "Rezept/Idee (52 Kommentare): ein Rezept-Post aus den Wünschen der Community; [klären: Kommentarwortlaut ziehen, die Daten enthalten nur die Anzahl].",
+  "Produkt/Qualität (41 Kommentare): ein Frische-Dreh am Markt, der die genannten Produkte zeigt; [klären: welche Produkte in den Kommentaren genannt werden].",
+  "Markt/Service (68 Kommentare): ein Service-Post für den Markt, z. B. Hinweis auf Öffnungszeiten zum Jahreswechsel; [klären: Öffnungszeiten und Wortlaut der Fragen]. Offene Fragen gibt es laut Daten keine (0)."
+ ],
+ "nominiert": {
+  "name": "3 Fehler, die ...: Theken-Tipp zum Speichern",
+  "quelle_url": "https://www.instagram.com/p/DhDCfLIRWmc/",
+  "rezept": [
+   [
+    "0 bis 2 Sek",
+    "Hook als Text im Bild: \"Speichern, bevor ...\" mit einem echten Produkt aus Theke oder Obst & Gemüse im Markt gedreht"
+   ],
+   [
+    "2 bis 20 Sek",
+    "Drei Fehler nacheinander, je ein Schnitt, Zahl 1, 2, 3 eingeblendet, Hände und Produkt im Bild; [klären: Fachaussagen vom Theken-Team freigeben lassen]"
+   ],
+   [
+    "20 bis 25 Sek",
+    "Auflösung: so gelingt es richtig, fertiges Ergebnis im Bild"
+   ],
+   [
+    "Caption",
+    "Kommentarfrage am Ende: \"Welcher Fehler ist euch schon mal passiert? 👇\""
+   ]
+  ],
+  "warum": "Der Reel von ecenter_schuettorf erreichte 8,78x des eigenen Medians, und die Mechanik (Speichern-Hook, Liste, Kommentarfrage) passt zu Frische, der schwächsten Botschaft von @edeka.berlin (0,44x). Die Sekundenangaben sind ein Vorschlag; [klären: Schnittrhythmus am Original prüfen und Produktthema für Januar festlegen]. Übernommen wird nur die Mechanik, kein Inhalt."
+ },
+ "_modell": "anthropic/claude-sonnet-5.5",
+ "woche": "2026-12-21",
+ "erstellt": "2026-12-25T17:50"
+}

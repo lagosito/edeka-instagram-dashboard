@@ -123,7 +123,35 @@
    "warum": "9,91x des eigenen Medians beim stärksten Referenzbeitrag, und die Mechanik ist ohne Inhalt übertragbar: Gegensatz-Hook in Sekunde eins, Häkchen-Liste als Beweis, Ausgang in die App.",
    "status": "kandidat",
    "getestet": []
+  },
+  {
+   "id": "kandidat-3-fehler-die-theken-tipp-zum-speichern",
+   "regal": "testen",
+   "name": "3 Fehler, die ...: Theken-Tipp zum Speichern",
+   "herkunft": "Wochencheck 2026-12-21",
+   "quelle": "https://www.instagram.com/p/DhDCfLIRWmc/",
+   "rezept": [
+    [
+     "0 bis 2 Sek",
+     "Hook als Text im Bild: \"Speichern, bevor ...\" mit einem echten Produkt aus Theke oder Obst & Gemüse im Markt gedreht"
+    ],
+    [
+     "2 bis 20 Sek",
+     "Drei Fehler nacheinander, je ein Schnitt, Zahl 1, 2, 3 eingeblendet, Hände und Produkt im Bild; [klären: Fachaussagen vom Theken-Team freigeben lassen]"
+    ],
+    [
+     "20 bis 25 Sek",
+     "Auflösung: so gelingt es richtig, fertiges Ergebnis im Bild"
+    ],
+    [
+     "Caption",
+     "Kommentarfrage am Ende: \"Welcher Fehler ist euch schon mal passiert? 👇\""
+    ]
+   ],
+   "warum": "Der Reel von ecenter_schuettorf erreichte 8,78x des eigenen Medians, und die Mechanik (Speichern-Hook, Liste, Kommentarfrage) passt zu Frische, der schwächsten Botschaft von @edeka.berlin (0,44x). Die Sekundenangaben sind ein Vorschlag; [klären: Schnittrhythmus am Original prüfen und Produktthema für Januar festlegen]. Übernommen wird nur die Mechanik, kein Inhalt.",
+   "status": "kandidat",
+   "getestet": []
   }
  ],
- "aktualisiert": "2026-12-25T18:29"
+ "aktualisiert": "2026-12-25T17:50"
 }

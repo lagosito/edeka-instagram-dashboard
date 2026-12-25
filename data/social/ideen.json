@@ -1343,6 +1343,172 @@
    ],
    "archiv": [],
    "verworfen_titel": []
+  },
+  "2026-W53": {
+   "von": "2026-12-28",
+   "bis": "2027-01-03",
+   "erstellt": "2026-12-25T17:52",
+   "modell": "anthropic/claude-sonnet-5.5",
+   "fokus": "",
+   "ideen": [
+    {
+     "titel": "Silvester-Theke: 3 Fehler beim Raclette",
+     "konzept": "frischetheke",
+     "botschaft": "frische",
+     "kanal": "reel",
+     "tag": "2026-12-29",
+     "hook": "Speichern, bevor das Raclette startet",
+     "mechanik": "Mechanik aus dem Schüttorf-Reel: Speichern-Hook, drei Fehler mit eingeblendeter Zahl, je ein Schnitt, Hände und Produkt im Bild, dann die richtige Lösung. Gedreht an der Frischetheke mit Käse und Aufschnitt. Ergänzt das Raclette-Karussell vom selben Tag, ohne es zu doppeln. Kommentarfrage am Ende.",
+     "caption": "Speichern, bevor das Raclette startet 🧀\n\nDrei Fehler, die dir am Silvesterabend passieren können. Und wie es besser geht.\n\nWelcher ist dir schon mal passiert? 👇\n\n#edekaberlin #raclette",
+     "warum": "Frische liegt mit 0,44x am schwächsten, und die Speichern-Mechanik aus Schüttorf erreichte 8,78x des eigenen Medians.",
+     "produktion": "dreh",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Fachaussagen vom Theken-Team freigeben lassen",
+      "Welche Theken-Produkte gezeigt werden"
+     ],
+     "id": "idee-202612251752-1",
+     "status": "offen"
+    },
+    {
+     "titel": "Silvester-Trauben: 12 Stück um Mitternacht",
+     "konzept": "artikel",
+     "botschaft": "frische",
+     "kanal": "tiktok",
+     "tag": "2026-12-30",
+     "hook": "12 Trauben, 12 Wünsche. Frisch gewaschen?",
+     "mechanik": "Echter Dreh am Obst-und-Gemüse-Stand: Hände greifen die roten, kernlosen Tafeltrauben, zwölf schnelle Schnitte, Zahl eingeblendet. Am Ende der Artikel der Woche mit Preis als Einblendung. Kein Preisvergleich, nur der Artikelpreis.",
+     "caption": "12 Trauben, 12 Wünsche 🍇\n\nGUT&GÜNSTIG Tafeltrauben rot, kernlos 500g: 1,99 € (App-Preis 1,49 €), diese Woche bei uns im Markt.\n\n#edekaberlin",
+     "warum": "Artikel der Woche mit Trauben (App 1,49, statt 2,49) liefert die Silvester-Tradition als Frische-Beweis im Feed.",
+     "produktion": "dreh",
+     "aufwand": "klein",
+     "klaeren": [
+      "Ob die Silvester-Traubentradition im Ton von EDEKA Berlin passt",
+      "Preisangabe nach Freigabe prüfen"
+     ],
+     "id": "idee-202612251752-2",
+     "status": "offen"
+    },
+    {
+     "titel": "POV: Nur kurz Sekt holen",
+     "konzept": "jonahmohma",
+     "botschaft": "frequenz",
+     "kanal": "reel",
+     "tag": "2026-12-31",
+     "hook": "POV: Du holst nur kurz Sekt",
+     "mechanik": "Humor im Berliner Ton nach der POV-Mechanik aus Lippstadt, mit gerufenem Opener in Caps. Eine Figur geht am Silvestertag in den Markt und kommt mit vollem Wagen raus. Umsetzung als KI-Video mit dynamischer Kamera, falls Jonahmohma nicht verfügbar ist; die Zusammenarbeit ist noch offen.",
+     "caption": "POV: Du holst nur kurz Sekt 🍾\n\nUnd dann steht da noch das Raclette. Und die Chips. Und.\n\n#edekaberlin",
+     "warum": "Humor/Team erreichte 2,31x, das Humor-Karussell vom 22.12. sogar 8,72x des eigenen Medians.",
+     "produktion": "ki-video",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Ob und wann Jonahmohma mitwirkt",
+      "Start der Creator-Zusammenarbeit",
+      "Ob das Reel neben dem Teaser-Reel am 31.12. passt"
+     ],
+     "id": "idee-202612251752-3",
+     "status": "offen"
+    },
+    {
+     "titel": "Neujahrsvorsatz: Wir rechnen ab",
+     "konzept": "Jahresstart 2027",
+     "botschaft": "frequenz",
+     "kanal": "reel",
+     "tag": "2027-01-01",
+     "hook": "Unser Neujahrsvorsatz: Günstiger woanders?",
+     "mechanik": "Auflösung des Teasers vom 31.12. als Neujahrsvorsatz. Text im Bild, ruhiger Markt-Dreh, Claim „Günstiger woanders? Glauben wir nicht.“ Es wird nur angekündigt, dass ab nächster Woche nachgerechnet wird, ohne Zahlen. Signatur „Glaubst du nicht? Rechne nach.“",
+     "caption": "Unser Neujahrsvorsatz: Günstiger woanders? Glauben wir nicht.\n\nGlaubst du nicht? Rechne nach.\n\n#edekaberlin",
+     "warum": "Die Kampagne Jahresstart startet am 01.01. und der Teaser sieht die Auflösung an Neujahr vor.",
+     "produktion": "dreh",
+     "aufwand": "klein",
+     "klaeren": [
+      "Quelle für die 99 Prozent Preisgleichheit fehlt, daher keine Zahl in diesem Post",
+      "Öffnungszeiten am 01.01."
+     ],
+     "id": "idee-202612251752-4",
+     "status": "offen"
+    },
+    {
+     "titel": "Neujahrs-Story: Dein App-Start ins Jahr",
+     "konzept": "preisschreck",
+     "botschaft": "app",
+     "kanal": "story",
+     "tag": "2027-01-02",
+     "hook": "Die App erschreckt jeden Preis",
+     "mechanik": "Story im Format 1080x1920 mit der EDEKA App als Figur aus Preisschreck. Ein Gedanke pro Frame, letzter Frame mit einem CTA: „Jetzt App 📱 herunterladen - Link in der BIO!“ Der App-Preis kommt nur als Bonus vor, nie als Argument.",
+     "caption": "Jetzt App 📱 herunterladen - Link in der BIO!",
+     "warum": "Die App kommt kaum vor (2 Beiträge, 0,69x; 1 von 542 Kommentaren), die Botschaft braucht einen klaren Einstieg.",
+     "produktion": "design",
+     "aufwand": "klein",
+     "klaeren": [
+      "Welche App-Funktion zuerst gezeigt wird",
+      "Figurenlook der App-Figur aus Playpoint-Konzept"
+     ],
+     "id": "idee-202612251752-5",
+     "status": "offen"
+    },
+    {
+     "titel": "Gesund starten: 3 Fehler bei Obst und Gemüse",
+     "konzept": "Jahresstart 2027",
+     "botschaft": "frische",
+     "kanal": "reel",
+     "tag": "2027-01-02",
+     "hook": "Speichern, bevor du Gemüse kaufst",
+     "mechanik": "Mechanik Speichern-Hook mit Liste, gedreht am Obst-und-Gemüse-Stand, drei Tipps mit eingeblendeter Zahl. Passt zum gesunden Jahresstart. Kommentarfrage am Ende.",
+     "caption": "Speichern, bevor du Gemüse kaufst 🥦\n\nDrei Dinge, auf die du beim Einkauf achten kannst.\n\nWas steht bei dir im Januar auf dem Plan? 👇\n\n#edekaberlin",
+     "warum": "Gesund/Bio/Protein lag mit 0,41x unter dem Median, die Speichern-Mechanik aus Schüttorf mit 8,78x als Test.",
+     "produktion": "dreh",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Fachaussagen vom Obst-und-Gemüse-Team freigeben lassen",
+      "Tipps inhaltlich festlegen"
+     ],
+     "id": "idee-202612251752-6",
+     "status": "offen"
+    },
+    {
+     "titel": "Wer hat mehr auf Lager? Markt gegen Markt",
+     "konzept": "Jahresstart 2027",
+     "botschaft": "region",
+     "kanal": "reel",
+     "tag": "2027-01-03",
+     "hook": "Markt A vs. Markt B: Wer hat mehr?",
+     "mechanik": "Duell-Mechanik aus Südbayern: zwei Berliner Märkte treten in einer Kategorie an, etwa Berliner Lieferanten im Regal. Echter Dreh, Zuruf-Challenge, Kommentar-CTA. Die Herkunft dient als Beweis für Qualität.",
+     "caption": "Wer hat mehr Berlin im Regal? 💛\n\nWelche Kategorie wäre euer Heimspiel? 👇\n\n#edekaberlin",
+     "warum": "Region liegt mit 2,31x über der Schwelle (nur 2 Beiträge), die Duell-Mechanik erreichte 9,79x.",
+     "produktion": "dreh",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Welche Märkte antreten",
+      "Welche Lieferanten und Quellen für Berlin freigegeben sind"
+     ],
+     "id": "idee-202612251752-7",
+     "status": "offen"
+    },
+    {
+     "titel": "Gewinnspiel-Teaser: 100 Gutscheine",
+     "konzept": "gutscheine",
+     "botschaft": "app",
+     "kanal": "story",
+     "tag": "2027-01-03",
+     "hook": "100 Gutscheine warten auf dich",
+     "mechanik": "Story-Teaser mit Countdown-Optik im Design 1080x1920, der in die EDEKA App führt. Verteilung und Teilnahme sind noch offen, deshalb nur die Ankündigung ohne Datum und ohne Bedingungen.",
+     "caption": "100 Gutscheine à 100 €. Mehr dazu in der App 📱\n\n[klären: Teilnahmebedingungen]",
+     "warum": "Gewinnspiele erreichten 2,92x des eigenen Medians und liefern einen Grund, die App zu öffnen.",
+     "produktion": "design",
+     "aufwand": "klein",
+     "klaeren": [
+      "Teilnahmebedingungen",
+      "Mechanik für Verteilung und Bewerbung",
+      "Startdatum der Aktion",
+      "Freigabe für die Ankündigung"
+     ],
+     "id": "idee-202612251752-8",
+     "status": "offen"
+    }
+   ],
+   "archiv": [],
+   "verworfen_titel": []
   }
  },
  "konzepte": [

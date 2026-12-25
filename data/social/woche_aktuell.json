@@ -1,112 +1,88 @@
 {
- "kernsatz": "Zwei Reels tragen die Woche: der Casting-Aufruf holt 75 Messwerte, also 2,27x des Medians von 33, der Angebots-Reel nur 7 (0,21x), während Reels insgesamt mit Median 62,5 bei 1,89x liegen und Einzelbild mit 16 bei 0,48x.",
+ "kernsatz": "Das Humor-Karussell vom 22.12. erreichte 170 Likes und Kommentare, das 8,72-Fache des normalen Werts von 19,5, und trug damit die Woche, in der die anderen drei Beiträge zwischen 0,56x und 1,79x lagen.",
  "eigen": [
   {
-   "url": "https://www.instagram.com/p/DgxcIjxAvj6/",
-   "warum": "Ein Beteiligungsaufruf mit klarer Rolle (Gesicht der Kampagne) statt Produkt, bei Gewinnspielen nur über Likes gemessen, reicht trotzdem für 75 und damit 2,27x des Medians."
-  },
-  {
-   "url": "https://www.instagram.com/p/Dg0N0wBJHxy/",
-   "warum": "Angebots-Reel ohne Preis oder Nutzen im Hook, nur mit der allgemeinen Zeile für Kochfans, landet mit 7 Messwerten bei 0,21x und damit unter einem Zehntel des Reel-Medians von 62,5."
+   "url": "https://www.instagram.com/p/DhPafjclKq3/",
+   "warum": "Wahrscheinlich trägt der Alltagshumor im Berliner Ton (\"wa\", \"is\") über wegfliegendes Geld kurz vor Weihnachten, nicht das Format, denn der Karussell-Median liegt nur bei 0,92x; [klären: Slide-Inhalte prüfen, die Daten zeigen nur den Caption-Anfang]."
   }
  ],
  "mechaniken": [
   {
-   "url": "https://www.instagram.com/p/Df5QrBNqebt/",
-   "handle": "edeka.hessenring",
-   "mechanik": "Hook als Gegensatzpaar in Sekunde eins, danach im Text eine Häkchen-Liste, ein Produkt pro Zeile, als Beweisliste statt als Fließtext.",
-   "botschaft": "frische"
-  },
-  {
-   "url": "https://www.instagram.com/p/Df42apuNP1H/",
-   "handle": "edekavogt",
-   "mechanik": "Dank an den Ort beim Namen nennen und im selben Clip den nächsten Termin mit Datum und Ort nachschieben, als feste Serien-Signatur.",
-   "botschaft": "region"
-  },
-  {
-   "url": "https://www.instagram.com/p/Df-EhIroX0t/",
-   "handle": "edeka_huber",
-   "mechanik": "Pointe in den ersten zwei Sekunden, eine Person, ein Ort, und der Chef als wiederkehrender Gag, der ohne Erklärung funktioniert.",
+   "url": "https://www.instagram.com/p/DhKsV20zSo6/",
+   "handle": "edeka_fedele",
+   "mechanik": "Zweiteiliger Hook: erst die Beobachtung \"Wenn alle merken, dass ...\" (Reel, 9,51x des eigenen Medians), dann die ruhige Auflösung \"Wir? Bleiben ganz entspannt.\", die sich auf den Berliner Markt-Alltag übertragen lässt.",
    "botschaft": "frequenz"
   },
   {
-   "url": "https://www.instagram.com/p/DgwydJfm27F/",
-   "handle": "dein.edeka.schubert",
-   "mechanik": "Karussell mit Gesichtern aus mehreren Abteilungen und je einem Begriff pro Slide, der wörtlich aus dem Workshop kommt.",
-   "botschaft": "frequenz"
-  },
-  {
-   "url": "https://www.instagram.com/p/Dgw3_I9AcxA/",
-   "handle": "ecenter_fabig_bueckeburg",
-   "mechanik": "Auszeichnung als Beweis: Team vor der Theke, Urkunde im Bild, Dank an die Menschen statt an das Produkt.",
+   "url": "https://www.instagram.com/p/DhDCfLIRWmc/",
+   "handle": "ecenter_schuettorf",
+   "mechanik": "Speichern-Hook (\"Speichern, bevor ...\") mit Listenversprechen \"3 Fehler\" und einer Kommentarfrage als Abschluss (Reel, 8,78x des eigenen Medians), übertragbar auf Theke und Frische.",
    "botschaft": "frische"
   },
   {
-   "url": "https://www.instagram.com/reel/DgzW8V_Pt2-/",
-   "handle": "migros",
-   "mechanik": "Wiederkehrende Figur mit Spitznamen und identischem Aufbau, damit das Publikum die Serie nach zwei Sekunden erkennt.",
+   "url": "https://www.instagram.com/p/DgMusfvOTuP/",
+   "handle": "edekalippstadt",
+   "mechanik": "POV-Hook \"POV: Man wollte nur einkaufen und bekommt an der Kasse direkt ...\" mit gerufenem Opener in Großbuchstaben (Reel, 8,0x des eigenen Medians), als KI-Video mit Figuren umsetzbar.",
+   "botschaft": "frequenz"
+  },
+  {
+   "url": "https://www.instagram.com/p/DhH72_CRiE-/",
+   "handle": "edekasuedbayern",
+   "mechanik": "Duell-Titel \"A vs. B, wer hat mehr auf Lager?\" als Zuruf-Challenge (Reel, 9,79x des eigenen Medians) mit Kommentar-CTA \"Welche Kategorie wäre euer Heimspiel? 👇\", übertragbar auf Markt-Team gegen Markt-Team; [klären: wer in Berlin antritt].",
    "botschaft": "frequenz"
   }
  ],
  "erkenntnisse": [
   {
-   "text": "Reels sind der Motor der Woche: 6 Beiträge, Median 62,5, das sind 1,89x, während Einzelbild auf 16 (0,48x) und Karussell auf 13 (0,39x) kommen.",
+   "text": "Humor und Team-Alltag waren die Gewinner: die beiden Humor-Beiträge lagen bei 8,72x und 1,79x, die Beiträge zu Rezept (1,08x) und ohne Themenzuordnung (0,56x) lagen darunter. Das ist nur eine Woche mit 4 Beiträgen, also als Hinweis zu lesen, nicht als Regel.",
    "botschaft": "frequenz"
   },
   {
-   "text": "region ist die stärkste Botschaft pro Beitrag (1,36x bei nur 2 Beiträgen) und wird am seltensten bespielt, hier liegt der günstigste Hebel.",
-   "botschaft": "region"
-  },
-  {
-   "text": "app ist mit 0,32x bei 2 Beiträgen die schwächste Botschaft, und von 246 Kommentaren zielen nur 1 auf die App und 2 auf den Preis.",
-   "botschaft": "app"
-  },
-  {
-   "text": "frische ist mit 13 Beiträgen die meistbespielte Botschaft, steht aber nur bei 0,53x, Menge ersetzt hier keinen sichtbaren Beweis.",
+   "text": "Frische ist die schwächste Botschaft: 13 Beiträge liegen im Schnitt bei nur 0,44x des Medians. Die Daten nennen keinen Grund. Als Test bietet sich an, Frische mit einer Hook-Struktur wie \"3 Fehler\" (siehe Schüttorf) zu verpacken.",
    "botschaft": "frische"
   },
   {
-   "text": "Lob für Content (56) und Markt/Service (32) liegen vor Produkt/Qualität (30): die Leute reagieren auf Menschen und Abläufe, nicht auf Sortiment.",
+   "text": "Region liegt mit 2,31x über der Schwelle, aber es sind nur 2 Beiträge. Für ein Urteil braucht es mehr Beiträge mit Herkunft als Beweis, [klären: welche Lieferanten und Quellen für Berlin freigegeben sind].",
+   "botschaft": "region"
+  },
+  {
+   "text": "Die App kommt kaum vor: 2 Beiträge liegen bei 0,69x, und von 542 Kommentaren sind nur 1 dem Thema App/Angebote zugeordnet. Kein Inhalt führt bisher erkennbar in die App; [klären: welche App-Funktion als Erstes gezeigt werden soll].",
+   "botschaft": "app"
+  },
+  {
+   "text": "Reels tragen das Konto: der Reel-Median liegt bei 26,5 (1,36x, 6 Beiträge), Karussell bei 18 (0,92x), Einzelbild bei 16 (0,82x), alle drei belastbar. Der Wochenbestwert war trotzdem ein Karussell, das Format allein erklärt es also nicht.",
    "botschaft": "frequenz"
   }
  ],
  "post_ideen_aus_kommentaren": [
-  "Fragt-uns-Reel: die 32 Markt/Service-Kommentare als Aufhänger, das Team antwortet vor der Kamera im Markt [klären: welche Märkte und welche konkreten Fragen]",
-  "Theken-Slide aus den 30 Produkt/Qualität-Kommentaren, Herkunft am Tresen zeigen und die Antwort in die EDEKA App weiterführen [klären: Lieferant und Freigabe]",
-  "10-Euro-Rezept aus den 10 Rezept/Idee-Kommentaren bauen, das Format ist im Konto bereits eingeführt [klären: Rezept und belegte Preise]"
+  "Rezept/Idee (52 Kommentare): ein Rezept-Post aus den Wünschen der Community; [klären: Kommentarwortlaut ziehen, die Daten enthalten nur die Anzahl].",
+  "Produkt/Qualität (41 Kommentare): ein Frische-Dreh am Markt, der die genannten Produkte zeigt; [klären: welche Produkte in den Kommentaren genannt werden].",
+  "Markt/Service (68 Kommentare): ein Service-Post für den Markt, z. B. Hinweis auf Öffnungszeiten zum Jahreswechsel; [klären: Öffnungszeiten und Wortlaut der Fragen]. Offene Fragen gibt es laut Daten keine (0)."
  ],
  "nominiert": {
-  "name": "Kompetenz-Treffen",
-  "quelle_url": "https://www.instagram.com/p/Df5QrBNqebt/",
+  "name": "3 Fehler, die ...: Theken-Tipp zum Speichern",
+  "quelle_url": "https://www.instagram.com/p/DhDCfLIRWmc/",
   "rezept": [
    [
-    "0 bis 2 s",
-    "Nahaufnahme vom Produkt auf dem Grill, Hook als Gegensatzpaar eingeblendet, kein Sprecher"
+    "0 bis 2 Sek",
+    "Hook als Text im Bild: \"Speichern, bevor ...\" mit einem echten Produkt aus Theke oder Obst & Gemüse im Markt gedreht"
    ],
    [
-    "2 bis 5 s",
-    "Hände im Bild, Schnitt und Hitze hörbar, zwei harte Schnitte"
+    "2 bis 20 Sek",
+    "Drei Fehler nacheinander, je ein Schnitt, Zahl 1, 2, 3 eingeblendet, Hände und Produkt im Bild; [klären: Fachaussagen vom Theken-Team freigeben lassen]"
    ],
    [
-    "5 bis 9 s",
-    "Gastgeber und Team im Bild, kurzer O-Ton [klären: O-Ton und Freigabe]"
+    "20 bis 25 Sek",
+    "Auflösung: so gelingt es richtig, fertiges Ergebnis im Bild"
    ],
    [
-    "9 bis 14 s",
-    "Häkchen-Liste, pro Sekunde ein Produkt eingeblendet, maximal drei Wörter je Zeile"
-   ],
-   [
-    "14 bis 18 s",
-    "Gruppenmoment am Tisch, Genuss statt Erklärung"
-   ],
-   [
-    "18 bis 20 s",
-    "Endbild mit Standort und Hinweis in die EDEKA App"
+    "Caption",
+    "Kommentarfrage am Ende: \"Welcher Fehler ist euch schon mal passiert? 👇\""
    ]
   ],
-  "warum": "9,91x des eigenen Medians beim stärksten Referenzbeitrag, und die Mechanik ist ohne Inhalt übertragbar: Gegensatz-Hook in Sekunde eins, Häkchen-Liste als Beweis, Ausgang in die App."
+  "warum": "Der Reel von ecenter_schuettorf erreichte 8,78x des eigenen Medians, und die Mechanik (Speichern-Hook, Liste, Kommentarfrage) passt zu Frische, der schwächsten Botschaft von @edeka.berlin (0,44x). Die Sekundenangaben sind ein Vorschlag; [klären: Schnittrhythmus am Original prüfen und Produktthema für Januar festlegen]. Übernommen wird nur die Mechanik, kein Inhalt."
  },
  "_modell": "anthropic/claude-sonnet-5.5",
- "woche": "2026-12-14",
- "erstellt": "2026-12-14T22:36"
+ "woche": "2026-12-21",
+ "erstellt": "2026-12-25T17:50"
 }
