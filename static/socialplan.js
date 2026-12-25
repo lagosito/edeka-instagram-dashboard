@@ -4,6 +4,7 @@
 (function(){
   var CSS = ''
   + '#sp .sp-big{font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-1px;margin:4px 0 18px;max-width:900px}'
+  + '#sp .tm-kl{margin-top:12px;display:grid;gap:6px}#sp .tm-kz{background:#fff;border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}#sp .tm-kz small{display:block;color:#6E6A60;font-size:13px}#sp .tm-kz p{margin:4px 0 0}#sp .tm-kz button{border:1px solid #16150F;background:#fff;color:#16150F;border-radius:999px;padding:8px 14px;min-height:38px;font:600 13px/1.2 inherit;font-family:inherit;cursor:pointer}#sp .tm-st{justify-self:start;font-size:12px;font-weight:600;border-radius:999px;padding:5px 10px;background:#E9EEFF;color:#1D45C4}#sp .tm-st.aend{background:#FFE9C7;color:#7A4B00}#sp .tm-st.ok{background:#D9F3E9;color:#0B6B4F}@media(max-width:640px){#sp .tm-kz{grid-template-columns:minmax(0,1fr) auto}#sp .tm-st{grid-column:1/-1}}'
   + '#sp .sp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}'
   + '#sp .sp-st{background:rgba(255,255,255,.14);border-radius:12px;padding:12px 14px}'
   + '#sp .sp-st b{display:block;font-size:26px;letter-spacing:-.5px}#sp .sp-st span{font-size:13px;opacity:.9;line-height:1.35;display:block}'
@@ -44,7 +45,7 @@
   + '#sp .sp-feed .ig-t.vor{background:color-mix(in srgb,var(--b) 10%,#fff);outline:2px dashed var(--b);outline-offset:-4px;cursor:default}'
   + '#sp .sp-feed .ig-t.vor.has .ig-pl{background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff}'
   + '#sp .sp-feed .ig-t.vor .ig-dt{background:#16150F}'
-  + '@media(max-width:640px){#sp>.rp-fold>summary{flex-wrap:wrap}#sp>.rp-fold>summary h3{max-width:calc(100% - 50px);overflow-wrap:anywhere}#sp>.rp-fold>summary .sm{white-space:normal}}@media(max-width:1100px){#sp .sp-split{grid-template-columns:1fr}#sp .sp-feed{position:static;max-height:none}}'
+  + '@media(max-width:640px){#sp .rp-fold>summary{flex-wrap:wrap}#sp .rp-fold>summary h3{max-width:calc(100% - 50px);overflow-wrap:anywhere}#sp .rp-fold>summary .sm{white-space:normal}}@media(max-width:1100px){#sp .sp-split{grid-template-columns:1fr}#sp .sp-feed{position:static;max-height:none}}'
   + '#sp .sp-fl{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}#sp .sp-fl button{font:inherit;font-size:13px;font-weight:600;border:0;border-radius:999px;padding:7px 13px;background:#fff;color:#3E3B33;cursor:pointer;min-height:36px}'
   + '#sp .sp-fl button.on{background:#16150F;color:#fff}#sp .sp-fl button:focus-visible{outline:3px solid #2A60FF;outline-offset:2px}'
   + '#sp .sp-ideen{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}'
@@ -107,29 +108,32 @@
        25.12.2026: Diese Woche, Format zum Testen, Monatsvorschlag und Markenstimme sind zurück, zugeklappt und nur im Team
        (die Kundenansicht baut diesen Tab gar nicht auf). */
     /* 18.12.2026 (Skizze): oben Format-Ideen als Themen mit je zwei Videos, darunter die Ideen-Werkstatt zugeklappt. */
-    var h='<details class="card span6 rp-fold" open><summary><span class="cv" aria-hidden="true">›</span><h3>Format-Ideen</h3><span class="sm">Videos, noch nicht geplant</span></summary><div id="spfmt"></div></details>';
-    h+='<details class="card span6 rp-fold"><summary><span class="cv" aria-hidden="true">›</span><h3>Ideen-Werkstatt: automatisch erzeugte Ideen</h3><span class="sm">jede Woche neu, von der KI</span></summary><div id="spideen"></div></details>';
+    var h='<div class="tm-p" id="tm-kunde"></div>'+'<details class="card span6 rp-fold" open><summary><span class="cv" aria-hidden="true">›</span><h3>Format-Ideen</h3><span class="sm">Videos, noch nicht geplant</span></summary><div id="spfmt"></div></details>';
+    h+='<details class="card span6 rp-fold"><summary><span class="cv" aria-hidden="true">›</span><h3>Automatisch erzeugte Ideen</h3><span class="sm">jede Woche neu, von der KI</span></summary><div id="spideen"></div></details>';
     function fold(t,sm,body){return '<details class="card span6 rp-fold"><summary><span class="cv" aria-hidden="true">›</span><h3>'+t+'</h3>'+(sm?'<span class="sm">'+sm+'</span>':'')+'</summary>'+body+'</details>'}
-    if(ohneA){el.innerHTML=h;ideenRender();themenRender();return}
-    h+=wocheHtml(a,w,fold);
+    function put(id,x){var p=document.getElementById(id);if(p)p.innerHTML=x}
+    if(ohneA){el.innerHTML=h;kundeRender();ideenRender();themenRender();return}
+    /* Analyse = eigene Zahlen, Wettbewerb = alles von außen (25.12.2026). In den Ideen bleibt nur, was wir produzieren. */
+    put('tm-woche',wocheHtml(a,w,fold).replace('rp-fold"','rp-fold" open'));
     var wi=a.wirkt||{};
-    h+=fold('Was wirkt','Format · Tageszeit · Thema','<p class="hint">Balken = Vielfaches eines normalen Beitrags, Strich = normal. Blau = mindestens 1,5x. Grau = zu wenige Beiträge für eine Aussage.</p>'
+    put('tm-wirkt',fold('Was bei @edeka.berlin wirkt','Format · Tageszeit · Thema','<p class="hint">Balken = Vielfaches eines normalen Beitrags, Strich = normal. Blau = mindestens 1,5x. Grau = zu wenige Beiträge für eine Aussage.</p>'
       +'<div class="sp-cols"><div><h4>Format</h4>'+bars(wi.format||[])+'<h4>Tageszeit</h4>'+bars(wi.tageszeit||[])+'</div><div><h4>Thema</h4>'+bars(wi.thema||[],5)
-      +((wi.caption&&wi.caption.length)?'<h4>Caption</h4>'+bars(wi.caption,4):'')+'</div></div>');
+      +((wi.caption&&wi.caption.length)?'<h4>Caption</h4>'+bars(wi.caption,4):'')+'</div></div>'));
     var bb=(a.botschaften||[]).map(function(b){return {gruppe:(BO[b.botschaft]||[b.botschaft])[0],multiple:b.multiple,beitraege:b.beitraege,belastbar:b.beitraege>=2}});
-    h+=fold('Botschaften 2027','letzte 90 Tage','<p class="hint">Wie oft jede Botschaft in den letzten 90 Tagen vorkam und wie sie lief. Automatisch zugeordnet; '+num(a.ohne_botschaft)+' Beiträge ohne klare Botschaft.</p>'+bars(bb));
+    put('tm-bo',fold('Botschaften 2027','letzte 90 Tage','<p class="hint">Wie oft jede Botschaft in den letzten 90 Tagen vorkam und wie sie lief. Automatisch zugeordnet; '+num(a.ohne_botschaft)+' Beiträge ohne klare Botschaft.</p>'+bars(bb)));
     var mech={}; ((w&&w.mechaniken)||[]).forEach(function(m){mech[m.url]=m.mechanik});
     var MM=(MECH&&MECH.mechaniken)||{}; Object.keys(MM).forEach(function(u){mech[u]=MM[u].mechanik});
     var refs=a.referenz||[];
-    h+=fold('Bei anderen abschauen',refs.length?Math.min(refs.length,12)+' Beispiele':'','<p class="hint">Beiträge anderer Konten, die für ihre Verhältnisse stark waren. Im blauen Feld steht, was wir uns abschauen können, abgeleitet aus Text und Format des Beitrags. Übernommen wird nur die Machart, nie Inhalt oder Bilder.</p><div class="sp-refs">'
+    put('tm-refs',fold('Bei anderen abschauen',refs.length?Math.min(refs.length,12)+' Beispiele':'','<p class="hint">Beiträge anderer Konten, die für ihre Verhältnisse stark waren. Im blauen Feld steht, was wir uns abschauen können, abgeleitet aus Text und Format des Beitrags. Übernommen wird nur die Machart, nie Inhalt oder Bilder.</p><div class="sp-refs">'
       +refs.slice(0,12).map(function(r){return '<div class="sp-ref"><div class="hd"><b>@'+esc(r.handle)+'</b><span class="sp-chip'+(r.multiple?' blue':'')+'">'+(r.multiple?xs(r.multiple)+' ihr Normal':esc(r.gruppe))+'</span></div>'
         +'<span>'+esc(r.caption_anfang||'')+'</span>'+(mech[r.url]?'<span class="sp-mech">'+esc(mech[r.url])+'</span>':'')
-        +'<span class="sub2">'+esc(r.format||'')+' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">ansehen</a></span></div>'}).join('')+'</div>');
-    h+=testHtml(w,f,fold);
+        +'<span class="sub2">'+esc(r.format||'')+' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">ansehen</a></span></div>'}).join('')+'</div>').replace('rp-fold"','rp-fold" open'));
     var vm=v&&v.monat?new Date(+v.monat.slice(0,4),+v.monat.slice(5)-1,1).toLocaleDateString('de-DE',{month:'long',year:'numeric'}):'';
     h+=fold('Monatsvorschlag'+(vm?' '+vm:''),v?(v.entries||[]).length+((v.entries||[]).length===1?' Idee':' Ideen')+' von der KI'+(v.status==='uebernommen'?', im Plan':', noch nicht im Plan'):'noch keiner da','<div id="spplan">'+plan(v).replace(/^<h3>.*?<\/h3>/,'')+'</div>');
-    if(st)h+=fold('Markenstimme',st.status==='entwurf'?'Entwurf':'',stimmeHtml(st));
+    h+=testHtml(w,f,fold);
+    if(st)put('tm-stimme',fold('Markenstimme',st.status==='entwurf'?'Entwurf':'',stimmeHtml(st)));
     el.innerHTML=h;
+    kundeRender();
     ideenRender();
     themenRender();
   }
@@ -168,6 +172,7 @@
   var FRG={}, FGQ=[], FGBUSY=false, FGMSG={}, PAPI2='https://edeka-ideen.vercel.app/api/plan';
   function fgSt(id,def){return (FRG[id]&&FRG[id].st)||def}
   function fgButtons(){
+    kundeRender();
     if(window.freiZahl)window.freiZahl('video',freiListe().filter(function(x){return x.st==='an'}).length);
     fmtSicht();
     document.querySelectorAll('#spfmt [data-fgid],#spfrei [data-fgid]').forEach(function(c){
@@ -205,7 +210,7 @@
   }
   function sag(t,id){clearTimeout(sag.t);HIN={t:t,id:id};hinweis();sag.t=setTimeout(function(){HIN=null;hinweis()},9000)}
   function vName(id){var x=freiListe().filter(function(y){return y.v.id===id})[0];return x?'„'+(x.v.hook||x.t.titel)+'“':'Das Video'}
-  document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-frueck]');if(!t)return;var id=t.getAttribute('data-frueck');fgSet(id,'frei');sag(vName(id)+' ist zurück in der Ideen-Werkstatt.')});
+  document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-frueck]');if(!t)return;var id=t.getAttribute('data-frueck');fgSet(id,'frei');sag(vName(id)+' ist zurück in den Ideen.')});
   function fgSet(id,st,k){
     k=st==='aend'?(k||'').trim().slice(0,1000):'';
     FRG[id]=k?{st:st,k:k}:{st:st};FGMSG[id]='Wird für alle gespeichert …';FGQ.push({id:id,st:st,k:k,vor:JSON.stringify(frgAlt()[id]||null)});fgButtons();freiNeu();if(window.rpNeu)window.rpNeu();fgNext();
@@ -367,6 +372,17 @@
     var L=[];((FTH&&FTH.themen)||[]).forEach(function(t){(t.videos||[]).forEach(function(v){if((v.v||(v.feed&&v.img))&&(v.st==='frei'||v.st==='ok'))L.push({t:t,v:v,st:fgSt(v.id,v.st)})})});
     return L;
   }
+  /* Team: was gerade bei EDEKA liegt oder schon freigegeben ist, als kurze Liste statt eigenem Tab */
+  function kundeRender(){
+    var el=document.getElementById('tm-kunde'); if(!el)return;
+    var L=freiListe().filter(function(x){return x.st!=='frei'}), rg={aend:0,an:1,ok:2}, nm={aend:'Änderung gewünscht',an:'Wartet auf Freigabe',ok:'Freigegeben'}, n={aend:0,an:0,ok:0};
+    L.forEach(function(x){n[x.st]=(n[x.st]||0)+1}); L.sort(function(a,b){return rg[a.st]-rg[b.st]});
+    var sig=JSON.stringify(L.map(function(x){return [x.v.id,x.st,(FRG[x.v.id]||{}).k]})); if(el._s===sig&&el.firstChild)return; el._s=sig;
+    var auf=n.aend||(el.querySelector('details')||{}).open;
+    el.innerHTML='<details class="card span6 rp-fold"'+(auf?' open':'')+'><summary><span class="cv" aria-hidden="true">›</span><h3>Beim Kunden</h3><span class="sm">'+(L.length?[n.aend?n.aend+(n.aend===1?' Änderungswunsch':' Änderungswünsche'):'',n.an?n.an+(n.an===1?' wartet':' warten'):'',n.ok?n.ok+' freigegeben':''].filter(Boolean).join(' · '):'nichts offen')+'</span></summary>'
+      +(L.length?'<div class="tm-kl">'+L.map(function(x){var k=(FRG[x.v.id]||{}).k;return '<div class="tm-kz"><span class="tm-st '+x.st+'">'+nm[x.st]+'</span><div><b>'+esc(x.v.hook||x.t.titel)+'</b><small>'+esc(x.t.titel)+'</small>'+(x.st==='aend'&&k?'<p>„'+esc(k)+'“</p>':'')+'</div><button type="button" data-frueck="'+esc(x.v.id)+'">Zurückholen</button></div>'}).join('')+'</div>'
+        :'<div class="sp-empty">Gerade liegt nichts beim Kunden. Bei einem Video auf „Zur Freigabe“ klicken, dann sieht Sammy es in seiner Ansicht.</div>')+'</details>';
+  }
   var FREIDA=false, FRSIG='';
   function freiSig(){return freiListe().filter(function(x){return x.st!=='frei'}).map(function(x){return x.v.id}).join()}
   function freiNeu(){if(!FREIDA||freiSig()===FRSIG)return;FREIDA=false;var s=document.getElementById('s10');if(s&&s.offsetParent)freiRender()}
@@ -376,7 +392,7 @@
     if(!window.RPLAN||!window.RPLAN.bereit()){setTimeout(freiRender,300);return}
     FREIDA=true; FRSIG=freiSig(); fmtCss(M);
     var L=freiListe().filter(function(x){return x.st!=='frei'}), offen=L.filter(function(x){return x.st!=='ok'}), ok=L.filter(function(x){return x.st==='ok'});
-    function gruppen(l){return '<div class="ft-row">'+l.map(function(x){return '<div class="fr-z"><span class="fr-t" title="'+esc(x.t.was)+'">'+esc(x.t.titel)+'</span>'+kachel(x.t,x.v).replace(/<\/div>$/,'<div class="fr-ab"></div></div>')+'<div class="fr-i" data-fi="'+esc(x.v.id)+'"></div><div class="ft-wa">'+pillen(x.t)+'<p>'+esc(x.t.was)+'</p></div>'+(window.TEAM?'<button type="button" class="fr-zu" data-frueck="'+esc(x.v.id)+'">Zurück in die Ideen-Werkstatt</button>':'')+'</div>'}).join('')+'</div>'}
+    function gruppen(l){return '<div class="ft-row">'+l.map(function(x){return '<div class="fr-z"><span class="fr-t" title="'+esc(x.t.was)+'">'+esc(x.t.titel)+'</span>'+kachel(x.t,x.v).replace(/<\/div>$/,'<div class="fr-ab"></div></div>')+'<div class="fr-i" data-fi="'+esc(x.v.id)+'"></div><div class="ft-wa">'+pillen(x.t)+'<p>'+esc(x.t.was)+'</p></div>'+(window.TEAM?'<button type="button" class="fr-zu" data-frueck="'+esc(x.v.id)+'">Zurück in die Ideen</button>':'')+'</div>'}).join('')+'</div>'}
     function rang(x){var p=window.RPLAN.zu(x.v.id);return p?(p.fb||p.d||'8'):'9'}
     offen=offen.map(function(x,i){return {x:x,i:i,r:rang(x)}}).sort(function(a,b){return a.r<b.r?-1:a.r>b.r?1:a.i-b.i}).map(function(y){return y.x});
     el.innerHTML='<div class="card span6"><h3>Videos und Motive</h3><p class="hint">Anklicken zum Vergrößern, Videos mit Ton. „Freigeben“ heißt: Wir dürfen es posten.</p>'+(offen.length?gruppen(offen):'<div class="sp-empty">'+(window.TEAM?'Gerade liegt nichts beim Kunden. In der Ideen-Werkstatt bei einem Video auf „Zur Freigabe“ klicken, dann erscheint es hier.':'Gerade wartet nichts auf eure Freigabe. Neue Videos erscheinen hier automatisch.')+'</div>')+'</div>'
@@ -588,7 +604,7 @@
 
   function start(){
     if(!document.getElementById('sp'))return;
-    var s=document.createElement('style'); s.textContent=CSS; document.head.appendChild(s);
+    var s=document.createElement('style'); s.textContent=CSS.replace(/#sp(?![a-z-])/g,':is(#sp,#spana,#spwett)'); document.head.appendChild(s);
     Promise.all(['data/social/analyse.json','data/social/woche_aktuell.json','data/social/formate.json','data/social/vorschlag_aktuell.json','data/social/stimme.json','data/feed_edeka_berlin.json','data/redaktionsplan.json','data/social/plan_bilder.json','data/social/ideen.json','data/social/konzepte.json','data/artikelplanung.json','data/social/wochenplan.json','data/social/format_themen.json','data/social/freigaben.json','data/social/mechaniken.json'].map(get))
       .then(function(r){FEED=r[5];RP=r[6];PB=(r[7]&&r[7].bilder)||{};ID=r[8];KZ=r[9];ART=r[10];WPD=r[11];FTH=r[12];FRG=(r[13]&&r[13].freigaben)||{};FRGROH=JSON.stringify(FRG);MECH=r[14];if(window.rpNeu)window.rpNeu();render(r[0],r[1],r[2],r[3],r[4])});
   }

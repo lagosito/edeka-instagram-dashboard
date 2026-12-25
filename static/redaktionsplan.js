@@ -205,6 +205,7 @@
   + '.rp-panel .rp-apo input{width:18px;height:18px;min-height:0;padding:0;margin:0;accent-color:#2A60FF}.rp-apo small{color:#6E6A60;white-space:nowrap}'
   + '#rpclip{display:none}#rpclip.on{display:flex;align-items:center;gap:14px;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:55;width:max-content;max-width:min(680px,calc(100vw - 32px));box-sizing:border-box;background:#16150F;color:#fff;border-radius:16px;padding:10px 10px 10px 18px;font:500 14px/1.4 "Inter Tight",Inter,sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.28)}#rpclip .rp-btn{flex:none;color:#16150F}'
   + '.rp-st.s-z{background:#EEEBE4;color:#5B574D}.rp-st.s-g{background:#E9EEFF;color:#2A60FF}.rp-st.s-p{background:#FFF3C4;color:#6B5200}.rp-st.s-f{background:#2A60FF;color:#fff}.rp-st.s-ae{background:#FDE4DE;color:#A3301B}.rp-st.s-ok{background:#E3F4E8;color:#1A7F37}.rp-st.s-x{background:#16150F;color:#fff}'
+  + '@media(max-width:640px){.rp-fgr{flex-wrap:wrap!important;white-space:normal!important}.rp-fgr>*{min-width:0;white-space:normal!important}}'
   + '.rp-vor{display:inline-block!important;font:700 11px/1 "Inter Tight",Inter,sans-serif!important;background:#fff;color:#16150F;opacity:1!important;border-radius:999px;padding:3px 7px;margin:0 4px 3px 0!important}.rp-ev.vor{outline:2px dashed #16150F;outline-offset:-2px}'
   + '.rp-vol{display:grid;gap:12px}.rp-vol>div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:14px;align-items:start}.rp-vol .rp-btn{justify-content:center}.rp-vol span{display:flex;flex-wrap:wrap;gap:6px}.rp-lk{border:0;background:#F2F0EB;border-radius:8px;padding:7px 10px;font:500 13px/1.3 "Inter Tight",Inter,sans-serif;color:#16150F;cursor:pointer;text-align:left}.rp-lk:hover{background:#E9EEFF}@media(max-width:760px){.rp-vol>div{grid-template-columns:1fr}}'
   + '.rp-ev .rp-fg{display:inline-flex!important;width:max-content;max-width:100%;box-sizing:border-box;opacity:1!important;margin:0 0 3px!important}'
@@ -634,7 +635,7 @@
     return '<span class="rp-save'+(busy?' busy':err?' err':ok?' ok':'')+'" role="status" aria-live="polite">'+esc(busy?'Wird für alle gespeichert …':err?SV.err:ok?'Für alle gespeichert':'Wird automatisch für alle gespeichert')+'</span>'}
   function acc(id,title,sum,body){
     if(!body)return '';
-    var o=V.acc[id]===undefined?((id==='ar'&&!KD)||id==='vo'||(id==='fg'&&D.entries.some(function(e){var f=fgOf(e);return f&&f!=='ok'}))):!!V.acc[id];
+    var o=V.acc[id]===undefined?(id==='fg'&&!KD&&D.entries.some(function(e){return fgOf(e)==='aend'})) /* alles zu, damit der Kalender gleich zu sehen ist; nur Änderungswünsche gehen auf */:!!V.acc[id];
     return '<section class="rp-acc'+(o?' open':'')+'"><button class="rp-acch" data-rpacc="'+id+'" aria-expanded="'+o+'"><span class="cv" aria-hidden="true">›</span><b>'+title+'</b><span class="sm">'+sum+'</span></button>'+(o?'<div class="rp-accb">'+body+'</div>':'')+'</section>';
   }
   function sumNext(){
@@ -774,7 +775,7 @@
       +'<div class="rp-row"><div><label for="rpfch">Kanal</label><select id="rpfch">'+opts+'</select></div><div><label for="rpft">Uhrzeit</label><input id="rpft" type="time" value="'+esc(e.t)+'"></div></div>'
       +'<label for="rpfbo">Botschaft</label><select id="rpfbo"><option value="">ohne Botschaft</option>'+BOK.map(function(k){return '<option value="'+k+'"'+(e.bo===k?' selected':'')+'>'+BO[k].n+'</option>'}).join('')+'</select>'
       +arPick(e.d,ars(e))
-      +'<label for="rpfvid">Video aus der Ideen-Werkstatt</label><select id="rpfvid"><option value="">kein Video</option>'+(function(){var L=window.FREI?window.FREI.list():[],da=0;var o=L.map(function(v){if(v.id===e.vid)da=1;return '<option value="'+esc(v.id)+'"'+(v.id===e.vid?' selected':'')+'>'+esc(v.name)+'</option>'}).join('');return o+(e.vid&&!da?'<option value="'+esc(e.vid)+'" selected>'+esc(e.vid)+'</option>':'')})()+'</select>'
+      +'<label for="rpfvid">Video aus den Ideen</label><select id="rpfvid"><option value="">kein Video</option>'+(function(){var L=window.FREI?window.FREI.list():[],da=0;var o=L.map(function(v){if(v.id===e.vid)da=1;return '<option value="'+esc(v.id)+'"'+(v.id===e.vid?' selected':'')+'>'+esc(v.name)+'</option>'}).join('');return o+(e.vid&&!da?'<option value="'+esc(e.vid)+'" selected>'+esc(e.vid)+'</option>':'')})()+'</select>'
       +'<label for="rpffb">Freigabe bis</label><input id="rpffb" type="date" value="'+esc(e.fb||'')+'">'
       +'<label for="rpfcap">Text zum Post (Caption)</label><textarea id="rpfcap" rows="4" placeholder="So sieht ihn der Kunde bei der Freigabe">'+esc(e.cap||'')+'</textarea>'
       +'<label for="rpfst">Stand</label><select id="rpfst">'+['z','g','p','x'].map(function(s){return '<option value="'+s+'"'+((STN[e.st]?e.st:'z')===s?' selected':'')+'>'+STN[s]+'</option>'}).join('')+'</select>'+(fgOf(e)&&e.st!=='x'?'<p class="sub2" style="margin:2px 0 0">Mit Video zeigt der Plan automatisch den Stand der Freigabe: '+STN[stOf(e)]+'.</p>':'')

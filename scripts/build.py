@@ -1037,6 +1037,12 @@ body{margin:0;background:#E7E4DC;color:#16150F;font:500 15px/1.45 'Inter Tight',
 .teamtag{margin-left:auto;font-size:13px;font-weight:600;color:#2A60FF;text-decoration:none;white-space:nowrap;padding:8px 12px}
 #rpfrei:empty{display:none}#rpfrei{margin-bottom:14px}
 .tab2[data-s="s9"]{order:-1}
+/* Team seit 25.12.2026: Plan, Ideen, Analyse, Wettbewerb. Freigabe ist nur noch in der Kundenansicht. */
+.tab2[data-s="s2"],.tab2[data-s="s4"],.tab2[data-s="s6"],.tab2[data-s="s9"],.team .tab2[data-s="s10"],.team .nk,.kunde .nt,.kunde .tm-sw{display:none!important}
+.tm-p{display:contents}.tm-sw{display:inline-flex;gap:4px;background:#F2F0EB;border-radius:999px;padding:4px;margin:0 0 16px}
+.tm-sw button{border:0;background:none;border-radius:999px;padding:9px 16px;min-height:40px;font:600 14px/1.2 inherit;font-family:inherit;color:#5B574D;cursor:pointer}.tm-sw button.on{background:#16150F;color:#fff}
+.tm-f>.grid{margin-top:14px;gap:14px}.tm-f>.grid>.card{box-shadow:none;padding:18px 0 0;background:none;border-radius:0;border-top:1px solid #DCD8CE;color:#16150F}.tm-f>.grid>.card:first-child{border-top:0;padding-top:0}.tm-f>.grid>.card>.arrow{display:none}.tm-f>.grid>.card h3{font-size:20px;letter-spacing:-.3px}.tm-f>.grid>.card{min-width:0;overflow-x:auto}
+.tm-solo>.card>h3{display:none}
 .meta{background:#F2F0EB;border-radius:999px;padding:11px 20px;font-size:14px;font-weight:600;color:#8C9AB3;white-space:nowrap}
 /* Hero */
 .hero{padding:40px 0 14px}
@@ -1159,7 +1165,7 @@ a:hover{text-decoration:underline}
 JS = """
 /* Kundenansicht: Start im Redaktionsplan */
 /* Direktlinks: edeka-dashboard.makehappen.de/#ideen öffnet die Ideen-Werkstatt (auch #wochenplan, #redaktionsplan, #inhalte, #wettbewerb). */
-var TABLINK={freigabe:'s10',ideen:'s8','ideen-werkstatt':'s8',wochenplan:'s9',redaktionsplan:'s7',inhalte:'s2',wettbewerb:'s4',trends:'s6'};
+var TABLINK={freigabe:'s10',ideen:'s8','ideen-werkstatt':'s8',wochenplan:'s9',redaktionsplan:'s7',plan:'s7',analyse:'s11',inhalte:'s11',wettbewerb:'s12',trends:'s12'};
 function tabAusLink(){var k=decodeURIComponent((location.hash||'').slice(1)).toLowerCase(),id=TABLINK[k];if(id&&document.getElementById(id)){sec(id);return true}return false}
 document.addEventListener('DOMContentLoaded',function(){if(tabAusLink())return;var t=document.querySelector('.tab2[data-s="s0"]');if(t&&getComputedStyle(t).display==='none'&&document.getElementById('s7'))sec('s7');});
 window.addEventListener('hashchange',tabAusLink);
@@ -1168,11 +1174,12 @@ var FREIN={};
 function freiZahl(k,n){FREIN[k]=n;var s=(FREIN.plan||0)+(FREIN.video||0),z=document.getElementById('freiz');if(z){z.textContent=s;z.hidden=!s;z.title=s+' warten auf Freigabe'}}
 function sec(id, el){
   if(!window.TEAM&&id!=='s7'&&id!=='s10')id=id==='s8'?'s10':'s7';
+  if(window.TEAM)id={s2:'s11',s4:'s12',s6:'s12',s10:'s8'}[id]||id;
   if(id!=='s7'&&window.rpZu)window.rpZu();
   if(id==='s10'&&window.freiRender)window.freiRender();
   document.querySelectorAll('.sec').forEach(s=>s.style.display='none');
   document.getElementById(id).style.display='block';
-  document.querySelectorAll('.tab2').forEach(t=>t.classList.toggle('on', t.getAttribute('data-s')===id));
+  document.querySelectorAll('.tab2').forEach(t=>t.classList.toggle('on', t.getAttribute('data-s')===(id==='s9'?'s7':id)));
   /* Adresse zeigt den Tab, damit ein kopierter Link direkt dort landet */
   for(var k in TABLINK){if(TABLINK[k]===id){if(location.hash!=='#'+k&&history.replaceState)history.replaceState(null,'','#'+k);break}}
   /* Ideen-Werkstatt (s8): eigene Überschrift, damit niemand die Ideen für fertig hält */
@@ -1180,8 +1187,8 @@ function sec(id, el){
   /* Kanal-Pitch nur über dem Redaktionsplan */
   var dn=document.querySelector('.hero .dna'); if(dn)dn.hidden=id!=='s7';
   if(h1){if(!h1.dataset.orig){h1.dataset.orig=h1.textContent;sl.dataset.orig=sl.textContent}
-    var wip=id==='s8', fr=id==='s10'; h1.textContent=fr?'Bitte freigeben.':wip?'Work in Progress: Ideen.':h1.dataset.orig;
-    sl.textContent=fr?'Video ansehen, Text lesen, freigeben oder eine Änderung wünschen.':wip?'Ideen und Formate in Arbeit. Noch nicht freigegeben, noch nicht geplant.':sl.dataset.orig;}
+    var wip=id==='s8', fr=id==='s10'; h1.textContent=id==='s11'?'Was bei uns funktioniert.':id==='s12'?'Was die anderen machen.':fr?'Bitte freigeben.':wip?'Work in Progress: Ideen.':h1.dataset.orig;
+    sl.textContent=id==='s11'?'Die Zahlen von @edeka.berlin und allen EDEKA-Märkten.':id==='s12'?'Anzeigen, Trends und Ideen von außen, die wir nutzen können.':fr?'Video ansehen, Text lesen, freigeben oder eine Änderung wünschen.':wip?'Ideen und Formate in Arbeit. Noch nicht freigegeben, noch nicht geplant.':sl.dataset.orig;}
   var on=document.querySelector('.tab2.on'); if(on&&on.scrollIntoView){on.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}
   window.scrollTo(0,0);
 }
@@ -2609,10 +2616,12 @@ TEMPLATE = """<!DOCTYPE html>
         {TS_TAB}
         <span class="tab2" data-s="s5" onclick="sec('s5',this)">Details<small class="tabd">Alle Erkenntnisse &amp; Risiken</small></span>
         {S3_TAB}
-        <span class="tab2" data-s="s7" onclick="sec('s7',this)">Redaktionsplan<small class="tabd">Kalender Dezember &amp; Januar</small></span>
+        <span class="tab2" data-s="s7" onclick="sec('s7',this)"><span class="nk">Redaktionsplan</span><span class="nt">Plan</span><small class="tabd">Kalender und Instagram-Vorschau</small></span>
         <span class="tab2" data-s="s10" onclick="sec('s10',this)">Freigabe<b class="tabz" id="freiz" hidden></b></span>
         <span class="tab2" data-s="s9" onclick="sec('s9',this)">Wochenplan<small class="tabd">Jede Woche als Instagram-Vorschau</small></span>
-        <span class="tab2" data-s="s8" onclick="sec('s8',this)">Ideen-Werkstatt<small class="tabd">Ideen pro Woche · Was wirkt · Monatsvorschlag</small></span>
+        <span class="tab2" data-s="s8" onclick="sec('s8',this)">Ideen<small class="tabd">Formate, Videos und Vorschläge</small></span>
+        <span class="tab2" data-s="s11" onclick="sec('s11',this)">Analyse<small class="tabd">Was bei uns funktioniert</small></span>
+        <span class="tab2" data-s="s12" onclick="sec('s12',this)">Wettbewerb<small class="tabd">Was die anderen machen</small></span>
         </div>
       </div>
       <a class="teamtag" href="./">Kundenansicht ↗</a><span class="meta">{META_TEXT}</span>
@@ -2761,7 +2770,7 @@ TEMPLATE = """<!DOCTYPE html>
           </div>
         </div>
 
-        <div class="card span6">
+        <div class="card span6" data-b="kategorien">
           <span class="arrow">↗</span>
           <h3>{THEMEN_HEAD}</h3>
           <p class="hint">{de(N_KLASSIFIZIERT)} von {de(N_POSTS)} Beiträgen automatisch einer Kategorie zugeordnet (LLM, eine Kategorie je Caption). Median-ER je Thema, Werte unter 20 Beiträgen grau als geringe Basis.</p>
@@ -2778,21 +2787,21 @@ TEMPLATE = """<!DOCTYPE html>
           <p class="hint" style="margin-top:10px"><b>Befund:</b> {FL_INSIGHT}</p>
         </div>
 
-        <div class="card span6">
+        <div class="card span6" data-b="formate">
           <span class="arrow">↗</span>
           <h3>{FORMAT_HEAD}</h3>
           <p class="hint">Ø Engagement-Rate je Format — Median daneben, weil einzelne Viral-Beiträge den Mittelwert verzerren</p>
           <div class="grid" style="gap:14px">{fmt_cards}</div>
         </div>
 
-        <div class="card span3">
+        <div class="card span3" data-b="tage">
           <span class="arrow">↗</span>
           <h3>{TAG_HEAD}</h3>
           <p class="hint">Reaktionen pro 100 Follower je Wochentag, typischer Beitrag (Beiträge mit Follower-Daten)</p>
           {bars_h(WD_ROWS, 'label', 'med', lambda v: de(v, 2) + ' %', 7)}
         </div>
 
-        <div class="card span3">
+        <div class="card span3" data-b="zeiten">
           <span class="arrow">↗</span>
           <h3>{ZEIT_HEAD}</h3>
           <p class="hint">Reaktionen pro 100 Follower je Uhrzeit, typischer Beitrag (min. 40 Beiträge)</p>
@@ -2819,7 +2828,7 @@ TEMPLATE = """<!DOCTYPE html>
       <div class="grid">
         <div class="card span6">
           <span class="arrow">↗</span>
-          <h3>03 · Wettbewerb — Anzeigen der Konkurrenz</h3>
+          <h3>Alle laufenden Anzeigen im Vergleich</h3>
           <p class="hint">Laufende Werbeanzeigen aus der Meta Ads Library (Deutschland, aktiv), abgefragt am {STAND_ADS}</p>
           {TW_ADS}
           <p class="hint" style="margin-top:10px">Die Ad Library zeigt max. 20 Treffer je Abfrage — die Zahlen sind eine Untergrenze, kein Gesamtbestand. Ausgewertet wurden nur Anzeigen der eigenen Marken-Seiten (fremde Treffer wie Rabatt-Apps verwässern die Suche).</p>
@@ -2858,6 +2867,7 @@ TEMPLATE = """<!DOCTYPE html>
 
     <!-- 07 REDAKTIONSPLAN -->
     <div id="s7" class="sec" style="display:none">
+      <div class="tm-sw" role="group" aria-label="Ansicht"><button type="button" class="on" onclick="sec('s7')">Kalender</button><button type="button" onclick="sec('s9')">Instagram-Vorschau</button></div>
       <div class="rp-slot" data-for="s7"></div>
     </div>
 
@@ -2869,12 +2879,34 @@ TEMPLATE = """<!DOCTYPE html>
 
     <!-- 09 WOCHENPLAN (static/wochenplan.js, Daten: data/social/wochenplan.json) -->
     <div id="s9" class="sec" style="display:none">
+      <div class="tm-sw" role="group" aria-label="Ansicht"><button type="button" onclick="sec('s7')">Kalender</button><button type="button" class="on" onclick="sec('s9')">Instagram-Vorschau</button></div>
       <div class="grid" id="wp"><div class="card span6"><p class="sub2">Wochenplan wird geladen …</p></div></div>
     </div>
 
     <!-- 08 SOCIAL-PLAN (static/socialplan.js, Daten: data/social/) -->
     <div id="s8" class="sec" style="display:none">
       <div class="grid" id="sp"><div class="card span6"><p class="sub2">Ideen-Werkstatt wird geladen …</p></div></div>
+    </div>
+
+    <!-- 11 ANALYSE und 12 WETTBEWERB (nur Team, seit 25.12.2026): static/team.js holt die Karten aus s2, s4 und s6 hierher,
+         static/socialplan.js füllt die Plätze tm-... -->
+    <div id="s11" class="sec" style="display:none">
+      <div class="grid" id="spana">
+        <div class="tm-p" id="tm-woche"></div><div class="tm-p" id="tm-wirkt"></div><div class="tm-p" id="tm-bo"></div>
+        <details class="card span6 rp-fold tm-f"><summary><span class="cv" aria-hidden="true">›</span><h3>Was Kunden sagen</h3><span class="sm">Kommentare unter unseren Beiträgen</span></summary><div class="grid" id="tm-kunden"></div></details>
+        <details class="card span6 rp-fold tm-f"><summary><span class="cv" aria-hidden="true">›</span><h3>Was bei allen EDEKA-Märkten wirkt</h3><span class="sm">Themen, Formate, beste Zeiten</span></summary><div class="grid" id="tm-maerkte"></div></details>
+        <details class="card span6 rp-fold tm-f"><summary><span class="cv" aria-hidden="true">›</span><h3>Beste Profile und Beiträge</h3><span class="sm">Rankings und Überflieger</span></summary><div class="grid" id="tm-rank"></div></details>
+        <div class="tm-p" id="tm-stimme"></div>
+        <details class="card span6 rp-fold tm-f" id="tm-restf" hidden><summary><span class="cv" aria-hidden="true">›</span><h3>Weitere Auswertungen</h3><span class="sm"></span></summary><div class="grid" id="tm-rest"></div></details>
+      </div>
+    </div>
+    <div id="s12" class="sec" style="display:none">
+      <div class="grid" id="spwett">
+        <div class="tm-p" id="tm-refs"></div>
+        <details class="card span6 rp-fold tm-f"><summary><span class="cv" aria-hidden="true">›</span><h3>Anzeigen der Konkurrenz</h3><span class="sm">REWE, Lidl, ALDI und Co.</span></summary><div class="grid" id="tm-ads"></div></details>
+        <details class="card span6 rp-fold tm-f"><summary><span class="cv" aria-hidden="true">›</span><h3>Trends in der Nische</h3><span class="sm">Reels, die gerade gut laufen</span></summary><div class="grid" id="tm-trends"></div></details>
+        <details class="card span6 rp-fold tm-f"><summary><span class="cv" aria-hidden="true">›</span><h3>Was Händler weltweit machen</h3><span class="sm">12 Ketten international</span></summary><div class="grid" id="tm-welt"></div></details>
+      </div>
     </div>
 
     <!-- 05 INSIGHTS -->
@@ -2922,6 +2954,7 @@ TEMPLATE = """<!DOCTYPE html>
             <li><b>Datensatz-Fenster:</b> je Konto nur die letzten 12 Beiträge — der 12-Wochen-Verlauf unterschätzt die Älteren automatisch.</li>
             <li><b>Wettbewerbsdaten:</b> Ad Library ohne Performance-Werte; kein Vergleich von Reichweite oder Kosten möglich.</li>
           </ul>
+<script src="static/team.js"></script>
         </div>
 
         <div class="card span3">
@@ -3146,7 +3179,7 @@ json.dump(DASH, open(os.path.join(DATA, 'dashboard.json'), 'w'), ensure_ascii=Fa
 
 # Cache-Busting: Skript-URL mit Inhalts-Hash, damit Browser nie ein altes Skript mit neuen Daten mischen
 import hashlib as _hl
-for _js in ('static/render.js', 'static/redaktionsplan.js', 'static/socialplan.js', 'static/wochenplan.js'):
+for _js in ('static/render.js', 'static/redaktionsplan.js', 'static/socialplan.js', 'static/wochenplan.js', 'static/team.js'):
     _fp = os.path.join(SITE, _js)
     if os.path.exists(_fp):
         _v = _hl.sha1(open(_fp, 'rb').read()).hexdigest()[:10]
