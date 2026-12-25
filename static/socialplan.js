@@ -5,6 +5,7 @@
   var CSS = ''
   + '#sp .sp-big{font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-1px;margin:4px 0 18px;max-width:900px}'
   + '#sp .tm-kl{margin-top:12px;display:grid;gap:6px}#sp .tm-kz{background:#fff;border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}#sp .tm-kz small{display:block;color:#6E6A60;font-size:13px}#sp .tm-kz p{margin:4px 0 0}#sp .tm-kz button{border:1px solid #16150F;background:#fff;color:#16150F;border-radius:999px;padding:8px 14px;min-height:38px;font:600 13px/1.2 inherit;font-family:inherit;cursor:pointer}#sp .tm-st{justify-self:start;font-size:12px;font-weight:600;border-radius:999px;padding:5px 10px;background:#E9EEFF;color:#1D45C4}#sp .tm-st.aend{background:#FFE9C7;color:#7A4B00}#sp .tm-st.ok{background:#D9F3E9;color:#0B6B4F}@media(max-width:640px){#sp .tm-kz{grid-template-columns:minmax(0,1fr) auto}#sp .tm-st{grid-column:1/-1}}'
+  + '#sp .sp-mix{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}#sp .sp-mix span{border-radius:999px;padding:9px 16px;font-size:15px;font-weight:600}#sp .ha{background:#D9F3E9;color:#0B6B4F}#sp .ne{background:#E9EEFF;color:#1D45C4}#sp .sp-art{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 9px;margin-right:4px}#sp .sp-play{border:0;background:#16150F;color:#fff;border-radius:999px;padding:10px 16px;min-height:40px;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}'
   + '#sp .sp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}'
   + '#sp .sp-st{background:rgba(255,255,255,.14);border-radius:12px;padding:12px 14px}'
   + '#sp .sp-st b{display:block;font-size:26px;letter-spacing:-.5px}#sp .sp-st span{font-size:13px;opacity:.9;line-height:1.35;display:block}'
@@ -73,7 +74,7 @@
   + '#sp details.sp-fokus{margin:14px 0 0}#sp details.sp-fokus summary{cursor:pointer;margin:0 0 8px}'
   + '#sp ul.sp-l{margin:0;padding-left:18px;font-size:14px;line-height:1.55;color:#3E3B33}'
   + '@media(max-width:900px){#sp .sp-stats{grid-template-columns:1fr 1fr}#sp .sp-cols{grid-template-columns:1fr}#sp .sp-bar{grid-template-columns:110px minmax(0,1fr) 80px}'
-  + '#sp details.sp-e>summary{grid-template-columns:70px minmax(0,1fr) auto}#sp details.sp-e>summary .ch{display:none}#sp .sp-big{font-size:26px}}';
+  + '#sp details.sp-e>summary{grid-template-columns:minmax(0,1fr) auto}#sp details.sp-e>summary>span:nth-child(3){grid-column:1/-1;grid-row:2}#sp details.sp-e>summary .ch{display:none}#sp .sp-big{font-size:26px}}';
   var CH = {reel:['Instagram Reel','rp-reel'],karussell:['Instagram Feed','rp-karussell'],story:['Instagram Story','rp-story'],tiktok:['TikTok','rp-tiktok'],whatsapp:['WhatsApp','rp-whatsapp'],aktion:['Gewinnspiel / Aktion','rp-aktion']};
   var BO = {frequenz:['Frequenz','#E8590C'],app:['App','#7048E8'],frische:['Frische','#0CA678'],region:['Regionalität','#8B5E34']};
   var WEG = {dreh:'Echter Dreh / Foto','ki-video':'KI-Video (Seedance 2.5)',design:'Design'};
@@ -129,7 +130,7 @@
         +'<span>'+esc(r.caption_anfang||'')+'</span>'+(mech[r.url]?'<span class="sp-mech">'+esc(mech[r.url])+'</span>':'')
         +'<span class="sub2">'+esc(r.format||'')+' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">ansehen</a></span></div>'}).join('')+'</div>').replace('rp-fold"','rp-fold" open'));
     var vm=v&&v.monat?new Date(+v.monat.slice(0,4),+v.monat.slice(5)-1,1).toLocaleDateString('de-DE',{month:'long',year:'numeric'}):'';
-    h+=fold('Monatsvorschlag'+(vm?' '+vm:''),v?(v.entries||[]).length+((v.entries||[]).length===1?' Idee':' Ideen')+' von der KI'+(v.status==='uebernommen'?', im Plan':', noch nicht im Plan'):'noch keiner da','<div id="spplan">'+plan(v).replace(/^<h3>.*?<\/h3>/,'')+'</div>');
+    h+=fold('Monatsvorschlag'+(vm?' '+vm:''),v?(v.mischung?v.mischung.vorhanden+' haben wir schon · '+v.mischung.neu+' neu':(v.entries||[]).length+((v.entries||[]).length===1?' Idee':' Ideen')+' von der KI')+(v.status==='uebernommen'?', im Plan':', noch nicht im Plan'):'noch keiner da','<div id="spplan">'+plan(v).replace(/^<h3>.*?<\/h3>/,'')+'</div>');
     h+=testHtml(w,f,fold);
     if(st)put('tm-stimme',fold('Markenstimme',st.status==='entwurf'?'Entwurf':'',stimmeHtml(st)));
     el.innerHTML=h;
@@ -571,11 +572,14 @@
     ideenRender()});
   document.addEventListener('input',function(ev){if(ev.target&&ev.target.id==='spfok')IFOK=ev.target.value});
 
+  document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-spplay]');if(!b)return;var f=vidZu(b.getAttribute('data-spplay'));if(f)vpOpen(f.src||f.img,!f.src)});
+  function vidZu(id){var r=null;if(id)((FTH&&FTH.themen)||[]).forEach(function(t){(t.videos||[]).forEach(function(v){if(v.id===id)r={src:v.v||'',img:v.img||''}})});return r}
   function plan(v){
     if(!v)return '<h3>Monatsvorschlag</h3><div class="sp-empty">Der nächste Vorschlag entsteht am 20. für den Folgemonat. Bereits Geplantes von Playpoint und EDEKA bleibt dabei unverändert.</div>';
     var m=v.monat.split('-'), mn=new Date(+m[0],+m[1]-1,1).toLocaleDateString('de-DE',{month:'long',year:'numeric'});
     var e=v.entries||[], byBo={}; e.forEach(function(x){byBo[x.bo]=(byBo[x.bo]||0)+1});
-    var h='<h3>Monatsvorschlag '+esc(mn)+'</h3><p class="hint">'+(v.status==='uebernommen'?'Im Redaktionsplan übernommen.':'Vorschlag, noch nicht im Redaktionsplan.')+' '+e.length+' neue Assets zusätzlich zu '+(v.bereits_geplant||[]).length+' bereits geplanten. Karte anklicken für Caption, Skript und Produktion.</p>'
+    var h='<h3>Monatsvorschlag '+esc(mn)+'</h3><p class="hint">'+(v.status==='uebernommen'?'Im Redaktionsplan übernommen.':'Vorschlag, noch nicht im Redaktionsplan.')+' '+(v.mischung?'Eine Mischung aus Formaten, die wir schon haben, und neuen Ideen.':e.length+' neue Assets.')+' Zusätzlich zu '+(v.bereits_geplant||[]).length+' Karten, die schon im Plan stehen. Karte anklicken für Video, Caption und Produktion.</p>'
+      +(v.mischung?'<div class="sp-mix"><span class="ha"><b>'+v.mischung.vorhanden+'</b> haben wir schon</span><span class="ne"><b>'+v.mischung.neu+'</b> neue Ideen</span></div>':'')
       +(v.ziel?'<p style="font-size:17px;line-height:1.45;margin:0 0 10px">'+esc(v.ziel)+'</p>':'')
       +'<div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:6px">'+Object.keys(BO).map(function(k){return bo(k)+' <b style="font-size:13px">'+(byBo[k]||0)+'</b>'}).join('')+'</div>';
     h+='<div class="sp-split"><div>';
@@ -584,7 +588,9 @@
       var sch=(v.wochen||[]).filter(function(w){return w.montag===k})[0];
       h+='<div class="sp-wk"><b>Woche ab '+esc(dt(k))+'</b>'+(sch&&sch.schwerpunkt?' · '+esc(sch.schwerpunkt):'')+'</div>';
       wk[k].sort(function(a,b){return (a.d+(a.t||'')).localeCompare(b.d+(b.t||''))}).forEach(function(x){
-        h+='<details class="sp-e"><summary><span><b>'+esc(dt(x.d))+'</b>'+(x.t?' '+esc(x.t):'')+'</span><span class="ch">'+tag(x.ch)+'</span><span><b>'+esc(x.ti)+'</b>'+(x.hook?' <span class="sub2">„'+esc(x.hook)+'“</span>':'')+'</span><span style="display:flex;gap:8px;align-items:center">'+bo(x.bo)+'<span class="sp-st2'+(x.st==='z'?' z':'')+'">'+(x.st==='z'?'Zu klären':'Bereit')+'</span></span></summary><div class="bd">'
+        var fv=vidZu(x.vid), da=x.art==='vorhanden';
+        h+='<details class="sp-e"><summary><span><b>'+esc(dt(x.d))+'</b>'+(x.t?' '+esc(x.t):'')+'</span><span class="ch">'+tag(x.ch)+'</span><span>'+(x.art?'<span class="sp-art '+(da?'ha':'ne')+'">'+(da?({fertig:'Video fertig',entwurf:'Entwurf da',idee:'Unsere Idee'}[x.stand]||'Haben wir'):'Neu')+'</span> ':'')+'<b>'+(da&&x.format?esc(x.format)+': ':'')+esc(x.ti)+'</b>'+(x.hook&&!da?' <span class="sub2">„'+esc(x.hook)+'“</span>':'')+'</span><span style="display:flex;gap:8px;align-items:center">'+bo(x.bo)+'<span class="sp-st2'+(x.st==='z'?' z':'')+'">'+(x.st==='z'?'Zu klären':'Bereit')+'</span></span></summary><div class="bd">'
+          +(fv&&(fv.src||fv.img)?'<div><button type="button" class="sp-play" data-spplay="'+esc(x.vid)+'">'+(fv.src?'▶ Video ansehen':'Vorlage ansehen')+'</button></div>':'')
           +(x.de?'<p>'+esc(x.de)+'</p>':'')
           +(x.caption?'<div><i>Caption</i><div class="cap">'+esc(x.caption)+'</div></div>':'')
           +((x.skript&&x.skript.length)?'<div><i>Skript</i><table>'+x.skript.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'}).join('')+'</table></div>':'')

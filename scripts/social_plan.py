@@ -591,6 +591,52 @@ def momente(m):
         return []
 
 
+NEU_JE_WOCHE = ['karussell', 'tiktok', 'story', 'aktion']  # neue Ideen; dazu gleich viele Formate, die es schon gibt
+
+
+def unsere_formate(rp, monat):
+    """Format-Ideen (Videos, Entwürfe, Ideen), die noch in keiner Karte stecken. Fertige Videos zuerst."""
+    frei = (lade(os.path.join(SOC, 'freigaben.json'), {}) or {}).get('freigaben', {})
+    benutzt = {e.get('vid') for e in rp['entries'] if e.get('vid')}
+    out, hooks = [], set()
+    for t in (lade(os.path.join(SOC, 'format_themen.json'), {}) or {}).get('themen', []):
+        for v in t.get('videos', []):
+            alt = re.search(r'Gültig bis (\d\d)\.(\d\d)\.(\d{4})', v.get('idee') or '')
+            if t['id'] == 'butter' or v['id'] in benutzt or v['hook'] in hooks or (alt and '%s-%s' % (alt[3], alt[2]) < monat):
+                continue
+            hooks.add(v['hook'])  # mehrere Fassungen desselben Videos zählen einmal
+            stand = 'fertig' if v.get('v') else 'entwurf' if v.get('img') else 'idee'
+            out.append({'id': v['id'], 'thema': t['id'], 'serie': t['titel'], 'titel': v['hook'], 'bo': t.get('bo'), 'worum': v.get('idee'),
+                        'warum_serie': t.get('was'), 'stand': stand, 'zeit': t.get('zeit'), 'freigabe': frei.get(v['id'], {}).get('st', 'intern')})
+    return out
+
+
+def verteilen(formate, wochen, vorhanden):
+    """Je Woche so viele vorhandene Formate wie neue Ideen, höchstens eins je Serie. Saisonales in seinem Zeitfenster, Fertiges vor Entwürfen."""
+    rest, plan = list(formate), {}
+    rang = {'fertig': 0, 'entwurf': 1, 'idee': 2}
+    for von, bis, n in wochen:
+        da = ' '.join((e.get('ti') or '').lower() for e in vorhanden if von <= e['d'] <= bis)
+        im_plan = {e.get('vid') for e in vorhanden if von <= e['d'] <= bis}
+        wahl = []
+
+        def passt(f):
+            z = f.get('zeit')
+            if z and not (bis[5:] >= z[0] or von[5:] <= z[1] if z[0] > z[1] else z[0] <= bis[5:] and von[5:] <= z[1]):
+                return False
+            return f['serie'].lower()[-9:].strip() not in da and f['id'] not in im_plan
+        while len(wahl) < n:
+            k = [f for f in rest if passt(f) and f['thema'] not in {w['thema'] for w in wahl}]
+            if not k:
+                break
+            menge = lambda f: sum(1 for r in rest if r['thema'] == f['thema'] and r['stand'] == f['stand'])
+            k.sort(key=lambda f: (0 if f.get('zeit') else 1, rang[f['stand']], -menge(f)))
+            wahl.append(k[0])
+            rest.remove(k[0])
+        plan[von] = wahl
+    return plan
+
+
 def monatsplan(m=None):
     if not m:
         n = heute().replace(day=1) + timedelta(days=32)
@@ -610,17 +656,23 @@ def monatsplan(m=None):
         for fn in sorted(os.listdir(wd))[-4:]:
             wochen.append(lade(os.path.join(wd, fn)))
     wochenzahl = round(((b_ - a_).days + 1) / 7, 1)
-    ziel = {k: round(v * wochenzahl) for k, v in e['rhythmus_pro_woche'].items()}
-    ziel['tiktok'] = max(ziel.get('tiktok', 0), round(e.get('tiktok_pro_woche', 0) * wochenzahl))
     ist = {k: sum(1 for x in vorhanden if x.get('ch') == k) for k in KANAELE}
-    luecke = {k: max(0, ziel.get(k, 0) - ist.get(k, 0)) for k in KANAELE}
+    # Mischung (Wunsch Gabriel, 25.12.2026): je Woche halb Formate, die es bei uns schon gibt, halb neue Ideen
+    spannen, tag = [], montag(a_)
+    while tag <= b_:
+        von, bis = max(tag, a_), min(tag + timedelta(days=6), b_)
+        spannen.append((von.isoformat(), bis.isoformat(), 4 if (bis - von).days >= 3 else 2))
+        tag += timedelta(days=7)
+    unsere = unsere_formate(rp, m)
+    mix = verteilen(unsere, spannen, vorhanden)
 
     eingabe = {
         'monat': m, 'von': a_.isoformat(), 'bis': b_.isoformat(),
         'bereits_geplant_unveraendert_lassen': [{k: x.get(k) for k in ('id', 'd', 't', 'ch', 'ti', 'de', 'bo', 'src')} for x in vorhanden],
         'kampagnen': kamp, 'artikel_der_woche': artikel,
         'anlaesse': momente(m), 'eigene_termine': e.get('eigene_termine', []),
-        'zu_planen_je_kanal': luecke,
+        'unsere_formate_je_woche': {k: [{x_: f[x_] for x_ in ('serie', 'titel', 'worum', 'stand')} for f in v] for k, v in mix.items()},
+        'neue_ideen_je_woche': NEU_JE_WOCHE,
         'analyse': {k: a.get(k) for k in ('normal', 'basis', 'kernsatz', 'wirkt', 'botschaften', 'formate_belegt')},
         'formate': lade(os.path.join(SOC, 'formate.json'), {'formate': []})['formate'],
         'wochenlektionen': wochen,
@@ -629,6 +681,7 @@ def monatsplan(m=None):
         'verworfene_lektionen': e.get('verworfene_lektionen', []),
     }
     rahmen_aufgabe = """Lege den Rahmen des Monats für @edeka.berlin fest, bevor einzelne Assets geplant werden.
+Der Monat ist eine Mischung: je Woche die Formate aus unsere_formate_je_woche (gibt es schon) und ungefähr gleich viele neue Ideen. Das Ziel nennt beides.
 Was bereits geplant ist (Playpoint/EDEKA), bleibt unverändert. Entscheide für jeden Anlass, ob er ein Asset bekommt (nur mit echtem EDEKA-Bezug).
 Feiertage in Berlin: Märkte zu, also Einkauf am Vortag als Anlass. Anlässe mit Datum "nachschlagen" nur mit [klären: Datum].
 Jeder Kandidat im Regal testen wird diesen Monat getestet oder mit Grund verworfen. Die stärkste Wochenlektion wird mindestens einmal angewendet.
@@ -641,13 +694,15 @@ JSON-Schema:
     rahmen = llm(GRUNDREGELN, rahmen_aufgabe + '\n\nDATEN:\n' + json.dumps(eingabe, ensure_ascii=False))
 
     woche_aufgabe = """Plane die Assets EINER Woche für @edeka.berlin innerhalb des Monatsrahmens. Bereits Geplantes nicht wiederholen.
-Plane genau so viele neue Assets je Kanal wie in zu_planen angegeben, nur an Tagen zwischen von und bis.
+Die Woche ist eine Mischung aus zwei Teilen, nur an Tagen zwischen von und bis, über die Woche verteilt:
+1. Vorhanden: JEDES Format aus unsere_formate genau einmal, mit "vid" = seiner id und "ch" = "reel". Es ist schon da: Titel, Inhalt und Botschaft übernehmen, nichts dazuerfinden. Du schreibst Tag, Hook, Caption und warum es in diese Woche passt. "skript" und "slides" bleiben leer. stand "fertig" = Video liegt vor, "entwurf" = Vorlage muss noch gefüllt werden, "idee" = muss noch produziert werden; das gehört in "produktion.notiz".
+2. Neu: genau ein neues Asset je Kanal aus neue_kanaele, mit "vid" = null. Eigene, neue Idee: keine Folge und keine Variante von etwas aus alle_serien oder dem bereits Geplanten.
 Möglichst alle vier Botschaften in der Woche. TikTok nie als Kopie eines Reels: eigener Einstieg und Schnitt.
 Artikel der Woche mit Kanal social bekommen Präsenz. Kampagnenregeln gelten für jeden Text. Uhrzeiten nur nach belastbaren Daten, sonst zwei Slots im Wechsel.
 Stories knapp: Titel, Beschreibung, ein kurzer Story-Text als caption, kein Skript.
 JSON-Schema:
 {"entries": [{"d": "YYYY-MM-DD", "t": "HH:MM oder leer", "ch": "reel|karussell|story|tiktok|whatsapp|aktion",
-   "ti": "Titel", "de": "ein bis zwei Sätze", "bo": "frequenz|app|frische|region", "ar": "Artikel oder null",
+   "vid": "id aus unsere_formate oder null", "ti": "Titel", "de": "ein bis zwei Sätze", "bo": "frequenz|app|frische|region", "ar": "Artikel oder null",
    "format": "Name des Formats", "regal": "bewaehrt|testen",
    "hook": "höchstens 8 Wörter", "caption": "fertige Caption",
    "skript": [["0-2s", "Bild. On screen: Text"]], "slides": [["1", "was drauf steht und welches Bild"]],
@@ -658,20 +713,32 @@ JSON-Schema:
     tag = montag(a_)
     while tag <= b_:
         von, bis = max(tag, a_), min(tag + timedelta(days=6), b_)
-        anteil = ((bis - von).days + 1) / 7
-        ist_w = {k: sum(1 for x in vorhanden if x.get('ch') == k and von.isoformat() <= x['d'] <= bis.isoformat()) for k in KANAELE}
-        soll_w = {k: round(v * anteil) for k, v in e['rhythmus_pro_woche'].items()}
-        soll_w['tiktok'] = max(soll_w.get('tiktok', 0), round(e.get('tiktok_pro_woche', 0) * anteil))
-        zu = {k: max(0, soll_w.get(k, 0) - ist_w.get(k, 0)) for k in KANAELE}
-        if sum(zu.values()):
-            w_in = {'von': von.isoformat(), 'bis': bis.isoformat(), 'zu_planen': zu,
+        hier = mix.get(von.isoformat(), [])
+        neu_k = NEU_JE_WOCHE if (bis - von).days >= 3 else ['tiktok', 'story']
+        if neu_k:
+            w_in = {'von': von.isoformat(), 'bis': bis.isoformat(), 'unsere_formate': hier, 'neue_kanaele': neu_k,
+                    'alle_serien': sorted({f['serie'] for f in unsere}),
                     'rahmen': rahmen, 'woche_im_rahmen': next((w for w in rahmen.get('wochen', []) if w.get('montag') == tag.isoformat()), None),
                     'bereits_geplant_diese_woche': [{k: x.get(k) for k in ('d', 't', 'ch', 'ti', 'bo')} for x in vorhanden if von.isoformat() <= x['d'] <= bis.isoformat()],
                     'schon_vorgeschlagen_im_monat': [{k: x.get(k) for k in ('d', 'ch', 'ti', 'bo', 'format')} for x in gesamt],
                     'artikel_der_woche': artikel, 'kampagnen': kamp, 'analyse': eingabe['analyse'],
                     'formate': eingabe['formate'], 'wochenlektionen': wochen[-2:], 'stimme': eingabe['stimme']}
             wj = llm(GRUNDREGELN, woche_aufgabe + '\n\nDATEN:\n' + json.dumps(w_in, ensure_ascii=False))
-            gesamt.extend(wj.get('entries', []))
+            nach_id, gesehen = {f['id']: f for f in hier}, set()
+            for x_ in wj.get('entries', []):
+                f = nach_id.get(x_.get('vid'))
+                if x_.get('vid') and (not f or f['id'] in gesehen):
+                    continue
+                x_['art'] = 'vorhanden' if f else 'neu'
+                if f:
+                    gesehen.add(f['id'])
+                    x_.update({'ti': f['titel'], 'format': f['serie'], 'regal': 'bewaehrt', 'stand': f['stand'], 'ch': 'reel', 'skript': [], 'slides': []})
+                    x_['bo'] = f['bo'] if f['bo'] in BOTSCHAFTEN else x_.get('bo')
+                gesamt.append(x_)
+            for f in hier:  # fehlt eins in der Antwort, kommt es trotzdem hinein
+                if f['id'] not in gesehen:
+                    gesamt.append({'d': bis.isoformat(), 't': '', 'ch': 'reel', 'vid': f['id'], 'art': 'vorhanden', 'stand': f['stand'], 'ti': f['titel'], 'de': f['worum'],
+                                   'bo': f['bo'] if f['bo'] in BOTSCHAFTEN else 'frequenz', 'format': f['serie'], 'regal': 'bewaehrt', 'klaeren': ['Tag und Text zum Post']})
         tag += timedelta(days=7)
     j = rahmen | {'entries': gesamt}
 
@@ -691,7 +758,7 @@ JSON-Schema:
                           'src': 'make happen · Monatsvorschlag %s' % m, 'st': 'z' if kl else 'g', 'klaeren': kl})
     out = {'monat': m, 'erstellt': jetzt(), 'modell': j.get('_modell'), 'status': 'vorschlag',
            'ziel': j.get('ziel'), 'aenderung': j.get('aenderung'),
-           'soll_je_kanal': ziel, 'bereits_geplant_je_kanal': ist, 'bereits_geplant': [x['id'] for x in vorhanden],
+           'mischung': {k: sum(1 for x in ents if x.get('art') == k) for k in ('vorhanden', 'neu')}, 'bereits_geplant_je_kanal': ist, 'bereits_geplant': [x['id'] for x in vorhanden],
            'wochen': j.get('wochen', []), 'entries': ents, 'anlaesse': j.get('anlaesse', []), 'drehtage': j.get('drehtage', []),
            'formate_entscheidung': j.get('formate_entscheidung', []), 'verworfen_bei_pruefung': len(verworfen)}
     schreibe('vorschlag_%s.json' % m, out)
@@ -699,7 +766,7 @@ JSON-Schema:
 
 
 # ---------------------------------------------------------------- Übernahme (nur auf Wunsch)
-FELDER = ('id', 'd', 't', 'ch', 'ti', 'de', 'src', 'st', 'o', 'bo', 'ar')
+FELDER = ('id', 'd', 't', 'ch', 'ti', 'de', 'src', 'st', 'o', 'bo', 'ar', 'vid')
 
 
 def uebernehmen(m):

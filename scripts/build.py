@@ -2867,7 +2867,7 @@ TEMPLATE = """<!DOCTYPE html>
 
     <!-- 07 REDAKTIONSPLAN -->
     <div id="s7" class="sec" style="display:none">
-      <div class="tm-sw" role="group" aria-label="Ansicht"><button type="button" class="on" onclick="sec('s7')">Kalender</button><button type="button" onclick="sec('s9')">Instagram-Vorschau</button></div>
+      <div class="tm-sw" role="group" aria-label="Ansicht"><button type="button" class="on" onclick="sec('s7')">Kalender</button><button type="button" onclick="sec('s9')">Wochenvorschau</button></div>
       <div class="rp-slot" data-for="s7"></div>
     </div>
 
@@ -2879,7 +2879,7 @@ TEMPLATE = """<!DOCTYPE html>
 
     <!-- 09 WOCHENPLAN (static/wochenplan.js, Daten: data/social/wochenplan.json) -->
     <div id="s9" class="sec" style="display:none">
-      <div class="tm-sw" role="group" aria-label="Ansicht"><button type="button" onclick="sec('s7')">Kalender</button><button type="button" class="on" onclick="sec('s9')">Instagram-Vorschau</button></div>
+      <div class="tm-sw" role="group" aria-label="Ansicht"><button type="button" onclick="sec('s7')">Kalender</button><button type="button" class="on" onclick="sec('s9')">Wochenvorschau</button></div>
       <div class="grid" id="wp"><div class="card span6"><p class="sub2">Wochenplan wird geladen …</p></div></div>
     </div>
 
