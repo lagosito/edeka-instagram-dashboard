@@ -365,20 +365,6 @@
           "hook": "Gesund essen",
           "idee": "10 s: Erst das leere blaue Sofa, dann setzt sich ein Mann mit seinem Salat hin. Dann „Gute Vorsätze kosten jetzt weniger“, groß der Preis und das EDEKA Logo. Preis noch vorläufig.",
           "ch": "Reel · 10 s"
-        },
-        {
-          "id": "fmt-vorsatz-1",
-          "f": "reel",
-          "hook": "Vorsatz: gesünder. Realität: …",
-          "idee": "Gegenüberstellung Vorsatz und Alltag, am Ende die einfache Lösung aus dem Markt: Protein, Obst, Gemüse der Woche.",
-          "cta": "Gut ins Jahr"
-        },
-        {
-          "id": "fmt-vorsatz-2",
-          "f": "reel",
-          "hook": "Vorsatz Nr. 1: mehr sparen",
-          "idee": "Team aus dem Markt zeigt drei Spartipps fürs neue Jahr: App-Coupons, °Punkte, Preishelden der Woche.",
-          "cta": "App laden"
         }
       ]
     },
