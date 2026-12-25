@@ -681,7 +681,7 @@ def monatsplan(m=None):
         'verworfene_lektionen': e.get('verworfene_lektionen', []),
     }
     rahmen_aufgabe = """Lege den Rahmen des Monats für @edeka.berlin fest, bevor einzelne Assets geplant werden.
-Der Monat ist eine Mischung: je Woche die Formate aus unsere_formate_je_woche (gibt es schon) und ungefähr gleich viele neue Ideen. Das Ziel nennt beides.
+Der Monat ist eine Mischung: je Woche die Formate aus unsere_formate_je_woche (gibt es schon) und ungefähr gleich viele neue Ideen. Das Ziel nennt beides in einfachen Worten für das Team: worum es im Monat geht, ohne Feldnamen, Messwerte oder interne Regeln.
 Was bereits geplant ist (Playpoint/EDEKA), bleibt unverändert. Entscheide für jeden Anlass, ob er ein Asset bekommt (nur mit echtem EDEKA-Bezug).
 Feiertage in Berlin: Märkte zu, also Einkauf am Vortag als Anlass. Anlässe mit Datum "nachschlagen" nur mit [klären: Datum].
 Jeder Kandidat im Regal testen wird diesen Monat getestet oder mit Grund verworfen. Die stärkste Wochenlektion wird mindestens einmal angewendet.
