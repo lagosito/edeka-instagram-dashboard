@@ -542,6 +542,12 @@
           "text": "Ein Konzert auf dem Parkplatz oder direkt im Supermarkt, zum Beispiel mit Luciano."
         },
         {
+          "id": "akt-konzertkarten",
+          "art": "Gewinnspiel",
+          "titel": "Konzertkarten des Monats",
+          "text": "Jeden Monat verlosen wir Karten für die gefragtesten Konzerte des Monats."
+        },
+        {
           "id": "akt-fruechte",
           "art": "Installation",
           "titel": "Riesen-Früchte auf der Flucht",
