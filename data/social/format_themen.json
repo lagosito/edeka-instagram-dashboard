@@ -332,7 +332,7 @@
     },
     {
       "id": "drei-gerichte",
-      "titel": "Drei Gerichte",
+      "titel": "Aus dem Markt auf deinen Tisch",
       "bo": "frische",
       "was": "Oben die Zutat ganz nah, unten kommt ein fertiges Gericht nach dem anderen auf den Tisch, weil das Lust aufs Kochen macht und zeigt, was in frischen Produkten steckt.",
       "saeule": [
@@ -350,13 +350,13 @@
           "ch": "Reel · 7 s · ohne Text"
         },
         {
-          "id": "fmt-drei-pasta",
+          "id": "fmt-drei-kartoffeln",
           "f": "reel",
-          "v": "video/format/EDEKA_Drei_Gerichte_Pasta_7s.mp4",
-          "dl": "video/download/EDEKA_Drei_Gerichte_Pasta_9x16_1080p.mp4",
+          "v": "video/format/EDEKA_Drei_Gerichte_Kartoffeln_7s.mp4",
+          "dl": "video/download/EDEKA_Drei_Gerichte_Kartoffeln_9x16_1080p.mp4",
           "st": "frei",
-          "hook": "Dreimal Pasta",
-          "idee": "7 s, Split-Screen: Oben Pasta und Soße ganz nah, unten schiebt eine Hand den passenden Teller ins Bild: Spaghetti mit Tomatensoße auf Blau, Fettuccine mit Champignons auf Grün, Penne mit Pesto auf Koralle. Noch ohne Text, der kommt in der Postproduktion.",
+          "hook": "Kartoffeln, drei Gerichte",
+          "idee": "7 s, Split-Screen: Oben Kartoffeln mit Erde, eine davon aufgeschnitten. Unten schiebt eine Hand drei Teller ins Bild: Hasselback-Kartoffeln mit Thymian, Kartoffelpuffer mit Sauerrahm, Kartoffel-Schichtblock mit Jus und Schnittlauch. Noch ohne Text, der kommt in der Postproduktion.",
           "ch": "Reel · 7 s · ohne Text"
         }
       ],
