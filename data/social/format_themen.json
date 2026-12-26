@@ -336,6 +336,7 @@
       "bo": "frische",
       "was": "Oben die Zutat ganz nah, unten kommt ein fertiges Gericht nach dem anderen auf den Tisch, weil das Lust aufs Kochen macht und zeigt, was in frischen Produkten steckt.",
       "saeule": [
+        "Regionalität",
         "Unterhaltung"
       ],
       "videos": [
@@ -416,6 +417,56 @@
       "zeit": [
         "12-26",
         "01-24"
+      ]
+    },
+    {
+      "id": "macro",
+      "titel": "Macro",
+      "bo": "frische",
+      "was": "Extreme Nahaufnahmen als Rätsel, damit man bis zur Auflösung dranbleibt und die Frische selbst sieht.",
+      "saeule": [
+        "Unterhaltung"
+      ],
+      "videos": [
+        {
+          "id": "fmt-macro-1",
+          "f": "reel",
+          "hook": "Was ist das?",
+          "idee": "Macro-Fahrt über eine Oberfläche, man rätselt, was es ist. Zoom raus: Brötchen, Erdbeere oder Käse aus der Theke.",
+          "cta": "Schreib's in die Kommentare"
+        },
+        {
+          "id": "fmt-macro-2",
+          "f": "reel",
+          "hook": "So frisch sieht das aus",
+          "idee": "Drei Macro-Shots im Takt der Musik, harte Schnitte, am Ende das Produkt im Regal mit Preis.",
+          "cta": "Diese Woche im Angebot"
+        }
+      ]
+    },
+    {
+      "id": "essen-preis",
+      "titel": "Das Essen – der Preis",
+      "bo": "frequenz",
+      "was": "Oben das Gericht, unten der Preis, damit man auf einen Blick sieht, dass gutes Essen bezahlbar ist.",
+      "saeule": [
+        "Angebote"
+      ],
+      "videos": [
+        {
+          "id": "fmt-essen-1",
+          "f": "reel",
+          "hook": "Was kostet das?",
+          "idee": "Oben wird das Gericht angerichtet, unten zählen die Zutatenpreise hoch bis zur Summe. Split-Screen die ganze Zeit.",
+          "cta": "Rezept in der App"
+        },
+        {
+          "id": "fmt-essen-2",
+          "f": "reel",
+          "hook": "Abendessen für 4 unter 10 €",
+          "idee": "Oben die Familie am Tisch, unten der Kassenbon, der Zeile für Zeile aufgeht.",
+          "cta": "Rechne nach"
+        }
       ]
     },
     {
@@ -514,56 +565,6 @@
           "hook": "Du hast die Wahl",
           "idee": "Erst die Marke, dann wischt die Eigenmarke diagonal ins Bild. Beide mit Preis.",
           "ch": "Platzhalter"
-        }
-      ]
-    },
-    {
-      "id": "macro",
-      "titel": "Macro",
-      "bo": "frische",
-      "was": "Extreme Nahaufnahmen als Rätsel, damit man bis zur Auflösung dranbleibt und die Frische selbst sieht.",
-      "saeule": [
-        "Unterhaltung"
-      ],
-      "videos": [
-        {
-          "id": "fmt-macro-1",
-          "f": "reel",
-          "hook": "Was ist das?",
-          "idee": "Macro-Fahrt über eine Oberfläche, man rätselt, was es ist. Zoom raus: Brötchen, Erdbeere oder Käse aus der Theke.",
-          "cta": "Schreib's in die Kommentare"
-        },
-        {
-          "id": "fmt-macro-2",
-          "f": "reel",
-          "hook": "So frisch sieht das aus",
-          "idee": "Drei Macro-Shots im Takt der Musik, harte Schnitte, am Ende das Produkt im Regal mit Preis.",
-          "cta": "Diese Woche im Angebot"
-        }
-      ]
-    },
-    {
-      "id": "essen-preis",
-      "titel": "Das Essen – der Preis",
-      "bo": "frequenz",
-      "was": "Oben das Gericht, unten der Preis, damit man auf einen Blick sieht, dass gutes Essen bezahlbar ist.",
-      "saeule": [
-        "Angebote"
-      ],
-      "videos": [
-        {
-          "id": "fmt-essen-1",
-          "f": "reel",
-          "hook": "Was kostet das?",
-          "idee": "Oben wird das Gericht angerichtet, unten zählen die Zutatenpreise hoch bis zur Summe. Split-Screen die ganze Zeit.",
-          "cta": "Rezept in der App"
-        },
-        {
-          "id": "fmt-essen-2",
-          "f": "reel",
-          "hook": "Abendessen für 4 unter 10 €",
-          "idee": "Oben die Familie am Tisch, unten der Kassenbon, der Zeile für Zeile aufgeht.",
-          "cta": "Rechne nach"
         }
       ]
     },
