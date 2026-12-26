@@ -358,6 +358,16 @@
           "hook": "Kartoffeln, drei Gerichte",
           "idee": "7 s, Split-Screen: Oben Kartoffeln mit Erde, eine davon aufgeschnitten. Unten am Esstisch zu Hause schiebt eine Hand drei Teller ins Bild: Hasselback-Kartoffeln mit Thymian, Kartoffelpuffer mit Sauerrahm, Kartoffel-Schichtblock mit Jus und Schnittlauch. Noch ohne Text, der kommt in der Postproduktion.",
           "ch": "Reel · 7 s · ohne Text"
+        },
+        {
+          "id": "fmt-drei-tomaten",
+          "f": "reel",
+          "v": "video/format/EDEKA_Drei_Gerichte_Tomaten_7s.mp4",
+          "dl": "video/download/EDEKA_Drei_Gerichte_Tomaten_9x16_1080p.mp4",
+          "st": "frei",
+          "hook": "Tomaten, drei Gerichte",
+          "idee": "7 s, Split-Screen: Oben erntet ein Bauer reife Tomaten und legt sie in die volle Kiste. Unten am Esstisch zu Hause schiebt eine Hand drei Teller ins Bild: Tomatensalat mit Burrata, Tomatensuppe mit Croutons, Blätterteig-Tarte mit Tomaten. Noch ohne Text, der kommt in der Postproduktion.",
+          "ch": "Reel · 7 s · ohne Text"
         }
       ],
       "ki": true
