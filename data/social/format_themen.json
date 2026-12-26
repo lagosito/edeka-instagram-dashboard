@@ -524,6 +524,66 @@
           "cta": "Rechne nach"
         }
       ]
+    },
+    {
+      "id": "installationen-aktionen",
+      "titel": "Installationen & Aktionen",
+      "bo": "frequenz",
+      "was": "Ideen für die Stadt und den Markt statt nur fürs Handy, weil man so etwas erleben, filmen und weitererzählen will.",
+      "saeule": [
+        "Unterhaltung"
+      ],
+      "videos": [],
+      "karten": [
+        {
+          "id": "akt-konzert",
+          "art": "Event",
+          "titel": "Konzert im Markt",
+          "text": "Ein Konzert auf dem Parkplatz oder direkt im Supermarkt, zum Beispiel mit Luciano."
+        },
+        {
+          "id": "akt-fruechte",
+          "art": "Installation",
+          "titel": "Riesen-Früchte auf der Flucht",
+          "text": "Riesige Früchte ziehen durch die Stadt und fliehen vor einem Handy mit der EDEKA App, wie bei Pac-Man. Variante: Statt der Früchte fliehen die Preise."
+        },
+        {
+          "id": "akt-lime-miles",
+          "art": "Kooperation",
+          "titel": "Gratis einkaufen mit Lime oder Miles",
+          "text": "Gemeinsame Aktion mit Lime oder Miles, bei der man seinen Einkauf gratis bekommt."
+        },
+        {
+          "id": "akt-strava",
+          "art": "Aktion",
+          "titel": "Zeig dein Strava",
+          "text": "Wer im Markt seine Strava-Aktivität zeigt, bekommt etwas gratis."
+        },
+        {
+          "id": "akt-match",
+          "art": "Aktion",
+          "titel": "It’s a Match",
+          "text": "Wer im Markt ein Match auf Tinder oder Hinge zeigt, bekommt etwas gratis."
+        },
+        {
+          "id": "akt-single-hour",
+          "art": "Aktion",
+          "titel": "Single Hour",
+          "text": "Ein Tag oder eine Stunde für Singles. Wer Lust auf ein Gespräch hat, nimmt einen Korb in einer besonderen Farbe."
+        },
+        {
+          "id": "akt-club-bundles",
+          "art": "Produkt",
+          "titel": "Club-Bundles",
+          "text": "Produktpakete zu Berliner Clubs, zum Beispiel Berghain, KitKat und Sisyphos."
+        },
+        {
+          "id": "akt-prada",
+          "art": "Pop-up",
+          "titel": "Shop-in-Shop bei Prada",
+          "text": "EDEKA eröffnet einen Pop-up-Shop mitten in einem Prada-Store."
+        }
+      ]
     }
   ]
 }

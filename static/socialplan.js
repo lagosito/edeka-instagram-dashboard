@@ -197,7 +197,7 @@
   function fmtSicht(){
     var n=0; document.querySelectorAll('#spfmt .ft-row').forEach(function(z){
       if(z.closest('#spgast'))return;
-      var L=z.querySelectorAll('.wp-cell'), da=0;
+      var L=z.querySelectorAll('.wp-cell'), da=z.querySelectorAll('.ft-ak article').length;
       L.forEach(function(c){var id=c.getAttribute('data-fgid'), weg=id&&/^(an|ok)$/.test(fgSt(id,'frei')); if(weg&&c.style.display!=='none'){var v=c.querySelector('video');if(v)v.pause()} c.style.display=weg?'none':''; if(!weg)da++});
       z.style.display=da?'':'none'; if(da){n++;var nr=z.querySelector('.ft-nr');if(nr)nr.textContent=String(n).padStart(2,'0')}
     });
@@ -355,6 +355,7 @@
       +'#spvp .x{position:absolute;top:16px;right:20px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#16150F;font:600 28px/1 inherit;cursor:pointer}'
       +'#spvp .x:focus-visible{outline:3px solid #2A60FF;outline-offset:2px}'
       +'#spfmt .ft-vid .w-sh,#spfmt .ft-vid .w-rt,#spfmt .ft-vid .w-rr,#spfmt .ft-vid .w-rb,#spfmt .ft-vid .w-nb,#spfmt .ft-vid .w-hb,#spfmt .ft-vid .w-sb,#spfmt .ft-vid .w-isl{display:none}'
+      +'#spfmt .ft-ak{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}#spfmt .ft-ak article{background:#fff;border-radius:16px;padding:18px}#spfmt .ft-ak span{display:inline-block;background:#F2F0EB;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#5B574D}#spfmt .ft-ak h5{margin:12px 0 6px;font-size:18px;line-height:1.2;letter-spacing:-.2px}#spfmt .ft-ak p{margin:0;font-size:14.5px;line-height:1.45;color:#3E3B33}@media(max-width:860px){#spfmt .ft-ak{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}'
       +'#spfmt .ft-row:first-of-type{border-top:0;padding-top:8px}'
       +'#spfmt .ft-feed+.wp-cell:not(.ft-feed){grid-column-start:1}#spfmt .ft-feed video,#spfmt .ft-feed img{display:block;width:100%;border-radius:14px;background:#000;box-shadow:0 8px 22px rgba(22,21,15,.16);object-fit:cover}#spfmt .ft-fmeta{display:flex;gap:8px;align-items:center;margin:12px 0 6px}#spfmt .ft-fch{font-size:12px;color:#6E6A60}#spfmt .ft-fhk{display:block;font-size:15px;line-height:1.3}#spfmt .ft-fid{font-size:13.5px;line-height:1.4;color:#45423A;margin:4px 0 0}'
       +'#spfmt .ft-dl{display:inline-flex;white-space:nowrap;align-items:center;gap:6px;margin-top:10px;padding:8px 14px;border-radius:999px;border:1px solid #16150F;color:#16150F;background:#fff;font-size:13px;font-weight:600;text-decoration:none}#spfmt .ft-dl:hover{background:#16150F;color:#fff}#spfmt .ft-dl:focus-visible{outline:2px solid #2A60FF;outline-offset:2px}'
@@ -409,6 +410,8 @@
   };
   window.freiRender=freiRender;
   /* Format-Ideen nach Themen (data/social/format_themen.json): Titel, was man sieht, zwei Videos als Reel-Mockup, Trennlinie. */
+  /* Ideen ohne Video (Installationen, Events, Kooperationen): Textkarten statt leerer Handys */
+  function aktionen(t){var K=t.karten||[];return K.length?'<div class="ft-ak">'+K.map(function(k){return '<article id="'+esc(k.id)+'"><span>'+esc(k.art)+'</span><h5>'+esc(k.titel)+'</h5><p>'+esc(k.text)+'</p></article>'}).join('')+'</div>':''}
   function themenRender(){
     var el=document.getElementById('spfmt'); if(!el)return;
     var M=window.WPMOCK;
@@ -419,7 +422,7 @@
     el.innerHTML='<p class="hint" style="margin:0 0 4px">Formate, die gut passen könnten, je Thema mit Videos oder Video-Ideen. Noch nicht im Redaktionsplan.</p><div id="spein"></div><div id="spgast"></div>'
       +T.map(function(t,i){
         return '<div class="ft-row"><div class="ft-tx"><span class="ft-nr">'+String(i+1).padStart(2,'0')+'</span><h4>'+esc(t.titel)+'</h4>'+pillen(t)+'<p>'+esc(t.was)+'</p></div>'
-          +(t.videos||[]).map(function(v){return kachel(t,v)}).join('')+'</div>'}).join('');
+          +(t.videos||[]).map(function(v){return kachel(t,v)}).join('')+aktionen(t)+'</div>'}).join('');
     einRender();
     gastRender();
     fgButtons();
