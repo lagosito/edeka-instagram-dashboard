@@ -352,11 +352,11 @@
         {
           "id": "fmt-drei-kartoffeln",
           "f": "reel",
-          "v": "video/format/EDEKA_Drei_Gerichte_Kartoffeln_7s.mp4",
-          "dl": "video/download/EDEKA_Drei_Gerichte_Kartoffeln_9x16_1080p.mp4",
+          "v": "video/format/EDEKA_Drei_Gerichte_Kartoffeln_v2_7s.mp4",
+          "dl": "video/download/EDEKA_Drei_Gerichte_Kartoffeln_v2_9x16_1080p.mp4",
           "st": "frei",
           "hook": "Kartoffeln, drei Gerichte",
-          "idee": "7 s, Split-Screen: Oben Kartoffeln mit Erde, eine davon aufgeschnitten. Unten schiebt eine Hand drei Teller ins Bild: Hasselback-Kartoffeln mit Thymian, Kartoffelpuffer mit Sauerrahm, Kartoffel-Schichtblock mit Jus und Schnittlauch. Noch ohne Text, der kommt in der Postproduktion.",
+          "idee": "7 s, Split-Screen: Oben Kartoffeln mit Erde, eine davon aufgeschnitten. Unten am Esstisch zu Hause schiebt eine Hand drei Teller ins Bild: Hasselback-Kartoffeln mit Thymian, Kartoffelpuffer mit Sauerrahm, Kartoffel-Schichtblock mit Jus und Schnittlauch. Noch ohne Text, der kommt in der Postproduktion.",
           "ch": "Reel · 7 s · ohne Text"
         }
       ],
