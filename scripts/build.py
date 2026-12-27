@@ -2893,7 +2893,8 @@ TEMPLATE = """<!DOCTYPE html>
     <div id="s11" class="sec" style="display:none">
       <div class="grid" id="spana">
         <div class="tm-p" id="tm-woche"></div><div class="tm-p" id="tm-wirkt"></div><div class="tm-p" id="tm-bo"></div>
-        <details class="card span6 rp-fold tm-f"><summary><span class="cv" aria-hidden="true">›</span><h3>Was Kunden sagen</h3><span class="sm">Kommentare unter unseren Beiträgen</span></summary><div class="grid" id="tm-kunden"></div></details>
+        <details class="card span6 rp-fold tm-f" id="tm-berlinf" hidden><summary><span class="cv" aria-hidden="true">›</span><h3>Kommentare auf @edeka.berlin</h3><span class="sm"></span></summary><div id="tm-berlin"></div></details>
+        <details class="card span6 rp-fold tm-f"><summary><span class="cv" aria-hidden="true">›</span><h3>Was Kunden sagen</h3><span class="sm">Kommentare bei allen EDEKA-Märkten</span></summary><div class="grid" id="tm-kunden"></div></details>
         <details class="card span6 rp-fold tm-f"><summary><span class="cv" aria-hidden="true">›</span><h3>Was bei allen EDEKA-Märkten wirkt</h3><span class="sm">Themen, Formate, beste Zeiten</span></summary><div class="grid" id="tm-maerkte"></div></details>
         <details class="card span6 rp-fold tm-f"><summary><span class="cv" aria-hidden="true">›</span><h3>Beste Profile und Beiträge</h3><span class="sm">Rankings und Überflieger</span></summary><div class="grid" id="tm-rank"></div></details>
         <div class="tm-p" id="tm-stimme"></div>
