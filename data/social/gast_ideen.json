@@ -1,6 +1,16 @@
 {
  "ideen": [
   {
+   "id": "g-qpdm7dk156kj",
+   "th": "143cdd4b11ef4f14310f5f346bf2aa979c4decbd1ee6cabb319635bf3e815e9f",
+   "titel": "TEST Text, wird gleich gelöscht",
+   "idee": "Automatischer Test.",
+   "kategorie": "",
+   "link": "",
+   "von": "Claude (Test)",
+   "datum": "2026-12-27T16:35:08.659Z"
+  },
+  {
    "id": "g-q4pkqvdqfqbn",
    "th": "91613cf634968ffc70654f65f744df89c9ae4a352fb1f8a106738d7e4cfff535",
    "titel": "TEST Video+PDF, wird gleich gelöscht",
