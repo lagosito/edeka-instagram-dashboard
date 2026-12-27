@@ -17,6 +17,7 @@ import sys
 import scrape_comments as sc
 
 KONTO = 'edeka.berlin'
+WIR = {'edeka.berlin', 'edeka'}      # Gemeinschaftsbeitraege: auch @edeka antwortet
 FENSTER = 42
 MAX_SEITEN = 6
 ZIEL = os.path.join(sc.DATA, 'comments_berlin.json')
@@ -25,15 +26,17 @@ sc.THEMEN_CRITERIA = {
     'Witz & Spaß': 'Witz, Wortspiel, ironische oder alberne Reaktion',
     'Lob': 'Lob oder Begeisterung für Beitrag, Marke oder Markt',
     'Team & Personen': 'die Menschen im Beitrag, Mitarbeitende, Gäste',
-    'Produkt & Geschmack': 'ein Produkt, sein Geschmack oder seine Qualität',
+    'Produkt & Geschmack': 'ein Lebensmittel oder Produkt aus dem Markt, sein Geschmack oder seine Qualität',
     'Rezept & Zubereitung': 'Rezept, Zutaten oder Zubereitung',
     'Preis & Angebote': 'Preise, Rabatte, Coupons, App',
     'Markt & Service': 'Märkte, Öffnungszeiten, Verfügbarkeit, Bestellung, Service',
     'Gewinnspiel': 'Teilnahme an einem Gewinnspiel oder einer Aktion',
+    'KI im Beitrag': 'dass der Beitrag oder das Bild mit KI gemacht ist oder so wirkt',
+    'Gaming & GTA VI': 'das Spiel GTA VI, Konsolen oder Gaming, ohne Bezug auf ein Gewinnspiel',
     'Anderes': 'nichts davon',
 }
 sc.THEMEN_SET = list(sc.THEMEN_CRITERIA)
-SACHLICH = {'Produkt & Geschmack', 'Rezept & Zubereitung', 'Preis & Angebote', 'Markt & Service', 'Gewinnspiel'}
+SACHLICH = {'Produkt & Geschmack', 'Rezept & Zubereitung', 'Preis & Angebote', 'Markt & Service', 'Gewinnspiel', 'KI im Beitrag'}
 
 
 def daten(j):
@@ -85,14 +88,16 @@ def titel(p):
 def kommentare(p):
     url = 'https://www.instagram.com/p/%s/' % p['shortcode']
     alle = seiten('anyapi.instagram.post.comments', {'url': url})
-    fremd = [c for c in alle if c.get('author') != KONTO]
+    fremd = [c for c in alle if c.get('author') not in WIR]
+    # Antworten, die nicht im Faden, sondern als eigener Kommentar mit @Name stehen
+    lose = ' '.join((c.get('text') or '') for c in alle if c.get('author') in WIR).lower()
     antworten = int(p.get('comments') or 0) > len(alle)
     out = []
     for c in fremd:
-        wir = False
-        if antworten:
+        wir = bool(c.get('author')) and re.search(r'@%s(?![\w.])' % re.escape(c['author'].lower()), lose) is not None
+        if antworten and not wir:
             r = seiten('anyapi.instagram.comment_replies', {'url': url, 'commentId': c['id']}, 2)
-            wir = any(a.get('author') == KONTO for a in r)
+            wir = any(a.get('author') in WIR for a in r)
         out.append({'text': (c.get('text') or '').strip(), 'likes': int(c.get('likes') or 0),
                     'beantwortet': wir, 'junk': sc.ist_junk(c.get('text'))})
     return out
@@ -109,14 +114,15 @@ def main():
     alle, je_post = [], []
     for p, L in zip(mit, listen):
         kon = 'https://www.instagram.com/p/%s/' % p['shortcode']
+        tag = dt.datetime.fromtimestamp(p['createdUtc'], dt.timezone.utc).strftime('%Y-%m-%d')
         text = [k for k in L if not k['junk']]
         for i in range(0, len(text), 12):
             block = text[i:i + 12]
             for k, u in zip(block, sc.jev_batch(block, 'Beitrag: ' + sauber(p.get('caption'), 250))):
                 if u:
-                    alle.append(dict(k, url=kon, titel=titel(p), **u))
+                    alle.append(dict(k, url=kon, titel=titel(p), datum=tag, **u))
         if L:
-            je_post.append({'url': kon, 'titel': titel(p), 'datum': dt.datetime.fromtimestamp(p['createdUtc'], dt.timezone.utc).strftime('%Y-%m-%d'),
+            je_post.append({'url': kon, 'titel': titel(p), 'datum': tag,
                             'n': len(L), 'beantwortet': sum(k['beantwortet'] for k in L)})
     n_text = sum(1 for L in listen for k in L if not k['junk'])
     if not alle or len(alle) < n_text * .8:
@@ -130,16 +136,19 @@ def main():
         if L:
             themen.append({'thema': t, 'n': len(L), 'zitat': sauber(L[0]['text'], 130)})
     themen.sort(key=lambda t: (t['thema'] == 'Anderes', -t['n']))
-    offen = [a for a in alle if not a['beantwortet']
-             and (a['frage'] >= sc.FRAGE_SCHWELLE or (a['ton'] == 'negativ' and a['thema'] in SACHLICH))]
+    frage = lambda a: a['frage'] >= sc.FRAGE_SCHWELLE and (
+        '?' in a['text'] or re.match(r'\W*(wann|wo|wie|was|wer|wem|welche\w*|warum|gibt|habt|kann|und wo)\b', a['text'], re.I))
+    offen = [a for a in alle if not a['beantwortet'] and frage(a)]
+    kritik = [a for a in alle if a['ton'] == 'negativ' and a['thema'] in SACHLICH and not (frage(a) and not a['beantwortet'])]
+    kurz = lambda L: [{'text': sauber(a['text']), 'thema': a['thema'], 'url': a['url'], 'titel': a['titel'],
+                       'datum': a['datum'], 'beantwortet': a['beantwortet']} for a in L]
     out = {
         'stand': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M'),
         'tage': FENSTER, 'n_beitraege': len(posts), 'n_mit': len(je_post),
         'n_kommentare': sum(len(L) for L in listen), 'n_text': n,
         'beantwortet': sum(a['beantwortet'] for a in alle),
         'ton': ton, 'themen': themen,
-        'offen': [{'text': sauber(a['text']), 'art': 'Frage' if a['frage'] >= sc.FRAGE_SCHWELLE else 'Kritik',
-                   'thema': a['thema'], 'url': a['url'], 'titel': a['titel']} for a in offen],
+        'offen': kurz(offen), 'kritik': kurz(kritik),
         'posts': sorted(je_post, key=lambda p: -p['n']),
         'kosten_usd': round(sc.KOSTEN['treg'] + sc.KOSTEN['jev'], 5),
     }
