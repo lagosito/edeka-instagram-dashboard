@@ -306,7 +306,7 @@
   /* Für alle speichern: 3 s nach der letzten Änderung geht der Stand an api/plan; danach wartet das Dashboard,
      bis data/redaktionsplan.json diesen Stand zeigt. Bis dahin bleibt er im Browser (geht also nicht verloren). */
   var PAPI='https://edeka-ideen.vercel.app/api/plan', SV={t:null,busy:null,err:'',ok:0};
-  function post(body){return fetch(PAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(r.status===409)throw new Error('alt');if(r.status!==202)throw new Error('status '+r.status)})}
+  function post(body){return window.EDSEND(PAPI,body).then(function(r){if(r.status===409)throw new Error('alt');if(r.status!==202)throw new Error('status '+r.status)})}
   /* Zusammenführen: Es zählt nur, was hier gegenüber BD geändert wurde, alles andere kommt aus der Datei.
      Gelöscht bleibt gelöscht, egal ob hier oder von jemand anderem: ein älterer offener Tab holt keine Karte zurück. */
   function snap(j){return JSON.parse(JSON.stringify({entries:j.entries,weekNotes:j.weekNotes||{},holidays:j.holidays||{}}))}

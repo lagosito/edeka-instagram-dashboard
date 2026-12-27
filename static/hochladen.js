@@ -1,3 +1,11 @@
+/* Speichern für alle: bricht die Verbindung kurz ab, wird bis zu viermal gesendet, bevor eine Fehlermeldung kommt.
+   Doppelt ankommen schadet nicht: Jeder Auftrag trägt seine ID bzw. den ganzen Stand. */
+window.EDSEND=function(url,body){
+  var n=0, o={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)};
+  function warte(){return new Promise(function(ok){setTimeout(ok,[1000,3000,6000][n++])}).then(los)}
+  function los(){return fetch(url,o).then(function(r){return r.status>=500&&n<3?warte():r},function(e){if(n<3)return warte();throw e})}
+  return los();
+};
 /* Dateien zu einer Idee hochladen (Ideen-Werkstatt und idee.html). Ziel: Cloudinary von make happen, Ordner edeka/ideen-dokumente,
    gleicher Zugang wie die Upload-Seite der EDEKA Galerie. Videos holt danach scripts/gast_video.py ins Dashboard. */
 window.EDHOCH=(function(){

@@ -217,13 +217,13 @@
   }
   function fgNext(){
     if(FGBUSY||!FGQ.length)return; FGBUSY=true; var a=FGQ.shift();
-    fetch(PAPI2,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({art:'freigabe',id:a.id,st:a.st,k:a.k||undefined})})
+    window.EDSEND(PAPI2,{art:'freigabe',id:a.id,st:a.st,k:a.k||undefined})
       .then(function(r){if(r.status!==202)throw 0;fgWait(a,Date.now())})
       .catch(function(){var alt=frgAlt()[a.id];if(alt)FRG[a.id]=alt;else delete FRG[a.id];FGMSG[a.id]='Speichern hat nicht geklappt. Bitte später noch mal klicken.';sag(vName(a.id)+': Speichern hat nicht geklappt, der alte Stand bleibt. Bitte noch einmal versuchen.');FGBUSY=false;fgButtons();freiNeu();fgNext()});
   }
   function fgWait(a,t0){
     /* GitHub hält nur einen wartenden Lauf: ist unser Auftrag nach 3 Minuten nicht da, einmal neu schicken */
-    if(Date.now()-t0>3*60000&&!a.neu){a.neu=1;fetch(PAPI2,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({art:'freigabe',id:a.id,st:a.st,k:a.k||undefined})}).catch(function(){})}
+    if(Date.now()-t0>3*60000&&!a.neu){a.neu=1;window.EDSEND(PAPI2,{art:'freigabe',id:a.id,st:a.st,k:a.k||undefined}).catch(function(){})}
     if(Date.now()-t0>8*60000){FGMSG[a.id]='Dauert länger als üblich. Seite später neu laden.';FGBUSY=false;fgButtons();fgNext();return}
     setTimeout(function(){fetch('data/social/freigaben.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
       var x=j&&j.freigaben&&j.freigaben[a.id];
@@ -309,7 +309,7 @@
   function einStore(){try{return JSON.parse(localStorage.getItem(GKEY)||'{}')}catch(e){return {}}}
   function einSave(o){try{localStorage.setItem(GKEY,JSON.stringify(o))}catch(e){}}
   function einRnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,function(b){return 'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]}).join('')}
-  function einSend(b){return fetch(GAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.fehler||'Fehler '+r.status);return j})})}
+  function einSend(b){return window.EDSEND(GAPI,b).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.fehler||'Fehler '+r.status);return j})})}
   function einRender(){
     var el=document.getElementById('spein'); if(!el)return;
     if(!document.getElementById('spein-css')){var c=document.createElement('style');c.id='spein-css';c.textContent=
@@ -417,7 +417,7 @@
   function ordZu(){OTAT=null;var e=document.getElementById('spordl');if(e)e.remove();var z=document.getElementById('spthemen');if(z)z.hidden=false;einRender();zeilen()}
   function ordSend(listen,mal){
     OQ=listen;sag('Reihenfolge wird für alle gespeichert …');
-    fetch(PAPI2,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({art:'ordnung',listen:listen})}).then(function(r){if(r.status!==202)throw 0;ordWarte(listen,24,mal)})
+    window.EDSEND(PAPI2,{art:'ordnung',listen:listen}).then(function(r){if(r.status!==202)throw 0;ordWarte(listen,24,mal)})
       .catch(function(){OQ=null;ORDN=JSON.parse(OROH||'{}');zeilen();sag('Die Reihenfolge konnte nicht gespeichert werden, der alte Stand bleibt. Bitte noch einmal versuchen.')});
   }
   function ordWarte(listen,n,mal){setTimeout(function(){fetch('data/social/reihenfolge.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():{}}).then(function(j){
@@ -594,7 +594,7 @@
     var body=auftragBody(neu), wk=body.woche, vorher=JSON.stringify((ID&&ID.wochen&&ID.wochen[wk])||null);
     IBUSY={woche:wk,neu:!!neu,t0:Date.now(),msg:neu?'Neue Ideen werden erzeugt, das dauert etwa 2–3 Minuten. Du kannst die Seite offen lassen.':'Auswahl wird gespeichert …',fehler:''};
     ideenRender();
-    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+    window.EDSEND(API,body)
       .then(function(r){if(r.status!==202)throw new Error('status '+r.status);warte(wk,vorher,body)})
       .catch(function(){IBUSY=null;if(auto){IFEHLER='Automatisch speichern hat nicht geklappt. Bitte „Auswahl speichern“ klicken.';ideenRender();return}ideenRender();auftragGithub(body)});
   }

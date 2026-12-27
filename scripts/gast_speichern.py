@@ -45,6 +45,9 @@ def main():
     d = laden()
     L = d.setdefault('ideen', [])
     if a.get('art') == 'neu':
+        if any(i['id'] == a['id'] and i['th'] == a['th'] for i in L):
+            print('Idee ist schon gespeichert: ' + a['id'])
+            return
         if any(i['id'] == a['id'] for i in L):
             fail('ID gibt es schon')
         if len(L) >= MAX:

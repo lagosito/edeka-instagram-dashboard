@@ -251,7 +251,7 @@
       cb(null)};im.onerror=function(){cb(null)};im.src=src;
   }
   function share(id,data){
-    fetch(PAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({art:'bild',id:id,bild:data})})
+    window.EDSEND(PAPI,{art:'bild',id:id,bild:data})
       .then(function(r){if(r.status!==202)throw 0;MSG='Bild wird für alle gespeichert …';render();wait(id,Date.now())})
       .catch(function(){MSG='Bild bleibt erstmal nur in diesem Browser (Speichern für alle klappt nur auf edeka-dashboard.makehappen.de).';render()});
   }

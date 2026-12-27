@@ -101,7 +101,7 @@ button.o:hover{background:#FDECEC;border-color:#C92A2A;color:#C92A2A}
 
   var timer=null;function poll(n){clearTimeout(timer);if(n<=0)return;timer=setTimeout(function(){load().then(function(){var S=store();var offen=Object.keys(S).some(function(id){var da=ALL.some(function(i){return i.id===id});return S[id].weg?da:!da});if(offen)poll(n-1)})},10000)}
 
-  function send(body){return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.fehler||('Fehler '+r.status));return j})})}
+  function send(body){return window.EDSEND(API,body).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.fehler||('Fehler '+r.status));return j})})}
 
   document.getElementById('f').addEventListener('submit',function(ev){
     ev.preventDefault();msg.className='msg';
