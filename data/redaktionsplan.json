@@ -607,20 +607,6 @@
    "bo": null
   },
   {
-   "id": "nmxzyltzujqt",
-   "d": "2026-12-28",
-   "t": "",
-   "ch": "reel",
-   "ti": "geflüster schatz",
-   "de": "",
-   "src": "",
-   "st": "z",
-   "o": "2026-12-28",
-   "bo": "frequenz",
-   "ar": null,
-   "vid": "fmt-mg-andere-ep01"
-  },
-  {
    "id": "nmxzyx0o7sya",
    "d": "2027-01-04",
    "t": "",
@@ -962,7 +948,7 @@
   "2026-12-26",
   "2027-01-01"
  ],
- "updated": "2026-12-23T12:52:28.377Z",
+ "updated": "2026-12-27T15:59:38.342Z",
  "campaigns": [
   {
    "id": "bw",
