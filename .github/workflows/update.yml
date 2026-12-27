@@ -110,6 +110,11 @@ jobs:
           ORCAROUTER_API_KEY: ${{ secrets.ORCAROUTER_API_KEY }}
         run: python3 scripts/scrape_comments.py
 
+      - name: Kommentare auf @edeka.berlin (montags oder auf Wunsch)
+        if: steps.faellig.outputs.woche == 'true' || inputs.kommentare == true
+        continue-on-error: true
+        run: python3 scripts/scrape_comments_berlin.py
+
       - name: 'Social-Plan: Analyse (taeglich, ohne LLM)'
         run: python3 scripts/social_plan.py analyse
 

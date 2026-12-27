@@ -1,0 +1,30 @@
+name: Kommentare @edeka.berlin
+
+# Nur von Hand. Der woechentliche Lauf steht in update.yml.
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  kommentare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet tools-registry
+      - run: treg login --token "${{ secrets.TREG_TOKEN }}"
+      - run: python3 scripts/scrape_comments_berlin.py
+        env:
+          STRENG: '1'
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/comments_berlin.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Kommentare @edeka.berlin aktualisiert"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1
