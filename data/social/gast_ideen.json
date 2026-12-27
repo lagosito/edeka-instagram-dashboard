@@ -11,27 +11,6 @@
    "datum": "2026-12-27T16:35:08.659Z"
   },
   {
-   "id": "g-q4pkqvdqfqbn",
-   "th": "91613cf634968ffc70654f65f744df89c9ae4a352fb1f8a106738d7e4cfff535",
-   "titel": "TEST Video+PDF, wird gleich gelöscht",
-   "idee": "Automatischer Test.",
-   "kategorie": "",
-   "link": "https://res.cloudinary.com/dpznuk5uj/video/upload/v1798389308/edeka/ideen-dokumente/yugj2mrukarguixxbnr7.mov",
-   "von": "Claude (Test)",
-   "datum": "2026-12-27T16:35:10.695Z",
-   "vst": "da",
-   "dateien": [
-    {
-     "name": "test.pdf",
-     "url": "https://res.cloudinary.com/dpznuk5uj/image/upload/v1798389309/edeka/ideen-dokumente/zhwpevrlxtpqeafvf0lu.pdf",
-     "seiten": 1
-    }
-   ],
-   "v": "video/gast/g-q4pkqvdqfqbn.mp4",
-   "b": 540,
-   "h": 960
-  },
-  {
    "id": "g-mzo0w5ade2wd",
    "th": "7161f02213be5245375b70a874e6e90a6ba908b8dae084ca63be9348aaee6c15",
    "titel": "test weihnachtsmann",
