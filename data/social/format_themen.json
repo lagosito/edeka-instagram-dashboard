@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-21",
+  "stand": "2026-12-27",
   "quelle": "Skizze und Angaben Gabriel 18.12.2026: Butter, Super App + PAYBACK, Frische Theke, Gute Vorsätze, Macro, Das Essen – der Preis",
   "hinweis": "Format-Ideen: nur Videos, noch nicht geplant und nicht produziert. Reihenfolge = Reihenfolge auf der Seite. Je Thema zwei Videos.",
   "themen": [
@@ -329,6 +329,51 @@
           "ch": "Reel · 30 s"
         }
       ]
+    },
+    {
+      "id": "ganz-normaler-kunde",
+      "titel": "Ganz normaler Kunde",
+      "bo": "frische",
+      "was": "Ein attraktiver Kunde kocht mit viel zu viel Gefühl und die Verkäuferin von der Frischetheke kommentiert trocken in der Ecke, weil man das gern weiterschickt und die Theke dabei die Heldin ist.",
+      "saeule": [
+        "Unterhaltung"
+      ],
+      "videos": [
+        {
+          "id": "fmt-kunde-focaccia",
+          "f": "reel",
+          "v": "video/format/EDEKA_Frischetheke_Ganz_normaler_Kunde_30s.mp4",
+          "dl": "video/download/EDEKA_Frischetheke_Ganz_normaler_Kunde_9x16_720p.mp4",
+          "st": "frei",
+          "hook": "Mortadella und Burrata. Ganz normaler Kunde. Dachte ich.",
+          "idee": "30 s im Handy-Look: Luca knetet zu Hause Focaccia-Teig und belegt sie mit Mortadella und Burrata aus der Frischetheke. Frau Petersen, die ihm alles verkauft hat, schaut zu und vergisst dabei ihren nächsten Kunden. Noch ohne Logo und Abbinder, das kommt in der Postproduktion.",
+          "ch": "Reel · 30 s"
+        }
+      ],
+      "ki": true
+    },
+    {
+      "id": "wo-kommst-du-her",
+      "titel": "Schäfer's: Wo kommst du her?",
+      "bo": "frische",
+      "was": "Der Bäcker fragt neue Kunden, was ihnen von zu Hause fehlt, und hat es schon im Ofen, weil Gebäck so zur Erinnerung wird und Schäfer's zum Stück Heimat.",
+      "saeule": [
+        "Regionalität",
+        "Unterhaltung"
+      ],
+      "videos": [
+        {
+          "id": "fmt-schaefers-franzbroetchen",
+          "f": "reel",
+          "v": "video/format/EDEKA_Schaefers_Wo_kommst_du_her_28s.mp4",
+          "dl": "video/download/EDEKA_Schaefers_Wo_kommst_du_her_9x16_720p.mp4",
+          "st": "frei",
+          "hook": "Moin? Wo kommst du denn her?",
+          "idee": "28 s in der Bäckerei: Eine junge Frau ist gerade aus Hamburg hergezogen und vermisst Franzbrötchen. Der Bäcker stellt trocken ein frisches Blech hin. Dann fragt er den Nächsten im Bademantel, woher er kommt: „Von gegenüber.“ Noch ohne Logo und Abbinder, das kommt in der Postproduktion.",
+          "ch": "Reel · 28 s"
+        }
+      ],
+      "ki": true
     },
     {
       "id": "drei-gerichte",
