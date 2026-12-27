@@ -598,11 +598,12 @@ def unsere_formate(rp, monat):
     """Format-Ideen (Videos, Entwürfe, Ideen), die noch in keiner Karte stecken. Fertige Videos zuerst."""
     frei = (lade(os.path.join(SOC, 'freigaben.json'), {}) or {}).get('freigaben', {})
     benutzt = {e.get('vid') for e in rp['entries'] if e.get('vid')}
+    weg = (lade(os.path.join(SOC, 'geloescht.json'), {}) or {}).get('weg', {})  # im Dashboard gelöscht
     out, hooks = [], set()
     for t in (lade(os.path.join(SOC, 'format_themen.json'), {}) or {}).get('themen', []):
         for v in t.get('videos', []):
             alt = re.search(r'Gültig bis (\d\d)\.(\d\d)\.(\d{4})', v.get('idee') or '')
-            if t['id'] == 'butter' or v['id'] in benutzt or v['hook'] in hooks or (alt and '%s-%s' % (alt[3], alt[2]) < monat):
+            if t['id'] in weg or v['id'] in weg or t['id'] == 'butter' or v['id'] in benutzt or v['hook'] in hooks or (alt and '%s-%s' % (alt[3], alt[2]) < monat):
                 continue
             hooks.add(v['hook'])  # mehrere Fassungen desselben Videos zählen einmal
             stand = 'fertig' if v.get('v') else 'entwurf' if v.get('img') else 'idee'

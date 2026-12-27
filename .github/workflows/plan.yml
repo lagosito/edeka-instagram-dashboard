@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 # GitHub hält pro Gruppe nur einen wartenden Lauf und wirft ältere weg. Nur der Plan darf das (das Dashboard führt
-# zusammen und schickt neu); Bilder, Freigaben und Reihenfolge laufen einzeln, damit keine Änderung verloren geht.
+# zusammen und schickt neu); Bilder, Freigaben und Löschungen laufen einzeln, damit keine Änderung verloren geht.
 concurrency:
   group: redaktionsplan-${{ fromJSON(inputs.auftrag).art == 'plan' && 'plan' || github.run_id }}
   cancel-in-progress: false
