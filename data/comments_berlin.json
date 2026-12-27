@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27 08:16",
+ "stand": "2026-12-27 08:21",
  "tage": 42,
  "n_beitraege": 29,
  "n_mit": 21,
@@ -7,35 +7,40 @@
  "n_text": 139,
  "beantwortet": 32,
  "ton": {
-  "positiv": 84,
-  "neutral": 28,
-  "negativ": 27
+  "positiv": 85,
+  "neutral": 26,
+  "negativ": 28
  },
  "themen": [
   {
    "thema": "Gewinnspiel",
-   "n": 40,
+   "n": 30,
    "zitat": "Dazu müsste ich erstmal die PS5 bei euch gewinnen 🎮 😜"
   },
   {
    "thema": "Witz & Spaß",
-   "n": 29,
+   "n": 28,
    "zitat": "Mein Nest ist leer habe keine Vögel mehr💛"
   },
   {
    "thema": "Team & Personen",
-   "n": 29,
+   "n": 25,
    "zitat": "Treptower Park Center toller Markt leider bin ich nicht mehr Teil des Teams hat aber Spaß gemacht 😉"
   },
   {
+   "thema": "Gaming & GTA VI",
+   "n": 21,
+   "zitat": "Ohne PS5 werden es noch viele Jahre mehr 😭🥹😍"
+  },
+  {
    "thema": "Lob",
-   "n": 17,
+   "n": 16,
    "zitat": "Ganz starke Nummer Rico, gut durchgehalten! 💦"
   },
   {
-   "thema": "Produkt & Geschmack",
-   "n": 7,
-   "zitat": "Frage ist, wann der online Modus rauskommt, vorher geht’s nur mit der KI😂"
+   "thema": "KI im Beitrag",
+   "n": 4,
+   "zitat": "Ki zu benutzen ist Peinlich."
   },
   {
    "thema": "Markt & Service",
@@ -43,86 +48,98 @@
    "zitat": "Und wo in Berlin 🥰🥰"
   },
   {
-   "thema": "Preis & Angebote",
-   "n": 1,
-   "zitat": "Wäre sie perfekt, wäre Wasser kostenlos und keiner müsste sich darüber Gedanken machen. Werbung für binden kann man machen ja, …"
+   "thema": "Produkt & Geschmack",
+   "n": 2,
+   "zitat": "Von eurer Eigenmarke gibt es endlich Vegane Muffins!👏 Stellt die mal in den Vordergrund 🩵 Muss sagen, Edeka zieht generell in …"
   },
   {
    "thema": "Anderes",
-   "n": 13,
-   "zitat": "Ki zu benutzen ist Peinlich."
+   "n": 10,
+   "zitat": "Wäre sie perfekt, wäre Wasser kostenlos und keiner müsste sich darüber Gedanken machen. Werbung für binden kann man machen ja, …"
   }
  ],
  "offen": [
   {
-   "text": "Oh Gott, KI Slop",
-   "art": "Kritik",
-   "thema": "Produkt & Geschmack",
-   "url": "https://www.instagram.com/p/DhVDY2azNul/",
-   "titel": "Wer ist euer größtes Geschenk am Tisch?"
-  },
-  {
    "text": "Und wo in Berlin 🥰🥰",
-   "art": "Frage",
    "thema": "Markt & Service",
    "url": "https://www.instagram.com/p/DgKKI2WpZ3s/",
-   "titel": "Texas-Style mitten in Berlin 🤠 Paul und Steve zeigen euch die Highlights im …"
+   "titel": "Texas-Style mitten in Berlin 🤠 Paul und Steve zeigen euch die Highlights im …",
+   "datum": "2026-11-25",
+   "beantwortet": false
   },
   {
    "text": "Wann ist die GTA",
-   "art": "Frage",
-   "thema": "Gewinnspiel",
+   "thema": "Gaming & GTA VI",
    "url": "https://www.instagram.com/p/Df7I0w-Ct44/",
-   "titel": "POV: Du wolltest eigentlich nur schnell einen Booster holen … 😂"
+   "titel": "POV: Du wolltest eigentlich nur schnell einen Booster holen … 😂",
+   "datum": "2026-11-19",
+   "beantwortet": false
   },
   {
    "text": "Wann steht der Gewinner fesr",
-   "art": "Frage",
    "thema": "Gewinnspiel",
    "url": "https://www.instagram.com/p/Df7I0w-Ct44/",
-   "titel": "POV: Du wolltest eigentlich nur schnell einen Booster holen … 😂"
+   "titel": "POV: Du wolltest eigentlich nur schnell einen Booster holen … 😂",
+   "datum": "2026-11-19",
+   "beantwortet": false
   },
   {
    "text": "Wem wünscht ihr denn viel Spaß? Ich wurde noch gar nicht bzgl eures Gewinnspiels benachrichtigt 👀",
-   "art": "Frage",
    "thema": "Gewinnspiel",
    "url": "https://www.instagram.com/p/Df5G5ADiu6T/",
-   "titel": "🌴 Controller bereit und Snacks am Start? 🎮"
+   "titel": "🌴 Controller bereit und Snacks am Start? 🎮",
+   "datum": "2026-11-18",
+   "beantwortet": false
+  }
+ ],
+ "kritik": [
+  {
+   "text": "Oh Gott, KI Slop",
+   "thema": "KI im Beitrag",
+   "url": "https://www.instagram.com/p/DhVDY2azNul/",
+   "titel": "Wer ist euer größtes Geschenk am Tisch?",
+   "datum": "2026-12-24",
+   "beantwortet": false
   },
   {
-   "text": "Bitte edeka eine ps5??!?!😔💗",
-   "art": "Frage",
+   "text": "Naaaaaah dann macht doch das nächste mal lieber n Team foto oder Clip aber pls weg von Ki - wirkt echt null liebevoll😢",
+   "thema": "KI im Beitrag",
+   "url": "https://www.instagram.com/p/DhVDY2azNul/",
+   "titel": "Wer ist euer größtes Geschenk am Tisch?",
+   "datum": "2026-12-24",
+   "beantwortet": false
+  },
+  {
+   "text": "Bäh, müsst ihr alles versauen? Also die Supermärkte spinnen immer mehr",
+   "thema": "Markt & Service",
+   "url": "https://www.instagram.com/p/DhNX9UDCBWF/",
+   "titel": "Oh du würzige, oh du cremige … Lebkuchen-Latte! ☕🎅",
+   "datum": "2026-12-21",
+   "beantwortet": true
+  },
+  {
+   "text": "Zu viel Ai",
+   "thema": "KI im Beitrag",
+   "url": "https://www.instagram.com/p/DhDqoAnO175/",
+   "titel": "Zu viel Grana Padano? 🧐🧀 Gibt's nicht.",
+   "datum": "2026-12-17",
+   "beantwortet": false
+  },
+  {
+   "text": "Ki zu benutzen ist Peinlich.",
+   "thema": "KI im Beitrag",
+   "url": "https://www.instagram.com/p/Df7I0w-Ct44/",
+   "titel": "POV: Du wolltest eigentlich nur schnell einen Booster holen … 😂",
+   "datum": "2026-11-19",
+   "beantwortet": false
+  },
+  {
+   "text": "Warte noch auf den PS5-Gewinn 😢",
    "thema": "Gewinnspiel",
    "url": "https://www.instagram.com/p/Df5G5ADiu6T/",
-   "titel": "🌴 Controller bereit und Snacks am Start? 🎮"
-  },
-  {
-   "text": "13 jahre für solch eine Grafik....",
-   "art": "Kritik",
-   "thema": "Produkt & Geschmack",
-   "url": "https://www.instagram.com/p/Df1zNSsCLWG/",
-   "titel": "13 Jahre gewartet – und jetzt wird’s ernst! 👀🎮"
-  },
-  {
-   "text": "Dazu muss eine ps5 her oder warte aufm pc, das nicht wieder ein 1 jahr dauert xD",
-   "art": "Kritik",
-   "thema": "Produkt & Geschmack",
-   "url": "https://www.instagram.com/p/Df1zNSsCLWG/",
-   "titel": "13 Jahre gewartet – und jetzt wird’s ernst! 👀🎮"
-  },
-  {
-   "text": "Gerne mit . Schade dass Rockstar nie deutsche Sprachausgabe anbietet.",
-   "art": "Kritik",
-   "thema": "Produkt & Geschmack",
-   "url": "https://www.instagram.com/p/Df1zNSsCLWG/",
-   "titel": "13 Jahre gewartet – und jetzt wird’s ernst! 👀🎮"
-  },
-  {
-   "text": "Wäre sie perfekt, wäre Wasser kostenlos und keiner müsste sich darüber Gedanken machen. Werbung für binden kann man machen ja, die verdienen auch dieses Produkt kostenlos. Aber das sind große Worte für ein Unternehmen …",
-   "art": "Kritik",
-   "thema": "Preis & Angebote",
-   "url": "https://www.instagram.com/p/DfwhCMqCtVr/",
-   "titel": "Mic drop 🫱🎤"
+   "titel": "🌴 Controller bereit und Snacks am Start? 🎮",
+   "datum": "2026-11-18",
+   "beantwortet": true
   }
  ],
  "posts": [
@@ -274,5 +291,5 @@
    "beantwortet": 0
   }
  ],
- "kosten_usd": 0.20726
+ "kosten_usd": 0.20764
 }
