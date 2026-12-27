@@ -1,3 +1,22 @@
 {
- "listen": {}
+ "listen": {
+  "themen": [
+   "marktgefluester",
+   "butter",
+   "temptation-markt",
+   "frag-deinen-kaufmann",
+   "podcast-preischeck",
+   "einkaufszettel",
+   "super-app-payback",
+   "wrapped",
+   "frische-theke",
+   "drei-gerichte",
+   "gute-vorsaetze",
+   "macro",
+   "essen-preis",
+   "animationen",
+   "installationen-aktionen"
+  ]
+ },
+ "stand": "2026-12-27T16:45:14Z"
 }
