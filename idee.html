@@ -50,9 +50,12 @@ button.o:hover{background:#FDECEC;border-color:#C92A2A;color:#C92A2A}
       <select id="kategorie"><option value="">Neues Format</option></select>
       <label for="idee">Die Idee</label>
       <textarea id="idee" maxlength="1500" placeholder="Was sieht man? Was ist der Witz? Wofür ist es gut?"></textarea>
-      <label for="link">Link (optional)</label>
+      <label for="link">Video-Link (optional)</label>
       <input id="link" type="url" maxlength="500" placeholder="https://…">
-      <div class="hint">Zum Beispiel ein Video auf Google Drive, WeTransfer, YouTube oder Instagram. Der Link muss für alle zu öffnen sein.</div>
+      <div class="hint">Google Drive, Dropbox, YouTube, Instagram oder TikTok. Der Link muss für alle zu öffnen sein.</div>
+      <label for="dateien">Oder Dateien hochladen (optional)</label>
+      <input id="dateien" type="file" multiple>
+      <div class="hint">Ein Video (bis 100 MB) und bis zu fünf Dokumente (PDF, Word, PowerPoint, Excel, Bilder, je bis 10 MB).</div>
       <div style="margin-top:22px"><button id="go" type="submit">Idee einreichen</button></div>
       <div id="msg" class="msg" role="status"></div>
     </form>
@@ -62,9 +65,11 @@ button.o:hover{background:#FDECEC;border-color:#C92A2A;color:#C92A2A}
     <div id="mine"><p class="wait">Noch keine.</p></div>
   </div>
 </div>
+<script src="static/hochladen.js"></script>
 <script>
 (function(){
   var API='https://edeka-ideen.vercel.app/api/gast', KEY='edeka-gast-ideen', DATA='data/social/gast_ideen.json';
+  document.getElementById('dateien').accept=window.EDHOCH.accept;
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function store(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
   function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
@@ -102,10 +107,12 @@ button.o:hover{background:#FDECEC;border-color:#C92A2A;color:#C92A2A}
     ev.preventDefault();msg.className='msg';
     var b={art:'neu',id:'g-'+rnd(12),schluessel:rnd(32),von:von.value.trim(),titel:document.getElementById('titel').value.trim(),
       kategorie:document.getElementById('kategorie').value,idee:document.getElementById('idee').value.trim(),link:document.getElementById('link').value.trim()};
-    if(!b.idee&&!b.link){msg.className='msg err';msg.textContent='Bitte eine Idee oder einen Link angeben.';return}
+    var fe=document.getElementById('dateien'), DL=Array.from(fe.files||[]), df=window.EDHOCH.pruefe(DL);
+    if(!b.idee&&!b.link&&!DL.length){msg.className='msg err';msg.textContent='Bitte eine Idee, einen Link oder eine Datei angeben.';return}
+    if(df){msg.className='msg err';msg.textContent=df;return}
     if(b.link&&!/^https:\/\//.test(b.link)){msg.className='msg err';msg.textContent='Der Link muss mit https:// beginnen.';return}
     var go=document.getElementById('go');go.disabled=true;msg.textContent='Wird gesendet …';
-    send(b).then(function(){var S=store();S[b.id]={schluessel:b.schluessel,titel:b.titel};save(S);localStorage.setItem(KEY+'-von',b.von);
+    (DL.length?window.EDHOCH.sende(DL,function(t){msg.textContent=t}):Promise.resolve({video:'',dateien:[]})).then(function(u){if(u.video)b.link=u.video;b.dateien=u.dateien;msg.textContent='Wird gesendet …';return send(b)}).then(function(){fe.value='';var S=store();S[b.id]={schluessel:b.schluessel,titel:b.titel};save(S);localStorage.setItem(KEY+'-von',b.von);
       ['titel','idee','link'].forEach(function(k){document.getElementById(k).value=''});
       msg.textContent='Danke! Deine Idee ist unterwegs und steht in 1 bis 2 Minuten im Dashboard.';render();poll(24)})
     .catch(function(e){msg.className='msg err';msg.textContent='Das hat nicht geklappt: '+e.message})

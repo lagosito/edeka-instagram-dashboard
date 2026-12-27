@@ -6,6 +6,7 @@ const crypto = require('crypto');
 const REPO = 'lagosito/edeka-instagram-dashboard';
 const ORIGINS = ['https://edeka-dashboard.makehappen.de', 'https://lagosito.github.io'];
 const ID = /^g-[a-z0-9]{8,24}$/;
+const DOK = /^https:\/\/res\.cloudinary\.com\/dpznuk5uj\/(image|raw|video)\/upload\/[\w/.-]*edeka\/ideen-dokumente\/[\w.-]+$/;
 const SCHLUESSEL = /^[A-Za-z0-9-]{20,80}$/;
 
 function cors(req, res) {
@@ -31,9 +32,12 @@ function pruefen(b) {
   const titel = txt(b.titel, 120), idee = txt(b.idee, 1500), kategorie = txt(b.kategorie, 80), von = txt(b.von, 40) || 'Gast';
   let link = txt(b.link, 500);
   if (!titel) return { fehler: 'Titel fehlt' };
-  if (!idee && !link) return { fehler: 'Idee oder Link fehlt' };
+  const dateien = (Array.isArray(b.dateien) ? b.dateien : []).slice(0, 5)
+    .map((d) => ({ name: txt(d && d.name, 120) || 'Dokument', url: txt(d && d.url, 500), seiten: Math.min(300, Math.max(0, parseInt(d && d.seiten, 10) || 0)) }));
+  if (!dateien.every((d) => DOK.test(d.url))) return { fehler: 'Dokument ungültig' };
+  if (!idee && !link && !dateien.length) return { fehler: 'Idee, Video oder Dokument fehlt' };
   if (link && !/^https:\/\/[^\s"'<>]+$/.test(link)) return { fehler: 'Link muss mit https:// beginnen' };
-  return { auftrag: { art: 'neu', id: b.id, th, titel, idee, kategorie, link, von, datum: new Date().toISOString() } };
+  return { auftrag: { art: 'neu', id: b.id, th, titel, idee, kategorie, link, von, dateien, datum: new Date().toISOString() } };
 }
 
 module.exports = async (req, res) => {

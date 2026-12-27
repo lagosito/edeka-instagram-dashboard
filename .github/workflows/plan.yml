@@ -14,10 +14,10 @@ on:
 permissions:
   contents: write
 
-# Eigene Warteschlange für Plan und Bilder: GitHub hält pro Gruppe nur einen wartenden Lauf.
-# Das Dashboard schickt pro Gruppe immer erst den nächsten Auftrag, wenn der vorige fertig ist.
+# GitHub hält pro Gruppe nur einen wartenden Lauf und wirft ältere weg. Nur der Plan darf das (das Dashboard führt
+# zusammen und schickt neu); Bilder, Freigaben und Reihenfolge laufen einzeln, damit keine Änderung verloren geht.
 concurrency:
-  group: redaktionsplan-${{ fromJSON(inputs.auftrag).art == 'plan' && 'plan' || 'bild' }}
+  group: redaktionsplan-${{ fromJSON(inputs.auftrag).art == 'plan' && 'plan' || github.run_id }}
   cancel-in-progress: false
 
 jobs:
@@ -30,16 +30,8 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Auftrag ausführen
+      - name: Auftrag ausführen und speichern
         env:
           AUFTRAG: ${{ inputs.auftrag }}
-        run: python3 scripts/plan_speichern.py
-
-      - name: Speichern
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data img
-          if git diff --cached --quiet; then echo "Keine Änderung"; exit 0; fi
-          git commit -m "Redaktionsplan: Änderung aus dem Dashboard"
-          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 5; done
+          scripts/commit_push.sh "Redaktionsplan: Änderung aus dem Dashboard" "data img" python3 scripts/plan_speichern.py

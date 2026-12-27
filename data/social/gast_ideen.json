@@ -8,7 +8,11 @@
    "kategorie": "Marktgeflüster",
    "link": "https://drive.google.com/file/d/1IpgkssvHOGPk2kZlBfwVaQOXAMyeDLbT/view?usp=share_link",
    "von": "Koray",
-   "datum": "2026-12-24T21:08:46.296Z"
+   "datum": "2026-12-24T21:08:46.296Z",
+   "vst": "da",
+   "v": "video/gast/g-mzo0w5ade2wd.mp4",
+   "b": 1080,
+   "h": 1920
   },
   {
    "id": "g-g1rgz9hbpu94",
@@ -18,7 +22,11 @@
    "kategorie": "",
    "link": "https://drive.google.com/file/d/1IpgkssvHOGPk2kZlBfwVaQOXAMyeDLbT/view?usp=share_link",
    "von": "Koray",
-   "datum": "2026-12-24T21:06:52.353Z"
+   "datum": "2026-12-24T21:06:52.353Z",
+   "vst": "da",
+   "v": "video/gast/g-g1rgz9hbpu94.mp4",
+   "b": 1080,
+   "h": 1920
   }
  ]
 }

@@ -4,6 +4,7 @@ Aufruf: AUFTRAG='{"art": "neu", "id": "g-...", "th": "<hash>", ...}' python3 scr
 Arten:
   neu  legt eine Idee in data/social/gast_ideen.json an (die ID darf es noch nicht geben)
   weg  löscht eine Idee, aber nur, wenn der Hash des Schlüssels zur Idee passt
+Das Video zur Idee holt danach scripts/gast_video.py nach video/gast/; „weg“ löscht es mit.
 Andere Dateien werden nie angefasst: Gäste können nichts von uns ändern oder löschen.
 """
 import json, os, re, sys
@@ -12,6 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATEI = os.path.join(ROOT, 'data', 'social', 'gast_ideen.json')
 ID = re.compile(r'^g-[a-z0-9]{8,24}$')
 TH = re.compile(r'^[0-9a-f]{64}$')
+DOK = re.compile(r'^https://res\.cloudinary\.com/dpznuk5uj/(image|raw|video)/upload/[\w/.-]*edeka/ideen-dokumente/[\w.-]+$')
 MAX = 300
 
 
@@ -50,6 +52,12 @@ def main():
         e = {k: str(a.get(k, ''))[:1500] for k in ('id', 'th', 'titel', 'idee', 'kategorie', 'link', 'von', 'datum')}
         if e['link'] and not e['link'].startswith('https://'):
             fail('Link ungültig')
+        if e['link']:
+            e['vst'] = 'laedt'
+        D = [{'name': str(x.get('name', ''))[:120] or 'Dokument', 'url': x['url'], 'seiten': int(x.get('seiten') or 0)}
+             for x in (a.get('dateien') or [])[:5] if isinstance(x, dict) and DOK.match(str(x.get('url', '')))]
+        if D:
+            e['dateien'] = D
         L.insert(0, e)
         speichern(d)
         print('Idee angelegt: ' + e['id'])
@@ -58,6 +66,10 @@ def main():
         d['ideen'] = [i for i in L if not (i['id'] == a['id'] and i['th'] == a['th'])]
         if len(d['ideen']) == n:
             fail('Idee nicht gefunden oder Schlüssel passt nicht')
+        for ext in ('.mp4', '.jpg'):
+            f = os.path.join(ROOT, 'video', 'gast', a['id'] + ext)
+            if os.path.exists(f):
+                os.remove(f)
         speichern(d)
         print('Idee gelöscht: ' + a['id'])
     else:

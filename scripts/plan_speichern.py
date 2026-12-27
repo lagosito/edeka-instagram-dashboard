@@ -7,6 +7,7 @@ Arten:
   bild-weg  löscht img/plan/<id>.* und aktualisiert data/social/plan_bilder.json
   freigabe  setzt in data/social/freigaben.json den Status eines Videos (frei = nur intern, an = beim Kunden zur Freigabe,
             ok = freigegeben, aend = Änderung gewünscht mit Kommentar k)
+  ordnung   schreibt die Reihenfolge der Formate („themen“) oder der Ideen in einem Format (Format-ID) nach data/social/reihenfolge.json
 """
 import base64, gzip, json, os, re, sys
 
@@ -16,6 +17,9 @@ IMG = os.path.join(ROOT, 'img', 'plan')
 KARTE = re.compile(r'^[\w-]{1,40}$')
 EXT = ('.jpg', '.jpeg', '.png', '.webp')
 FREI = os.path.join(ROOT, 'data', 'social', 'freigaben.json')
+
+
+ORD = os.path.join(ROOT, 'data', 'social', 'reihenfolge.json')
 
 
 def fail(msg):
@@ -93,6 +97,25 @@ def freigabe(i, st, k=''):
     print('Freigabe gespeichert: %s = %s' % (i, st))
 
 
+def ordnung(listen):
+    if not isinstance(listen, dict) or not listen or len(listen) > 100:
+        fail('Reihenfolge ungültig')
+    for k, l in listen.items():
+        if not KARTE.match(k) or not isinstance(l, list) or len(l) > 300 or not all(isinstance(i, str) and KARTE.match(i) for i in l):
+            fail('Reihenfolge ungültig: %r' % k)
+    import datetime
+    d = {'listen': {}}
+    if os.path.exists(ORD):
+        with open(ORD, encoding='utf-8') as f:
+            d = json.load(f)
+    d.setdefault('listen', {}).update(listen)
+    d['stand'] = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    with open(ORD, 'w', encoding='utf-8') as f:
+        json.dump(d, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+    print('Reihenfolge gespeichert: ' + ', '.join(listen))
+
+
 if __name__ == '__main__':
     try:
         a = json.loads(os.environ.get('AUFTRAG') or '')
@@ -112,5 +135,7 @@ if __name__ == '__main__':
         print('Bild entfernt: ' + a['id'])
     elif art == 'freigabe':
         freigabe(a.get('id'), a.get('st'), a.get('k'))
+    elif art == 'ordnung':
+        ordnung(a.get('listen'))
     else:
         fail('Unbekannte Art')

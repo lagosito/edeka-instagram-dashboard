@@ -42,6 +42,14 @@ function pruefen(b) {
     if (b.st === 'aend' && !k) return { fehler: 'Kommentar fehlt' };
     return { auftrag: b.st === 'aend' ? { art: 'freigabe', id: b.id, st: b.st, k } : { art: 'freigabe', id: b.id, st: b.st } };
   }
+  if (b.art === 'ordnung') {
+    /* Reihenfolge der Formate („themen“) oder der Ideen in einem Format (Format-ID): nur die geänderten Listen */
+    const l = b.listen;
+    if (!l || typeof l !== 'object' || Array.isArray(l)) return { fehler: 'Reihenfolge ungültig' };
+    const k = Object.keys(l);
+    if (!k.length || k.length > 100 || !k.every((x) => KARTE.test(x) && Array.isArray(l[x]) && l[x].length <= 300 && l[x].every((i) => typeof i === 'string' && KARTE.test(i)))) return { fehler: 'Reihenfolge ungültig' };
+    return { auftrag: { art: 'ordnung', listen: l } };
+  }
   return { fehler: 'Unbekannte Art' };
 }
 
