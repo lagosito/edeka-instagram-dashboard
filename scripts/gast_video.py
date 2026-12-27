@@ -7,6 +7,8 @@ YouTube, Vimeo, Instagram und TikTok werden im Dashboard eingebettet und hier ni
 """
 import json, os, re, shutil, subprocess, sys, urllib.parse, urllib.request
 
+from poster import poster
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATEI = os.path.join(ROOT, 'data', 'social', 'gast_ideen.json')
 ZIEL = os.path.join(ROOT, 'video', 'gast')
@@ -106,6 +108,8 @@ def main():
                 os.makedirs(ZIEL, exist_ok=True)
                 fn = x['id'] + os.path.splitext(e['datei'])[1]
                 shutil.copy(e['datei'], os.path.join(ZIEL, fn))
+                if e['art'] == 'v':
+                    poster(os.path.join(ZIEL, fn))
                 x[e['art']] = 'video/gast/' + fn
                 x['b'], x['h'] = e['b'], e['h']
     if was == 'eintragen' and L:

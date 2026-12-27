@@ -1,6 +1,21 @@
 /* Social-Plan @edeka.berlin: was wirkt, diese Woche, bei anderen abschauen, Formate, Monatsvorschlag.
    Daten: data/social/*.json (scripts/social_plan.py, täglich bzw. montags und am 20. per GitHub Action).
    Maßstab überall: der normale Beitrag des eigenen Kontos (Median). Ab 2x stark, bis 0,5x schwach. */
+/* Videos laden erst, wenn sie in die Nähe des Bildschirms kommen, laufen nur, solange man sie sieht, und zeigen bis dahin ein Standbild
+   (NAME.poster.jpg neben NAME.mp4, erzeugt mit scripts/poster.py). LAZYV.attr(src) liefert die Attribute für das <video>. */
+window.LAZYV=(function(){
+  function e(x){return String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+  function zu(){return !document.getElementById('spvp')}
+  function start(v){if(!v.getAttribute('src'))v.src=v.getAttribute('data-src');v._an=1;if(zu()){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
+  function stop(v){v._an=0;if(v.getAttribute('src'))v.pause()}
+  var io=window.IntersectionObserver?new IntersectionObserver(function(L){L.forEach(function(x){x.isIntersecting?start(x.target):stop(x.target)})},{rootMargin:'150px 0px'}):null;
+  function such(n){if(n.nodeType!==1)return;var L=n.matches('video[data-src]')?[n]:n.querySelectorAll('video[data-src]');for(var i=0;i<L.length;i++){if(L[i]._lz)continue;L[i]._lz=1;L[i].muted=true;io?io.observe(L[i]):start(L[i])}}
+  function weg(n){if(n.nodeType!==1||!io)return;var L=n.matches('video[data-src]')?[n]:n.querySelectorAll('video[data-src]');for(var i=0;i<L.length;i++){if(L[i].isConnected)continue;io.unobserve(L[i]);L[i]._lz=0;stop(L[i])}}
+  such(document.documentElement);
+  new MutationObserver(function(M){M.forEach(function(m){m.addedNodes.forEach(such);m.removedNodes.forEach(weg)})}).observe(document.documentElement,{childList:true,subtree:true});
+  return {attr:function(src,bild){var po=bild||(/^video\/(format|gast)\/.+\.mp4$/.test(src)?src.replace(/\.mp4$/,'.poster.jpg'):'');return 'data-src="'+e(src)+'" preload="none" muted loop playsinline'+(po?' poster="'+e(po)+'"':'')},
+    weiter:function(){document.querySelectorAll('video[data-src]').forEach(function(v){if(v._an)start(v)})}};
+})();
 (function(){
   var CSS = ''
   + '#sp .sp-big{font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-1px;margin:4px 0 18px;max-width:900px}'
@@ -273,12 +288,12 @@
     d.querySelector('.x').focus();
   }
   function vpClose(){var d=document.getElementById('spvp');if(!d)return;var v=d.querySelector('video');if(v)v.pause();d.remove();document.body.style.overflow='';
-    document.querySelectorAll('.ft-vid video').forEach(function(v){if(!v.offsetParent)return;var p=v.play();if(p&&p.catch)p.catch(function(){})})}
+    window.LAZYV.weiter()}
   document.addEventListener('click',function(ev){
     var vp=document.getElementById('spvp');
     if(vp){if(ev.target===vp||ev.target.closest('#spvp .x'))vpClose();return}
     var c=ev.target.closest&&ev.target.closest('#spfmt .ft-vid .w-ph,#spfrei .ft-vid .w-ph');if(!c)return;
-    var v=c.querySelector('video,.ft-feed img');if(v){ev.preventDefault();vpOpen(v.getAttribute('src'),v.tagName==='IMG')}
+    var v=c.querySelector('video,.ft-feed img');if(v){ev.preventDefault();vpOpen(v.getAttribute('data-src')||v.getAttribute('src'),v.tagName==='IMG')}
   });
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape')vpClose()});
   var FTH=null, GAST=[], GROH='';
@@ -445,7 +460,7 @@
   function pillen(t){var b=window.WPMOCK.bo(t.bo);return '<span class="ft-pl"><span class="w-tg" style="--b:'+b.c+'">'+esc(b.n)+'</span>'+(t.saeule||[]).map(function(x){return '<span class="w-tg ft-sl">'+esc(x)+'</span>'}).join('')+(t.ki?'<span class="w-tg ft-ki">KI-Test</span>':'')+'</span>'}
   var KAUS=0; /* 1 = im Tab Freigabe, dort ohne Löschknopf */
   function kachel(t,v){var h=v.gast&&!v.v&&!v.img?gastText(v):kachel0(t,v);return h.replace(/<\/div>$/,(v.gast?gastZusatz(v.gast):'')+(KAUS?'':wKnopf(v.id,'Löschen'))+'</div>')}
-  function kachel0(t,v){var M=window.WPMOCK;var p={};for(var k in v)p[k]=v[k];p.f=p.f||'reel';p.bo=p.bo||t.bo;p.st=p.st||'idee';if((p.v||(p.feed&&p.img))&&(p.st==='frei'||p.st==='ok')){p.st=fgSt(p.id,p.st);p._fg=1}p.ch=p.ch||'Instagram Reel';var dl=p.platz?'':(p.dl||p.v||p.img);if(p.feed&&(p.v||p.img)){var b2=M.bo(p.bo);return '<div class="wp-cell ft-vid ft-feed"'+(p._fg?' data-fgid="'+esc(p.id)+'"':'')+'><div class="w-ph">'+(p.v?'<video src="'+esc(p.v)+'" muted loop autoplay playsinline preload="metadata" style="aspect-ratio:'+esc(p.feed)+'"></video>':'<img src="'+esc(p.img)+'" alt="'+esc(p.hook||'')+'" loading="lazy" style="aspect-ratio:'+esc(p.feed)+'">')+'</div>'+'<div class="ft-fmeta"><span class="w-tg" style="--b:'+b2.c+'">'+esc(b2.n)+'</span><span class="ft-fch">'+esc(p.ch||'')+'</span>'+(p._fg?'<span class="ft-fg"></span>':'')+'</div><b class="ft-fhk">'+esc(p.hook||'')+'</b><p class="ft-fid">'+esc(p.idee||'')+'</p>'+(dl?'<a class="ft-dl" href="'+esc(dl)+'" download="'+esc(dl.split('/').pop())+'">&#8595; '+(p.v?'Video':'Bild')+' herunterladen</a>':'')+'</div>'}return '<div class="wp-cell'+(p.v||p.img?' ft-vid':'')+'"'+(p._fg?' data-fgid="'+esc(p.id)+'"':'')+'>'+M.item(p)+(dl?'<a class="ft-dl" href="'+esc(dl)+'" download="'+esc(dl.split('/').pop())+'">&#8595; '+(/\.(jpe?g|png)$/i.test(dl)?'Bild':'Video')+' herunterladen</a>':'')+'</div>'}
+  function kachel0(t,v){var M=window.WPMOCK;var p={};for(var k in v)p[k]=v[k];p.f=p.f||'reel';p.bo=p.bo||t.bo;p.st=p.st||'idee';if((p.v||(p.feed&&p.img))&&(p.st==='frei'||p.st==='ok')){p.st=fgSt(p.id,p.st);p._fg=1}p.ch=p.ch||'Instagram Reel';var dl=p.platz?'':(p.dl||p.v||p.img);if(p.feed&&(p.v||p.img)){var b2=M.bo(p.bo);return '<div class="wp-cell ft-vid ft-feed"'+(p._fg?' data-fgid="'+esc(p.id)+'"':'')+'><div class="w-ph">'+(p.v?'<video '+window.LAZYV.attr(p.v)+' style="aspect-ratio:'+esc(p.feed)+'"></video>':'<img src="'+esc(p.img)+'" alt="'+esc(p.hook||'')+'" loading="lazy" style="aspect-ratio:'+esc(p.feed)+'">')+'</div>'+'<div class="ft-fmeta"><span class="w-tg" style="--b:'+b2.c+'">'+esc(b2.n)+'</span><span class="ft-fch">'+esc(p.ch||'')+'</span>'+(p._fg?'<span class="ft-fg"></span>':'')+'</div><b class="ft-fhk">'+esc(p.hook||'')+'</b><p class="ft-fid">'+esc(p.idee||'')+'</p>'+(dl?'<a class="ft-dl" href="'+esc(dl)+'" download="'+esc(dl.split('/').pop())+'">&#8595; '+(p.v?'Video':'Bild')+' herunterladen</a>':'')+'</div>'}return '<div class="wp-cell'+(p.v||p.img?' ft-vid':'')+'"'+(p._fg?' data-fgid="'+esc(p.id)+'"':'')+'>'+M.item(p)+(dl?'<a class="ft-dl" href="'+esc(dl)+'" download="'+esc(dl.split('/').pop())+'">&#8595; '+(/\.(jpe?g|png)$/i.test(dl)?'Bild':'Video')+' herunterladen</a>':'')+'</div>'}
   /* Freigabe (Tab s10, einziger zweiter Tab der Kundenansicht): alle Videos mit Status „frei“ oder „ok“ aus den Format-Ideen */
   function freiListe(){
     var L=[];themen(1).forEach(function(t){(t.videos||[]).forEach(function(v){/* was beim Kunden liegt, bleibt dort */if((v.v||(v.feed&&v.img))&&(v.st==='frei'||v.st==='ok')&&(!(istWeg(v.id)||istWeg(t.id))||/^(an|ok|aend)$/.test(fgSt(v.id,'frei'))))L.push({t:t,v:v,st:fgSt(v.id,v.st)})})});

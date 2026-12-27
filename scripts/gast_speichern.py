@@ -69,7 +69,7 @@ def main():
         d['ideen'] = [i for i in L if not (i['id'] == a['id'] and i['th'] == a['th'])]
         if len(d['ideen']) == n:
             fail('Idee nicht gefunden oder Schlüssel passt nicht')
-        for ext in ('.mp4', '.jpg'):
+        for ext in ('.mp4', '.jpg', '.poster.jpg'):
             f = os.path.join(ROOT, 'video', 'gast', a['id'] + ext)
             if os.path.exists(f):
                 os.remove(f)
