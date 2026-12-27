@@ -1,6 +1,16 @@
 {
  "ideen": [
   {
+   "id": "g-44oez5gra8cx",
+   "th": "1c38b6d6852f12aed2b68419216214c9b732728cfec3c0507b17eb1a62ba61ec",
+   "titel": "TEST A1, wird gleich gelöscht",
+   "idee": "Automatischer Test.",
+   "kategorie": "",
+   "link": "",
+   "von": "Claude (Test)",
+   "datum": "2026-12-27T16:47:19.584Z"
+  },
+  {
    "id": "g-qpdm7dk156kj",
    "th": "143cdd4b11ef4f14310f5f346bf2aa979c4decbd1ee6cabb319635bf3e815e9f",
    "titel": "TEST Text, wird gleich gelöscht",
