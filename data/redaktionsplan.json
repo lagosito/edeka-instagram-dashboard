@@ -607,19 +607,6 @@
    "bo": null
   },
   {
-   "id": "nmxzyx0o7sya",
-   "d": "2027-01-04",
-   "t": "",
-   "ch": "reel",
-   "ti": "geflüster Nutella",
-   "de": "",
-   "src": "",
-   "st": "z",
-   "o": "2027-01-04",
-   "bo": "frequenz",
-   "ar": "Nutella 450g"
-  },
-  {
    "id": "nmxzyxiacupq",
    "d": "2027-01-11",
    "t": "",
@@ -948,7 +935,7 @@
   "2026-12-26",
   "2027-01-01"
  ],
- "updated": "2026-12-27T15:59:38.342Z",
+ "updated": "2026-12-28T08:08:49.772Z",
  "campaigns": [
   {
    "id": "bw",
