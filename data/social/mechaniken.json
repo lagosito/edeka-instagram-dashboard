@@ -1,5 +1,5 @@
 {
- "erstellt": "2026-12-28T13:13",
+ "erstellt": "2026-12-28T14:03",
  "mechaniken": {
   "https://www.instagram.com/p/Df5QrBNqebt/": {
    "mechanik": "Hook als Gegensatzpaar in Sekunde eins, danach im Text eine Häkchen-Liste, ein Produkt pro Zeile, als Beweisliste statt als Fließtext.",
@@ -94,7 +94,7 @@
   "https://www.instagram.com/p/DhFfU3nTPn1/": {
    "mechanik": "Einstieg mit einer verneinten Frage zu einem Alltagsfehler, dann kurze Begründung, Ankündigung des Tipps und Abschlussfrage an die Community als Call to Action.",
    "botschaft": "frequenz",
-   "gesehen": "2026-12-27"
+   "gesehen": "2026-12-28"
   },
   "https://www.instagram.com/p/DhGSMM3R4Dw/": {
    "mechanik": "Einstieg mit überraschendem Ausruf, dann Teil einer benannten Folgenreihe, in der eine Person aus dem Team Handwerk an der Bedientheke zeigt.",
@@ -124,6 +124,11 @@
   "https://www.instagram.com/p/DhVsxNOqBF0/": {
    "mechanik": "Wiederkehrende Figur als Serie: Rückblick im Abschiedston, Dank fürs Begleiten und Ausblick auf ein Wiedersehen im nächsten Jahr als Serienbogen.",
    "botschaft": "frequenz",
+   "gesehen": "2026-12-28"
+  },
+  "https://www.instagram.com/p/DhQnbWEjO1p/": {
+   "mechanik": "Emotionaler Einstieg mit Herz-Emoji und Leitsatz, dann Übergabe-Bericht mit Dank an Partner und Schlusssatz mit Markensignatur, übertragbar auf lokale Berliner Partner.",
+   "botschaft": "region",
    "gesehen": "2026-12-28"
   }
  }

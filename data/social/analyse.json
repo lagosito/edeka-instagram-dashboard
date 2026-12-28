@@ -1,6 +1,6 @@
 {
  "stand": "2026-12-28",
- "erstellt": "2026-12-28T13:13",
+ "erstellt": "2026-12-28T14:02",
  "konto": "edeka.berlin",
  "follower": 27210,
  "basis": "Likes + Kommentare (öffentlich); bei Gewinnspielen nur Likes",
@@ -18,8 +18,8 @@
     "datum": "2026-12-27T07:01:33Z",
     "format": "Reel",
     "thema": "nicht zugeordnet",
-    "wert": 17,
-    "multiple": 0.83,
+    "wert": 18,
+    "multiple": 0.88,
     "urteil": "unter normal",
     "gewinnspiel": false,
     "pruefen": false,
@@ -224,8 +224,8 @@
    {
     "gruppe": "So",
     "beitraege": 1,
-    "median": 17,
-    "multiple": 0.83,
+    "median": 18,
+    "multiple": 0.88,
     "belastbar": false
    },
    {
@@ -388,7 +388,7 @@
    "url": "https://www.instagram.com/p/Dgh3O8LIL4b/",
    "format": "Reel",
    "thema": "Sonstiges",
-   "multiple": 8.81,
+   "multiple": 8.77,
    "caption_anfang": "Wir haben Neuigkeiten, also kurz aufpassen! 🤓",
    "messung": "gegen den eigenen Median des Kontos"
   },
@@ -404,6 +404,16 @@
   },
   {
    "gruppe": "EDEKA-Konten",
+   "handle": "edeka_klein",
+   "url": "https://www.instagram.com/p/DhU8KqHpJmi/",
+   "format": "Einzelbild",
+   "thema": "nicht zugeordnet",
+   "multiple": 8.04,
+   "caption_anfang": "Weihnachtliche Grüße von eurem EDEKA Klein! 🎄 ",
+   "messung": "gegen den eigenen Median des Kontos"
+  },
+  {
+   "gruppe": "EDEKA-Konten",
    "handle": "edekatamme",
    "url": "https://www.instagram.com/p/DhVCBLgnlrd/",
    "format": "Karussell",
@@ -414,12 +424,12 @@
   },
   {
    "gruppe": "EDEKA-Konten",
-   "handle": "edeka_klein",
-   "url": "https://www.instagram.com/p/DhU8KqHpJmi/",
-   "format": "Einzelbild",
-   "thema": "nicht zugeordnet",
-   "multiple": 8.0,
-   "caption_anfang": "Weihnachtliche Grüße von eurem EDEKA Klein! 🎄 ",
+   "handle": "edeka.foodservice",
+   "url": "https://www.instagram.com/p/DhFfU3nTPn1/",
+   "format": "Reel",
+   "thema": "Sonstiges",
+   "multiple": 7.84,
+   "caption_anfang": "Messer einfach in die Schublade legen? Lieber nicht 🔪👀",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
@@ -444,22 +454,12 @@
   },
   {
    "gruppe": "EDEKA-Konten",
-   "handle": "ecenter_borghorst",
-   "url": "https://www.instagram.com/p/DgZkh3vDEMb/",
-   "format": "Karussell",
-   "thema": "Humor/Team/Azubi",
-   "multiple": 7.5,
-   "caption_anfang": "Challenge: Schreibt das letzte Wort in die Kommentare 👇🏼",
-   "messung": "gegen den eigenen Median des Kontos"
-  },
-  {
-   "gruppe": "EDEKA-Konten",
-   "handle": "edekawust",
-   "url": "https://www.instagram.com/p/DhVsxNOqBF0/",
-   "format": "Reel",
-   "thema": "nicht zugeordnet",
-   "multiple": 7.17,
-   "caption_anfang": "🎄✨ Er kam ganz heimlich, hat für jede Menge Trubel gesorgt und unserem Markt ein bisschen Weihnachtszauber eingehaucht.",
+   "handle": "edeka.sigmund",
+   "url": "https://www.instagram.com/p/DhQnbWEjO1p/",
+   "format": "Einzelbild",
+   "thema": "Region/Lieferant",
+   "multiple": 7.57,
+   "caption_anfang": "❤️ Gemeinsam Gutes tun!",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
