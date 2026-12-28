@@ -140,7 +140,7 @@ def lauf(heute):
         del G[i]  # nach dem Wiederherstellen wieder möglich
 
     W = lade(os.path.join(SOC, 'works.json'), {}).get('works', {})
-    pool = [f for f in ideen(weg) if not (W.get(f['id'], {}).get('in') or W.get(f['id'], {}).get('d') or W.get(f['id'], {}).get('ig'))]
+    pool = [f for f in ideen(weg) if not (W.get(f['id'], {}).get('in') or W.get(f['id'], {}).get('d') or W.get(f['id'], {}).get('ar') or W.get(f['id'], {}).get('ig'))]
     werte = format_werte(E)
     lief = {f['thema']: werte.get(W.get(f['id'], {}).get('fo') or f['serie']) for f in pool}
     schwach = {t for t, w in lief.items() if w and w['n'] >= 2 and w['mal'] < .7}

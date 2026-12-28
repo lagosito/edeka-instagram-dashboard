@@ -5,6 +5,7 @@
   fo  Format, überschreibt das ursprüngliche; auch eigene Namen wie „Ask Toni“
   in  nur intern, wird nicht gepostet und nie vorgeschlagen
   d   schon gepostet am (Archiv)
+  ar  von Hand ins Archiv gelegt am, ohne Post (YYYY-MM-DD)
 Geändert werden nur die mitgeschickten Felder, damit zwei Leute gleichzeitig arbeiten können.
 """
 import json, os, re

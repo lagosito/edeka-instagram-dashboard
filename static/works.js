@@ -23,7 +23,7 @@
     return '<span class="wk-note '+s[0]+'" title="Likes und Kommentare im Vergleich zu einem normalen Post von @edeka.berlin'+(M.length===1?'. Erst ein Post, also nur ein erster Eindruck.':'')+'">'+s[1]+' · '+mal(m)+' normal · '+M.length+(M.length===1?' Post':' Posts')+'</span>';
   }
   /* Archiv, sobald gepostet oder der letzte freigegebene Termin vorbei ist und nichts Neues geplant ist */
-  function archiv(id){var w=wk(id),l=lage(id);if(l.kommt.length)return '';if(w.d)return w.d;var P=posts(id).map(function(p){return p.tag}).filter(Boolean).sort();if(P.length)return P.pop();
+  function archiv(id){var w=wk(id),l=lage(id);if(l.kommt.length)return '';if(w.d)return w.d;if(w.ar)return w.ar;var P=posts(id).map(function(p){return p.tag}).filter(Boolean).sort();if(P.length)return P.pop();
     var g=l.war.filter(function(e){return e.x||X().st(id)==='ok'}).map(function(e){return e.d}).sort();return g.length?g.pop():''}
   function alle(){var L=[];X().themen().forEach(function(t){(t.videos||[]).concat(t.karten||[]).forEach(function(v){if(drin(v.id))L.push({t:t,v:v,id:v.id,ar:archiv(v.id)})})});return L}
 
@@ -42,7 +42,7 @@
   window.addEventListener('beforeunload',function(ev){if(Object.keys(OFF).length){ev.preventDefault();ev.returnValue=''}});
   function neu(){if(X())X().neu();render()}
 
-  function pill(x){var s=X().st(x.id),w=wk(x.id);if(w.in)return ['int','Nur intern'];if(x.ar)return ['x',posts(x.id).length||w.d||w.ig?'Gepostet':'Termin war'];
+  function pill(x){var s=X().st(x.id),w=wk(x.id);if(w.in)return ['int','Nur intern'];if(x.ar)return ['x',posts(x.id).length||w.d||w.ig?'Gepostet':w.ar?'Archiviert':'Termin war'];
     return s==='an'?['an','Beim Kunden']:s==='ok'?['ok','✓ Freigegeben']:s==='aend'?['ae','Änderung gewünscht']:['ar','In Arbeit']}
   function bild(v){
     var spiel=v.v||v.img, po=v.v?(/^video\/(format|gast)\/.+\.mp4$/.test(v.v)?v.v.replace(/\.mp4$/,'.poster.jpg'):''):v.img;
@@ -61,6 +61,17 @@
       +(TAB==='arch'?'<p class="wk-f">'+esc(x.t.titel)+'</p>':'')+(wann?'<p class="wk-w">'+esc(wann)+'</p>':'')+(s==='aend'&&k?'<p class="wk-ae">„'+esc(k)+'“</p>':'')
       +(g.vst&&X().gst(g.vst)&&!v.v?'<p class="wk-f">'+esc(X().gst(g.vst))+'</p>':'')+(!v.v&&/^https:\/\//.test(g.link||'')?'<p class="wk-f"><a href="'+esc(g.link)+'" target="_blank" rel="noopener">Link öffnen ↗</a></p>':'')+zahlen(id)+doks
       +'<div class="wk-a">'+kn+'<button type="button" class="leise" data-wked="'+esc(id)+'" aria-expanded="'+(EDIT===id)+'">Bearbeiten</button></div></div>'+(EDIT===id?form(x):'')+'</article>';
+  }
+  /* Aktuell: dieselben großen Kacheln wie in den Ideen, darunter Stand, Termin und Knöpfe */
+  function gross(x){
+    var v=x.v,id=x.id,d=document.createElement('div'),k=document.createElement('div');
+    d.innerHTML=v.text&&!v.v&&!v.img&&!v.gast?'<div class="wp-cell gi-t"><span class="gi-v">'+esc(v.art)+'</span><b>'+esc(v.titel)+'</b><p>'+esc(v.text)+'</p></div>':X().kachel(x.t,v);
+    var c=d.firstElementChild; c.removeAttribute('data-cid'); c.removeAttribute('data-fgid'); c.id='wk-'+id;
+    c.querySelectorAll('.ft-fg,.w-tags .w-tg:nth-of-type(3)').forEach(function(e){e.remove()});
+    k.innerHTML=karte(x); var T=k.querySelector('.wk-t'), kopf=document.createElement('div'), ph=c.querySelector('.w-ph,iframe'), w=T.querySelector('.wk-w'); kopf.className='wk-kf';
+    kopf.appendChild(T.querySelector('.wk-p')); if(w)kopf.appendChild(w); if(ph)ph.after(kopf);else c.prepend(kopf);
+    T.querySelectorAll('.wk-ae,.wk-z,.wk-a').forEach(function(e){c.appendChild(e)}); var f=k.querySelector('.wk-e'); if(f)c.appendChild(f);
+    return c.outerHTML;
   }
   function form(x){var w=wk(x.id);
     return '<form class="wk-e" data-wkform="'+esc(x.id)+'">'+X().formatFeld(x.t.neu?'':x.t.titel)
@@ -86,6 +97,7 @@
     +'#wkdlg{position:fixed;inset:0;z-index:9990;background:rgba(10,10,10,.6);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}#wkdlg .f{background:#fff;border-radius:20px;padding:22px;width:min(560px,100%);box-sizing:border-box;max-height:calc(100vh - 32px);overflow:auto;font-family:"Inter Tight",Inter,sans-serif;color:#16150F}#wkdlg h4{margin:0 44px 4px 0;font-size:21px;line-height:1.2;letter-spacing:-.4px}#wkdlg p{margin:0;font-size:14px;line-height:1.45;color:#5B574D}#wkdlg .x{float:right;width:44px;height:44px;border-radius:50%;border:0;background:#F2F0EB;font-size:24px;cursor:pointer;margin:-6px -6px 0 0}'
     +'#wkdlg .c{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:14px 0}#wkdlg .c span{font-size:12px;font-weight:600;color:#6E6A60;text-align:center}#wkdlg .c .m{grid-column:1/-1;text-align:left;font-size:14px;color:#16150F;margin-top:6px}#wkdlg .c button{border:0;background:#F2F0EB;border-radius:10px;min-height:50px;padding:4px 2px;font:600 15px/1.1 "Inter Tight",Inter,sans-serif;color:#16150F;cursor:pointer;min-width:0}#wkdlg .c button small{display:block;font-size:11px;font-weight:500;color:#6E6A60;margin-top:3px}#wkdlg .c button:disabled{opacity:.35;cursor:default}#wkdlg .c button[aria-pressed=true]{background:#2A60FF;color:#fff}#wkdlg .c button[aria-pressed=true] small{color:#fff}'
     +'#wkdlg label{font-size:14px;font-weight:600}#wkdlg input[type=time]{font:16px "Inter Tight",Inter,sans-serif;min-height:44px;border:0;border-radius:10px;padding:6px 12px;background:#F2F0EB;margin-left:8px}#wkdlg .w{margin:12px 0 0;font-weight:600;color:#16150F}#wkdlg .wk-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}'
+    +'#works #wkfmt{grid-column:1/-1;min-width:0}#works .wk-kf{margin-top:12px}#works .wk-kf :is(.wk-s.ar,.wk-s.int){background:#E1DED6}#works .wk-kf .wk-w{margin:8px 0 0;font-size:14px;line-height:1.4;font-weight:600;color:#16150F}#works #wkfmt .wk-ae,#works #wkfmt .wk-z{margin:8px 0 0;font-size:14px;line-height:1.4;overflow-wrap:anywhere}#works #wkfmt .wk-ae{color:#A3301B}#works #wkfmt .wk-z a{color:#2A60FF}#works #wkfmt .wk-e{background:#fff;border:0;border-radius:16px;padding:16px;margin-top:12px}'
     +':is(#works,#wkdlg) :is(button,a,input,select):focus-visible{outline:3px solid #2A60FF;outline-offset:2px}'
     +'@media(max-width:480px){#works .wk-k{grid-template-columns:76px minmax(0,1fr);gap:12px}#works .wk-b{width:76px}#wkdlg .f{padding:16px}}';document.head.appendChild(s)}
   function render(){
@@ -94,7 +106,7 @@
     if(TAB==='akt'){
       var G={},O=[];A.forEach(function(x){if(!G[x.t.id]){G[x.t.id]={t:x.t,L:[]};O.push(G[x.t.id])}var k=lage(x.id).kommt[0];x.z=wk(x.id).in?'z':k?k.d:'y';G[x.t.id].L.push(x)});
       O.forEach(function(g){g.L.sort(function(a,b){return a.z<b.z?-1:a.z>b.z?1:0});g.z=g.L[0].z}); O.sort(function(a,b){return a.z<b.z?-1:a.z>b.z?1:0});
-      h=O.map(function(g){return '<section class="wk-g" style="--n:'+Math.min(3,g.L.length)+';--m:'+Math.min(2,g.L.length)+'"><h4>'+esc(g.t.neu?'Noch ohne Format':g.t.titel)+note(g.t)+'</h4><div class="wk-r">'+g.L.map(karte).join('')+'</div></section>'}).join('')||'<div class="wk-leer">Hier ist gerade nichts in Arbeit. In „Ideen“ bei einem Video auf „Zu Works“ klicken oder oben eine Arbeit hinzufügen.</div>';
+      h=O.length?'<div id="wkfmt">'+O.map(function(g){return '<div class="ft-row"><div class="ft-tx"><h4>'+esc(g.t.neu?'Noch ohne Format':g.t.titel)+'</h4>'+(g.t.neu||g.t.eigen?'':X().pillen(g.t))+note(g.t)+(g.t.was?'<p>'+esc(g.t.was)+'</p>':'')+'</div>'+g.L.map(gross).join('')+'</div>'}).join('')+'</div>':'<div class="wk-leer">Hier ist gerade nichts in Arbeit. In „Ideen“ bei einem Video auf „Zu Works“ klicken oder oben eine Arbeit hinzufügen.</div>';
     }else{
       var M={},K=[];Z.forEach(function(x){var m=x.ar.slice(0,7);if(!M[m]){M[m]=[];K.push(m)}M[m].push(x)});
       h=K.map(function(m){return '<section class="wk-g" style="--n:3;--m:2"><h4>'+new Date(+m.slice(0,4),+m.slice(5)-1,1).toLocaleDateString('de-DE',{month:'long',year:'numeric'})+'</h4><div class="wk-r">'+M[m].map(karte).join('')+'</div></section>'}).join('')||'<div class="wk-leer">Noch nichts im Archiv. Was gepostet ist, landet hier von selbst, das Neueste zuerst. Frühere Arbeiten über „Arbeit hinzufügen“ mit Datum eintragen.</div>';

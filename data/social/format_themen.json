@@ -268,24 +268,6 @@
       ],
       "videos": [
         {
-          "id": "fmt-wrapped-kinetic",
-          "f": "reel",
-          "v": "video/format/EDEKA_Wrapped_1_Einkauf_Kinetic_57s.mp4",
-          "st": "frei",
-          "hook": "So schmeckt euer 2026",
-          "idee": "57 s, Kinetic Type auf Gelb und Blau. Was gekauft wurde: 39 Mio. Bananen, 61.740.246 Gurken, 9 Mio. kg Erdbeeren, 126 Mio. Schrippen. Schluss „Danke für 2026“.",
-          "ch": "Reel · 57 s · Kinetic · Video 1"
-        },
-        {
-          "id": "fmt-wrapped-kinetic-2",
-          "f": "reel",
-          "v": "video/format/EDEKA_Wrapped_2_Gewohnheiten_Kinetic_42s.mp4",
-          "st": "frei",
-          "hook": "So habt ihr 2026 eingekauft",
-          "idee": "42 s, Kinetic Type auf Gelb und Blau. Wie eingekauft wurde: samstags um 12 Uhr, ohne Einkaufswagen, alle Tüten auf einmal, 4,7 Mrd. PAYBACK Punkte. Schluss „Danke für 2026“.",
-          "ch": "Reel · 42 s · Kinetic · Video 2"
-        },
-        {
           "id": "fmt-wrapped-blau",
           "f": "reel",
           "v": "video/format/EDEKA_Wrapped_1_Einkauf_Blau_53s.mp4",
@@ -302,6 +284,24 @@
           "hook": "So habt ihr 2026 eingekauft",
           "idee": "42 s, gerade Headlines auf Blau mit gelber Linie. Wie eingekauft wurde: samstags um 12 Uhr, ohne Einkaufswagen, alle Tüten auf einmal, 4,7 Mrd. PAYBACK Punkte. Schluss „Danke für 2026“.",
           "ch": "Reel · 42 s · Blau · Video 2"
+        },
+        {
+          "id": "fmt-wrapped-kinetic",
+          "f": "reel",
+          "v": "video/format/EDEKA_Wrapped_1_Einkauf_Kinetic_57s.mp4",
+          "st": "frei",
+          "hook": "So schmeckt euer 2026",
+          "idee": "57 s, Kinetic Type auf Gelb und Blau. Was gekauft wurde: 39 Mio. Bananen, 61.740.246 Gurken, 9 Mio. kg Erdbeeren, 126 Mio. Schrippen. Schluss „Danke für 2026“.",
+          "ch": "Reel · 57 s · Kinetic · Video 1"
+        },
+        {
+          "id": "fmt-wrapped-kinetic-2",
+          "f": "reel",
+          "v": "video/format/EDEKA_Wrapped_2_Gewohnheiten_Kinetic_42s.mp4",
+          "st": "frei",
+          "hook": "So habt ihr 2026 eingekauft",
+          "idee": "42 s, Kinetic Type auf Gelb und Blau. Wie eingekauft wurde: samstags um 12 Uhr, ohne Einkaufswagen, alle Tüten auf einmal, 4,7 Mrd. PAYBACK Punkte. Schluss „Danke für 2026“.",
+          "ch": "Reel · 42 s · Kinetic · Video 2"
         },
         {
           "id": "fmt-wrapped-schwarz",

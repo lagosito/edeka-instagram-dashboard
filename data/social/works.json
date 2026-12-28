@@ -22,12 +22,30 @@
    "fo": "POV"
   },
   "fmt-wrapped-kinetic": {
-   "an": "2026-12-28T12:08:51Z"
+   "an": false
   },
   "g-g1rgz9hbpu94": {
    "an": "2026-12-28T14:08:40Z",
    "in": true,
    "d": "2026-12-24"
+  },
+  "fmt-wrapped-blau": {
+   "an": "2026-12-28T15:55:00Z"
+  },
+  "fmt-wrapped-blau-2": {
+   "an": "2026-12-28T15:55:00Z"
+  },
+  "fmt-butter-v1-final": {
+   "an": "2026-12-28T15:55:00Z",
+   "ar": "2026-12-28"
+  },
+  "fmt-butter-feed-4x5": {
+   "an": "2026-12-28T15:55:00Z",
+   "ar": "2026-12-28"
+  },
+  "fmt-butter-feed-3x4": {
+   "an": "2026-12-28T15:55:00Z",
+   "ar": "2026-12-28"
   }
  }
 }
