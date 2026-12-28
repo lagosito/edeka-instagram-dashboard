@@ -488,6 +488,27 @@
       ]
     },
     {
+      "id": "einwegkamera",
+      "titel": "Die Einwegkamera",
+      "bo": "frequenz",
+      "was": "Jede Folge bekommt ein anderer Mensch eine Einwegkamera und den Einkauf für einen Abend mit Freunden, weil man am Ende die echten Fotos sehen will.",
+      "saeule": [
+        "Unterhaltung"
+      ],
+      "videos": [
+        {
+          "id": "fmt-einwegkamera-fremde",
+          "f": "reel",
+          "v": "video/format/EDEKA_Einwegkamera_Beispiel_47s.mp4",
+          "dl": "video/download/EDEKA_Einwegkamera_Beispiel_9x16_1080p.mp4",
+          "st": "frei",
+          "hook": "Wir verschenken Einwegkameras an Fremde",
+          "idee": "47 s, Beispiel mit KI: Ein Creator spricht Fremde auf der Straße an. EDEKA zahlt den Einkauf, sie laden ihre Freunde ein und fotografieren den Abend mit der Einwegkamera. Am Ende sieht man die Fotos. Funktioniert am besten mit einem Influencer.",
+          "ch": "Reel · 47 s · Beispiel"
+        }
+      ]
+    },
+    {
       "id": "macro",
       "titel": "Macro",
       "bo": "frische",
@@ -596,18 +617,7 @@
       "saeule": [
         "Unterhaltung"
       ],
-      "videos": [
-        {
-          "id": "fmt-einwegkamera-fremde",
-          "f": "reel",
-          "v": "video/format/EDEKA_Einwegkamera_Beispiel_47s.mp4",
-          "dl": "video/download/EDEKA_Einwegkamera_Beispiel_9x16_1080p.mp4",
-          "st": "frei",
-          "hook": "Wir verschenken Einwegkameras an Fremde",
-          "idee": "47 s, Beispiel mit KI: Ein Creator spricht Fremde auf der Straße an. EDEKA zahlt den Einkauf, sie laden ihre Freunde ein und fotografieren den Abend mit der Einwegkamera. Am Ende sieht man die Fotos. Funktioniert am besten mit einem Influencer.",
-          "ch": "Reel · 47 s · Beispiel"
-        }
-      ],
+      "videos": [],
       "karten": [
         {
           "id": "akt-konzert",
