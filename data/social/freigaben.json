@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28T08:10:05Z",
+ "stand": "2026-12-28T11:32:45Z",
  "freigaben": {
   "fmt-butter-v1-final": {
    "st": "ok",
@@ -20,6 +20,10 @@
   "fmt-wrapped-kinetic": {
    "st": "an",
    "zeit": "2026-12-28T08:10:05Z"
+  },
+  "g-atr0390dvzwv": {
+   "st": "an",
+   "zeit": "2026-12-28T11:32:45Z"
   }
  }
 }
