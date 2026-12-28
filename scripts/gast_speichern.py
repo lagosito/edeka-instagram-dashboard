@@ -65,6 +65,9 @@ def main():
         speichern(d)
         import codes
         codes.vergeben()
+        if isinstance(a.get('w'), dict):  # direkt in Works angelegt
+            import works
+            works.setze(a['id'], a['w'])
         print('Idee angelegt: ' + e['id'])
     elif a.get('art') == 'weg':
         n = len(L)

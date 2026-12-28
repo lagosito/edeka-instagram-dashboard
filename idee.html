@@ -47,7 +47,8 @@ button.o:hover{background:#FDECEC;border-color:#C92A2A;color:#C92A2A}
       <label for="titel">Titel</label>
       <input id="titel" maxlength="120" required placeholder="z. B. Kassen-Talk: Was kauft Berlin heute?">
       <label for="kategorie">Zu welchem Format?</label>
-      <select id="kategorie"><option value="">Neues Format</option></select>
+      <select id="kategorie"><option value="">Noch ohne Format</option><option value="+">+ Neues Format anlegen</option></select>
+      <input id="fneu" maxlength="80" placeholder="Name, z. B. Ask Toni" aria-label="Name des neuen Formats" style="margin-top:8px" hidden>
       <label for="idee">Die Idee</label>
       <textarea id="idee" maxlength="1500" placeholder="Was sieht man? Was ist der Witz? Wofür ist es gut?"></textarea>
       <label for="link">Video-Link (optional)</label>
@@ -80,6 +81,7 @@ button.o:hover{background:#FDECEC;border-color:#C92A2A;color:#C92A2A}
 
   fetch('data/social/format_themen.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
     var s=document.getElementById('kategorie');(j.themen||[]).forEach(function(t){var o=document.createElement('option');o.value=t.titel;o.textContent=t.titel;s.appendChild(o)})}).catch(function(){});
+  document.getElementById('kategorie').addEventListener('change',function(){var i=document.getElementById('fneu');i.hidden=this.value!=='+';if(!i.hidden)i.focus()});
 
   function load(){return fetch(DATA+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():{ideen:[]}}).then(function(j){ALL=j.ideen||[];render();return ALL}).catch(function(){render();return ALL})}
 
@@ -94,7 +96,7 @@ button.o:hover{background:#FDECEC;border-color:#C92A2A;color:#C92A2A}
     if(!rows.length){mine.innerHTML='<p class="wait">Noch keine.</p>';return}
     mine.innerHTML=rows.map(function(r){
       if(!r.i) return '<div class="it"><div><b>'+esc(r.t)+'</b><span class="wait">'+esc(r.st)+'</span></div></div>';
-      var i=r.i;return '<div class="it"><div><b>'+esc(i.titel)+'</b>'+(i.kategorie?'<span class="pill">'+esc(i.kategorie)+'</span>':'<span class="pill">Neues Format</span>')
+      var i=r.i;return '<div class="it"><div><b>'+esc(i.titel)+'</b>'+(i.kategorie?'<span class="pill">'+esc(i.kategorie)+'</span>':'<span class="pill">Noch ohne Format</span>')
         +(i.idee?'<p style="margin-top:8px">'+esc(i.idee)+'</p>':'')+(i.link?'<a href="'+esc(i.link)+'" target="_blank" rel="noopener">'+esc(i.link)+'</a>':'')
         +'</div><button class="o" data-weg="'+esc(i.id)+'" type="button">Löschen</button></div>'}).join('');
   }
@@ -106,8 +108,9 @@ button.o:hover{background:#FDECEC;border-color:#C92A2A;color:#C92A2A}
   document.getElementById('f').addEventListener('submit',function(ev){
     ev.preventDefault();msg.className='msg';
     var b={art:'neu',id:'g-'+rnd(12),schluessel:rnd(32),von:von.value.trim(),titel:document.getElementById('titel').value.trim(),
-      kategorie:document.getElementById('kategorie').value,idee:document.getElementById('idee').value.trim(),link:document.getElementById('link').value.trim()};
+      kategorie:(function(k){return k==='+'?document.getElementById('fneu').value.replace(/\s+/g,' ').trim():k})(document.getElementById('kategorie').value),idee:document.getElementById('idee').value.trim(),link:document.getElementById('link').value.trim()};
     var fe=document.getElementById('dateien'), DL=Array.from(fe.files||[]), df=window.EDHOCH.pruefe(DL);
+    if(document.getElementById('kategorie').value==='+'&&!b.kategorie){msg.className='msg err';msg.textContent='Bitte einen Namen für das neue Format eintragen.';return}
     if(!b.idee&&!b.link&&!DL.length){msg.className='msg err';msg.textContent='Bitte eine Idee, einen Link oder eine Datei angeben.';return}
     if(df){msg.className='msg err';msg.textContent=df;return}
     if(b.link&&!/^https:\/\//.test(b.link)){msg.className='msg err';msg.textContent='Der Link muss mit https:// beginnen.';return}

@@ -599,9 +599,13 @@ def unsere_formate(rp, monat):
     frei = (lade(os.path.join(SOC, 'freigaben.json'), {}) or {}).get('freigaben', {})
     benutzt = {e.get('vid') for e in rp['entries'] if e.get('vid')}
     weg = (lade(os.path.join(SOC, 'geloescht.json'), {}) or {}).get('weg', {})  # im Dashboard gelöscht
+    W = (lade(os.path.join(SOC, 'works.json'), {}) or {}).get('works', {})
+    erledigt = lambda i: any(W.get(i, {}).get(k) for k in ('in', 'd', 'ig'))  # nur intern oder schon gepostet
     out, hooks = [], set()
     for t in (lade(os.path.join(SOC, 'format_themen.json'), {}) or {}).get('themen', []):
         for v in t.get('videos', []):
+            if erledigt(v['id']):
+                continue
             alt = re.search(r'Gültig bis (\d\d)\.(\d\d)\.(\d{4})', v.get('idee') or '')
             if t['id'] in weg or v['id'] in weg or t['id'] == 'butter' or v['id'] in benutzt or v['hook'] in hooks or (alt and '%s-%s' % (alt[3], alt[2]) < monat):
                 continue
@@ -631,7 +635,7 @@ def verteilen(formate, wochen, vorhanden):
             if not k:
                 break
             menge = lambda f: sum(1 for r in rest if r['thema'] == f['thema'] and r['stand'] == f['stand'])
-            k.sort(key=lambda f: (0 if f.get('zeit') else 1, rang[f['stand']], -menge(f)))
+            k.sort(key=lambda f: (0 if f.get('zeit') else 1, rang[f['stand']], -((f.get('lief') or {}).get('mal') or 1), -menge(f)))
             wahl.append(k[0])
             rest.remove(k[0])
         plan[von] = wahl
@@ -665,6 +669,9 @@ def monatsplan(m=None):
         spannen.append((von.isoformat(), bis.isoformat(), 4 if (bis - von).days >= 3 else 2))
         tag += timedelta(days=7)
     unsere = unsere_formate(rp, m)
+    import vorschlaege
+    lief = vorschlaege.format_werte(rp['entries'])  # Ergebnisse der bisherigen Posts je Format
+    unsere = [f | {'lief': lief[f['serie']]} if f['serie'] in lief else f for f in unsere if not ((lief.get(f['serie']) or {}).get('n', 0) >= 2 and lief[f['serie']]['mal'] < .7)]
     mix = verteilen(unsere, spannen, vorhanden)
 
     eingabe = {
@@ -672,7 +679,7 @@ def monatsplan(m=None):
         'bereits_geplant_unveraendert_lassen': [{k: x.get(k) for k in ('id', 'd', 't', 'ch', 'ti', 'de', 'bo', 'src')} for x in vorhanden],
         'kampagnen': kamp, 'artikel_der_woche': artikel,
         'anlaesse': momente(m), 'eigene_termine': e.get('eigene_termine', []),
-        'unsere_formate_je_woche': {k: [{x_: f[x_] for x_ in ('serie', 'titel', 'worum', 'stand')} for f in v] for k, v in mix.items()},
+        'unsere_formate_je_woche': {k: [{x_: f[x_] for x_ in ('serie', 'titel', 'worum', 'stand', 'lief') if x_ in f} for f in v] for k, v in mix.items()},
         'neue_ideen_je_woche': NEU_JE_WOCHE,
         'analyse': {k: a.get(k) for k in ('normal', 'basis', 'kernsatz', 'wirkt', 'botschaften', 'formate_belegt')},
         'formate': lade(os.path.join(SOC, 'formate.json'), {'formate': []})['formate'],

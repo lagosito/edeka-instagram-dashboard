@@ -219,6 +219,7 @@
   + '.rp-vor{display:inline-block!important;font:700 11px/1 "Inter Tight",Inter,sans-serif!important;background:#fff;color:#16150F;opacity:1!important;border-radius:999px;padding:3px 7px;margin:0 4px 3px 0!important}.rp-ev.vor,.rp-dc.vor{outline:2px dashed #16150F;outline-offset:-2px}.kunde .rp-ev.vor,.kunde .rp-dc.vor{opacity:.6}.kunde .rp-ev.vor:hover,.kunde .rp-ev.vor:focus-visible{opacity:.85}'
   + '.rp-vol{display:grid;gap:12px}.rp-vol>div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:14px;align-items:start}.rp-vol .rp-btn{justify-content:center}.rp-vol span{display:flex;flex-wrap:wrap;gap:6px}.rp-lk{border:0;background:#F2F0EB;border-radius:8px;padding:7px 10px;font:500 13px/1.3 "Inter Tight",Inter,sans-serif;color:#16150F;cursor:pointer;text-align:left}.rp-lk:hover{background:#E9EEFF}@media(max-width:760px){.rp-vol>div{grid-template-columns:1fr}}'
   + '.rp-ev .rp-fg{display:inline-flex!important;width:max-content;max-width:100%;box-sizing:border-box;opacity:1!important;margin:0 0 3px!important}'
+  + '.rp-vs .li{display:grid;gap:4px;margin-top:8px;max-height:330px;overflow:auto}.rp-vs .li p{margin:8px 0 2px;font-size:12.5px;font-weight:600;color:#6E6A60}.rp-vs .li button,.rp-vs .an{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;border:0;background:#F2F0EB;border-radius:12px;padding:8px 10px;text-align:left;font:500 14px/1.3 "Inter Tight",Inter,sans-serif;color:#16150F}.rp-vs .li button{cursor:pointer}.rp-vs .li button:hover{background:#E9EEFF}.rp-vs i{flex:none;width:34px;height:52px;border-radius:6px;background:#E1DED6 center/cover no-repeat}.rp-vs span{flex:1;min-width:0;overflow-wrap:anywhere}.rp-vs small{display:block;font-size:12.5px;color:#6E6A60;margin-top:2px}.rp-vs .an .rp-btn{flex:none;background:#fff}.rp-vs button:focus-visible{outline:2px solid #2A60FF;outline-offset:-2px}'
   + '.rp-feh{font-size:12.5px;font-weight:600;color:#A3301B;text-align:right}'
   + '.rp-erg{background:#E3F4E8;border-radius:12px;padding:12px 14px;margin:12px 0 0;font-size:13.5px;line-height:1.45}.rp-erg b{display:block;font-size:17px}.rp-erg small{display:block;color:#5B574D;margin-top:4px}'
   + '.rp-cap{white-space:pre-line;background:#F7F6F2;border-radius:10px;padding:10px 12px;margin:0;font-size:14px;line-height:1.45}'
@@ -439,8 +440,21 @@
   function fgSet(patch,m){change(V.sel,patch);V.fgm=m;show(V.sel)}
   /* Code des Videos (V-…). Der Kunde sieht ihn erst, wenn das Video bei ihm liegt. */
   function vc(e){var c=e.vid&&window.FREI&&(!KD||vidOf(e))?window.FREI.code(e.vid):'';return c?'<em class="rp-cd">'+esc(c)+'</em>':''}
-  function vidSel(sel){var L=window.FREI?window.FREI.list():[],da=0,o=L.map(function(v){if(v.id===sel)da=1;return '<option value="'+esc(v.id)+'"'+(v.id===sel?' selected':'')+'>'+esc(v.name)+'</option>'}).join('');
-    return '<label for="rpfvid">Video oder Idee (Code)</label><select id="rpfvid"><option value="">kein Video</option>'+o+(sel&&!da?'<option value="'+esc(sel)+'" selected>'+esc((window.FREI&&window.FREI.code(sel))||sel)+' (gelöscht)</option>':'')+'</select>'}
+  /* Video oder Idee zur Karte: Suche mit Bild über Works und Ideen, Works zuerst */
+  function vsB(v){var po=v.v?(/^video\/(format|gast)\/.+\.mp4$/.test(v.v)?v.v.replace(/\.mp4$/,'.poster.jpg'):''):v.img;return '<i'+(po?' style="background-image:url(\''+esc(po)+'\')"':'')+'></i>'}
+  function vsZ(v){return vsB(v)+'<span><b>'+esc(v.ti)+'</b><small>'+esc((v.c&&v.c!=='~'?v.c+' · ':'')+(v.th||'Eingereicht')+(v.vid?'':' · noch ohne Video'))+'</small></span>'}
+  function vsL(q){q=(q||'').toLowerCase().trim();
+    var L=(window.FREI?window.FREI.list():[]).filter(function(v){return !v.intern&&(q||!v.ar)&&q.split(/\s+/).every(function(w){return (v.c+' '+v.th+' '+v.ti).toLowerCase().indexOf(w)>-1})});
+    L.sort(function(a,b){return b.wk-a.wk||b.vid-a.vid||(a.c<b.c?1:-1)});var n=L.length;L=L.slice(0,q?20:8);var alt=null;
+    return L.map(function(v){var k=v.wk?'Works':'Ideen',h=k!==alt?'<p>'+k+'</p>':'';alt=k;return h+'<button type="button" data-rpvs="'+esc(v.id)+'">'+vsZ(v)+'</button>'}).join('')+(n>L.length?'<p>'+(n-L.length)+' weitere: oben suchen</p>':n?'':'<p>Nichts gefunden.</p>')}
+  function vidSel(sel){var v=(window.FREI?window.FREI.list():[]).filter(function(x){return x.id===sel})[0];
+    return '<div class="rp-vs" id="rpvs"><input type="hidden" id="rpfvid" value="'+esc(sel||'')+'">'+(sel?'<label>Video oder Idee</label><div class="an">'+(v?vsZ(v):'<span><b>'+esc((window.FREI&&window.FREI.code(sel))||'Video')+'</b><small>gelöscht</small></span>')+'<button type="button" class="rp-btn" data-rpvs="">Ändern</button></div>'
+      :'<label for="rpvq">Video oder Idee aussuchen</label><input id="rpvq" type="search" placeholder="Suchen: Titel, Format oder Code" autocomplete="off"><div class="li" id="rpvl">'+vsL('')+'</div>')+'</div>'}
+  document.addEventListener('input',function(ev){if(ev.target.id==='rpvq')$('rpvl').innerHTML=vsL(ev.target.value)});
+  document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-rpvs]');if(!t)return;var id=t.getAttribute('data-rpvs');$('rpvs').outerHTML=vidSel(id);V.dirty=true;
+    if(!id){$('rpvq').focus();return}
+    /* Neue Idee mit Video: Titel, Kanal und Botschaft gleich übernehmen */
+    var v=window.FREI.list().filter(function(x){return x.id===id})[0];if(!V.neu||!v)return;if(!$('rpfti').value.trim())$('rpfti').value=v.ti;if(!$('rpfbo').value&&BO[v.bo])$('rpfbo').value=v.bo;if(v.img&&!v.v)$('rpfch').value='karussell'});
   function chip(e,big){
     return '<button class="rp-ev rp-'+e.ch+(stOf(e)==='z'?' offen':'')+(e.vor?' vor':'')+(moved(e)?' moved':'')+'" data-rpi="'+esc(e.id)+'" title="'+esc(e.ti)+'">'
       +(e.vor?'<em class="rp-vor">Vorschlag</em>':'')+vc(e)+(stOf(e)==='x'?'<em class="rp-fg ok" title="Gepostet">✓ online</em>':fgBadge(e,true))+bo(e)+(e.t&&!big?'<span>'+esc(e.t)+'</span>':'')+esc(e.ti)+(big&&!kv(e)?'<small>'+esc(e.de)+'</small>':'')+'</button>';
@@ -849,8 +863,29 @@
     var t=today(), l=EN().filter(function(e){return e.vid===id}).sort(function(a,b){return (a.d||'9').localeCompare(b.d||'9')}), e=l.filter(function(x){return x.d>=t})[0]||l[0];
     var k=l.filter(function(x){return x.d&&x.d>=t&&stOf(x)!=='x'});
     return e?{tage:k.map(function(x){return fmt(x.d)+(x.t?', '+x.t+' Uhr':'')}),kurz:k.filter(function(x){return !x.vor}).map(function(x){return fmt(x.d)}),vor:k.filter(function(x){return x.vor}).map(function(x){return fmt(x.d)}),d:e.d||'',fb:e.fb||'',cap:e.cap||'',ti:e.ti,wann:e.d?fmt(e.d)+(e.t?', '+e.t+' Uhr':''):'',bis:fbTxt(e)}:null}};
-  /* Neue Idee mit Video: Titel und Botschaft gleich übernehmen */
-  document.addEventListener('change',function(ev){if(ev.target.id!=='rpfvid'||!V.neu)return;var v=window.FREI.list().filter(function(x){return x.id===ev.target.value})[0];if(!v)return;if(!$('rpfti').value.trim())$('rpfti').value=v.ti;if(!$('rpfbo').value&&BO[v.bo])$('rpfbo').value=v.bo});
+  /* Für den Tab Works: Karten, Termine und Ergebnisse zu einem Video; Termine setzen */
+  function mitMal(p){return p?Object.assign({},p,{tag:p.ts?berlinTag(p.ts):'',mal:NORMAL?((p.likes||0)+(p.kommentare||0))/NORMAL:null}):null}
+  window.RPLAN.karten=function(id){
+    var t=today(), l=D.entries.filter(function(e){return e.vid===id&&e.d}).sort(function(a,b){return a.d<b.d?-1:1}), P=[], x=function(e){return {id:e.id,d:e.d,t:e.t,x:stOf(e)==='x'}};
+    l.forEach(function(e){var p=e.vor?null:ergOf(e);if(p&&!P.some(function(q){return q.url===p.url}))P.push(mitMal(p))});
+    var f=l.filter(function(e){return !e.vor}), da=function(e){return e.d>=t&&stOf(e)!=='x'};
+    return {fest:f.map(x),kommt:f.filter(da).map(x),war:f.filter(function(e){return !da(e)}).map(x),vor:l.filter(function(e){return e.vor&&e.d>=t}).map(x),posts:P}};
+  window.RPLAN.post=function(u){var c=/\/(?:p|reel|reels)\/([\w-]+)/.exec(u||'');return c?mitMal(ERG[c[1]]):null};
+  window.RPLAN.belegt=function(){var o={};D.entries.forEach(function(e){if(e.d&&e.ch!=='story')(o[e.d]=o[e.d]||[]).push(e)});return o};
+  window.RPLAN.stand=function(){return SV.err?'err':SV.t||SV.busy?'busy':'ok'};
+  /* Genau diese Tage: Vorschläge am selben Tag werden fest, verschobene Karten behalten Text und Bild, übrige entfallen */
+  window.RPLAN.planen=function(id,tage,zeit,info){
+    var t=today(), fest=D.entries.filter(function(e){return e.vid===id&&!e.vor&&e.d&&e.d>=t&&stOf(e)!=='x'}), vor=D.entries.filter(function(e){return e.vid===id&&e.vor});
+    var muster=fest.concat(vor)[0]||D.entries.filter(function(e){return e.vid===id})[0], neu=tage.filter(function(d){return !fest.some(function(e){return e.d===d})}), frei=fest.filter(function(e){return tage.indexOf(e.d)<0});
+    neu.forEach(function(d){
+      var e=vor.filter(function(x){return x.d===d})[0]||frei.shift()||vor.filter(function(x){return tage.indexOf(x.d)<0})[0];
+      if(e){vor=vor.filter(function(x){return x!==e});e.d=d;e.vor=null;e.t=zeit}
+      else{e={id:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),d:d,t:zeit,ch:info.ch,ti:info.ti,de:'',src:info.src,st:'g',o:d,bo:BO[info.bo]?info.bo:null,vid:id};if(muster&&muster.cap)e.cap=muster.cap;D.entries.push(e)}
+    });
+    fest.forEach(function(e){if(tage.indexOf(e.d)>-1)e.t=zeit});
+    D.entries=D.entries.filter(function(e){return frei.indexOf(e)<0});
+    V.undo=[]; changed();
+  };
   window.rpZu=function(){if(D&&(V.sel||V.neu))closePanel();feedAuf(false)};
   window.rpNeu=function(){if(D)render()};
   function closePanel(){var had=V.sel;V.sel=null;V.neu=null;V.del=null;V.dirty=false;var p=$('rppanel');if(p)p.classList.remove('on');if(had)feed()}

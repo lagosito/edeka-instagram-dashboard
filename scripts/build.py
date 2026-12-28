@@ -1165,7 +1165,7 @@ a:hover{text-decoration:underline}
 JS = """
 /* Kundenansicht: Start im Redaktionsplan */
 /* Direktlinks: edeka-dashboard.makehappen.de/#ideen öffnet die Ideen-Werkstatt (auch #wochenplan, #redaktionsplan, #inhalte, #wettbewerb). */
-var TABLINK={freigabe:'s10',ideen:'s8','ideen-werkstatt':'s8',wochenplan:'s9',redaktionsplan:'s7',plan:'s7',analyse:'s11',inhalte:'s11',wettbewerb:'s12',trends:'s12'};
+var TABLINK={freigabe:'s10',ideen:'s8',works:'s13','ideen-werkstatt':'s8',wochenplan:'s9',redaktionsplan:'s7',plan:'s7',analyse:'s11',inhalte:'s11',wettbewerb:'s12',trends:'s12'};
 function tabAusLink(){var k=decodeURIComponent((location.hash||'').slice(1)).toLowerCase(),id=TABLINK[k];if(id&&document.getElementById(id)){sec(id);return true}return false}
 document.addEventListener('DOMContentLoaded',function(){if(tabAusLink())return;var t=document.querySelector('.tab2[data-s="s0"]');if(t&&getComputedStyle(t).display==='none'&&document.getElementById('s7'))sec('s7');});
 window.addEventListener('hashchange',tabAusLink);
@@ -1174,7 +1174,7 @@ var FREIN={};
 function freiZahl(k,n){FREIN[k]=n;var s=(FREIN.plan||0)+(FREIN.video||0),z=document.getElementById('freiz');if(z){z.textContent=s;z.hidden=!s;z.title=s+' warten auf Freigabe'}}
 function sec(id, el){
   if(!window.TEAM&&id!=='s7'&&id!=='s10')id=id==='s8'?'s10':'s7';
-  if(window.TEAM)id={s2:'s11',s4:'s12',s6:'s12',s10:'s8'}[id]||id;
+  if(window.TEAM)id={s2:'s11',s4:'s12',s6:'s12',s10:'s13'}[id]||id;
   if(id!=='s7'&&window.rpZu)window.rpZu();
   if(id==='s10'&&window.freiRender)window.freiRender();
   document.querySelectorAll('.sec').forEach(s=>s.style.display='none');
@@ -1187,8 +1187,8 @@ function sec(id, el){
   /* Kanal-Pitch nur über dem Redaktionsplan */
   var dn=document.querySelector('.hero .dna'); if(dn)dn.hidden=id!=='s7';
   if(h1){if(!h1.dataset.orig){h1.dataset.orig=h1.textContent;sl.dataset.orig=sl.textContent}
-    var wip=id==='s8', fr=id==='s10'; h1.textContent=id==='s11'?'Was bei uns funktioniert.':id==='s12'?'Was die anderen machen.':fr?'Bitte freigeben.':wip?'Work in Progress: Ideen.':h1.dataset.orig;
-    sl.textContent=id==='s11'?'Die Zahlen von @edeka.berlin und allen EDEKA-Märkten.':id==='s12'?'Anzeigen, Trends und Ideen von außen, die wir nutzen können.':fr?'Video ansehen, Text lesen, freigeben oder eine Änderung wünschen.':wip?'Ideen und Formate in Arbeit. Noch nicht freigegeben, noch nicht geplant.':sl.dataset.orig;}
+    var wip=id==='s8', fr=id==='s10'; h1.textContent=id==='s11'?'Was bei uns funktioniert.':id==='s12'?'Was die anderen machen.':id==='s13'?'Was wir machen.':fr?'Bitte freigeben.':wip?'Work in Progress: Ideen.':h1.dataset.orig;
+    sl.textContent=id==='s13'?'Alles, was keine Idee mehr ist: in Arbeit, beim Kunden, geplant und gepostet.':id==='s11'?'Die Zahlen von @edeka.berlin und allen EDEKA-Märkten.':id==='s12'?'Anzeigen, Trends und Ideen von außen, die wir nutzen können.':fr?'Video ansehen, Text lesen, freigeben oder eine Änderung wünschen.':wip?'Ideen und Formate in Arbeit. Noch nicht freigegeben, noch nicht geplant.':sl.dataset.orig;}
   var on=document.querySelector('.tab2.on'); if(on&&on.scrollIntoView){on.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}
   window.scrollTo(0,0);
 }
@@ -2620,6 +2620,7 @@ TEMPLATE = """<!DOCTYPE html>
         <span class="tab2" data-s="s10" onclick="sec('s10',this)">Freigabe<b class="tabz" id="freiz" hidden></b></span>
         <span class="tab2" data-s="s9" onclick="sec('s9',this)">Wochenplan<small class="tabd">Jede Woche als Instagram-Vorschau</small></span>
         <span class="tab2" data-s="s8" onclick="sec('s8',this)">Ideen<small class="tabd">Formate, Videos und Vorschläge</small></span>
+        <span class="tab2" data-s="s13" onclick="sec('s13',this)">Works<small class="tabd">In Arbeit und Archiv</small></span>
         <span class="tab2" data-s="s11" onclick="sec('s11',this)">Analyse<small class="tabd">Was bei uns funktioniert</small></span>
         <span class="tab2" data-s="s12" onclick="sec('s12',this)">Wettbewerb<small class="tabd">Was die anderen machen</small></span>
         </div>
@@ -2883,6 +2884,9 @@ TEMPLATE = """<!DOCTYPE html>
       <div class="grid" id="wp"><div class="card span6"><p class="sub2">Wochenplan wird geladen …</p></div></div>
     </div>
 
+    <!-- 13 WORKS (static/works.js, Daten: data/social/works.json), nur Team -->
+    <div id="s13" class="sec" style="display:none"><div class="grid" id="works"></div></div>
+
     <!-- 08 SOCIAL-PLAN (static/socialplan.js, Daten: data/social/) -->
     <div id="s8" class="sec" style="display:none">
       <div class="grid" id="sp"><div class="card span6"><p class="sub2">Ideen-Werkstatt wird geladen …</p></div></div>
@@ -2988,6 +2992,7 @@ TEMPLATE = """<!DOCTYPE html>
 <script src="static/render.js"></script>
 <script src="static/redaktionsplan.js"></script>
 <script src="static/hochladen.js"></script>
+<script src="static/works.js"></script>
 <script src="static/socialplan.js"></script>
 <script src="static/wochenplan.js"></script>
 </body></html>"""
@@ -3184,7 +3189,7 @@ json.dump(DASH, open(os.path.join(DATA, 'dashboard.json'), 'w'), ensure_ascii=Fa
 import codes as _codes
 _codes.vergeben()
 import hashlib as _hl
-for _js in ('static/render.js', 'static/redaktionsplan.js', 'static/socialplan.js', 'static/hochladen.js', 'static/wochenplan.js', 'static/team.js'):
+for _js in ('static/render.js', 'static/redaktionsplan.js', 'static/socialplan.js', 'static/works.js', 'static/hochladen.js', 'static/wochenplan.js', 'static/team.js'):
     _fp = os.path.join(SITE, _js)
     if os.path.exists(_fp):
         _v = _hl.sha1(open(_fp, 'rb').read()).hexdigest()[:10]

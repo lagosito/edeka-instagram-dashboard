@@ -8,9 +8,11 @@ Damit nicht alles auf einmal verbraucht wird: höchstens zwei je Woche, für die
   - alles bleibt Vorschlag (vor): der Kunde sieht nichts, bis das Team die Karte übernimmt
   - was das Team aus dem Plan löscht, kommt nicht wieder („gelegt“)
   - in „Ideen“ gelöscht: der noch nicht übernommene Vorschlag verschwindet mit; nach dem Wiederherstellen darf er wiederkommen
+  - was in Works liegt, kommt zuerst; „nur intern“ und schon Gepostetes nie
+  - Ergebnisse zählen mit: Formate, die auf Instagram gut liefen, zuerst; eine Serie mit mindestens zwei schwachen Posts pausiert
 Bestehende Karten werden nie geändert. Läuft täglich (update.yml), bei neuen Formaten (codes.yml), Gast-Ideen (gast.yml) und beim Löschen (plan.yml).
 """
-import json, os, re, sys
+import json, os, re, statistics, sys
 from datetime import date, datetime, timedelta, timezone
 
 DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data')
@@ -67,6 +69,53 @@ def ideen(weg):
     return out
 
 
+def mal(p, normal):
+    return ((p.get('likes') or 0) + (p.get('kommentare') or 0)) / normal if p and normal else None
+
+
+def karte_post(e, E, posts):
+    """Instagram-Post zu einer Karte: über den Link, sonst gleicher Tag, Format und Uhrzeit ± 2 Stunden, wenn eindeutig (wie im Dashboard)."""
+    m = re.search(r'/(?:p|reel|reels)/([\w-]+)', e.get('ig') or '')
+    if m:
+        return posts.get(m[1])
+    art = {'reel': ('reel',), 'karussell': ('carousel', 'photo')}
+    if not e.get('d') or not e.get('t') or e['ch'] not in art or e.get('vor') or sum(1 for x in E if x.get('d') == e['d'] and x.get('ch') in ('reel', 'karussell', 'aktion')) != 1:
+        return None
+    from zoneinfo import ZoneInfo
+    t = []
+    for p in posts.values():
+        z = datetime.fromisoformat(p['ts'].replace('Z', '+00:00')).astimezone(ZoneInfo('Europe/Berlin'))
+        if z.date().isoformat() == e['d'] and p.get('kind') in art[e['ch']] and abs(z.hour * 60 + z.minute - int(e['t'][:2]) * 60 - int(e['t'][3:])) <= 120:
+            t.append(p)
+    return t[0] if len(t) == 1 else None
+
+
+def format_werte(E):
+    """Wie liefen die geposteten Videos je Format? {Format: {'n': Posts, 'mal': Median als Vielfaches eines normalen Posts}}"""
+    posts = lade(os.path.join(SOC, 'ergebnisse.json'), {}).get('posts', {})
+    normal = lade(os.path.join(SOC, 'analyse.json'), {}).get('normal')
+    W = lade(os.path.join(SOC, 'works.json'), {}).get('works', {})
+    themen = lade(os.path.join(SOC, 'format_themen.json'), {}).get('themen', [])
+    titel = {v['id']: t['titel'] for t in themen for v in t.get('videos', [])}
+    titel.update({g['id']: g.get('kategorie') for g in lade(os.path.join(SOC, 'gast_ideen.json'), {}).get('ideen', [])})
+    titel.update({i: w['fo'] for i, w in W.items() if w.get('fo')})
+    treffer = {}
+    for e in E:
+        if e.get('vid'):
+            p = karte_post(e, E, posts)
+            if p:
+                treffer.setdefault(e['vid'], {})[p['url']] = p
+    for i, w in W.items():
+        m = re.search(r'/(?:p|reel|reels)/([\w-]+)', w.get('ig') or '')
+        if m and m[1] in posts:
+            treffer.setdefault(i, {})[posts[m[1]]['url']] = posts[m[1]]
+    je = {}
+    for i, P in treffer.items():
+        if titel.get(i):
+            je.setdefault(titel[i], []).extend(x for x in (mal(p, normal) for p in P.values()) if x is not None)
+    return {t: {'n': len(l), 'mal': round(statistics.median(l), 2)} for t, l in je.items() if l}
+
+
 def im_fenster(z, d):
     t = d[5:]
     return not z or (z[0] <= t <= z[1] if z[0] <= z[1] else t >= z[0] or t <= z[1])
@@ -90,7 +139,11 @@ def lauf(heute):
     for i in [i for i in G if i in tot]:
         del G[i]  # nach dem Wiederherstellen wieder möglich
 
-    pool = ideen(weg)
+    W = lade(os.path.join(SOC, 'works.json'), {}).get('works', {})
+    pool = [f for f in ideen(weg) if not (W.get(f['id'], {}).get('in') or W.get(f['id'], {}).get('d') or W.get(f['id'], {}).get('ig'))]
+    werte = format_werte(E)
+    lief = {f['thema']: werte.get(W.get(f['id'], {}).get('fo') or f['serie']) for f in pool}
+    schwach = {t for t, w in lief.items() if w and w['n'] >= 2 and w['mal'] < .7}
     thema = {f['id']: f['thema'] for f in pool}
     texte = {x['vid']: x for x in lade(os.path.join(SOC, 'vorschlag_aktuell.json'), {}).get('entries', []) if x.get('vid')}  # Text aus dem Monatsvorschlag
     folge = M.get('folge', {})
@@ -143,19 +196,19 @@ def lauf(heute):
         reihe = M.get('reihe', [])
         for r in reihe:  # laufende Serien
             alt = [e for e in karten(r['thema']) if e['d'] < tage[0]]
-            if alt and offen(r['thema']) and not any(tage[0] <= e['d'] <= tage[6] for e in karten(r['thema'])):
+            if alt and r['thema'] not in schwach and offen(r['thema']) and not any(tage[0] <= e['d'] <= tage[6] for e in karten(r['thema'])):
                 dran(offen(r['thema'])[0], date.fromisoformat(max(e['d'] for e in alt)).weekday())
         for r in reihe:  # die nächste Serie startet, wenn sie an der Reihe ist
             if len(gelegt) >= JE_WOCHE:
                 break
-            if karten(r['thema']) or not offen(r['thema']):
+            if karten(r['thema']) or r['thema'] in schwach or not offen(r['thema']):
                 continue
             if r.get('ab', '') > tage[6]:
                 break
             dran(offen(r['thema'])[0])
         serien, einzeln = {r['thema'] for r in reihe}, M.get('einzeln', [])
-        rest = [f for t in dict.fromkeys(f['thema'] for f in pool if f['thema'] not in serien) for f in offen(t)[:1] if f['stand'] == 'fertig']
-        rest.sort(key=lambda f: (0 if f['id'].startswith('g-') else 1, einzeln.index(f['thema']) if f['thema'] in einzeln else 99))
+        rest = [f for t in dict.fromkeys(f['thema'] for f in pool if f['thema'] not in serien and f['thema'] not in schwach) for f in offen(t)[:1] if f['stand'] == 'fertig']
+        rest.sort(key=lambda f: (0 if W.get(f['id'], {}).get('an') else 1, 0 if f['id'].startswith('g-') else 1, -((lief.get(f['thema']) or {}).get('mal') or 1), einzeln.index(f['thema']) if f['thema'] in einzeln else 99))
         for f in rest:
             if len(gelegt) >= JE_WOCHE:
                 break

@@ -7,6 +7,7 @@ Arten:
   bild-weg  löscht img/plan/<id>.* und aktualisiert data/social/plan_bilder.json
   freigabe  setzt in data/social/freigaben.json den Status eines Videos (frei = nur intern, an = beim Kunden zur Freigabe,
             ok = freigegeben, aend = Änderung gewünscht mit Kommentar k)
+  works     Angaben zu einer Arbeit im Tab Works (data/social/works.json, scripts/works.py)
   weg       blendet ein Video, eine Idee oder ein Format für alle aus bzw. wieder ein (data/social/geloescht.json); die Dateien bleiben
 """
 import base64, gzip, json, os, re, sys
@@ -143,5 +144,13 @@ if __name__ == '__main__':
             vorschlaege.lauf(datetime.date.today())
         except Exception as e:
             print('Vorschläge nicht nachgezogen: %r' % e)
+    elif art == 'works':
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+        import works
+        try:
+            works.setze(a.get('id'), a.get('w'))
+        except ValueError as e:
+            fail(str(e))
+        print('Works gespeichert: %s' % a['id'])
     else:
         fail('Unbekannte Art')

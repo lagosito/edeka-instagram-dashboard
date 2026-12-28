@@ -17,6 +17,18 @@ function cors(req, res) {
   return ok;
 }
 
+/* Angaben zu einer Arbeit im Tab Works: an = in Works, fo = Format, in = nur intern, d = schon gepostet am, ig = Instagram-Link. Nur mitgeschickte Felder ändern sich. */
+function arbeit(w) {
+  if (!w || typeof w !== 'object') return null;
+  const o = {};
+  if ('an' in w) o.an = !!w.an;
+  if ('in' in w) o.in = !!w.in;
+  if ('fo' in w) o.fo = typeof w.fo === 'string' ? w.fo.replace(/\s+/g, ' ').trim().slice(0, 80) : '';
+  if ('d' in w) { if (w.d && !/^\d{4}-\d{2}-\d{2}$/.test(w.d)) return null; o.d = w.d || ''; }
+  if ('ig' in w) { if (w.ig && !/^https:\/\/(www\.)?instagram\.com\/[^\s"'<>]{3,200}$/.test(w.ig)) return null; o.ig = w.ig || ''; }
+  return Object.keys(o).length ? o : null;
+}
+
 function pruefen(b) {
   if (!b || typeof b !== 'object') return { fehler: 'Auftrag fehlt' };
   if (b.art === 'plan') {
@@ -46,6 +58,11 @@ function pruefen(b) {
     /* Video, Idee oder Format für alle ausblenden (weg: true) oder wiederherstellen (weg: false) */
     if (!KARTE.test(b.id || '') || typeof b.weg !== 'boolean') return { fehler: 'Löschen: ID ungültig' };
     return { auftrag: { art: 'weg', id: b.id, weg: b.weg } };
+  }
+  if (b.art === 'works') {
+    const w = arbeit(b.w);
+    if (!KARTE.test(b.id || '') || !w) return { fehler: 'Works: Angaben ungültig' };
+    return { auftrag: { art: 'works', id: b.id, w } };
   }
   return { fehler: 'Unbekannte Art' };
 }
