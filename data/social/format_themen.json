@@ -466,6 +466,24 @@
       ]
     },
     {
+      "id": "wein-der-woche",
+      "titel": "Wein der Woche",
+      "bo": "frequenz",
+      "was": "Jede Woche probieren andere Menschen einen anderen Wein, weil echte Reaktionen Lust machen und man wiederkommt, um den nächsten zu sehen.",
+      "saeule": [
+        "Unterhaltung",
+        "Thema des Moments"
+      ],
+      "videos": [
+        {
+          "id": "fmt-wein-der-woche",
+          "f": "reel",
+          "hook": "Jede Woche ein neuer Wein",
+          "idee": "Kunden probieren im Markt einen Wein und sagen ehrlich, wie er schmeckt. Der Wein passt zum Thema des Monats, im Januar zu Sparen, guten Vorsätzen und Neuanfang. Nur mit Erwachsenen."
+        }
+      ]
+    },
+    {
       "id": "macro",
       "titel": "Macro",
       "bo": "frische",
@@ -629,6 +647,12 @@
           "art": "Pop-up",
           "titel": "Shop-in-Shop bei Prada",
           "text": "EDEKA eröffnet einen Pop-up-Shop mitten in einem Prada-Store."
+        },
+        {
+          "id": "akt-einwegkamera",
+          "art": "Aktion",
+          "titel": "Die Einwegkamera",
+          "text": "Wir geben Kunden eine Einwegkamera mit zu ihrer Party oder ihrem Abendessen. Danach posten wir die Fotos. Geht mit echten Gästen oder nachgestellt."
         }
       ]
     }
