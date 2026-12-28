@@ -63,6 +63,8 @@ def main():
             e['dateien'] = D
         L.insert(0, e)
         speichern(d)
+        import codes
+        codes.vergeben()
         print('Idee angelegt: ' + e['id'])
     elif a.get('art') == 'weg':
         n = len(L)

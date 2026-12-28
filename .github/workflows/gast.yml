@@ -33,7 +33,7 @@ jobs:
 
       - name: Idee speichern
         run: |
-          scripts/commit_push.sh "Gast-Idee: Änderung von außen" "data/social/gast_ideen.json video/gast" python3 scripts/gast_speichern.py
+          scripts/commit_push.sh "Gast-Idee: Änderung von außen" "data/social/gast_ideen.json data/social/codes.json video/gast" python3 scripts/gast_speichern.py
 
       - name: Video holen
         if: fromJSON(inputs.auftrag).art == 'neu' && fromJSON(inputs.auftrag).link != ''

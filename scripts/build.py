@@ -3180,6 +3180,9 @@ DASH = {
 json.dump(DASH, open(os.path.join(DATA, 'dashboard.json'), 'w'), ensure_ascii=False, indent=1)
 
 # Cache-Busting: Skript-URL mit Inhalts-Hash, damit Browser nie ein altes Skript mit neuen Daten mischen
+# Feste Codes (V-…) für neue Videos und Ideen
+import codes as _codes
+_codes.vergeben()
 import hashlib as _hl
 for _js in ('static/render.js', 'static/redaktionsplan.js', 'static/socialplan.js', 'static/hochladen.js', 'static/wochenplan.js', 'static/team.js'):
     _fp = os.path.join(SITE, _js)
