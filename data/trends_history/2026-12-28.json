@@ -1,80 +1,60 @@
 {
  "stand": "2026-12-28",
- "n_gesamt": 482,
- "n_relevant": 357,
- "kosten_usd": 0.100262,
+ "n_gesamt": 541,
+ "n_relevant": 386,
+ "kosten_usd": 0.101895,
  "top": [
-  {
-   "url": "https://www.instagram.com/reel/Ddj5lFBqiA3/",
-   "creator": "marlito.asio",
-   "caption": "Alles nur noch High Protein",
-   "views": 2891653,
-   "likes": 151933,
-   "comments": 362,
-   "datum": "2026-09-21",
-   "fuente": "query:supermarkt humor",
-   "markt": "DE",
-   "thumbnail": "https://scontent-cph2-1.cdninstagram.com/v/t51.82787-15/816737039_17898187695670379_8984347249558753051_n.jpg?stp=dst-jpg_e15_s640x640_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=Mzk5MTI4NjkzMTQ0ODc5OTI4NzE3ODk4MTg3Njg5NjcwMzc5.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1FwQU5XZm9XIn0%3D&_nc_ohc=YP_QURU2e9gQ7kNvwEn0hvC&_nc_oc=AdpISL9Oki1cs81F-DUQ1kMZAZtKA-pWijL4mP57wdTiB0jn6TZfw8YbD93NiVbG2A4&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-cph2-1.cdninstagram.com&_nc_gid=3RXfgShdMLeBo3Rcjgem6g&_nc_ss=703ba&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQb8FJB4CYVk-mEUZfLyoX8UBvmJKPEaTMja5xcKiXuJYw&oe=6B37BD77",
-   "format": "Humor/Team/Alltag",
-   "relevant": 0.88,
-   "uebertragbar": 1,
-   "transfer": "anpassung",
-   "engagement": 152295,
-   "followers": 446,
-   "rel_engagement": 34146.861,
-   "score": 0.0364
-  },
-  {
-   "url": "https://www.instagram.com/reel/DcJgmrAOmU9/",
-   "creator": "rei.ossa_",
-   "caption": "Pov dejo las cosas en el lugar que no van y pasa un trabajador del supermercado #humor",
-   "views": 2753192,
-   "likes": 271069,
-   "comments": 251,
-   "datum": "2026-08-19",
-   "fuente": "query:supermarkt humor",
-   "markt": "DE",
-   "thumbnail": "https://scontent-cph2-1.cdninstagram.com/v/t51.82787-15/776685825_18019504913923384_3498849473934183973_n.jpg?stp=dst-jpg_e15_s640x640_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=Mzk2NTg0NDM0MTg3OTYyOTExNzE4MDE5NTA0OTEwOTIzMzg0.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjExNzAuc2RyLnZpZGVvX3VzZXJfc2VsZWN0ZWRfdGh1bWJuYWlsLkMzLiFBYkNRcEFOV2ZvVyJ9&_nc_ohc=KUbuR3iwiEEQ7kNvwH_6Wz4&_nc_oc=Adrf5IDqw3tZYk_XKIy7mBDdoxB20Hir43JoGx9-8ItEwT5T5VMbuIaOMdynToHMCJY&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-cph2-1.cdninstagram.com&_nc_gid=3RXfgShdMLeBo3Rcjgem6g&_nc_ss=703ba&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQbQIONEqBECNc4PE7OtckuaZ1IOyKMFiKGIGsQmfXt_sw&oe=6B37CF31",
-   "format": "Humor/Team/Alltag",
-   "relevant": 0.87,
-   "uebertragbar": 1,
-   "transfer": "anpassung",
-   "engagement": 271320,
-   "followers": 3814,
-   "rel_engagement": 7113.791,
-   "score": 0.0489
-  },
   {
    "url": "https://www.instagram.com/reel/Danj_zcj232/",
    "creator": "expert_ueberlingen",
    "caption": "#kassenalltag  #einzelhandel  #retaillife  #verkauf  #supermarkt  #kassierer  #kassiererin  #handyzahlung  #applepay  #googlepay  #eckarte  #kartenzahlung  #kun",
    "views": 571955,
-   "likes": 33095,
+   "likes": 33096,
    "comments": 123,
    "datum": "2026-07-10",
    "fuente": "query:kassierer pov",
    "markt": "DE",
-   "thumbnail": "https://scontent-ams2-1.cdninstagram.com/v/t51.82787-15/743764661_18327550555283180_1266762464280376885_n.jpg?stp=dst-jpg_e15_s640x640_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=MzkzODI3NDcxNTM1MzcwNTk3NDE4MzI3NTUwNTQ5MjgzMTgw.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEwODAuc2RyLnZpZGVvX2RlZmF1bHRfY292ZXJfZnJhbWUuQzMuIUFiQ1FwQU5XZm9XIn0%3D&_nc_ohc=rOiKPyICG4UQ7kNvwGAhV03&_nc_oc=AdqF9hGgSt_eE5YZPcYe8hU6j85SOW-NsCydlWucOhT7nhYR2gGsYVQV1AeMV1I_dYw&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-ams2-1.cdninstagram.com&_nc_gid=Ln3vwmNRyZBrlEPD2GTphQ&_nc_ss=703ba&_nc_ct=FQQlBhUKLDwVCBUEJQQAAAA&oh=00_AQYy_H5ytpmno1pjPMxFoUI2UjELfu0kOECd5CFV3cQI9A&oe=6B37BB23",
+   "thumbnail": "https://scontent-arn2-1.cdninstagram.com/v/t51.82787-15/743764661_18327550555283180_1266762464280376885_n.jpg?stp=dst-jpg_e15_s640x640_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=MzkzODI3NDcxNTM1MzcwNTk3NDE4MzI3NTUwNTQ5MjgzMTgw.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEwODAuc2RyLnZpZGVvX2RlZmF1bHRfY292ZXJfZnJhbWUuQzMuIUFiQ1FwQU5XZm9XIn0%3D&_nc_ohc=rOiKPyICG4UQ7kNvwEg0W3J&_nc_oc=AdqRo7BfdP5fqAzDF5-03EFH7ytH2gOM6Ffw4ZG-UG_vAcvkkEdO4viT9Bo1gHvTOC8&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-arn2-1.cdninstagram.com&_nc_gid=OmJooeyWv1NvFnSLGYHdBQ&_nc_ss=703ba&_nc_ct=FQQlBhUKLDwVCBUEJQQAAAA&oh=00_AQatmDAlnLkksZSkz0bWY_EPggX6ub5UYGkYLiHNKs0IoA&oe=6B382BA3",
    "format": "Humor/Team/Alltag",
-   "relevant": 0.78,
+   "relevant": 0.75,
    "uebertragbar": 1,
    "transfer": "anpassung",
-   "engagement": 33218,
+   "engagement": 33219,
    "followers": 946,
-   "rel_engagement": 3511.416,
-   "score": 0.0076
+   "rel_engagement": 3511.522,
+   "score": 0.005
+  },
+  {
+   "url": "https://www.instagram.com/reel/DgbEYr4B1gV/",
+   "creator": "mealsreinvented",
+   "caption": "ALDI, are you Kidding Me?!??!😭😅💀 #mealplanning #neateat #groceryhack #aldi #dinnerideas",
+   "views": 2016299,
+   "likes": 126797,
+   "comments": 559,
+   "datum": "2026-12-01",
+   "fuente": "query:meal prep",
+   "markt": "DE",
+   "thumbnail": "https://scontent-bru2-1.cdninstagram.com/v/t51.82787-15/942596733_18042651485697558_3533730477617611132_n.jpg?stp=dst-jpg_e15_s640x640_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA0Mjg0NDM3OTA1OTU0MjAzNzE4MDQyNjUxNDgyNjk3NTU4.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjExNzkuc2RyLnZpZGVvX3VzZXJfc2VsZWN0ZWRfdGh1bWJuYWlsLkMzLiFBYkNRcEFOV2ZvVyJ9&_nc_ohc=WnhCOUdUbZ4Q7kNvwEn_SIH&_nc_oc=AdqnPKt8AL1LvoRhpgExMJfPdvMJl9jzsmI5ooxTEIUQsH1oqT__I1MuQLO1Bp3SPbQ&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-bru2-1.cdninstagram.com&_nc_gid=LtYRjOQZrR6-cUctggErTQ&_nc_ss=703ba&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQYDjFn57zkEz7aUmKWM6Pcu1GwIHHmlotqMMW6mC9C0Jw&oe=6B3829DB",
+   "format": "Humor/Team/Alltag",
+   "relevant": 0.97,
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "engagement": 127356,
+   "followers": 3720,
+   "rel_engagement": 3423.548,
+   "score": 0.0184
   },
   {
    "url": "https://www.instagram.com/reel/Df9iCcPAxMr/",
    "creator": "nika.plantessen",
    "caption": "Anzeige | Es war noch nie so einfach 😱🛒 #geldsparen #wocheneinkauf #günstigkochen #sparen #mealplan",
-   "views": 172271,
+   "views": 172281,
    "likes": 3940,
    "comments": 22,
    "datum": "2026-11-20",
-   "fuente": "query:wocheneinkauf",
+   "fuente": "query:angebote sparen",
    "markt": "DE",
-   "thumbnail": "https://scontent-bru2-1.cdninstagram.com/v/t51.82787-15/917341348_17908682697376938_7053515241974990491_n.jpg?stp=dst-jpg_e15_s640x640_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDAzNDUzMDU0MjUzMDc5NDI4MzE3OTA4NjgyNjk0Mzc2OTM4.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1FwQU5XZm9XIn0%3D&_nc_ohc=r6GLG3M_1rwQ7kNvwHzb_3F&_nc_oc=AdqBA0miTiDIPsvtink9-GoU3YWEXcOInF7EIXYGMpfCqwQl7x9U4z5elr6sSL5G_bM&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-bru2-1.cdninstagram.com&_nc_gid=SrDA3Q1d7IXNkyxdo1pJHA&_nc_ss=703ba&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQZqOAgbAaHFD69fxPEQaUHp1Jv2JNiXzFDH3cfqvQB_uA&oe=6B37C1DF",
+   "thumbnail": "https://scontent-cph2-1.cdninstagram.com/v/t51.82787-15/917341348_17908682697376938_7053515241974990491_n.jpg?stp=dst-jpg_e15_s640x640_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDAzNDUzMDU0MjUzMDc5NDI4MzE3OTA4NjgyNjk0Mzc2OTM4.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1FwQU5XZm9XIn0%3D&_nc_ohc=r6GLG3M_1rwQ7kNvwFB7Pcq&_nc_oc=AdrFYY9e1Y78K5F0QMvJK4GrWR_uqTQjoWTGq8ibfhOIyWDNnfGvfKmyGae0oh8oSH4&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-cph2-1.cdninstagram.com&_nc_gid=E1Z6vFbdWSCyCCZrBFy-hQ&_nc_ss=703ba&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQbafWwhsKfjSw9osn2KLrCtOsLOuJvYEGK-muo2e8tZEw&oe=6B38325F",
    "format": "Spar-Tipp",
    "relevant": 0.98,
    "uebertragbar": 1,
@@ -82,270 +62,290 @@
    "engagement": 3962,
    "followers": 119,
    "rel_engagement": 3329.412,
-   "score": 0.0016
+   "score": 0.001
   },
   {
    "url": "https://www.instagram.com/reel/DeuU2yTjA4o/",
    "creator": "edekamueller",
    "caption": "Kennt ihr das auch, wenn an der Kasse die Nerven getestet werden? 😅\n\nWir haben da einen kleinen Tipp von unserem Team... 😉 Manchmal hilft eben nur die ganz beso",
-   "views": 1083111,
-   "likes": 38614,
+   "views": 1083546,
+   "likes": 38626,
    "comments": 612,
    "datum": "2026-10-20",
    "fuente": "query:supermarkt humor",
    "markt": "DE",
-   "thumbnail": "https://scontent-cph2-1.cdninstagram.com/v/t51.71878-15/858606639_1621469382862578_3250066282630454661_n.jpg?stp=dst-jpg_e15_p360x360_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDAxMjIzNjA0MzgzMDY5MzQxNjE4Mzg2NzM1MzM4MjI5NTAy.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fZmlyc3RfZnJhbWVfdGh1bWJuYWlsLkMzLiFBYkNRcEFOV2ZvVyJ9&_nc_ohc=A4EA7pIE5-gQ7kNvwGLrJ9y&_nc_oc=Adoa-6z2v2LfGMiA3wxIAXpfBb5QvvDT7fLVHs5eODWCmaJBnQ9go04ssK6exCET8aE&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-cph2-1.cdninstagram.com&_nc_gid=3RXfgShdMLeBo3Rcjgem6g&_nc_ss=703ba&_nc_ct=FQQlBhUKLDwVCBUKJQQAAAA&oh=00_AQZBQRnH_ERTU_mSj2g06ocCmNC7YScdhTGlSfM14EDoag&oe=6B37BB77",
+   "thumbnail": "https://scontent-hel3-1.cdninstagram.com/v/t51.71878-15/858606639_1621469382862578_3250066282630454661_n.jpg?stp=dst-jpg_e15_p360x360_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDAxMjIzNjA0MzgzMDY5MzQxNjE4Mzg2NzM1MzM4MjI5NTAy.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fZmlyc3RfZnJhbWVfdGh1bWJuYWlsLkMzLiFBYkNRcEFOV2ZvVyJ9&_nc_ohc=A4EA7pIE5-gQ7kNvwES9xu_&_nc_oc=AdrKSl4Mo_S_YsqHUwwhJjoTgqdQULAxul7HQv1lMKcPkVV3ycP0mVTBr6w2AZNDcYI&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-hel3-1.cdninstagram.com&_nc_gid=5MKOChddIalT88ZxShHXqA&_nc_ss=703ba&_nc_ct=FQQlBhUKLDwVCBUKJQQAAAA&oh=00_AQYm9wEpSTf8-Ywq6SUGN38ryDHOJSPCs4gqcF3KefWu2w&oe=6B382BF7",
    "format": "Humor/Team/Alltag",
-   "relevant": 0.75,
+   "relevant": 0.74,
    "uebertragbar": 1,
    "transfer": "anpassung",
-   "engagement": 39226,
+   "engagement": 39238,
    "followers": 1320,
-   "rel_engagement": 2971.667,
-   "score": 0.0116
+   "rel_engagement": 2972.576,
+   "score": 0.0076
   },
   {
-   "url": "https://www.instagram.com/reel/DecsO47KJ3r/",
-   "creator": "reweschubert.zwickau",
-   "caption": "Ab 20.10. ABGEFAHREN guter Service🚀🤝🏼\n#rewe #stadtzwickau #comedyreels #pov #supermarkt",
-   "views": 947926,
-   "likes": 28805,
-   "comments": 344,
-   "datum": "2026-10-13",
-   "fuente": "query:einzelhandel lustig",
+   "url": "https://www.instagram.com/reel/DcJJiIUKAW0/",
+   "creator": "victoriaa.abt",
+   "caption": "Your reminder meal prepping doesn’t have to be complicated 🤝\n\n#healthymeal #easydinner #gymgirls #girlswholift #mealprep",
+   "views": 1682250,
+   "likes": 82260,
+   "comments": 145,
+   "datum": "2026-08-17",
+   "fuente": "query:meal prep",
    "markt": "DE",
-   "thumbnail": "https://scontent-cph2-1.cdninstagram.com/v/t51.71878-15/849454910_1136927722235759_6898550091283944180_n.jpg?stp=dst-jpg_e15_p360x360_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDAwNzI3MjMwNTY5NDEyMTQ1MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fZmlyc3RfZnJhbWVfdGh1bWJuYWlsLkMzLiFBYkNRcEFOV2ZvVyJ9&_nc_ohc=_vLCPmzFoJgQ7kNvwG9d8k4&_nc_oc=AdoCNoqndo4XdMp7iKAEdj-Mi5jZKMsbWJVrTT_zCj_TIUWGz9LJskKVrL3AsPRKMXY&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-cph2-1.cdninstagram.com&_nc_gid=cF9VLfABjAMLN1eeRNX4sQ&_nc_ss=703ba&_nc_ct=FQQlBhUKLDwVCBUKJQQAAAA&oh=00_AQaQk8HUeRNuAo0cEmjC_2h-kgVbZDbmDKu1C3TCy9TBig&oe=6B37CB4D",
-   "format": "Humor/Team/Alltag",
-   "relevant": 0.83,
+   "thumbnail": "https://scontent-dus1-1.cdninstagram.com/v/t51.71878-15/777915879_1526570735410499_1063157628627529981_n.jpg?stp=dst-jpg_e15_p360x360_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=Mzk2NTc0Mjg3NDY4NTM0MzE1Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fZmlyc3RfZnJhbWVfdGh1bWJuYWlsLkMzLiFBYkNRcEFOV2ZvVyJ9&_nc_ohc=N2nq0bkcQioQ7kNvwF-c7pj&_nc_oc=AdrfxpjaBKbdF2MchhdUfbibqoLRRNH0SUEP5O-XLP9RFxZ6iR1l8F-kxZ5XpBwoyTg&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-dus1-1.cdninstagram.com&_nc_gid=Pu4TYeekTugMZMU7CAmczA&_nc_ss=703ba&_nc_ct=FQQlBhUKLDwVCBUKJQQAAAA&oh=00_AQZi27T8HNNprfrqGZtyh1Sy0U6GTeqmfAAUkZwZD01ToQ&oe=6B383228",
+   "format": "Rezept-Tutorial",
+   "relevant": 0.89,
    "uebertragbar": 1,
    "transfer": "anpassung",
-   "engagement": 29149,
-   "followers": 1699,
-   "rel_engagement": 1715.656,
-   "score": 0.0096
+   "engagement": 82405,
+   "followers": 3046,
+   "rel_engagement": 2705.351,
+   "score": 0.0135
   },
   {
-   "url": "https://www.instagram.com/reel/DecX8lvxG2z/",
-   "creator": "farewaygrinnell",
-   "caption": "We’re always finding things in random spots 🌝\n\n#fareway #farewaygrinnell #grocery",
-   "views": 1239347,
-   "likes": 67842,
-   "comments": 2360,
-   "datum": "2026-10-13",
-   "fuente": "query:grocery store employee pov",
-   "markt": "INT",
-   "thumbnail": "https://scontent-arn2-1.cdninstagram.com/v/t51.82787-15/848043324_18033924113890496_8931335495410729466_n.jpg?stp=dst-jpg_e15_s640x640_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDAwNzE4MzA4NzIyMTEwODE0NzE4MDMzOTI0MTEwODkwNDk2.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEyMDYuc2RyLnZpZGVvX3VzZXJfc2VsZWN0ZWRfdGh1bWJuYWlsLkMzLiFBYkNRcEFOV2ZvVyJ9&_nc_ohc=q46mjs7OnS4Q7kNvwFLr7cX&_nc_oc=AdoyuEJ17b4QAmKzm4OU6WHEMNAL8BzCTiJgLHGcN6BcVRYYX3gUDqVgoErYj4jsldQ&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-arn2-1.cdninstagram.com&_nc_gid=9GTkcNMtLm7-L7UywtdLQQ&_nc_ss=703ba&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQaOQmWgjzgr6lq1-ydFb2x_yDVYVBEFs1zevaMullHS6Q&oe=6B37D5FC",
-   "format": "Humor/Team/Alltag",
-   "relevant": 0.73,
+   "url": "https://www.instagram.com/reel/Dfy-Rk6g5aT/",
+   "creator": "nika.plantessen",
+   "caption": "Anzeige | Die App ist der Hammer ehrlich!! #mealplan #wocheneinkauf #sparen #mealprep #fyp",
+   "views": 172756,
+   "likes": 2767,
+   "comments": 10,
+   "datum": "2026-11-16",
+   "fuente": "query:angebote sparen",
+   "markt": "DE",
+   "thumbnail": "https://scontent-ams4-1.cdninstagram.com/v/t51.82787-15/905967240_17907596175376938_1819415166435191356_n.jpg?stp=dst-jpg_e15_s640x640_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDAzMTU1ODUwMzIwMTIxNjE0NzE3OTA3NTk2MTcyMzc2OTM4.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1FwQU5XZm9XIn0%3D&_nc_ohc=sUCNfkgbNKsQ7kNvwF4P_KT&_nc_oc=AdoF56WLtCkfnRw1nWDrMb56tnvVPYbeQLueIYTuMPVxSKt9yOISwiB_GgdSxW7JQ4I&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-ams4-1.cdninstagram.com&_nc_gid=NOCWAeavwM4y41ueilCwZw&_nc_ss=703ba&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQbzHYgMqcRu75vDt1u3CVuK3OQfjdEu7fFbGV-TSiZA6g&oe=6B38298A",
+   "format": "Produkt-Test",
+   "relevant": 0.94,
    "uebertragbar": 1,
    "transfer": "anpassung",
-   "engagement": 70202,
-   "followers": 591,
-   "rel_engagement": 11878.511,
-   "score": 0.0162
+   "engagement": 2777,
+   "followers": 119,
+   "rel_engagement": 2333.613,
+   "score": 0.001
   },
   {
-   "url": "https://www.instagram.com/reel/DdZATe4Rjut/",
-   "creator": "morebmos18",
-   "caption": "I miss being a cashier \n#metaglasses #cashierlife #cashiers #work #groceries",
-   "views": 13658128,
-   "likes": 811197,
-   "comments": 3235,
-   "datum": "2026-09-21",
-   "fuente": "query:grocery store employee pov",
+   "url": "https://www.instagram.com/reel/Dgv9jREhlyI/",
+   "creator": "mealsreinvented",
+   "caption": "ALDI, are you Serious RN?!?!?!😭😅💀 #mealplnning #dinnerideas #neateat #groceryhack #Aldi",
+   "views": 11072502,
+   "likes": 828204,
+   "comments": 1099,
+   "datum": "2026-12-10",
+   "fuente": "query:budget meals",
    "markt": "INT",
-   "thumbnail": "https://scontent-arn2-1.cdninstagram.com/v/t51.82787-15/810281589_18083757398507267_5785230007992989336_n.jpg?stp=dst-jpg_e15_s640x640_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=Mzk4ODIyMDI4MzgzOTcyNDQ2MTE4MDgzNzU3MzkyNTA3MjY3.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEzMjAuc2RyLnZpZGVvX3VzZXJfc2VsZWN0ZWRfdGh1bWJuYWlsLkMzLiFBYkNRcEFOV2ZvVyJ9&_nc_ohc=9AoTXOQqazIQ7kNvwFOHuY5&_nc_oc=AdrVXzVtXhnRk_Ksfu3FL1BZVB2ylfQW-1E9EDFSgI3idK2b_stx1HbYi_lPTmsBxFA&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-arn2-1.cdninstagram.com&_nc_gid=tWAI4UwtPmFCa-En25d6GQ&_nc_ss=703ba&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQaDwQgOZPyVXEIzl8yLsZ_ectNTBhFlW2h1RY0zKxlw7w&oe=6B37DB37",
+   "thumbnail": "https://scontent-cph2-1.cdninstagram.com/v/t51.82787-15/946619281_18044000483697558_5084564381078719658_n.jpg?stp=dst-jpg_e15_s640x640_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0ODcyNTI5NDM3Nzc1MzczNjE4MDQ0MDAwNDgwNjk3NTU4.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjExNzkuc2RyLnZpZGVvX3VzZXJfc2VsZWN0ZWRfdGh1bWJuYWlsLkMzLiFBYkNRcEFOV2ZvVyJ9&_nc_ohc=auUn8PHHDGMQ7kNvwGw0Bcb&_nc_oc=AdrYukKTekE_BuZeya-2vVwdKifPSHj5KoSPrhI-nQ5KHBGmd9j3Ue_qiHSFnLeBRsc&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-cph2-1.cdninstagram.com&_nc_gid=KTLooZV0IIU7_xk6wkiozg&_nc_ss=703ba&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQYrEm2oyFI0MMx5aVuTeFIhKsvsscX0gJsyasLFC3dYyQ&oe=6B3841F8",
    "format": "Humor/Team/Alltag",
-   "relevant": 0.75,
+   "relevant": 0.97,
    "uebertragbar": 1,
    "transfer": "anpassung",
-   "engagement": 814432,
-   "followers": 10482,
-   "rel_engagement": 7769.815,
-   "score": 0.1827
+   "engagement": 829303,
+   "followers": 3720,
+   "rel_engagement": 22293.091,
+   "score": 0.1112
   },
   {
    "url": "https://www.instagram.com/reel/DdUqubNPeVI/",
    "creator": "dom.eatsss",
    "caption": "Omg no way I’ve been grocery shopping without this!!!!!\n#aldi #budgetmeals #dinneronabudget #mealplanning #cheapmeals",
-   "views": 3152589,
-   "likes": 306842,
+   "views": 3152644,
+   "likes": 306826,
    "comments": 1140,
    "datum": "2026-09-15",
    "fuente": "query:budget meals",
    "markt": "INT",
-   "thumbnail": "https://scontent-arn2-1.cdninstagram.com/v/t51.82787-15/811235811_18094861013306998_3471255809080495524_n.jpg?stp=dst-jpg_e15_s640x640_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=Mzk4Njk5OTQ3ODM5MjMxNzI1NjE4MDk0ODYxMDEwMzA2OTk4.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEzMjAuc2RyLnZpZGVvX3VzZXJfc2VsZWN0ZWRfdGh1bWJuYWlsLkMzLiFBYkNRcEFOV2ZvVyJ9&_nc_ohc=7SDYG-0HNPoQ7kNvwH4veSq&_nc_oc=AdpepEZ3AxJdf24m_GgveBzxm7X7rvurgihEMTQNkaq83cZZ8UerBNnq7As8MGk_MLo&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-arn2-1.cdninstagram.com&_nc_gid=_sdMvNXTtkyXyTo0man0mA&_nc_ss=703ba&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQYrrup70eevblMqsqvLjSMkupr13M5DRCKJQ14qz5l4xg&oe=6B37CF20",
+   "thumbnail": "https://scontent-cph2-1.cdninstagram.com/v/t51.82787-15/811235811_18094861013306998_3471255809080495524_n.jpg?stp=dst-jpg_e15_s640x640_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=Mzk4Njk5OTQ3ODM5MjMxNzI1NjE4MDk0ODYxMDEwMzA2OTk4.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEzMjAuc2RyLnZpZGVvX3VzZXJfc2VsZWN0ZWRfdGh1bWJuYWlsLkMzLiFBYkNRcEFOV2ZvVyJ9&_nc_ohc=7SDYG-0HNPoQ7kNvwFxPlG5&_nc_oc=Adq1wSOEwcwoy2lsndrSzYUOAdzORDM9Ci5XFTPh6PboCT4OAE3zxJkBHjdY5-6K-Bw&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-cph2-1.cdninstagram.com&_nc_gid=KTLooZV0IIU7_xk6wkiozg&_nc_ss=703ba&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQYjJ-VJCzx7N84ln6SIKZiH7BjQBKEMX-dnPEegOSwXeQ&oe=6B383FA0",
    "format": "Spar-Tipp",
    "relevant": 0.97,
    "uebertragbar": 1,
    "transfer": "anpassung",
-   "engagement": 307982,
+   "engagement": 307966,
    "followers": 4499,
-   "rel_engagement": 6845.566,
-   "score": 0.0557
+   "rel_engagement": 6845.21,
+   "score": 0.0372
+  },
+  {
+   "url": "https://www.instagram.com/reel/Derx-kuFUJj/",
+   "creator": "hannahn.cooks",
+   "caption": "How much can I get with only a $70 grocery budget at Walmart? #grocerybudgetchallenge #foodisexpensive #cheapdinners #tapcookpartner #cheapmeals",
+   "views": 744153,
+   "likes": 45734,
+   "comments": 224,
+   "datum": "2026-10-19",
+   "fuente": "query:budget meals",
+   "markt": "INT",
+   "thumbnail": "https://scontent-bru2-1.cdninstagram.com/v/t51.71878-15/857996039_1581688576518652_8534223629782402573_n.jpg?stp=dst-jpg_e15_p360x360_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDAxMTUxOTY5NzQxODAxMTIzNTE4MDg0NDcxMzU5Mzg2MjE5.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fZmlyc3RfZnJhbWVfdGh1bWJuYWlsLkMzLiFBYkNRcEFOV2ZvVyJ9&_nc_ohc=cd1K6qH63dcQ7kNvwFFL9ij&_nc_oc=AdpNJzLvdkt6I0LKJlIuXXC4IYvOVoBLMH_eGrVOPHHihU9VruIRxZNVRDI8GcvJKmg&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-bru2-1.cdninstagram.com&_nc_gid=5TbfWMS4NXDBvGG--8Ug_w&_nc_ss=703ba&_nc_ct=FQQlBhUKLDwVCBUKJQQAAAA&oh=00_AQYgWWlmBiMcvqusbVpXpVK_M2pqYuzAWbtuRqQi2wze-Q&oe=6B3849EF",
+   "format": "Haul/Einkauf",
+   "relevant": 0.98,
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "engagement": 45958,
+   "followers": 727,
+   "rel_engagement": 6321.596,
+   "score": 0.0067
   },
   {
    "url": "https://www.instagram.com/reel/DfC10H5jJdv/",
    "creator": "stephaniewalker.cooks",
    "caption": "Cheap dinners #walmart #tampa #tapcook #cheapdinner #mealplan",
-   "views": 5577966,
+   "views": 5578344,
    "likes": 181616,
    "comments": 3425,
    "datum": "2026-10-28",
    "fuente": "query:budget meals",
    "markt": "INT",
-   "thumbnail": "https://scontent-lhr11-1.cdninstagram.com/v/t51.71878-15/870101825_1997427634261670_1183328706398047849_n.jpg?stp=dst-jpg_e15_p360x360_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDAxODAxMDQ5NTkyNzQ5MDQxNTE4MTEwMDM4OTkxMTEwMjY2.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fZmlyc3RfZnJhbWVfdGh1bWJuYWlsLkMzLiFBYkNRcEFOV2ZvVyJ9&_nc_ohc=Mz8oMBYm2nQQ7kNvwG0Pdy9&_nc_oc=Adp4KJxyL-4H06-EdSEBi5z1q0aVDSEfQGxsjKu2kXvl8hWDqT1YqXpPzdJczbN5raY&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-lhr11-1.cdninstagram.com&_nc_gid=lyGsIY5oAr_QdwHPQYiaAg&_nc_ss=703ba&_nc_ct=FQQlBhUKLDwVCBUKJQQAAAA&oh=00_AQZGpQisas8HbIN6U1W6mj0raUzIqHbsElxByC6WrYltDw&oe=6B37AB25",
+   "thumbnail": "https://scontent-bru2-1.cdninstagram.com/v/t51.71878-15/870101825_1997427634261670_1183328706398047849_n.jpg?stp=dst-jpg_e15_p360x360_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDAxODAxMDQ5NTkyNzQ5MDQxNTE4MTEwMDM4OTkxMTEwMjY2.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fZmlyc3RfZnJhbWVfdGh1bWJuYWlsLkMzLiFBYkNRcEFOV2ZvVyJ9&_nc_ohc=Mz8oMBYm2nQQ7kNvwG52t-k&_nc_oc=AdrHIYMggfcgm4uzUR70KWPjjU6pPSlwf6JMUZWgERYtdo2aDQialQtEQdVKlHw3x5o&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-bru2-1.cdninstagram.com&_nc_gid=5TbfWMS4NXDBvGG--8Ug_w&_nc_ss=703ba&_nc_ct=FQQlBhUKLDwVCBUKJQQAAAA&oh=00_AQbVtEx_2xCL-YOAUJmeMOAVT9J6OqJMCMffwAP2X1EXog&oe=6B381BA5",
    "format": "Spar-Tipp",
-   "relevant": 0.97,
+   "relevant": 0.96,
    "uebertragbar": 1,
    "transfer": "anpassung",
    "engagement": 185041,
    "followers": 2962,
    "rel_engagement": 6247.164,
-   "score": 0.058
+   "score": 0.0381
   },
   {
-   "url": "https://www.instagram.com/reel/DgEL9B3inD6/",
-   "creator": "mishe.mealplans",
-   "caption": "Aldi, this CAN'T be real 🤯 #aldi #groceryshopping #budgetfriendly #mealplanning #recipeideas",
-   "views": 1166632,
-   "likes": 53023,
-   "comments": 65,
-   "datum": "2026-11-23",
+   "url": "https://www.instagram.com/reel/DgOpP6vMQal/",
+   "creator": "dom.eatsss",
+   "caption": "Purrrr we did it girls \n#shoppinghack #fyp #budgetmeals #mealplanning #mealplan",
+   "views": 2879426,
+   "likes": 259849,
+   "comments": 420,
+   "datum": "2026-11-27",
    "fuente": "query:budget meals",
    "markt": "INT",
-   "thumbnail": "https://scontent-hel3-1.cdninstagram.com/v/t51.82787-15/911179504_17900192490475616_8018287912121177312_n.jpg?stp=dst-jpg_e15_s640x640_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDAzNjQwMzczODQzNjA3MTY3NDE3OTAwMTkyNDg3NDc1NjE2.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1FwQU5XZm9XIn0%3D&_nc_ohc=JXXJ5DXv49MQ7kNvwGzbdvl&_nc_oc=AdoR0uGBBuq6-NWRGLHQy-rmrz3L0AAg22RWrpXEQgHgHKyB3Uv97hyWQevcxeQWFRQ&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-hel3-1.cdninstagram.com&_nc_gid=Al52LCcHxllvHnIYXbnHAQ&_nc_ss=703ba&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQYpKzaaDhWcYSg5robkGUnG5IYlXv5I-mnb4w3kr6pQhw&oe=6B37ABCB",
+   "thumbnail": "https://scontent-cph2-1.cdninstagram.com/v/t51.82787-15/929376853_18110307434306998_2372135177630871858_n.jpg?stp=dst-jpg_e15_s640x640_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTM0NzMyOTU2NTc4NzgxMzE4MTEwMzA3NDMxMzA2OTk4.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEzMjAuc2RyLnZpZGVvX3VzZXJfc2VsZWN0ZWRfdGh1bWJuYWlsLkMzLiFBYkNRcEFOV2ZvVyJ9&_nc_ohc=6zSJUTUc0qMQ7kNvwGldm7n&_nc_oc=AdqFBr66YzdCeZJP8n-XN4utlp-L4C3W85pGi1bHA1Fw7Tvrhd3n-GvvQw2oV_QfqZQ&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-cph2-1.cdninstagram.com&_nc_gid=KTLooZV0IIU7_xk6wkiozg&_nc_ss=703ba&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQZ_mgltdhfHluHQ3YIq78xYUgsJGO-8h8eVgNpsNK5W4g&oe=6B383AA2",
    "format": "Haul/Einkauf",
-   "relevant": 0.98,
+   "relevant": 0.95,
    "uebertragbar": 1,
    "transfer": "anpassung",
-   "engagement": 53088,
-   "followers": 1408,
-   "rel_engagement": 3770.455,
-   "score": 0.0137
+   "engagement": 260269,
+   "followers": 4499,
+   "rel_engagement": 5785.041,
+   "score": 0.0323
   },
   {
-   "url": "https://www.instagram.com/reel/DbGwzXQuhR3/",
-   "creator": "morebmos18",
-   "caption": "This video got over 4.5 million views on TikTok. Let’s see how it does on Instagram \n#metaglasses #cashierlife #kroger #customerservice #groceries",
-   "views": 7272573,
-   "likes": 344027,
-   "comments": 1927,
-   "datum": "2026-07-22",
-   "fuente": "query:grocery store employee pov",
+   "url": "https://www.instagram.com/reel/DdPsMVtowmH/",
+   "creator": "its_claudiahome",
+   "caption": "✨ $9000 Weekly Restock 🛒🥤🍪\n\nRestocking the kitchen with all the weekly essentials! 🫶🏻 From snacks and drinks to fresh produce, cookies, juices, and all our favo",
+   "views": 109854741,
+   "likes": 6421403,
+   "comments": 62974,
+   "datum": "2026-09-13",
+   "fuente": "query:grocery haul",
    "markt": "INT",
-   "thumbnail": "https://scontent-arn2-1.cdninstagram.com/v/t51.82787-15/754173381_18075058835507267_7836495326312600914_n.jpg?stp=dst-jpg_e15_s640x640_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=Mzk0NzA1Njc1OTMzOTM1NzMwMzE4MDc1MDU4ODMyNTA3MjY3.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEzMjAuc2RyLnZpZGVvX2RlZmF1bHRfY292ZXJfZnJhbWUuQzMuIUFiQ1FwQU5XZm9XIn0%3D&_nc_ohc=nrlVjxkDCn0Q7kNvwFJDeDc&_nc_oc=Adqel-1OJQeFNzrQ856mEFv5k5HemsQZn7WnJNqMJ_v478jxGFPY1hV_lvUb4_XZ1LQ&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-arn2-1.cdninstagram.com&_nc_gid=9GTkcNMtLm7-L7UywtdLQQ&_nc_ss=703ba&_nc_ct=FQQlBhUKLDwVCBUEJQQAAAA&oh=00_AQaXWs_986Pkjh4XoAQIy0xiFI3AI8n_832oypiBJ2luTA&oe=6B37A8C9",
-   "format": "Humor/Team/Alltag",
-   "relevant": 0.83,
-   "uebertragbar": 1,
-   "transfer": "anpassung",
-   "engagement": 345954,
-   "followers": 10482,
-   "rel_engagement": 3300.458,
-   "score": 0.0874
+   "thumbnail": "https://scontent-arn2-1.cdninstagram.com/v/t51.82787-15/809422407_18097300715209212_6904244776213399744_n.jpg?stp=dst-jpg_e15_s640x640_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=Mzk4NTU5ODU1NzI0MDYyNTU0MzE4MDk3MzAwNzA5MjA5MjEy.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjExNzAuc2RyLnZpZGVvX3VzZXJfc2VsZWN0ZWRfdGh1bWJuYWlsLkMzLiFBYkNRcEFOV2ZvVyJ9&_nc_ohc=RVDRKIzMUVgQ7kNvwH_Oc6K&_nc_oc=Adpf8gQvCPJqe9HkRBT9xGQDN4unhWKkNgsUN9tET8KHVfyZnukBU_zt3kyt8tCL6IY&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-arn2-1.cdninstagram.com&_nc_gid=h8mY3wMzVwXPRfWucnb3Qg&_nc_ss=703ba&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQa_ut6rNBNKMLc6wsQM5VlBMh89FuO0xScp5KDwsaNihw&oe=6B384A9D",
+   "format": "Haul/Einkauf",
+   "relevant": 0.97,
+   "uebertragbar": 2,
+   "transfer": "direkt",
+   "engagement": 6484377,
+   "followers": 165069,
+   "rel_engagement": 3928.283,
+   "score": 0.9684
   }
  ],
  "formate": {
   "Rezept-Tutorial": {
-   "anzahl": 147,
-   "engagement": 164773,
-   "rel_med": 34.721
-  },
-  "Humor/Team/Alltag": {
-   "anzahl": 66,
-   "engagement": 47776,
-   "rel_med": 1495.21
-  },
-  "Haul/Einkauf": {
-   "anzahl": 59,
-   "engagement": 13872,
-   "rel_med": 16.76
-  },
-  "Spar-Tipp": {
-   "anzahl": 46,
-   "engagement": 23477,
-   "rel_med": 423.323
+   "anzahl": 144,
+   "engagement": 140727,
+   "rel_med": 32.254
   },
   "Sonstiges": {
-   "anzahl": 37,
-   "engagement": 36200,
-   "rel_med": 217.004
+   "anzahl": 48,
+   "engagement": 41056,
+   "rel_med": 14.672
+  },
+  "Spar-Tipp": {
+   "anzahl": 53,
+   "engagement": 16725,
+   "rel_med": 915.537
+  },
+  "Humor/Team/Alltag": {
+   "anzahl": 79,
+   "engagement": 43365,
+   "rel_med": 249.971
   },
   "Produkt-Test": {
    "anzahl": 2,
-   "engagement": 4652,
-   "rel_med": 5.69
+   "engagement": 17158,
+   "rel_med": 1174.843
+  },
+  "Haul/Einkauf": {
+   "anzahl": 60,
+   "engagement": 123705,
+   "rel_med": 36.067
   }
  },
  "formate_markt": {
   "DE": {
    "Rezept-Tutorial": {
-    "anzahl": 87,
-    "engagement": 44369,
-    "rel_med": 6.842
-   },
-   "Humor/Team/Alltag": {
-    "anzahl": 45,
-    "engagement": 27614,
-    "rel_med": 1439.823
-   },
-   "Haul/Einkauf": {
-    "anzahl": 35,
-    "engagement": 2742,
-    "rel_med": 17.055
-   },
-   "Spar-Tipp": {
-    "anzahl": 33,
-    "engagement": 2043,
-    "rel_med": 6.99
+    "anzahl": 79,
+    "engagement": 66030,
+    "rel_med": 12.98
    },
    "Sonstiges": {
-    "anzahl": 32,
-    "engagement": 40452,
-    "rel_med": 246.687
+    "anzahl": 41,
+    "engagement": 44925,
+    "rel_med": 15.935
+   },
+   "Spar-Tipp": {
+    "anzahl": 36,
+    "engagement": 1837,
+    "rel_med": 1668.556
+   },
+   "Humor/Team/Alltag": {
+    "anzahl": 47,
+    "engagement": 24266,
+    "rel_med": 680.385
    },
    "Produkt-Test": {
     "anzahl": 2,
-    "engagement": 4652,
-    "rel_med": 5.69
+    "engagement": 17158,
+    "rel_med": 1174.843
+   },
+   "Haul/Einkauf": {
+    "anzahl": 41,
+    "engagement": 10220,
+    "rel_med": 36.067
    }
   },
   "INT": {
    "Humor/Team/Alltag": {
-    "anzahl": 21,
-    "engagement": 90982,
-    "rel_med": 2943.168
-   },
-   "Spar-Tipp": {
-    "anzahl": 13,
-    "engagement": 77886,
-    "rel_med": 769.988
+    "anzahl": 32,
+    "engagement": 71418,
+    "rel_med": 116.478
    },
    "Haul/Einkauf": {
-    "anzahl": 24,
-    "engagement": 30104,
-    "rel_med": 16.76
+    "anzahl": 19,
+    "engagement": 368592,
+    "rel_med": 1968.952
+   },
+   "Spar-Tipp": {
+    "anzahl": 17,
+    "engagement": 48253,
+    "rel_med": 915.537
    },
    "Rezept-Tutorial": {
-    "anzahl": 60,
-    "engagement": 339358,
-    "rel_med": 63.041
+    "anzahl": 65,
+    "engagement": 231511,
+    "rel_med": 56.208
    },
    "Sonstiges": {
-    "anzahl": 5,
-    "engagement": 8993,
-    "rel_med": 34.99
+    "anzahl": 7,
+    "engagement": 18399,
+    "rel_med": 8.78
    }
   }
  },
  "markt_stats": {
   "DE": {
-   "n_gesamt": 317,
-   "n_relevant": 234
+   "n_gesamt": 365,
+   "n_relevant": 246
   },
   "INT": {
-   "n_gesamt": 165,
-   "n_relevant": 123
+   "n_gesamt": 176,
+   "n_relevant": 140
   }
  },
  "queries": [

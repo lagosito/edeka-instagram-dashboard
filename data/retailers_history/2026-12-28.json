@@ -1,0 +1,348 @@
+{
+ "stand": "2026-12-28",
+ "kosten_usd": 0.011266,
+ "konten": [
+  {
+   "handle": "sainsburys",
+   "name": "Sainsbury’s",
+   "land": "GB",
+   "follower": 414693,
+   "n_reels": 12
+  },
+  {
+   "handle": "tesco",
+   "name": "Tesco",
+   "land": "GB",
+   "follower": 730052,
+   "n_reels": 12
+  },
+  {
+   "handle": "aldiuk",
+   "name": "Aldi UK",
+   "land": "GB",
+   "follower": 954758,
+   "n_reels": 12
+  },
+  {
+   "handle": "lidlgb",
+   "name": "Lidl GB",
+   "land": "GB",
+   "follower": 534531,
+   "n_reels": 7
+  },
+  {
+   "handle": "marksandspencer",
+   "name": "Marks & Spencer",
+   "land": "GB",
+   "follower": 2684136,
+   "n_reels": 12
+  },
+  {
+   "handle": "amazonfresh",
+   "name": "Amazon Fresh",
+   "land": "US",
+   "follower": 110305,
+   "n_reels": 0
+  },
+  {
+   "handle": "wholefoods",
+   "name": "Whole Foods",
+   "land": "US",
+   "follower": 3102570,
+   "n_reels": 12
+  },
+  {
+   "handle": "traderjoes",
+   "name": "Trader Joe’s",
+   "land": "US",
+   "follower": 4029664,
+   "n_reels": 12
+  },
+  {
+   "handle": "albertheijn",
+   "name": "Albert Heijn",
+   "land": "NL",
+   "follower": 322624,
+   "n_reels": 12
+  },
+  {
+   "handle": "walmart",
+   "name": "Walmart",
+   "land": "US",
+   "follower": 4155034,
+   "n_reels": 12
+  },
+  {
+   "handle": "carrefourfrance",
+   "name": "Carrefour",
+   "land": "FR",
+   "follower": 762620,
+   "n_reels": 12
+  },
+  {
+   "handle": "migros",
+   "name": "Migros",
+   "land": "CH",
+   "follower": 327536,
+   "n_reels": 11
+  }
+ ],
+ "formate": {
+  "Haul/Einkauf": {
+   "anzahl": 12,
+   "rel_engagement_med": 0.977
+  },
+  "Spar-Tipp": {
+   "anzahl": 22,
+   "rel_engagement_med": 1.068
+  },
+  "Rezept-Tutorial": {
+   "anzahl": 19,
+   "rel_engagement_med": 0.928
+  },
+  "Humor/Team/Alltag": {
+   "anzahl": 30,
+   "rel_engagement_med": 1.079
+  },
+  "Sonstiges": {
+   "anzahl": 40,
+   "rel_engagement_med": 0.913
+  },
+  "Produkt-Test": {
+   "anzahl": 3,
+   "rel_engagement_med": 1.387
+  }
+ },
+ "top": [
+  {
+   "handle": "lidlgb",
+   "name": "Lidl GB",
+   "land": "GB",
+   "url": "https://www.instagram.com/reel/DgZqUZAN_-4/",
+   "caption": "Low budget, high standards. Very Amanda.",
+   "thumbnail": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/937669844_18654601186013441_2810579727066715387_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjQ0ODI1OTczMTk0NzQ0ODE4NjU0NjAxMTgwMDEzNDQx.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0%3D&_nc_ohc=5663ucmAtqEQ7kNvwGNCQsp&_nc_oc=AdrloThLNBmhPxY9AlpSRZgb5UDF5jD74iSPo11Iw0OJTBLjXMoYoYaOYGGKJL1WkIc&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_gid=uBrwRIKgcKYnUrhU66Zt1Q&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQad26vBqucznX9AtSs8Qs54f-uQKdw9xX9oTsKrnt_baA&oe=6B381C86",
+   "datum": "2026-12-01",
+   "likes": 330355,
+   "comments": 15991,
+   "views": 7815029,
+   "followers": 534531,
+   "format": "Humor/Team/Alltag",
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "rel_engagement": 128.077,
+   "eng_follower": 64.7944
+  },
+  {
+   "handle": "migros",
+   "name": "Migros",
+   "land": "CH",
+   "url": "https://www.instagram.com/reel/DgzW8V_Pt2-/",
+   "caption": "Ready für Grittina?✨💅🏻\nDen ganzen Song unserer Gritti-Baddie im Caddy mit @candela.candyyyy findest du im Link in der Bio.🎧",
+   "thumbnail": "https://scontent-phl2-1.cdninstagram.com/v/t51.82787-15/951796450_18651866281047122_6295904512134561764_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA0OTY4MTM5MzczNzcxOTIzMDE4NjUxODY2Mjc4MDQ3MTIy.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fZGVmYXVsdF9jb3Zlcl9mcmFtZS5DMy4hQWJDUXQ3a0hYb1cifQ%3D%3D&_nc_ohc=pAii70dw-3UQ7kNvwFbGcE9&_nc_oc=AdrBFoKiNFQaXiDzknWA95JhQRipQSmg5VMPZIqTCWgSSVfXlM5MOtYu_2DKZlnjXY8&_nc_zt=23&_nc_ht=scontent-phl2-1.cdninstagram.com&_nc_gid=lyGqHluAiLZQ48TRq6x6jA&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUEJQQAAAA&oh=00_AQZH9Mzrx2DqP_J5uDwmSit0jhWTSaHiUENbg6kcO3SdSw&oe=6B381F5B",
+   "datum": "2026-12-11",
+   "likes": 53891,
+   "comments": 1612,
+   "views": 1517119,
+   "followers": 327536,
+   "format": "Humor/Team/Alltag",
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "rel_engagement": 81.157,
+   "eng_follower": 16.9456
+  },
+  {
+   "handle": "albertheijn",
+   "name": "Albert Heijn",
+   "land": "NL",
+   "url": "https://www.instagram.com/reel/DhPw7RcR6m8/",
+   "caption": "ad Samen met @albertheijn maakte ik een kerstpakketje voor iemand die in dit weer buiten werkt. Ik wist alleen nog niet voor wie. 🎄 Het werd Thomas. Hij bezorgt",
+   "thumbnail": "https://scontent-phl2-1.cdninstagram.com/v/t51.82787-15/975742844_18508395862111468_4749397938413113289_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NzY3Njk2ODY5MzgzNjIyMDE4NTA4Mzk1ODU5MTExNDY4.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0%3D&_nc_ohc=cVLabv4MHA4Q7kNvwG3Et6z&_nc_oc=AdqkYP0dgdb3CJJFBKCZvjAPBeSlT-4hV_TuxAfcKT2vK0q6hNnX9OAt4BDjlS5mz5s&_nc_zt=23&_nc_ht=scontent-phl2-1.cdninstagram.com&_nc_gid=fE3NGPLevc45WSbh9HjdmQ&_nc_ss=70b8c&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQbThZqJ9ncn9IjSlX--1xQ16P8gfgXqWjl0bqthbhgWbQ&oe=6B383D27",
+   "datum": "2026-12-22",
+   "likes": 69167,
+   "comments": 2754,
+   "views": 1106875,
+   "followers": 322624,
+   "format": "Sonstiges",
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "rel_engagement": 71.029,
+   "eng_follower": 22.2925
+  },
+  {
+   "handle": "migros",
+   "name": "Migros",
+   "land": "CH",
+   "url": "https://www.instagram.com/reel/DhA7vi-tUfO/",
+   "caption": "Zu gut, um wahr zu sein? 🤔 Ganz ohne KI, dafür mit umso mehr Liebe gebacken. 💅🏻 Grittina mit @candela.candyyyy gibt’s weiterhin bei Spotify und Apple Music. 💃🏻",
+   "thumbnail": "https://scontent-phl2-1.cdninstagram.com/v/t51.82787-15/966321371_1840325337180476_7511981079631535011_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MzUwMjQxNjc1MjI5NzkzNDE4NDAzMjUzMzA1MTM4MTA%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjU0MC5zZHIudmlkZW9fdXNlcl91cGxvYWRlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0%3D&_nc_ohc=7s5rD6rLHfYQ7kNvwFmN08N&_nc_oc=Ado-80LoFS0aBWA--EJggFx9Dd707QE9qxeW0v9gkT6fhH8siTHHFfSdgNozqjtnfk4&_nc_zt=23&_nc_ht=scontent-phl2-1.cdninstagram.com&_nc_gid=lyGqHluAiLZQ48TRq6x6jA&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUMJQQAAAA&oh=00_AQYKgyIlygp5yDXwJGgJ-_QfhLtCC864mqMMMC8Wq3wkLQ&oe=6B383322",
+   "datum": "2026-12-16",
+   "likes": 38476,
+   "comments": 575,
+   "views": 700329,
+   "followers": 327536,
+   "format": "Sonstiges",
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "rel_engagement": 57.101,
+   "eng_follower": 11.9227
+  },
+  {
+   "handle": "albertheijn",
+   "name": "Albert Heijn",
+   "land": "NL",
+   "url": "https://www.instagram.com/reel/DhR9hASxNwA/",
+   "caption": "Wilma en Gerard vierden jaren lang geen kerst, maar nu wel! Samen met honderden hamsters van @AlbertHeijn | ad",
+   "thumbnail": "https://scontent-phl2-1.cdninstagram.com/v/t51.82787-15/969802686_18658171156036793_6715816470516104765_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA1ODI5NTI4ODEzMjMyODQ0ODE4NjU4MTcxMTUzMDM2Nzkz.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEyOTAuc2RyLnZpZGVvX3VzZXJfc2VsZWN0ZWRfdGh1bWJuYWlsLkMzLiFBYkNRcEFOV2ZvVyJ9&_nc_ohc=hy2XsouoiJoQ7kNvwFMVEs8&_nc_oc=Adqj8pSa18QOTHOBftIlwno1ZviVNFs_a2yEW6m_GvknqjVH7gVKp8x8lsoq3zuXU4k&_nc_zt=23&_nc_ht=scontent-phl2-1.cdninstagram.com&_nc_gid=fE3NGPLevc45WSbh9HjdmQ&_nc_ss=70b8c&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQa-6Iv8ZIEdK5KheLPPrFyuqyMhw_BtjEcNxUJVf5c4ag&oe=6B383372",
+   "datum": "2026-12-23",
+   "likes": 21954,
+   "comments": 843,
+   "views": 482531,
+   "followers": 322624,
+   "format": "Humor/Team/Alltag",
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "rel_engagement": 22.514,
+   "eng_follower": 7.0661
+  },
+  {
+   "handle": "tesco",
+   "name": "Tesco",
+   "land": "GB",
+   "url": "https://www.instagram.com/reel/Dhc4t8rO8Z1/",
+   "caption": "Ad | Coconut Milk Poached Turkey! Comment “turkey” and I’ll DM you the recipe.\n\nAs much as I love Christmas food, after weeks of festive eating, I’m SO ready fo",
+   "thumbnail": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/970774343_1697789541754600_6728859715786169163_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA2MTM3MDQxMjExMjI2Njg2OTE2OTc3ODk1Mzg0MjEyNjc%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEwMTQuc2RyLnZpZGVvX3VzZXJfdXBsb2FkZWRfdGh1bWJuYWlsLkMzLiFBYkNRdDdrSFhvVyJ9&_nc_ohc=52p8MVteazwQ7kNvwEwfgCM&_nc_oc=AdqeCznf1Z48mVQ798-Fic-fomP7WttCTCIMpB5cTpVObxfbho3a1_Ivoec6ljnFyiA&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_gid=RLSpc-6nP8Y3lr8yzOlLfw&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUMJQQAAAA&oh=00_AQYyYK7VqDry5hQNgzZyWU7qinhHMAFrjJ61TWZGepy09g&oe=6B3821A2",
+   "datum": "2026-12-27",
+   "likes": 3313,
+   "comments": 539,
+   "views": 188565,
+   "followers": 730052,
+   "format": "Rezept-Tutorial",
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "rel_engagement": 16.937,
+   "eng_follower": 0.5276
+  },
+  {
+   "handle": "carrefourfrance",
+   "name": "Carrefour",
+   "land": "FR",
+   "url": "https://www.instagram.com/reel/DhDjvDjBUml/",
+   "caption": "Reste bien jusqu’à la fin de la vidéo, il y a une belle surprise à gagner 🎁👀 \n\n#carrefour #shark #masqueled #beauty",
+   "thumbnail": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/966321192_18667239025051864_1056147204249429607_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDI0MTI1NDgxNTY0ODE2NTE4NjY3MjM5MDIyMDUxODY0.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0%3D&_nc_ohc=-85I77FAAuMQ7kNvwETCt88&_nc_oc=AdputJyu4LKaTE73QmpcnvoQoOgaX-cy-LtrUIFTNC41EtH7eEIpjqTjE-8js74DJfk&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_gid=CPLScojc6dnuNvmU3v1gEA&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQaacfUqPil107HsR2oLBvwEmSIzo3RL0rwtuVJ9rMklpw&oe=6B383AC0",
+   "datum": "2026-12-17",
+   "likes": 2578,
+   "comments": 3412,
+   "views": 135578,
+   "followers": 762620,
+   "format": "Sonstiges",
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "rel_engagement": 15.789,
+   "eng_follower": 0.7855
+  },
+  {
+   "handle": "albertheijn",
+   "name": "Albert Heijn",
+   "land": "NL",
+   "url": "https://www.instagram.com/reel/DhS2kcsBS0Y/",
+   "caption": "Dit is wel next level tempo kerstboodschappen doen! 🎄⏱️",
+   "thumbnail": "https://scontent-phl2-1.cdninstagram.com/v/t51.82787-15/963110501_1554876053221663_7988634344178245356_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA1ODU0NjIxMzQzMDMwODEyMDE1NTQ4NzYwNDk4ODgzMzA%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEwODAuc2RyLnZpZGVvX3VzZXJfdXBsb2FkZWRfdGh1bWJuYWlsLkMzLiFBYkNRcEFOV2ZvVyJ9&_nc_ohc=hcV1XHcOAnkQ7kNvwEBBwvT&_nc_oc=AdoTcpPr6G4ValN-PItzoLqVmScjZw9bi5HzBBhErceP7ExcofINLLFGI4FJuCeWEhE&_nc_zt=23&_nc_ht=scontent-phl2-1.cdninstagram.com&_nc_gid=fE3NGPLevc45WSbh9HjdmQ&_nc_ss=70b8c&_nc_ct=FQQlBhUKLDwVCBUMJQQAAAA&oh=00_AQbvIGf6-tEGsHqOD-GCd31ZI3ZVf31SLI2vkOqxhAxPPQ&oe=6B3836A4",
+   "datum": "2026-12-23",
+   "likes": 15438,
+   "comments": 92,
+   "views": 336514,
+   "followers": 322624,
+   "format": "Humor/Team/Alltag",
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "rel_engagement": 15.338,
+   "eng_follower": 4.8137
+  },
+  {
+   "handle": "albertheijn",
+   "name": "Albert Heijn",
+   "land": "NL",
+   "url": "https://www.instagram.com/reel/DhSnAMvBFhl/",
+   "caption": "Kaasfondue of gourmettie?",
+   "thumbnail": "https://scontent-phl2-1.cdninstagram.com/v/t51.82787-15/958153657_18667551982060890_5780701494672047982_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDA1ODQ3Nzc1MTcwMTg4NzA3NzE4NjY3NTUxOTc5MDYwODkw.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0%3D&_nc_ohc=KPfY_0XX_ioQ7kNvwGouQ01&_nc_oc=AdqjnlFCBCQoRnqJAWLn1XA7gFqW6O81cAke8hu12tXjfn4IBMcLgyL6AFBGXkDeqr0&_nc_zt=23&_nc_ht=scontent-phl2-1.cdninstagram.com&_nc_gid=fE3NGPLevc45WSbh9HjdmQ&_nc_ss=70b8c&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQZ1zm4oG0DFojfjq9pMFPjvU1rzCCDSXOIlJ9VHtxLHrA&oe=6B3820CF",
+   "datum": "2026-12-23",
+   "likes": 13510,
+   "comments": 85,
+   "views": 351780,
+   "followers": 322624,
+   "format": "Produkt-Test",
+   "uebertragbar": 1,
+   "transfer": "anpassung",
+   "rel_engagement": 13.426,
+   "eng_follower": 4.2139
+  }
+ ],
+ "pruefung": [
+  {
+   "handle": "tesco",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "sainsburys",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "aldiuk",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "lidlgb",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "marksandspencer",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "amazonfresh",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "wholefoods",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "traderjoes",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "walmart",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "albertheijn",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "carrefourfrance",
+   "ok": true,
+   "grund": "ok (verified)"
+  },
+  {
+   "handle": "coop_ch",
+   "ok": false,
+   "grund": "nicht gefunden (found=false)"
+  },
+  {
+   "handle": "migros",
+   "ok": true,
+   "grund": "ok (verified)"
+  }
+ ],
+ "n_reels": 126
+}

@@ -1509,6 +1509,162 @@
    ],
    "archiv": [],
    "verworfen_titel": []
+  },
+  "2027-W01": {
+   "von": "2027-01-04",
+   "bis": "2027-01-10",
+   "erstellt": "2026-12-28T13:15",
+   "modell": "anthropic/claude-sonnet-5.5",
+   "fokus": "",
+   "ideen": [
+    {
+     "titel": "Wird abgerechnet",
+     "konzept": "js",
+     "botschaft": "frequenz",
+     "kanal": "karussell",
+     "tag": "2027-01-05",
+     "hook": "Neues Jahr, neue Regeln.",
+     "mechanik": "Karussell im Format der Wrapped-Rückblicke: erst die Behauptung vom Discounter in einer Sprechblase, dann Slide für Slide die eigene Rechnung auf den Regalpreis. Letzter Slide mit der Signatur als Rückfrage in die Kommentare.",
+     "caption": "Neues Jahr, neue Regeln. Ab jetzt wird abgerechnet. Glaubst du nicht? Rechne nach. #edekaberlin #jahresstart2027",
+     "warum": "Karussells liegen bei 4,59x, und ein Karussell kann eine Aussage Schritt für Schritt belegen statt nur in einem Satz.",
+     "produktion": "design",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Quellenangabe für die 99 Prozent Preisgleichheit mit Discounter-Eigenmarken fehlt in den Daten"
+     ],
+     "id": "idee-202612281315-1",
+     "status": "offen"
+    },
+    {
+     "titel": "Gute Vorsätze, echte Preise",
+     "konzept": "js",
+     "botschaft": "frequenz",
+     "kanal": "karussell",
+     "tag": "2027-01-06",
+     "hook": "Vorsatz Nummer eins: weniger zahlen.",
+     "mechanik": "Vier Slides, je ein Vorsatz für 2027 und daneben die GUT&GÜNSTIG-Zahl dazu (Speisequark, Pesto, Teigwaren, Frischwurst-Aufschnitt). Vergleich ausschließlich über den Regalpreis, App-Preis höchstens als Bonus am Ende.",
+     "caption": "Vorsätze kosten nichts. Weniger zahlen auch nicht. Glaubst du nicht? Rechne nach. #edekaberlin #gutundgünstig",
+     "warum": "Preis ist in den Kommentaren nur mit 7 Nennungen vertreten, und die sachliche Antwort darauf bleibt die Aussage des Jahresstarts.",
+     "produktion": "design",
+     "aufwand": "klein",
+     "klaeren": [],
+     "id": "idee-202612281315-2",
+     "status": "offen"
+    },
+    {
+     "titel": "Fünfte Sache: die Preise",
+     "konzept": "js",
+     "botschaft": "frequenz",
+     "kanal": "karussell",
+     "tag": "2027-01-07",
+     "hook": "Günstiger woanders? Rechne mit.",
+     "mechanik": "Karussell mit fünf Fragen, die Teilnehmende selbst loslassen: eine Schreib-Challenge ohne Gewinnspiel, bei der jedes Slide eine Rechenfrage stellt und die Auflösung im Text steht.",
+     "caption": "Fünf Fragen, die du dir vor dem Einkauf stellen darfst. Glaubst du nicht? Rechne nach. #edekaberlin #jahresstart2027",
+     "warum": "Die Schreib-Challenge bei ecenter_borghorst kam 7,5x über den eigenen Median, und die Kommentare sind fast reines Lob ohne Rückfragen.",
+     "produktion": "design",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Welche der fünf Rechenfragen im Karussell quittiert werden müssen, ist offen"
+     ],
+     "id": "idee-202612281315-3",
+     "status": "offen"
+    },
+    {
+     "titel": "Nicht ganz dumm",
+     "konzept": "gutscheine",
+     "botschaft": "app",
+     "kanal": "karussell",
+     "tag": "2027-01-08",
+     "hook": "100 Gutscheine. Also zweihundert Prozent?",
+     "mechanik": "Karussell mit der Mechanik in vier Schritten: wer, was, wie, bis wann. App-Hinweis im letzten Slide, Teilnahmebedingungen als Text im zweiten Slide.",
+     "caption": "100 Gutscheine über je 100 €. Und ja, wir wissen, wie sich das anhört. Teilnahmebedingungen in den Slides. #edekaberlin",
+     "warum": "Gewinnspiele liegen bei 2,83x, und die App-Botschaft taucht in den Kommentaren nur einmal auf. Zwei Fliegen, eine Idee.",
+     "produktion": "design",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Teilnahmebedingungen",
+      "Verteilung der Gutscheine ist beschlossen oder noch offen",
+      "Startdatum des Gutschein-Konzepts"
+     ],
+     "id": "idee-202612281315-4",
+     "status": "offen"
+    },
+    {
+     "titel": "Wirst du hier reich",
+     "konzept": "jonahmohma",
+     "botschaft": "frequenz",
+     "kanal": "reel",
+     "tag": "2027-01-09",
+     "hook": "Der Discounter rechnet nicht mit ihm.",
+     "mechanik": "Jonahmohma steht an der Kasse und verlangt die Beweisführung des Jahresstarts: Regalpreis gegen Discounter-Eigenmarke, er rechnet laut mit, die Pointe übernimmt die Marke.",
+     "caption": "Glaubst du nicht? Dann rechnet Jonahmohma mit dir ab. #edekaberlin #jahresstart2027",
+     "warum": "Humor/Team/Azubi liegt bei 2,2x, und eine laufende Kooperation bringt die Preisaussage in ein Gespräch statt in eine Behauptung.",
+     "produktion": "dreh",
+     "aufwand": "groß",
+     "klaeren": [
+      "Start der Kooperation und freigegebene Drehtermine",
+      "Teilnahme des Markt-Teams / ein Markt in Berlin",
+      "Freigabe der Aussage mit dem Creator"
+     ],
+     "id": "idee-202612281315-5",
+     "status": "offen"
+    },
+    {
+     "titel": "Ananas-Frage",
+     "konzept": "artikel",
+     "botschaft": "app",
+     "kanal": "story",
+     "tag": "2027-01-06",
+     "hook": "Ananas Extra sweet: App-Preis oder Regalpreis?",
+     "mechanik": "Drei Frames: Produkt, Frage ans Publikum, Auflösung mit Link in die App. Ein Gedanke pro Frame, CTA nur im letzten.",
+     "caption": "Ananas Extra sweet, 1,00 € mit App. 1,49 € im Regal. Rate mit.",
+     "warum": "Reels allein holen 0,98x, aber Stories sind 1080x1920 mit einem Gedanken pro Frame genau dafür gemacht.",
+     "produktion": "design",
+     "aufwand": "klein",
+     "klaeren": [],
+     "id": "idee-202612281315-6",
+     "status": "offen"
+    },
+    {
+     "titel": "Theke an sieben Tagen",
+     "konzept": "frischetheke",
+     "botschaft": "region",
+     "kanal": "karussell",
+     "tag": "2027-01-04",
+     "hook": "Sieben Tage, sieben Theken",
+     "mechanik": "Karussell mit der Frischetheke der Woche: ein Markt, ein Team, sieben Artikel. Kein Preisargument, die Botschaft ist Herkunft als Qualitätsbeweis.",
+     "caption": "Sieben Tage, sieben Theken. Und jede davon bei dir in Berlin. #edekaberlin #frischetheke",
+     "warum": "Region liegt bei 2,2x und ist damit die stärkste Botschaft, wird aber mit nur zwei Beiträgen fast nicht bespielt.",
+     "produktion": "dreh",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Welche Märkte und Theken-Teams freigegeben sind",
+      "Herkunftsangaben der Artikel"
+     ],
+     "id": "idee-202612281315-7",
+     "status": "offen"
+    },
+    {
+     "titel": "Gesund starten",
+     "konzept": "frischetheke",
+     "botschaft": "frische",
+     "kanal": "karussell",
+     "tag": "2027-01-04",
+     "hook": "Gute Vorsätze, echte Theke",
+     "mechanik": "Vier Slides mit den gesunden Vorsätzen aus dem Jahresstart, verbunden mit der Theke: Obst und Gemüse, Protein, Bio. Kein Schönreden, ein Bild pro Vorsatz.",
+     "caption": "Vorsätze sind leicht. Die Theke ist der Beweis. #edekaberlin #frischetheke",
+     "warum": "Frische liegt bei 0,39x und ist die schwächste Botschaft, obwohl sie mit 14 Beiträgen am häufigsten bespielt wird. Soviel muss sich etwas ändern.",
+     "produktion": "dreh",
+     "aufwand": "mittel",
+     "klaeren": [
+      "Bio-Sortiment und Theken-Artikel der Woche"
+     ],
+     "id": "idee-202612281315-8",
+     "status": "offen"
+    }
+   ],
+   "archiv": [],
+   "verworfen_titel": []
   }
  },
  "konzepte": [

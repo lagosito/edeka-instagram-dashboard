@@ -1,26 +1,26 @@
 {
- "stand": "2026-12-27 08:21",
+ "stand": "2026-12-28 13:13",
  "tage": 42,
- "n_beitraege": 29,
- "n_mit": 21,
- "n_kommentare": 201,
- "n_text": 139,
- "beantwortet": 32,
+ "n_beitraege": 27,
+ "n_mit": 19,
+ "n_kommentare": 185,
+ "n_text": 137,
+ "beantwortet": 33,
  "ton": {
-  "positiv": 85,
-  "neutral": 26,
-  "negativ": 28
+  "positiv": 84,
+  "neutral": 28,
+  "negativ": 25
  },
  "themen": [
   {
    "thema": "Gewinnspiel",
-   "n": 30,
+   "n": 31,
    "zitat": "Dazu müsste ich erstmal die PS5 bei euch gewinnen 🎮 😜"
   },
   {
    "thema": "Witz & Spaß",
-   "n": 28,
-   "zitat": "Mein Nest ist leer habe keine Vögel mehr💛"
+   "n": 25,
+   "zitat": "Oder- die Kohle fliegt zum Fenster raus..."
   },
   {
    "thema": "Team & Personen",
@@ -29,12 +29,12 @@
   },
   {
    "thema": "Gaming & GTA VI",
-   "n": 21,
-   "zitat": "Ohne PS5 werden es noch viele Jahre mehr 😭🥹😍"
+   "n": 19,
+   "zitat": "Frage ist, wann der online Modus rauskommt, vorher geht’s nur mit der KI😂"
   },
   {
    "thema": "Lob",
-   "n": 16,
+   "n": 17,
    "zitat": "Ganz starke Nummer Rico, gut durchgehalten! 💦"
   },
   {
@@ -49,13 +49,13 @@
   },
   {
    "thema": "Produkt & Geschmack",
-   "n": 2,
-   "zitat": "Von eurer Eigenmarke gibt es endlich Vegane Muffins!👏 Stellt die mal in den Vordergrund 🩵 Muss sagen, Edeka zieht generell in …"
+   "n": 1,
+   "zitat": "das wäre doch was für dich 🤭"
   },
   {
    "thema": "Anderes",
-   "n": 10,
-   "zitat": "Wäre sie perfekt, wäre Wasser kostenlos und keiner müsste sich darüber Gedanken machen. Werbung für binden kann man machen ja, …"
+   "n": 12,
+   "zitat": "Ja,ich habe Urlaub 😍😍😍😍"
   }
  ],
  "offen": [
@@ -69,7 +69,7 @@
   },
   {
    "text": "Wann ist die GTA",
-   "thema": "Gaming & GTA VI",
+   "thema": "Gewinnspiel",
    "url": "https://www.instagram.com/p/Df7I0w-Ct44/",
    "titel": "POV: Du wolltest eigentlich nur schnell einen Booster holen … 😂",
    "datum": "2026-11-19",
@@ -85,6 +85,14 @@
   },
   {
    "text": "Wem wünscht ihr denn viel Spaß? Ich wurde noch gar nicht bzgl eures Gewinnspiels benachrichtigt 👀",
+   "thema": "Gewinnspiel",
+   "url": "https://www.instagram.com/p/Df5G5ADiu6T/",
+   "titel": "🌴 Controller bereit und Snacks am Start? 🎮",
+   "datum": "2026-11-18",
+   "beantwortet": false
+  },
+  {
+   "text": "Bitte edeka eine ps5??!?!😔💗",
    "thema": "Gewinnspiel",
    "url": "https://www.instagram.com/p/Df5G5ADiu6T/",
    "titel": "🌴 Controller bereit und Snacks am Start? 🎮",
@@ -140,6 +148,14 @@
    "titel": "🌴 Controller bereit und Snacks am Start? 🎮",
    "datum": "2026-11-18",
    "beantwortet": true
+  },
+  {
+   "text": "Ohne PS5 werden es noch viele Jahre mehr 😭🥹😍",
+   "thema": "Gewinnspiel",
+   "url": "https://www.instagram.com/p/Df1zNSsCLWG/",
+   "titel": "13 Jahre gewartet – und jetzt wird’s ernst! 👀🎮",
+   "datum": "2026-11-17",
+   "beantwortet": true
   }
  ],
  "posts": [
@@ -179,13 +195,6 @@
    "beantwortet": 1
   },
   {
-   "url": "https://www.instagram.com/p/Dfy-_GvtVuH/",
-   "titel": "Talentscout am Spielfeldrand 📋 Wir haben bei Hertha 03 Nachwuchs gesucht, nur …",
-   "datum": "2026-11-16",
-   "n": 11,
-   "beantwortet": 0
-  },
-  {
    "url": "https://www.instagram.com/p/DgKKI2WpZ3s/",
    "titel": "Texas-Style mitten in Berlin 🤠 Paul und Steve zeigen euch die Highlights im …",
    "datum": "2026-11-25",
@@ -210,13 +219,6 @@
    "url": "https://www.instagram.com/p/DgxcIjxAvj6/",
    "titel": "CASTING AUFRUF! Werde das Gesicht unserer nächsten Social Media-Kampagne. 🎬💛",
    "datum": "2026-12-10",
-   "n": 5,
-   "beantwortet": 0
-  },
-  {
-   "url": "https://www.instagram.com/p/DfwhCMqCtVr/",
-   "titel": "Mic drop 🫱🎤",
-   "datum": "2026-11-15",
    "n": 5,
    "beantwortet": 0
   },
@@ -291,5 +293,5 @@
    "beantwortet": 0
   }
  ],
- "kosten_usd": 0.20764
+ "kosten_usd": 0.20133
 }

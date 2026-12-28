@@ -1,42 +1,46 @@
 {
- "stand": "2026-12-28 05:14",
+ "stand": "2026-12-28 13:06",
  "n_posts": 17,
- "n_kommentare": 525,
- "kosten_usd": 0.025687,
+ "n_kommentare": 481,
+ "kosten_usd": 0.024881,
  "ton": {
-  "positiv": 77,
-  "neutral": 14,
-  "negativ": 10
+  "positiv": 79,
+  "neutral": 13,
+  "negativ": 9
  },
  "n_ton": {
-  "positiv": 404,
-  "neutral": 71,
-  "negativ": 50
+  "positiv": 378,
+  "neutral": 62,
+  "negativ": 41
  },
  "themen": [
   {
    "thema": "Sonstiges",
-   "anzahl": 218
+   "anzahl": 216
   },
   {
    "thema": "Lob für Content",
-   "anzahl": 149
+   "anzahl": 122
   },
   {
    "thema": "Markt/Service",
-   "anzahl": 59
-  },
-  {
-   "thema": "Rezept/Idee",
-   "anzahl": 54
+   "anzahl": 58
   },
   {
    "thema": "Produkt/Qualität",
-   "anzahl": 33
+   "anzahl": 39
+  },
+  {
+   "thema": "Rezept/Idee",
+   "anzahl": 38
   },
   {
    "thema": "Preis",
-   "anzahl": 12
+   "anzahl": 7
+  },
+  {
+   "thema": "App/Angebote",
+   "anzahl": 1
   }
  ],
  "offene_fragen": 0,
@@ -49,12 +53,12 @@
   {
    "text": "Ich sehe steigende Krankenkassenbeiträge. …",
    "ton": "negativ",
-   "thema": "Preis"
+   "thema": "Sonstiges"
   },
   {
-   "text": "Theo sollte vielleicht an sein Herz denken und das ein oder andere Mettbrötchen oder Limo auslassen",
+   "text": "Was sollen wir leute im gesundheitsbereich denn sagen? Ich habe am 24. einen 12h dienst (7-19uhr). Bei uns gibt es keine feiertage oder sonstiges",
    "ton": "negativ",
-   "thema": "Sonstiges"
+   "thema": "Markt/Service"
   },
   {
    "text": "Qualitätssicherung ist das A und O bei einem einem wo wichtigen Produkt ☝️",
@@ -72,12 +76,12 @@
    "thema": "Rezept/Idee"
   },
   {
-   "text": "Bester Mann.....",
+   "text": "Theo hat aber nicht vorher mit den Fingernägeln auf dem mettbrötchen geklimpert 😂",
    "ton": "positiv",
-   "thema": "Lob für Content"
+   "thema": "Sonstiges"
   },
   {
-   "text": "Viel besser",
+   "text": "Theo auf die 1",
    "ton": "positiv",
    "thema": "Lob für Content"
   }
@@ -87,13 +91,13 @@
    "url": "https://www.instagram.com/p/DhI3HnJAg3m/",
    "profil": "edeka.ziegler",
    "n": 39,
-   "anteil_positiv": 85,
-   "anteil_negativ": 8
+   "anteil_positiv": 87,
+   "anteil_negativ": 5
   },
   {
    "url": "https://www.instagram.com/p/DhItVLQo0m7/",
    "profil": "edeka.fleck",
-   "n": 13,
+   "n": 12,
    "anteil_positiv": 100,
    "anteil_negativ": 0
   },
@@ -101,28 +105,35 @@
    "url": "https://www.instagram.com/p/DhC_p0kh96O/",
    "profil": "edeka.birol",
    "n": 39,
-   "anteil_positiv": 54,
-   "anteil_negativ": 38
+   "anteil_positiv": 56,
+   "anteil_negativ": 36
   },
   {
    "url": "https://www.instagram.com/p/DhUncMcDVpr/",
    "profil": "ecenter_brawopark",
-   "n": 43,
+   "n": 41,
+   "anteil_positiv": 100,
+   "anteil_negativ": 0
+  },
+  {
+   "url": "https://www.instagram.com/p/DhU8RhjAob8/",
+   "profil": "edeka.nordwest",
+   "n": 1,
    "anteil_positiv": 100,
    "anteil_negativ": 0
   },
   {
    "url": "https://www.instagram.com/p/DhFR25kMhUW/",
    "profil": "edeka.ziegler",
-   "n": 43,
-   "anteil_positiv": 74,
-   "anteil_negativ": 14
+   "n": 30,
+   "anteil_positiv": 77,
+   "anteil_negativ": 7
   },
   {
-   "url": "https://www.instagram.com/p/DhU8RhjAob8/",
-   "profil": "edeka.nordwest",
-   "n": 3,
-   "anteil_positiv": 67,
+   "url": "https://www.instagram.com/p/DhSfNgsmqEe/",
+   "profil": "edeka_struve",
+   "n": 40,
+   "anteil_positiv": 88,
    "anteil_negativ": 0
   },
   {
@@ -133,18 +144,18 @@
    "anteil_negativ": 0
   },
   {
-   "url": "https://www.instagram.com/p/DhSfNgsmqEe/",
-   "profil": "edeka_struve",
-   "n": 48,
-   "anteil_positiv": 85,
-   "anteil_negativ": 0
-  },
-  {
    "url": "https://www.instagram.com/p/DhSaD_GI_4L/",
    "profil": "edeka.schneidermarkt",
    "n": 29,
    "anteil_positiv": 69,
-   "anteil_negativ": 24
+   "anteil_negativ": 21
+  },
+  {
+   "url": "https://www.instagram.com/p/DhKo9pfhmHa/",
+   "profil": "edeka.nordwest",
+   "n": 35,
+   "anteil_positiv": 51,
+   "anteil_negativ": 0
   },
   {
    "url": "https://www.instagram.com/p/DhPpu2jsrJ8/",
@@ -156,15 +167,8 @@
   {
    "url": "https://www.instagram.com/p/DhKJ1JulLj2/",
    "profil": "edekakochschule",
-   "n": 15,
-   "anteil_positiv": 93,
-   "anteil_negativ": 0
-  },
-  {
-   "url": "https://www.instagram.com/p/DhKo9pfhmHa/",
-   "profil": "edeka.nordwest",
-   "n": 35,
-   "anteil_positiv": 57,
+   "n": 8,
+   "anteil_positiv": 88,
    "anteil_negativ": 0
   },
   {
@@ -177,16 +181,16 @@
   {
    "url": "https://www.instagram.com/p/DhUgpczBeEH/",
    "profil": "edeka_baechmann",
-   "n": 29,
-   "anteil_positiv": 97,
+   "n": 16,
+   "anteil_positiv": 100,
    "anteil_negativ": 0
   },
   {
-   "url": "https://www.instagram.com/p/DhDTlTMNHgC/",
-   "profil": "edeka",
-   "n": 33,
-   "anteil_positiv": 70,
-   "anteil_negativ": 6
+   "url": "https://www.instagram.com/p/DhNXhRrBpVU/",
+   "profil": "ecenterschleswig",
+   "n": 35,
+   "anteil_positiv": 100,
+   "anteil_negativ": 0
   },
   {
    "url": "https://www.instagram.com/p/DRpeeUciIGE/",
@@ -203,7 +207,7 @@
    "anteil_negativ": 2
   }
  ],
- "fazit": "Von 525 bewerteten Kommentaren sind 77% positiv und 10% negativ. Es warten keine offenen Fragen auf eine Antwort.",
+ "fazit": "Von 481 bewerteten Kommentaren sind 79% positiv und 9% negativ. Es warten keine offenen Fragen auf eine Antwort.",
  "aktionen": [
   "Thema „Sonstiges“ in den nächsten Beiträgen aufgreifen — es kommt am häufigsten vor.",
   "Bei Preis-Kommentaren sachlich mit Angeboten antworten statt verkaufen."

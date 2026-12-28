@@ -151,7 +151,35 @@
    "warum": "Der Reel von ecenter_schuettorf erreichte 8,78x des eigenen Medians, und die Mechanik (Speichern-Hook, Liste, Kommentarfrage) passt zu Frische, der schwächsten Botschaft von @edeka.berlin (0,44x). Die Sekundenangaben sind ein Vorschlag; [klären: Schnittrhythmus am Original prüfen und Produktthema für Januar festlegen]. Übernommen wird nur die Mechanik, kein Inhalt.",
    "status": "kandidat",
    "getestet": []
+  },
+  {
+   "id": "kandidat-humor-karussell-zum-feiertagsstress",
+   "regal": "testen",
+   "name": "Humor-Karussell zum Feiertagsstress",
+   "herkunft": "Wochencheck 2026-12-28",
+   "quelle": "https://www.instagram.com/p/DhPafjclKq3/",
+   "rezept": [
+    [
+     "Slide 1",
+     "Text-Hook 'Wenn die Kohle bald Flügel hat, wissen wa wenigstens, warum sie immer weg is.' mit Berliner Schnauze im Bild"
+    ],
+    [
+     "Slide 2",
+     "[klären: Bildaufbau und Pointe des zweiten Slides aus dem Karussell]"
+    ],
+    [
+     "Slide 3",
+     "[klären: Steigerung bis zur Auflösung, vorhandene Slides prüfen]"
+    ],
+    [
+     "Letzter Slide",
+     "[klären: Abschluss-Slide und Call to Action, im Datensatz nicht erfasst]"
+    ]
+   ],
+   "warum": "8,73x des eigenen Medians bei 179 Interaktionen, das Format zahlt auf frequenz ein und lässt sich als Serie auf weitere Feiertage und Stressmomente im Markt legen.",
+   "status": "kandidat",
+   "getestet": []
   }
  ],
- "aktualisiert": "2026-12-27T11:03"
+ "aktualisiert": "2026-12-28T13:13"
 }

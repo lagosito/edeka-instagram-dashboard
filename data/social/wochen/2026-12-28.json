@@ -1,0 +1,95 @@
+{
+ "kernsatz": "Ein einziges Karussell trug die Woche: 179 Interaktionen und 8,73x Median, während die drei Reels der Woche zwischen 0,68x und 1,71x lagen und kein Beitrag als schwach eingestuft wurde.",
+ "eigen": [
+  {
+   "url": "https://www.instagram.com/p/DhPafjclKq3/",
+   "warum": "Der Humor-Spruch zum leeren Geldbeutel traf am 22.12. genau den Feiertagsstress und holte 179 Interaktionen, also 8,73x des Kontomedians, im Format, das diese Woche mit 4,59x am stärksten lief."
+  }
+ ],
+ "mechaniken": [
+  {
+   "url": "https://www.instagram.com/p/DhDCfLIRWmc/",
+   "handle": "ecenter_schuettorf",
+   "mechanik": "Der Speichern-Aufruf steht als allererster Halbsatz im Hook, danach folgen genau drei konkrete Fehler und eine Rückfrage in die Kommentare.",
+   "botschaft": "frische"
+  },
+  {
+   "url": "https://www.instagram.com/p/DhVCBLgnlrd/",
+   "handle": "edekatamme",
+   "mechanik": "Service-Infos wie Öffnungszeiten kommen als Karussell, mit der Kernaussage im ersten Slide und der Detailtabelle im Text.",
+   "botschaft": "frequenz"
+  },
+  {
+   "url": "https://www.instagram.com/p/DhYsQxhitt8/",
+   "handle": "edekavossler",
+   "mechanik": "Ein Doku-Reel über eine namentlich genannte Person aus der Region, aufgebaut als Herzaktion mit Ort und Anlass.",
+   "botschaft": "region"
+  },
+  {
+   "url": "https://www.instagram.com/p/DgZkh3vDEMb/",
+   "handle": "ecenter_borghorst",
+   "mechanik": "Eine Schreib-Challenge im ersten Slide als Karussell, die nur über die Kommentarspalte funktioniert und kein Gewinnspiel braucht.",
+   "botschaft": "frequenz"
+  },
+  {
+   "url": "https://www.instagram.com/p/Dgh3O8LIL4b/",
+   "handle": "edeka_hayunga",
+   "mechanik": "Ein Ansage-Hook ('kurz aufpassen') kündigt eine Sortiments-Entscheidung mit Haltung an, bevor die eigentliche Info kommt.",
+   "botschaft": "frequenz"
+  }
+ ],
+ "erkenntnisse": [
+  {
+   "text": "Karussell ist diese Woche das einzige starke Format: Median 94 bei 2 Beiträgen, 4,59x, während Reels bei 0,98x und Einzelbilder bei 0,88x liegen.",
+   "botschaft": "frequenz"
+  },
+  {
+   "text": "Frische-Themen liefen mit 14 Beiträgen nur bei 0,39x und sind damit die schwächste der vier Botschaften, obwohl sie am häufigsten bespielt wird.",
+   "botschaft": "frische"
+  },
+  {
+   "text": "Region erreicht mit nur 2 Beiträgen 2,2x und damit den höchsten Wert, wird aber kaum bespielt.",
+   "botschaft": "region"
+  },
+  {
+   "text": "App liegt bei 0,71x und taucht in den Kommentaren nur 1 Mal von 481 auf, die App-Botschaft kommt bei der Community derzeit nicht an.",
+   "botschaft": "app"
+  },
+  {
+   "text": "Die Kommentare sind fast vollständig Lob und Sonstiges (338 von 481) bei 0 offenen Fragen, darunter aber 38 Rezept- und 39 Produkt-Themen als direkt verwertbare Ideen.",
+   "botschaft": "frequenz"
+  }
+ ],
+ "post_ideen_aus_kommentaren": [
+  "Aus den 38 Rezept/Idee-Kommentaren: Karussell mit echten Markt-Fotos unter dem Titel 'Was kommt bei euch an den Feiertagstisch?' [klären: welche Gerichte in den Kommentaren konkret genannt wurden]",
+  "Aus den 58 Markt/Service-Kommentaren: Karussell mit kurzen Service-Antworten im Stil der Öffnungszeiten-Posts [klären: welche konkreten Anliegen genannt wurden]",
+  "Aus den 39 Produkt/Qualität-Kommentaren: Reel mit dem Theken-Team zu den am häufigsten gelobten Produkten [klären: welche Produkte genannt wurden]",
+  "Aus dem Lob für Content (122 Kommentare): Antwort-Karussell mit den stärksten Sprüchen aus der eigenen Community der letzten Wochen [klären: welche Kommentare freigegeben sind]"
+ ],
+ "nominiert": {
+  "name": "Humor-Karussell zum Feiertagsstress",
+  "quelle_url": "https://www.instagram.com/p/DhPafjclKq3/",
+  "rezept": [
+   [
+    "Slide 1",
+    "Text-Hook 'Wenn die Kohle bald Flügel hat, wissen wa wenigstens, warum sie immer weg is.' mit Berliner Schnauze im Bild"
+   ],
+   [
+    "Slide 2",
+    "[klären: Bildaufbau und Pointe des zweiten Slides aus dem Karussell]"
+   ],
+   [
+    "Slide 3",
+    "[klären: Steigerung bis zur Auflösung, vorhandene Slides prüfen]"
+   ],
+   [
+    "Letzter Slide",
+    "[klären: Abschluss-Slide und Call to Action, im Datensatz nicht erfasst]"
+   ]
+  ],
+  "warum": "8,73x des eigenen Medians bei 179 Interaktionen, das Format zahlt auf frequenz ein und lässt sich als Serie auf weitere Feiertage und Stressmomente im Markt legen."
+ },
+ "_modell": "anthropic/claude-sonnet-5.5",
+ "woche": "2026-12-28",
+ "erstellt": "2026-12-28T13:13"
+}
