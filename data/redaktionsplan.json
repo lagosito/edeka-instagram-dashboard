@@ -1060,6 +1060,19 @@
    "o": "2027-01-03",
    "bo": null,
    "vid": "g-atr0390dvzwv"
+  },
+  {
+   "id": "nmy7gs2fv265",
+   "d": "2026-12-31",
+   "t": "17:00",
+   "ch": "reel",
+   "ti": "So habt ihr 2026 eingekauft",
+   "de": "",
+   "src": "Works · EDEKA Wrapped",
+   "st": "g",
+   "o": "2026-12-31",
+   "bo": null,
+   "vid": "fmt-wrapped-blau-2"
   }
  ],
  "weekNotes": {
@@ -1075,7 +1088,7 @@
   "2026-12-26",
   "2027-01-01"
  ],
- "updated": "2026-12-28T14:01:46.242Z",
+ "updated": "2026-12-28T16:00:56.155Z",
  "campaigns": [
   {
    "id": "bw",
