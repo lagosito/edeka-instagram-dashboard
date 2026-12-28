@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-27",
+  "stand": "2026-12-28",
   "quelle": "Skizze und Angaben Gabriel 18.12.2026: Butter, Super App + PAYBACK, Frische Theke, Gute Vorsätze, Macro, Das Essen – der Preis",
   "hinweis": "Format-Ideen: nur Videos, noch nicht geplant und nicht produziert. Reihenfolge = Reihenfolge auf der Seite. Je Thema zwei Videos.",
   "themen": [
@@ -270,29 +270,56 @@
         {
           "id": "fmt-wrapped-kinetic",
           "f": "reel",
-          "v": "video/format/EDEKA_Wrapped_Kinetic_78s.mp4",
+          "v": "video/format/EDEKA_Wrapped_1_Einkauf_Kinetic_57s.mp4",
           "st": "frei",
-          "hook": "So schmeckt euer 2026.",
-          "idee": "78 s, Kinetic Type: große Zahlen auf Gelb und Blau („39 Mio.“, „9 Mio. kg“), Schluss „Danke für 2026. Nächstes Jahr wieder? Samstag, 12 Uhr?“",
-          "ch": "Reel · 78 s · Kinetic"
+          "hook": "So schmeckt euer 2026",
+          "idee": "57 s, Kinetic Type auf Gelb und Blau. Was gekauft wurde: 39 Mio. Bananen, 61.740.246 Gurken, 9 Mio. kg Erdbeeren, 126 Mio. Schrippen. Schluss „Danke für 2026“.",
+          "ch": "Reel · 57 s · Kinetic · Video 1"
+        },
+        {
+          "id": "fmt-wrapped-kinetic-2",
+          "f": "reel",
+          "v": "video/format/EDEKA_Wrapped_2_Gewohnheiten_Kinetic_42s.mp4",
+          "st": "frei",
+          "hook": "So habt ihr 2026 eingekauft",
+          "idee": "42 s, Kinetic Type auf Gelb und Blau. Wie eingekauft wurde: samstags um 12 Uhr, ohne Einkaufswagen, alle Tüten auf einmal, 4,7 Mrd. PAYBACK Punkte. Schluss „Danke für 2026“.",
+          "ch": "Reel · 42 s · Kinetic · Video 2"
         },
         {
           "id": "fmt-wrapped-blau",
           "f": "reel",
-          "v": "video/format/EDEKA_Wrapped_B_Blau_61s.mp4",
+          "v": "video/format/EDEKA_Wrapped_1_Einkauf_Blau_53s.mp4",
           "st": "frei",
-          "hook": "So schmeckt euer 2026.",
-          "idee": "61 s, Version B auf Blau: Lieblingszeit „Sa, 12 Uhr“, 61.740.246 Gurken, 4,7 Mrd. °Punkte, Schluss „Danke für 2026“.",
-          "ch": "Reel · 61 s · Version B Blau"
+          "hook": "So schmeckt euer 2026",
+          "idee": "53 s, gerade Headlines auf Blau mit gelber Linie. Was gekauft wurde: 39 Mio. Bananen, 61.740.246 Gurken, 9 Mio. kg Erdbeeren, 126 Mio. Schrippen. Schluss „Danke für 2026“.",
+          "ch": "Reel · 53 s · Blau · Video 1"
+        },
+        {
+          "id": "fmt-wrapped-blau-2",
+          "f": "reel",
+          "v": "video/format/EDEKA_Wrapped_2_Gewohnheiten_Blau_42s.mp4",
+          "st": "frei",
+          "hook": "So habt ihr 2026 eingekauft",
+          "idee": "42 s, gerade Headlines auf Blau mit gelber Linie. Wie eingekauft wurde: samstags um 12 Uhr, ohne Einkaufswagen, alle Tüten auf einmal, 4,7 Mrd. PAYBACK Punkte. Schluss „Danke für 2026“.",
+          "ch": "Reel · 42 s · Blau · Video 2"
         },
         {
           "id": "fmt-wrapped-schwarz",
           "f": "reel",
-          "v": "video/format/EDEKA_Wrapped_A_Schwarz_61s.mp4",
+          "v": "video/format/EDEKA_Wrapped_1_Einkauf_Glow_42s.mp4",
           "st": "frei",
-          "hook": "So schmeckt euer 2026.",
-          "idee": "61 s, Version A auf Schwarz ohne Kopf- und Fußzeile: dieselben Zahlen wie Version B.",
-          "ch": "Reel · 61 s · Version A Schwarz"
+          "hook": "So schmeckt euer 2026",
+          "idee": "42 s, leuchtende Schrift auf Schwarz. Was gekauft wurde: 39 Mio. Bananen, 61.740.246 Gurken, 9 Mio. kg Erdbeeren, 126 Mio. Schrippen. Schluss „Danke für 2026“.",
+          "ch": "Reel · 42 s · Glow · Video 1"
+        },
+        {
+          "id": "fmt-wrapped-schwarz-2",
+          "f": "reel",
+          "v": "video/format/EDEKA_Wrapped_2_Gewohnheiten_Glow_32s.mp4",
+          "st": "frei",
+          "hook": "So habt ihr 2026 eingekauft",
+          "idee": "32 s, leuchtende Schrift auf Schwarz. Wie eingekauft wurde: samstags um 12 Uhr, ohne Einkaufswagen, alle Tüten auf einmal, 4,7 Mrd. PAYBACK Punkte. Schluss „Danke für 2026“.",
+          "ch": "Reel · 32 s · Glow · Video 2"
         }
       ],
       "zeit": [
