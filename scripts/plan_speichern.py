@@ -137,5 +137,11 @@ if __name__ == '__main__':
         freigabe(a.get('id'), a.get('st'), a.get('k'))
     elif art == 'weg':
         ausblenden(a.get('id'), a.get('weg'))
+        try:  # Vorschlag im Plan verschwindet mit bzw. rückt nach; das Löschen selbst gilt in jedem Fall
+            sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+            import datetime, vorschlaege
+            vorschlaege.lauf(datetime.date.today())
+        except Exception as e:
+            print('Vorschläge nicht nachgezogen: %r' % e)
     else:
         fail('Unbekannte Art')

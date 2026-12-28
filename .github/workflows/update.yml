@@ -184,6 +184,9 @@ jobs:
             echo '::error::Push fehlgeschlagen'; exit 1
           fi
 
+      - name: 'Vorschlaege aus Ideen in den Redaktionsplan (taeglich, hoechstens zwei je Woche)'
+        run: scripts/commit_push.sh "Vorschläge aus Ideen" "data/redaktionsplan.json data/social/auto_vorschlaege.json" python3 scripts/vorschlaege.py
+
       - name: Fehlschlag melden
         if: failure() || steps.scrape.outcome == 'failure'
         env:

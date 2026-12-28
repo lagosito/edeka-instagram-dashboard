@@ -41,3 +41,6 @@ jobs:
           command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -yq ffmpeg >/dev/null; }
           python3 scripts/gast_video.py holen
           scripts/commit_push.sh "Gast-Idee: Video übernommen" "data/social/gast_ideen.json video/gast" python3 scripts/gast_video.py eintragen
+
+      - name: Vorschläge im Redaktionsplan nachziehen
+        run: scripts/commit_push.sh "Vorschläge aus Ideen" "data/redaktionsplan.json data/social/auto_vorschlaege.json" python3 scripts/vorschlaege.py

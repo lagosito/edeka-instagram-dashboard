@@ -4,7 +4,7 @@ name: Codes für neue Videos
 on:
   push:
     branches: [main]
-    paths: ['data/social/format_themen.json']
+    paths: ['data/social/format_themen.json', 'data/social/auto_vorschlaege.json']
   workflow_dispatch:
 
 permissions:
@@ -21,3 +21,4 @@ jobs:
             scripts
             data/social
       - run: scripts/commit_push.sh "Codes für neue Videos" "data/social/codes.json" python3 scripts/codes.py
+      - run: scripts/commit_push.sh "Vorschläge aus Ideen" "data/redaktionsplan.json data/social/auto_vorschlaege.json" python3 scripts/vorschlaege.py

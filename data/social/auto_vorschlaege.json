@@ -1,0 +1,49 @@
+{
+ "reihe": [
+  {
+   "thema": "gute-vorsaetze",
+   "ab": "2027-01-04"
+  },
+  {
+   "thema": "einkaufszettel",
+   "ab": "2027-01-11"
+  },
+  {
+   "thema": "marktgefluester"
+  },
+  {
+   "thema": "drei-gerichte"
+  },
+  {
+   "thema": "essen-preis"
+  },
+  {
+   "thema": "macro"
+  }
+ ],
+ "folge": {
+  "marktgefluester": [
+   "fmt-marktgefluester-ep01",
+   "fmt-marktgefluester-ep02",
+   "fmt-marktgefluester-ep03",
+   "fmt-mg-andere-ep01"
+  ]
+ },
+ "einzeln": [
+  "super-app-payback",
+  "frische-theke",
+  "ganz-normaler-kunde",
+  "wo-kommst-du-her",
+  "temptation-markt"
+ ],
+ "gelegt": {
+  "fmt-vorsatz-reel-filmabende": "2027-01-04",
+  "g-tbm0bpccmc3p": "2027-01-09",
+  "fmt-vorsatz-reel-dinner": "2027-01-11",
+  "fmt-ez-carbonara": "2027-01-16",
+  "fmt-vorsatz-reel-gesund": "2027-01-18",
+  "fmt-ez-sandwich": "2027-01-23",
+  "fmt-ez-bagel": "2027-01-29",
+  "fmt-marktgefluester-ep01": "2027-01-26"
+ }
+}

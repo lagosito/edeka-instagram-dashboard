@@ -776,7 +776,8 @@ def uebernehmen(m):
         raise SystemExit('Kein Vorschlag für %s' % m)
     rp = lade('redaktionsplan.json', {'entries': []})
     ids = {e['id'] for e in rp['entries']}
-    neu = [{k: e.get(k) for k in FELDER if e.get(k) is not None} for e in v['entries'] if e['id'] not in ids]
+    vids = {e.get('vid') for e in rp['entries'] if e.get('vid')}  # steckt schon in einer Karte (z. B. scripts/vorschlaege.py)
+    neu = [{k: e.get(k) for k in FELDER if e.get(k) is not None} for e in v['entries'] if e['id'] not in ids and e.get('vid') not in vids]
     rp['entries'].extend(neu)
     rp['updated'] = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
     with open(os.path.join(DATA, 'redaktionsplan.json'), 'w', encoding='utf-8') as f:

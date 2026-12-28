@@ -790,7 +790,7 @@
     var opts=Object.keys(CH).map(function(c){return '<option value="'+c+'"'+(c===e.ch?' selected':'')+'>'+CH[c]+'</option>'}).join('');
     $('rppc').innerHTML='<span class="rp-tag rp-'+e.ch+'"><i></i>'+esc(CH[e.ch])+'</span> '+vc(e)+bo(e)+'<h4>'+esc(e.ti)+'</h4>'
       +'<div class="sub2"><b style="color:#16150F">'+fmt(e.d)+(e.d?' '+e.d.slice(0,4):'')+(e.t?' · '+esc(e.t)+' Uhr':'')+'</b>'+(e.d?' · KW '+kw(e.d):'')+(moved(e)?' · ursprünglich '+esc(fmt(e.o)):'')+'</div>'+arTag(e)+(kaOf(e.d)?'<p class="sub2" style="margin:8px 0 0">Kampagne: '+kaTag(e.d)+' „'+esc(kaOf(e.d).claim)+'“'+(kaOf(e.d).regel?'<br>'+esc(kaOf(e.d).regel):'')+'</p>':'')
-      +(e.vor?'<div class="rp-fgbox"><b>Vorschlag, nur für das Team sichtbar</b><div class="rp-row" style="margin-top:8px"><button class="rp-btn pri" data-rpa="vorok">In den Plan übernehmen</button></div></div>':'')+ergBox(e)+(stOf(e)==='x'?'':fgBox(e))
+      +(e.vor?'<div class="rp-fgbox"><b>Vorschlag, nur für das Team sichtbar</b><p class="sub2" style="margin:4px 0 0">'+(e.vid?'Aus „Ideen“'+(e.auto?', von selbst eingeplant':'')+'.':'Neue Idee, noch ohne Video in „Ideen“.')+'</p><div class="rp-row" style="margin-top:8px"><button class="rp-btn pri" data-rpa="vorok">In den Plan übernehmen</button></div></div>':'')+ergBox(e)+(stOf(e)==='x'?'':fgBox(e))
       +'<label for="rpfti">Titel</label><input id="rpfti" value="'+esc(e.ti)+'">'
       +'<label for="rpfde">Beschreibung</label><textarea id="rpfde" rows="3">'+esc(e.de)+'</textarea>'
       +'<div class="rp-row"><div><label for="rpfch">Kanal</label><select id="rpfch">'+opts+'</select></div><div><label for="rpft">Uhrzeit</label><input id="rpft" type="time" value="'+esc(e.t)+'"></div></div>'
@@ -824,12 +824,12 @@
   }
   /* Vorschläge: nur im Team sichtbar, bis jemand sie übernimmt */
   function vorL(){return D.entries.filter(function(e){return e.vor}).sort(function(a,b){return (a.d||'9').localeCompare(b.d||'9')})}
-  function sumVor(){var n=vorL().length;return n+(n===1?' Karte':' Karten')+', sieht nur das Team'}
+  function sumVor(){var l=vorL(),n=l.length,i=l.filter(function(e){return e.vid}).length;return n+(n===1?' Karte':' Karten')+': '+i+' aus Ideen, '+(n-i)+' neu'}
   function vorBox(){
     var l=vorL(); if(!l.length)return '';
     var W={};l.forEach(function(e){var m=e.d?mon(e.d):'';(W[m]=W[m]||[]).push(e)});
-    return '<p class="rp-bosh">Der Kunde sieht diese Karten erst, wenn ihr sie übernehmt. Karte anklicken zum Ändern oder Löschen.</p><div class="rp-vol">'+Object.keys(W).sort().map(function(m){
-      return '<div><button class="rp-btn pri" data-rpvor="'+m+'">KW '+(m?kw(m):'–')+' übernehmen ('+W[m].length+')</button><span>'+W[m].map(function(e){return '<button class="rp-lk" data-rpi="'+esc(e.id)+'">'+fmt(e.d)+' '+esc(e.ti)+'</button>'}).join('')+'</span></div>'}).join('')+'</div>';
+    return '<p class="rp-bosh">Der Kunde sieht diese Karten erst, wenn ihr sie übernehmt. Karte anklicken zum Ändern oder Löschen. Mit Code (V-…) kommt sie aus „Ideen“: höchstens zwei je Woche rücken von selbst nach, Serien eine Folge pro Woche.</p><div class="rp-vol">'+Object.keys(W).sort().map(function(m){
+      return '<div><button class="rp-btn pri" data-rpvor="'+m+'">KW '+(m?kw(m):'–')+' übernehmen ('+W[m].length+')</button><span>'+W[m].map(function(e){return '<button class="rp-lk" data-rpi="'+esc(e.id)+'">'+fmt(e.d)+' '+vc(e)+esc(e.ti)+'</button>'}).join('')+'</span></div>'}).join('')+'</div>';
   }
   function vorOk(f){var n=0;D.entries.forEach(function(e){if(e.vor&&f(e)){e.vor=null;n++}});if(n)changed()}
   /* Fehlt noch: Feed-Posts der nächsten 14 Tage, denen etwas zum Posten fehlt */
