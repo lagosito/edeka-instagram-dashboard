@@ -284,7 +284,7 @@
   function kw(d){var x=dt(d);x.setUTCDate(x.getUTCDate()-wd(d)+3);var f=new Date(Date.UTC(x.getUTCFullYear(),0,4));return 1+Math.round(((x-f)/864e5-3+((f.getUTCDay()+6)%7))/7)}
   function fmt(d){return d?DN[wd(d)]+' '+d.slice(8)+'.'+d.slice(5,7)+'.':'ohne Termin'}
   function month(){for(var i=0;i<MONTHS.length;i++)if(MONTHS[i].k===V.m)return MONTHS[i]}
-  /* Ausblick (Standard): letzte Woche, diese Woche und alle kommenden, ohne Monatsgrenze */
+  /* Ausblick, heißt im Dashboard „Monat“ (Standard): letzte Woche, diese Woche und alle kommenden, ohne Monatsgrenze */
   function ausblick(){var a=KD?mon(today()):add(mon(today()),-7), z=add(mon(MAX),-7);if(a>z)a=z;var e=add(mon(today()),55);if(e<'2027-01-31')e='2027-01-31';return [a<MIN?MIN:a,e>MAX?MAX:e]} /* Vorwoche bis 7 Wochen voraus */
   function wrel(m){var n=diff(mon(today()),m)/7;return n===-1?'Letzte Woche':n===0?'Diese Woche':n===1?'Nächste Woche':''}
   function wtag(m){var t=wrel(m);return t?'<span class="rp-rel'+(t==='Diese Woche'?' now':'')+'">'+t+'</span>':''}
@@ -568,10 +568,6 @@
     return h+'</ol>'+(w.hz?'<p style="margin:8px 0 0"><b>Handzettel KW '+w.kw+':</b> '+(typeof w.hz==='string'?[{t:'PDF öffnen',u:w.hz}]:w.hz).map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a>'}).join(' · ')+'</p>':'')+'<p class="sub2" style="margin:10px 0 0">Artikel einer Karte zuordnen: Karte öffnen, unter „Artikel der Woche“ einen oder mehrere ankreuzen. Quelle: '+esc(D.artQuelle||'Artikelplanung EDEKA Minden-Hannover')+'.</p>';
   }
   function sumArt(){var m=artPick(), w=artWeek(m);return w?'KW '+w.kw+': '+w.arts.slice(0,3).map(function(a){return esc(a.n)}).join(', ')+(w.arts.length>3?' +'+(w.arts.length-3):''):'noch keine Planung für KW '+kw(m)}
-  function monNav(){
-    var i=0; MONTHS.forEach(function(m,j){if(m.k===V.m)i=j}); var p=MONTHS[i-1], n=MONTHS[i+1];
-    return '<div class="rp-nav"><button data-rpm="'+(p?p.k:'')+'" aria-label="Voriger Monat"'+(p?'':' disabled')+'>←</button><b aria-live="polite">'+MONTHS[i].n+'</b><button data-rpm="'+(n?n.k:'')+'" aria-label="Nächster Monat"'+(n?'':' disabled')+'>→</button></div>';
-  }
   /* Schalter „Wichtige Tage“: blendet Events und Thementage ein/aus, je Browser gemerkt */
   var EVK='edeka-rp-events', evOn=(function(){try{return localStorage.getItem(EVK)!=='0'}catch(e){return true}})();
   function evSwitch(){return '<button class="rp-sw" role="switch" aria-checked="'+evOn+'" data-rpevt="1"><i></i>Wichtige Tage</button>'}
@@ -619,12 +615,6 @@
       h+='<button data-rpb="'+k+'" style="--b:'+b.c+'" class="'+(V.offB[k]?'off ':'')+(n?'':'zero')+'" aria-pressed="'+(!V.offB[k])+'"><small><i></i>'+esc(b.n)+'</small><b>'+n+'<span>'+(tot?pc+' %':'')+'</span></b><em>'+esc(b.d)+'</em></button>'});
     h+='</div>';
     return h;
-  }
-  function table(){
-    var r=vis().filter(inM);
-    return '<div style="overflow-x:auto"><table class="rp-list"><thead><tr><th>Datum</th><th>Kanal</th><th>Botschaft</th><th>Inhalt</th><th>Baustein</th><th>Status</th></tr></thead><tbody>'
-      + r.map(function(e){return '<tr><td>'+fmt(e.d)+(e.t?' · '+esc(e.t):'')+'</td><td><span class="rp-tag rp-'+e.ch+'"><i></i>'+esc(CH[e.ch])+'</span></td><td>'+bo(e)+'</td><td><button class="rp-btn" style="padding:0;min-height:0;background:none;font-weight:700;text-align:left" data-rpi="'+esc(e.id)+'">'+esc(e.ti)+'</button><div class="sub2">'+esc(e.de)+'</div></td><td class="sub2">'+esc(e.src)+'</td><td>'+stTag(e)+'</td></tr>'}).join('')
-      + '</tbody></table></div>';
   }
   function next(){
     var today=iso(new Date());
@@ -739,10 +729,10 @@
     var cnt=function(c){return D.entries.filter(function(e){return e.ch===c&&inM(e)}).length};
     return ''
       /* + status()  Bearbeiten-Leiste vorerst ausgeblendet (06.12.2026) */
-      + '<div class="rp-bar"><div class="rp-seg">'+[['ausblick','Ausblick'],['monat','Monat'],['woche','Woche'],['tag','Tag'],['liste','Liste']].map(function(x){return '<button data-rpv="'+x[0]+'" class="'+(V.v===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'
-      + (V.v==='woche'||V.v==='tag'?nav():V.v==='ausblick'?'':monNav())+evSwitch()
+      + '<div class="rp-bar"><div class="rp-seg">'+/* „Monat“ ist der frühere Ausblick; alter Monat und Liste entfallen (Wunsch Gabriel, 28.12.2026) */[['ausblick','Monat'],['woche','Woche'],['tag','Tag']].map(function(x){return '<button data-rpv="'+x[0]+'" class="'+(V.v===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'
+      + (V.v==='woche'||V.v==='tag'?nav():'')+evSwitch()
       + '<div class="rp-chips" style="display:none" aria-hidden="true">'+Object.keys(CH).map(function(c){return '<button class="rp-chip rp-'+c+(V.off[c]?' off':'')+'" data-rpc="'+c+'"><i></i>'+esc(CH[c])+' '+cnt(c)+'</button>'}).join('')+'</div>'+saveTag()+'</div>'
-      + (V.v==='liste'?table():V.v==='woche'?week():V.v==='tag'?dayView():narrow()?agenda():grid());
+      + (V.v==='woche'?week():V.v==='tag'?dayView():narrow()?agenda():grid());
   }
   function nachRender(){
     var b=$('rpback');
