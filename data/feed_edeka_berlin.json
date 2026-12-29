@@ -1,7 +1,7 @@
 {
  "handle": "edeka.berlin",
- "follower": 27210,
- "stand": "2026-12-28",
+ "follower": 27164,
+ "stand": "2026-12-29",
  "posts": [
   {
    "code": "DgkqIrTCmo3",
@@ -14,13 +14,23 @@
    "kommentare": 0
   },
   {
+   "code": "DhgCuSZI6X4",
+   "url": "https://www.instagram.com/p/DhgCuSZI6X4/",
+   "ts": "2026-12-28T17:31:29Z",
+   "kind": "reel",
+   "pin": false,
+   "img": "img/feed/DhgCuSZI6X4.jpg",
+   "likes": 53,
+   "kommentare": 5
+  },
+  {
    "code": "DhcV6nfsAmL",
    "url": "https://www.instagram.com/p/DhcV6nfsAmL/",
    "ts": "2026-12-27T07:01:33Z",
    "kind": "reel",
    "pin": false,
    "img": "img/feed/DhcV6nfsAmL.jpg",
-   "likes": 18,
+   "likes": 19,
    "kommentare": 0
   },
   {
@@ -112,16 +122,6 @@
    "img": "img/feed/DgrodpXu2LK.jpg",
    "likes": 57,
    "kommentare": 3
-  },
-  {
-   "code": "DgpYYWmisDl",
-   "url": "https://www.instagram.com/p/DgpYYWmisDl/",
-   "ts": "2026-12-07T12:01:41Z",
-   "kind": "carousel",
-   "pin": false,
-   "img": "img/feed/DgpYYWmisDl.jpg",
-   "likes": 9,
-   "kommentare": 0
   }
  ]
 }
