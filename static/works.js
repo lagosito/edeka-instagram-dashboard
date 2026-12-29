@@ -57,7 +57,7 @@
     var kn=w.in||x.ar?'':(vid&&s==='frei'?'<button type="button" class="pri" data-wkplan="'+esc(id)+'">Termin und Freigabe</button>':'<button type="button"'+(s==='aend'?'':' class="pri"')+' data-wkplan="'+esc(id)+'">'+(l.kommt.length?'Termin ändern':'Einplanen')+'</button>')
       +(s==='aend'?'<button type="button" class="pri" data-wkfg="'+esc(id)+'">Neue Version zur Freigabe</button>':s==='an'?'<button type="button" data-wkzu="'+esc(id)+'">Zurückholen</button>':'');
     var doks=(g.dateien||[]).length?'<div class="gi-d">'+g.dateien.map(function(d,n){return '<button type="button" data-dok="'+esc(id)+':'+n+'"><b>'+esc(X().endung(d.name))+'</b>'+esc(d.name)+'</button>'}).join('')+'</div>':'';
-    return '<article class="wk-k" id="wk-'+esc(id)+'">'+bild(v)+'<div class="wk-t"><div class="wk-p"><span class="wk-s '+p[0]+'">'+p[1]+'</span>'+(c?'<span class="wk-c">'+esc(c)+'</span>':'')+'</div><h5>'+esc(v.hook||v.titel)+'</h5>'
+    return '<article class="wk-k" id="wk-'+esc(id)+'">'+bild(v)+'<div class="wk-t"><div class="wk-p"><span class="wk-s '+p[0]+'">'+p[1]+'</span>'+(c?'<span class="wk-c">'+esc(c)+'</span>':'')+window.HERZ.knopf(id,1)+'</div><h5>'+esc(v.hook||v.titel)+'</h5>'
       +(TAB==='arch'?'<p class="wk-f">'+esc(x.t.titel)+'</p>':'')+(wann?'<p class="wk-w">'+esc(wann)+'</p>':'')+(s==='aend'&&k?'<p class="wk-ae">„'+esc(k)+'“</p>':'')
       +(g.vst&&X().gst(g.vst)&&!v.v?'<p class="wk-f">'+esc(X().gst(g.vst))+'</p>':'')+(!v.v&&/^https:\/\//.test(g.link||'')?'<p class="wk-f"><a href="'+esc(g.link)+'" target="_blank" rel="noopener">Link öffnen ↗</a></p>':'')+zahlen(id)+doks
       +'<div class="wk-a">'+kn+'<button type="button" class="leise" data-wked="'+esc(id)+'" aria-expanded="'+(EDIT===id)+'">Bearbeiten</button></div></div>'+(EDIT===id?form(x):'')+'</article>';
@@ -106,14 +106,14 @@
     if(TAB==='akt'){
       var G={},O=[];A.forEach(function(x){if(!G[x.t.id]){G[x.t.id]={t:x.t,L:[]};O.push(G[x.t.id])}var k=lage(x.id).kommt[0];x.z=wk(x.id).in?'z':k?k.d:'y';G[x.t.id].L.push(x)});
       O.forEach(function(g){g.L.sort(function(a,b){return a.z<b.z?-1:a.z>b.z?1:0});g.z=g.L[0].z}); O.sort(function(a,b){return a.z<b.z?-1:a.z>b.z?1:0});
-      h=O.length?'<div id="wkfmt">'+O.map(function(g){return '<div class="ft-row"><div class="ft-tx"><h4>'+esc(g.t.neu?'Noch ohne Format':g.t.titel)+'</h4>'+(g.t.neu||g.t.eigen?'':X().pillen(g.t))+note(g.t)+X().pitch(g.t)+'</div>'+g.L.map(gross).join('')+'</div>'}).join('')+'</div>':'<div class="wk-leer">Hier ist gerade nichts in Arbeit. In „Ideen“ bei einem Video auf „Zu Works“ klicken oder oben eine Arbeit hinzufügen.</div>';
+      h=O.length?'<div id="wkfmt">'+O.map(function(g){return '<div class="ft-row"><div class="ft-tx"><h4>'+esc(g.t.neu?'Noch ohne Format':g.t.titel)+'</h4>'+(g.t.neu||g.t.eigen?'':X().pillen(g.t))+(g.t.neu?'':window.HERZ.knopf(g.t.id,1))+note(g.t)+X().pitch(g.t)+'</div>'+g.L.map(gross).join('')+'</div>'}).join('')+'</div>':'<div class="wk-leer">Hier ist gerade nichts in Arbeit. In „Ideen“ bei einem Video auf „Zu Works“ klicken oder oben eine Arbeit hinzufügen.</div>';
     }else{
       var M={},K=[];Z.forEach(function(x){var m=x.ar.slice(0,7);if(!M[m]){M[m]=[];K.push(m)}M[m].push(x)});
       h=K.map(function(m){return '<section class="wk-g" style="--n:3;--m:2"><h4>'+new Date(+m.slice(0,4),+m.slice(5)-1,1).toLocaleDateString('de-DE',{month:'long',year:'numeric'})+'</h4><div class="wk-r">'+M[m].map(karte).join('')+'</div></section>'}).join('')||'<div class="wk-leer">Noch nichts im Archiv. Was gepostet ist, landet hier von selbst, das Neueste zuerst. Frühere Arbeiten über „Arbeit hinzufügen“ mit Datum eintragen.</div>';
     }
     if(!el.querySelector('.wk-kopf')){el.innerHTML='<div class="card span6"><div class="wk-kopf"><div class="wk-seg" role="group" aria-label="Works"></div></div><div class="spein" data-works="1"></div><div id="wkl"></div></div>';X().ein(el.querySelector('.spein'))}
     el.querySelector('.wk-seg').innerHTML='<button type="button" data-wktab="akt" aria-pressed="'+(TAB==='akt')+'">Aktuell ('+A.length+')</button><button type="button" data-wktab="arch" aria-pressed="'+(TAB==='arch')+'">Archiv ('+Z.length+')</button>';
-    var b=document.getElementById('wkl'); if(SIG!==h&&!(EDIT&&b.contains(document.activeElement)&&document.activeElement.matches('input,select'))){SIG=h;b.innerHTML=h}
+    var b=document.getElementById('wkl'); if(SIG!==h&&!(EDIT&&b.contains(document.activeElement)&&document.activeElement.matches('input,select'))){SIG=h;b.innerHTML=h;window.HERZ.malen()}
   }
 
   /* Termin wählen: kleiner Kalender, mehrere Tage möglich. Gespeichert wird im Redaktionsplan, die Freigabe geht im selben Schritt raus. */

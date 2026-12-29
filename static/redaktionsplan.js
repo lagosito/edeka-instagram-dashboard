@@ -828,17 +828,18 @@
     $('rppanel').classList.add('on');
   }
   /* Kundenansicht: Karte lesen und Video freigeben, ohne Bearbeiten */
+  function herzZ(e){return e.vid&&window.HERZ?'<div class="hz-z"><span>Gefällt euch die Idee?</span>'+window.HERZ.knopf(e.vid)+'</div>':''}
   function showKunde(e,msg){
     if(e.vor){
       $('rppc').innerHTML='<span class="rp-tag rp-'+e.ch+'"><i></i>'+esc(CH[e.ch])+'</span> '+bo(e)+'<h4>'+esc(e.ti)+'</h4><div class="sub2"><b style="color:#16150F">'+fmt(e.d)+(e.d?' '+e.d.slice(0,4):'')+'</b>'+(e.d?' · KW '+kw(e.d):'')+'</div>'
-        +'<div class="rp-fgbox"><b>Vorschlag</b><p class="sub2" style="margin:4px 0 0">Noch nicht fest eingeplant. Video, Text und Details folgen, sobald der Post feststeht.</p></div>';
+        +'<div class="rp-fgbox"><b>Vorschlag</b><p class="sub2" style="margin:4px 0 0">Noch nicht fest eingeplant. Video, Text und Details folgen, sobald der Post feststeht.</p></div>'+herzZ(e);
       $('rppanel').classList.add('on');return;
     }
     $('rppc').innerHTML='<span class="rp-tag rp-'+e.ch+'"><i></i>'+esc(CH[e.ch])+'</span> '+vc(e)+bo(e)+' '+stTag(e)+'<h4>'+esc(e.ti)+'</h4>'
       +'<div class="sub2"><b style="color:#16150F">'+fmt(e.d)+(e.d?' '+e.d.slice(0,4):'')+(e.t?' · '+esc(e.t)+' Uhr':'')+'</b>'+(e.d?' · KW '+kw(e.d):'')+'</div>'+arTag(e)
       +(e.de?'<p style="font-size:15px;line-height:1.45;margin:12px 0 0">'+esc(e.de)+'</p>':'')+ergBox(e)
       +(e.cap?'<label>Text zum Post</label><p class="rp-cap">'+esc(e.cap)+'</p>':'')
-      +(fgOf(e)&&stOf(e)!=='x'?fgBox(e):'')
+      +(e.vid&&vidOf(e)?herzZ(e):'')+(fgOf(e)&&stOf(e)!=='x'?fgBox(e):'')
       +(msg?'<p class="sub2" role="status">'+esc(msg)+'</p>':'')
       +(MEINE[e.id]?'<div class="rp-row" style="margin-top:16px">'+(V.del===e.id?'<button class="rp-btn del" data-rpa="delok">Ja, zurückziehen</button><button class="rp-btn" data-rpa="delno">Abbrechen</button>':'<button class="rp-btn del" data-rpa="del">Idee zurückziehen</button>')+'</div>':'');
     $('rppanel').classList.add('on');

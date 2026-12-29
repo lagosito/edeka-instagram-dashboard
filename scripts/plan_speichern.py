@@ -8,6 +8,8 @@ Arten:
   freigabe  setzt in data/social/freigaben.json den Status eines Videos (frei = nur intern, an = beim Kunden zur Freigabe,
             ok = freigegeben, aend = Änderung gewünscht mit Kommentar k)
   works     Angaben zu einer Arbeit im Tab Works (data/social/works.json, scripts/works.py)
+  herz      Favorit an einer Idee oder einem Format (data/social/favoriten.json; k = Kunde, t = Team)
+  reihe     Reihenfolge der Formate in den Ideen (data/social/reihenfolge.json)
   text      ändert Titel und Text einer eigenen Idee in data/social/format_themen.json
   weg       blendet ein Video, eine Idee oder ein Format für alle aus bzw. wieder ein (data/social/geloescht.json); die Dateien bleiben
 """
@@ -118,6 +120,37 @@ def ausblenden(i, ist_weg):
     print('%s: %s' % ('Gelöscht' if ist_weg else 'Wiederhergestellt', i))
 
 
+def herz(i, an, von):
+    if not KARTE.match(i or '') or not isinstance(an, bool) or von not in ('k', 't'):
+        fail('Favorit ungültig')
+    import datetime
+    f = os.path.join(ROOT, 'data', 'social', 'favoriten.json')
+    d = {}
+    if os.path.exists(f):
+        with open(f, encoding='utf-8') as h:
+            d = json.load(h)
+    e = d.setdefault('fav', {}).setdefault(i, {})
+    if an:
+        e.setdefault(von, datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
+    else:
+        e.pop(von, None)
+    if not e:
+        del d['fav'][i]
+    with open(f, 'w', encoding='utf-8') as h:
+        json.dump(d, h, ensure_ascii=False, indent=1)
+        h.write('\n')
+    print('Favorit %s: %s (%s)' % ('gesetzt' if an else 'entfernt', i, von))
+
+
+def reihe(ids):
+    if not isinstance(ids, list) or not ids or len(ids) > 200 or not all(KARTE.match(str(i)) for i in ids):
+        fail('Reihenfolge ungültig')
+    with open(os.path.join(ROOT, 'data', 'social', 'reihenfolge.json'), 'w', encoding='utf-8') as h:
+        json.dump({'formate': ids}, h, ensure_ascii=False, indent=1)
+        h.write('\n')
+    print('Reihenfolge gespeichert: %d Formate' % len(ids))
+
+
 def text(a):
     f = os.path.join(ROOT, 'data', 'social', 'format_themen.json')
     with open(f, encoding='utf-8') as h:
@@ -157,6 +190,10 @@ if __name__ == '__main__':
         print('Bild entfernt: ' + a['id'])
     elif art == 'freigabe':
         freigabe(a.get('id'), a.get('st'), a.get('k'))
+    elif art == 'reihe':
+        reihe(a.get('ids'))
+    elif art == 'herz':
+        herz(a.get('id'), a.get('an'), a.get('von'))
     elif art in ('weg', 'text'):
         text(a) if art == 'text' else ausblenden(a.get('id'), a.get('weg'))
         try:  # Vorschlag im Plan verschwindet mit bzw. rückt nach; das Löschen selbst gilt in jedem Fall

@@ -213,7 +213,7 @@ window.LAZYV=(function(){
     var n=0, W=window.WORKS; document.querySelectorAll('#spfmt .ft-row').forEach(function(z){
       var da=0; z.querySelectorAll('[data-cid]').forEach(function(c){
         var weg=W&&W.drin(c.getAttribute('data-cid')); if(weg&&c.style.display!=='none'){var v=c.querySelector('video');if(v)v.pause()} c.style.display=weg?'none':''; if(!weg)da++});
-      z.style.display=da?'':'none'; if(da&&!z.hasAttribute('data-neu')){n++;var nr=z.querySelector('.ft-nr');if(nr)nr.textContent=String(n).padStart(2,'0')}
+      z.style.display=da?'':'none'; var fn=z.querySelector('.ft-n'); if(fn)fn.textContent=da+(da===1?' Idee':' Ideen'); if(da&&!z.hasAttribute('data-neu')){n++;var nr=z.querySelector('.ft-nr');if(nr)nr.textContent=String(n).padStart(2,'0')}
     });
   }
   var HIN=null;
@@ -319,7 +319,9 @@ window.LAZYV=(function(){
     GAST.map(gastNeu).forEach(function(i){var v=gastKarte(i);if(da(v))topf(TOFF[i.id]&&'kategorie' in TOFF[i.id]?i.kategorie:fo(i.id,i.kategorie)).videos.push(v)});
     L=L.filter(da); if(neu.videos.length)L.unshift(neu);
     /* Installationen & Aktionen sind ein eigener Bereich: immer ganz unten, auch nach neuen eigenen Formaten */
-    L=L.filter(function(t){return !ENDE(t)}).concat(L.filter(ENDE));
+    /* von Hand gewählte Reihenfolge (static/reihe.js); neue Formate stehen dahinter */
+    var R=window.REIHE?window.REIHE.ids():[], rg=function(t){var i=R.indexOf(t.id);return t.neu?-1:ENDE(t)?1e6:i<0?1e5:i};
+    L=L.map(function(t,i){return {t:t,i:i,r:rg(t)}}).sort(function(a,b){return a.r-b.r||a.i-b.i}).map(function(x){return x.t});
     return L;
   }
   /* Formatwahl in Formularen: vorhandene, eigene oder ein neuer Name */
@@ -554,7 +556,7 @@ window.LAZYV=(function(){
     var L=freiListe().filter(function(x){return x.st!=='frei'}), offen=L.filter(function(x){return x.st!=='ok'}), ok=L.filter(function(x){return x.st==='ok'});
     function gruppen(l){return '<div class="ft-row">'+l.map(function(x){return '<div class="fr-z"><span class="fr-t" title="'+esc(x.t.was)+'">'+esc(x.t.titel)+'</span>'+(KAUS=1,kachel(x.t,x.v)).replace(/<\/div>$/,'<div class="fr-ab"></div></div>')+'<div class="fr-i" data-fi="'+esc(x.v.id)+'"></div><div class="ft-wa">'+pillen(x.t)+'<p>'+esc(x.t.was)+'</p></div>'+(window.TEAM?'<button type="button" class="fr-zu" data-frueck="'+esc(x.v.id)+'">Zurück in die Ideen</button>':'')+'</div>'}).join('')+'</div>'}
     offen=offen.map(function(x,i){return {x:x,i:i,r:rang(x)}}).sort(function(a,b){return a.r<b.r?-1:a.r>b.r?1:a.i-b.i}).map(function(y){return y.x});
-    el.innerHTML='<div class="card span6"><h3>Videos und Motive</h3><p class="hint">Anklicken zum Vergrößern, Videos mit Ton. „Freigeben“ heißt: Wir dürfen es am genannten Tag posten.</p>'+(offen.length?gruppen(offen):'<div class="sp-empty">'+(window.TEAM?'Gerade liegt nichts beim Kunden. In Works bei einem Video auf „Termin und Freigabe“ klicken, dann erscheint es hier.':'Gerade wartet nichts auf eure Freigabe. Neue Videos erscheinen hier automatisch.')+'</div>')+'</div>'
+    el.innerHTML='<div class="card span6"><h3>Videos und Motive</h3><p class="hint">Anklicken zum Vergrößern, Videos mit Ton. „Freigeben“ heißt: Wir dürfen es am genannten Tag posten. Mit dem Herz zeigt ihr uns eure Favoriten.</p>'+(offen.length?gruppen(offen):'<div class="sp-empty">'+(window.TEAM?'Gerade liegt nichts beim Kunden. In Works bei einem Video auf „Termin und Freigabe“ klicken, dann erscheint es hier.':'Gerade wartet nichts auf eure Freigabe. Neue Videos erscheinen hier automatisch.')+'</div>')+'</div>'
       +(ok.length?'<details class="card span6 rp-fold"><summary><span class="cv" aria-hidden="true">›</span><h3>Schon freigegeben</h3><span class="sm">'+ok.length+(ok.length===1?' Video':' Videos')+'</span></summary>'+gruppen(ok)+'</details>':'');
     KAUS=0; fgButtons(); window.freiInfo();
   }
@@ -562,9 +564,10 @@ window.LAZYV=(function(){
   function codeInfo(){
     document.querySelectorAll('#spfmt [data-cid],#spfrei [data-cid]').forEach(function(c){
       var id=c.getAttribute('data-cid'), kd=!!c.closest('#spfrei'), p=window.RPLAN&&window.RPLAN.bereit()?window.RPLAN.zu(id):null, T=p?p.tage:[];
-      var h=(COD[id]?'<b>'+esc(COD[id])+'</b>':'')+'<span>'+(T.length?(kd?T.map(esc).join('<br>'):[p.kurz.length?'Geplant: '+p.kurz.map(esc).join(', '):'',p.vor.length?'Vorschlag: '+p.vor.map(esc).join(', '):''].filter(Boolean).join('<br>')):kd?'Noch ohne Termin im Plan':'')+'</span>';
+      var h=(COD[id]?'<b>'+esc(COD[id])+'</b>':'')+'<span>'+(T.length?(kd?T.map(esc).join('<br>'):[p.kurz.length?'Geplant: '+p.kurz.map(esc).join(', '):'',p.vor.length?'Vorschlag: '+p.vor.map(esc).join(', '):''].filter(Boolean).join('<br>')):kd?'Noch ohne Termin im Plan':'')+'</span>'+window.HERZ.knopf(id,1);
       var e=c.querySelector('.ft-cd'); if(!e){e=document.createElement('p');e.className='ft-cd';var w=c.querySelector('.w-ph');if(w)w.after(e);else c.prepend(e)}
       if(e._h!==h){e._h=h;e.innerHTML=h}});
+    window.HERZ.malen();
   }
   /* Frist und Text zum Post aus der Karte im Redaktionsplan */
   window.freiInfo=function(){
@@ -577,7 +580,7 @@ window.LAZYV=(function(){
   window.freiRender=freiRender;
   /* Schnittstelle für den Tab Works (static/works.js) */
   function finde(id){var r=null;themen(1).some(function(t){return (t.videos||[]).concat(t.karten||[]).some(function(v){if(v.id===id){r={t:t,v:v};return true}})});return r}
-  window.SPX={kachel:function(t,v){fmtCss(window.WPMOCK);KAUS=1;var h=kachel(t,v);KAUS=0;return h},pillen:pillen,pitch:pitch,bereit:function(){return !!(FTH&&window.WPMOCK)},themen:themen,st:function(id){return fgSt(id,'frei')},fg:fgSet,komm:function(id){return (FRG[id]&&FRG[id].k)||''},
+  window.SPX={zeilen:function(){zeilen();fmtSicht()},kachel:function(t,v){fmtCss(window.WPMOCK);KAUS=1;var h=kachel(t,v);KAUS=0;return h},pillen:pillen,pitch:pitch,bereit:function(){return !!(FTH&&window.WPMOCK)},themen:themen,st:function(id){return fgSt(id,'frei')},fg:fgSet,komm:function(id){return (FRG[id]&&FRG[id].k)||''},
     sag:sag,code:function(id){return COD[id]||''},finde:function(id){var r=finde(id);return r&&r.v},thema:function(id){var r=finde(id);return r&&r.t},name:function(id){var r=finde(id);return r?r.v.hook||r.v.titel:'Das Video'},
     neu:function(){zeilen();freiNeu();if(window.rpNeu)window.rpNeu()},endung:endung,gst:function(s){return GST[s]||''},ein:einRender,formatFeld:formatFeld,formatWert:formatWert,
     antwort:function(u){var c=(/\/(?:p|reel|reels)\/([\w-]+)/.exec(u||'')||[])[1];return c?((KOMM&&KOMM.posts)||[]).filter(function(p){return p.url.indexOf('/'+c+'/')>-1})[0]:null}};
@@ -590,14 +593,14 @@ window.LAZYV=(function(){
     if(!M){el.innerHTML='<p class="sub2">Format-Ideen werden geladen …</p>';setTimeout(themenRender,300);return}
     fmtCss(M);
     if(!themen(1).length){el.innerHTML='<div class="sp-empty">Noch keine Format-Ideen.</div>';return}
-    el.innerHTML='<p class="hint" style="margin:0 0 4px">Formate, die gut passen könnten, je Thema mit Videos oder Video-Ideen. Steht etwas fest, geht es mit „Zu Works“ in Arbeit und verschwindet hier.</p><div class="spein" id="spein"></div><div id="spthemen"></div>';
+    el.innerHTML='<p class="hint" style="margin:0 0 4px">Formate, die gut passen könnten, je Thema mit Videos oder Video-Ideen. Steht etwas fest, geht es mit „Zu Works“ in Arbeit und verschwindet hier.</p><div class="spein" id="spein"></div><div id="spherz"></div><div id="spreihe"></div><div id="spthemen"></div>';
     einRender(document.getElementById('spein'));
-    zeilen();
+    zeilen(); window.REIHE.leiste();
   }
   function zeilen(){
-    var el=document.getElementById('spthemen'); if(!el||!window.WPMOCK)return; var n=0;
+    var el=document.getElementById('spthemen'); if(!el||!window.WPMOCK||window.REIHE.zieht())return; var n=0, RH=window.REIHE;
     el.innerHTML=themen().map(function(t){
-        return '<div class="ft-row'+(ENDE(t)?' ft-ende':'')+'"'+(t.neu?' data-neu="1"':'')+'><div class="ft-tx"><span class="ft-nr">'+(t.neu?'NEU':String(++n).padStart(2,'0'))+'</span><h4>'+esc(t.titel)+'</h4>'+(t.neu?'':(t.eigen?'':pillen(t))+(window.WORKS?window.WORKS.note(t):'')+wKnopf(t.id,'Format löschen'))+pitch(t)+'</div>'
+        return '<div class="ft-row'+(ENDE(t)?' ft-ende':'')+(RH.zu(t.id)?' zu':'')+'" data-fid="'+esc(t.id)+'"'+(t.neu?' data-neu="1"':'')+'><div class="ft-tx">'+(t.neu||ENDE(t)?'':RH.griff(t))+'<span class="ft-nr">'+(t.neu?'NEU':String(++n).padStart(2,'0'))+'</span><h4>'+esc(t.titel)+'</h4>'+(t.neu?'':(t.eigen?'':pillen(t))+window.HERZ.knopf(t.id,1)+(window.WORKS?window.WORKS.note(t):'')+'<span class="ft-n"></span>'+wKnopf(t.id,'Format löschen'))+RH.pfeil(t)+pitch(t)+'</div>'
           +(t.videos||[]).map(function(v){return kachel(t,v)}).join('')+aktionen(t)+'</div>'}).join('')+wegListe();
     fgButtons(); codeInfo();
   }

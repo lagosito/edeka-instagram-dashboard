@@ -59,6 +59,16 @@ function pruefen(b) {
     if (!KARTE.test(b.id || '') || typeof b.weg !== 'boolean') return { fehler: 'Löschen: ID ungültig' };
     return { auftrag: { art: 'weg', id: b.id, weg: b.weg } };
   }
+  if (b.art === 'herz') {
+    /* Favorit: Herz an einer Idee oder einem Format, k = Kunde, t = Team */
+    if (!KARTE.test(b.id || '') || typeof b.an !== 'boolean' || !['k', 't'].includes(b.von)) return { fehler: 'Favorit ungültig' };
+    return { auftrag: { art: 'herz', id: b.id, an: b.an, von: b.von } };
+  }
+  if (b.art === 'reihe') {
+    /* Reihenfolge der Formate in den Ideen */
+    if (!Array.isArray(b.ids) || !b.ids.length || b.ids.length > 200 || !b.ids.every((x) => typeof x === 'string' && KARTE.test(x))) return { fehler: 'Reihenfolge ungültig' };
+    return { auftrag: { art: 'reihe', ids: [...new Set(b.ids)] } };
+  }
   if (b.art === 'text') {
     /* Titel und Text einer eigenen Idee (data/social/format_themen.json) ändern */
     const a = { art: 'text', id: b.id };

@@ -2993,6 +2993,8 @@ TEMPLATE = """<!DOCTYPE html>
 <script src="static/redaktionsplan.js"></script>
 <script src="static/hochladen.js"></script>
 <script src="static/bearbeiten.js"></script>
+<script src="static/herz.js"></script>
+<script src="static/reihe.js"></script>
 <script src="static/works.js"></script>
 <script src="static/socialplan.js"></script>
 <script src="static/wochenplan.js"></script>
@@ -3190,7 +3192,7 @@ json.dump(DASH, open(os.path.join(DATA, 'dashboard.json'), 'w'), ensure_ascii=Fa
 import codes as _codes
 _codes.vergeben()
 import hashlib as _hl
-for _js in ('static/render.js', 'static/redaktionsplan.js', 'static/socialplan.js', 'static/works.js', 'static/hochladen.js', 'static/bearbeiten.js', 'static/wochenplan.js', 'static/team.js'):
+for _js in ('static/render.js', 'static/redaktionsplan.js', 'static/socialplan.js', 'static/works.js', 'static/hochladen.js', 'static/bearbeiten.js', 'static/herz.js', 'static/reihe.js', 'static/wochenplan.js', 'static/team.js'):
     _fp = os.path.join(SITE, _js)
     if os.path.exists(_fp):
         _v = _hl.sha1(open(_fp, 'rb').read()).hexdigest()[:10]
