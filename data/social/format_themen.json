@@ -71,6 +71,39 @@
       ],
       "videos": [
         {
+          "id": "fmt-bon-offen-ep01",
+          "f": "reel",
+          "v": "video/format/EDEKA_Bon_Geheimnisse_EP01_Die_120_Gurken_offen.mp4",
+          "dl": "video/download/EDEKA_Bon_Geheimnisse_EP01_Die_120_Gurken_offen_9x16_1080p.mp4",
+          "st": "frei",
+          "hook": "Ep. 01: Die 120 Gurken (offenes Ende)",
+          "idee": "21 s: Der Kassenbon zuerst: „120 x Salatgurke, 3 x Kondome“. Ein Mann schleppt volle Tüten durchs Treppenhaus. Eine Frau öffnet: „Hast du alles dabei?“ – „Alle 120.“ Schnitt. Was dahintersteckt, erzählt die Community.",
+          "cta": "Und dann? Schreib uns deine Geschichte.",
+          "ch": "Reel · 21 s · Ep. 01 · Beispiel · offenes Ende"
+        },
+        {
+          "id": "fmt-bon-offen-ep02",
+          "f": "reel",
+          "v": "video/format/EDEKA_Bon_Geheimnisse_EP02_Der_Optimist_offen.mp4",
+          "dl": "video/download/EDEKA_Bon_Geheimnisse_EP02_Der_Optimist_offen_9x16_1080p.mp4",
+          "st": "frei",
+          "hook": "Ep. 02: Der Optimist (offenes Ende)",
+          "idee": "23 s: Der Kassenbon zuerst: „Rote Rosen, belgische Pralinen, Kondome“. Er klingelt: „Überraschung!“ – „Was machst du denn hier?“ Er schaut an ihr vorbei in die Wohnung, sein Lächeln gefriert. Schnitt. Was er sieht, bleibt offen.",
+          "cta": "Und dann? Schreib uns deine Geschichte.",
+          "ch": "Reel · 23 s · Ep. 02 · Beispiel · offenes Ende"
+        },
+        {
+          "id": "fmt-bon-offen-ep03",
+          "f": "reel",
+          "v": "video/format/EDEKA_Bon_Geheimnisse_EP03_Tisch_fuer_zwei_offen.mp4",
+          "dl": "video/download/EDEKA_Bon_Geheimnisse_EP03_Tisch_fuer_zwei_offen_9x16_1080p.mp4",
+          "st": "frei",
+          "hook": "Ep. 03: Tisch für zwei (offenes Ende)",
+          "idee": "23 s: Der Kassenbon zuerst: „2 x Steak, 2 x Kerze, 1 x Rotwein“. Er deckt nervös den Tisch, es klingelt, er öffnet: „Du?“ Schnitt. Wer vor der Tür steht, bleibt offen.",
+          "cta": "Und dann? Schreib uns deine Geschichte.",
+          "ch": "Reel · 23 s · Ep. 03 · Beispiel · offenes Ende"
+        },
+        {
           "id": "fmt-bon-ep01",
           "f": "reel",
           "v": "video/format/EDEKA_Bon_Geheimnisse_EP01_Die_120_Gurken.mp4",
@@ -79,7 +112,7 @@
           "hook": "Ep. 01: Die 120 Gurken",
           "idee": "30 s: Nach Ladenschluss findet die Kassiererin einen Bon. „120 Salatgurken. Und drei Packungen Kondome.“ Ein Mann trägt alles heimlich durchs Treppenhaus: „Hast du alles dabei?“ – „Alle 120.“ Auflösung in der Hochzeitsküche: „Und die Kondome?“ – „Die sind privat.“",
           "cta": "Was glaubt ihr?",
-          "ch": "Reel · 30 s · Ep. 01 · Beispiel"
+          "ch": "Reel · 30 s · Ep. 01 · Beispiel · mit Auflösung"
         },
         {
           "id": "fmt-bon-ep02",
@@ -90,7 +123,7 @@
           "hook": "Ep. 02: Der Optimist",
           "idee": "34 s: „Rote Rosen. Belgische Pralinen. Und eine Packung Kondome. Da ist jemand optimistisch.“ Er klingelt: „Überraschung!“ – „Was machst du denn hier?“ Dann kommt einer im Bademantel dazu: „Schatz, wer ist das?“ – „Mein Mann.“",
           "cta": "Was glaubt ihr?",
-          "ch": "Reel · 34 s · Ep. 02 · Beispiel"
+          "ch": "Reel · 34 s · Ep. 02 · Beispiel · mit Auflösung"
         },
         {
           "id": "fmt-bon-ep03",
@@ -101,7 +134,7 @@
           "hook": "Ep. 03: Das erste Date",
           "idee": "35 s: „Zwei Steaks. Zwei Kerzen. Eine Flasche Rotwein. Ein Date.“ Nach 23 Jahren Ehe macht er sich nervös bereit. Sie steht vor der Tür: „Bist du nervös?“ – „Genau wie vor 23 Jahren.“ Es ist seine eigene Frau.",
           "cta": "Wann war euer letztes erstes Date?",
-          "ch": "Reel · 35 s · Ep. 03 · Beispiel"
+          "ch": "Reel · 35 s · Ep. 03 · Beispiel · mit Auflösung"
         }
       ],
       "ki": true
