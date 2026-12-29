@@ -34,5 +34,5 @@ window.EDHOCH=(function(){
   function sende(L,melde){var out=[];return L.reduce(function(p,f,i){return p.then(function(){
       return eine(f,function(a){melde('Lädt hoch: „'+f.name+'“ '+Math.round(a*100)+' %'+(L.length>1?' ('+(i+1)+' von '+L.length+')':''))}).then(function(r){out.push(r)})})},Promise.resolve()).then(function(){
       return {video:(out.filter(function(r){return r.video})[0]||{}).url||'',dateien:out.filter(function(r){return !r.video}).map(function(r){return {name:r.name,url:r.url,seiten:r.seiten}})}})}
-  return {pruefe:pruefe,sende:sende,accept:'video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,.txt,.png,.jpg,.jpeg,.webp'};
+  return {istVideo:function(f){return VID.test(f.name)},pruefe:pruefe,sende:sende,accept:'video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,.txt,.png,.jpg,.jpeg,.webp'};
 })();

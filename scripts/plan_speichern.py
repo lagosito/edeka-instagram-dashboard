@@ -8,6 +8,7 @@ Arten:
   freigabe  setzt in data/social/freigaben.json den Status eines Videos (frei = nur intern, an = beim Kunden zur Freigabe,
             ok = freigegeben, aend = Änderung gewünscht mit Kommentar k)
   works     Angaben zu einer Arbeit im Tab Works (data/social/works.json, scripts/works.py)
+  text      ändert Titel und Text einer eigenen Idee in data/social/format_themen.json
   weg       blendet ein Video, eine Idee oder ein Format für alle aus bzw. wieder ein (data/social/geloescht.json); die Dateien bleiben
 """
 import base64, gzip, json, os, re, sys
@@ -117,6 +118,26 @@ def ausblenden(i, ist_weg):
     print('%s: %s' % ('Gelöscht' if ist_weg else 'Wiederhergestellt', i))
 
 
+def text(a):
+    f = os.path.join(ROOT, 'data', 'social', 'format_themen.json')
+    with open(f, encoding='utf-8') as h:
+        d = json.load(h)
+    for t in d.get('themen', []):
+        for art, kt, kx in (('videos', 'hook', 'idee'), ('karten', 'titel', 'text')):
+            for v in t.get(art, []):
+                if v.get('id') != a.get('id'):
+                    continue
+                for k, ziel, n in (('titel', kt, 120), ('text', kx, 10000)):
+                    if str(a.get(k) or '').strip():
+                        v[ziel] = str(a[k]).strip()[:n]
+                with open(f, 'w', encoding='utf-8') as h:
+                    json.dump(d, h, ensure_ascii=False, indent=2)
+                    h.write('\n')
+                print('Text geändert: ' + v['id'])
+                return
+    fail('Idee nicht gefunden')
+
+
 if __name__ == '__main__':
     try:
         a = json.loads(os.environ.get('AUFTRAG') or '')
@@ -136,8 +157,8 @@ if __name__ == '__main__':
         print('Bild entfernt: ' + a['id'])
     elif art == 'freigabe':
         freigabe(a.get('id'), a.get('st'), a.get('k'))
-    elif art == 'weg':
-        ausblenden(a.get('id'), a.get('weg'))
+    elif art in ('weg', 'text'):
+        text(a) if art == 'text' else ausblenden(a.get('id'), a.get('weg'))
         try:  # Vorschlag im Plan verschwindet mit bzw. rückt nach; das Löschen selbst gilt in jedem Fall
             sys.path.insert(0, os.path.join(ROOT, 'scripts'))
             import datetime, vorschlaege

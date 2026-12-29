@@ -34,9 +34,25 @@ function arbeit(w) {
   return Object.keys(o).length ? o : null;
 }
 
+const doks = (L) => (Array.isArray(L) ? L : []).slice(0, 10)
+  .map((d) => ({ name: txt(d && d.name, 120) || 'Dokument', url: txt(d && d.url, 500), seiten: Math.min(300, Math.max(0, parseInt(d && d.seiten, 10) || 0)) }));
+
+/* Bearbeiten in der Teamansicht oder auf idee.html: nur mitgeschickte Felder ändern sich, der alte Stand bleibt im Git-Verlauf. */
+function aendern(b) {
+  const a = { art: 'aendern', id: b.id };
+  if ('titel' in b) { a.titel = txt(b.titel, 120); if (!a.titel) return { fehler: 'Titel fehlt' }; }
+  if ('idee' in b) a.idee = txt(b.idee, 10000);
+  if ('kategorie' in b) a.kategorie = txt(b.kategorie, 80);
+  if ('link' in b) { a.link = txt(b.link, 500); if (a.link && !/^https:\/\/[^\s"'<>]+$/.test(a.link)) return { fehler: 'Link muss mit https:// beginnen' }; }
+  if ('dateien' in b) { a.dateien = doks(b.dateien); if (!a.dateien.every((d) => DOK.test(d.url))) return { fehler: 'Dokument ungültig' }; }
+  if (Object.keys(a).length < 3) return { fehler: 'Keine Änderung' };
+  return { auftrag: a };
+}
+
 function pruefen(b) {
   if (!b || typeof b !== 'object') return { fehler: 'Auftrag fehlt' };
   if (!ID.test(b.id || '')) return { fehler: 'ID ungültig' };
+  if (b.art === 'aendern') return aendern(b);
   if (!SCHLUESSEL.test(b.schluessel || '')) return { fehler: 'Schlüssel ungültig' };
   const th = hash(b.schluessel);
   if (b.art === 'weg') return { auftrag: { art: 'weg', id: b.id, th } };
@@ -44,8 +60,7 @@ function pruefen(b) {
   const titel = txt(b.titel, 120), idee = txt(b.idee, 10000), kategorie = txt(b.kategorie, 80), von = txt(b.von, 40) || 'Gast';
   let link = txt(b.link, 500);
   if (!titel) return { fehler: 'Titel fehlt' };
-  const dateien = (Array.isArray(b.dateien) ? b.dateien : []).slice(0, 10)
-    .map((d) => ({ name: txt(d && d.name, 120) || 'Dokument', url: txt(d && d.url, 500), seiten: Math.min(300, Math.max(0, parseInt(d && d.seiten, 10) || 0)) }));
+  const dateien = doks(b.dateien);
   if (!dateien.every((d) => DOK.test(d.url))) return { fehler: 'Dokument ungültig' };
   if (!idee && !link && !dateien.length) return { fehler: 'Idee, Video oder Dokument fehlt' };
   if (link && !/^https:\/\/[^\s"'<>]+$/.test(link)) return { fehler: 'Link muss mit https:// beginnen' };

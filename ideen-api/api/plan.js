@@ -59,6 +59,18 @@ function pruefen(b) {
     if (!KARTE.test(b.id || '') || typeof b.weg !== 'boolean') return { fehler: 'Löschen: ID ungültig' };
     return { auftrag: { art: 'weg', id: b.id, weg: b.weg } };
   }
+  if (b.art === 'text') {
+    /* Titel und Text einer eigenen Idee (data/social/format_themen.json) ändern */
+    const a = { art: 'text', id: b.id };
+    if (!KARTE.test(b.id || '')) return { fehler: 'Bearbeiten: ID ungültig' };
+    for (const [k, max] of [['titel', 120], ['text', 10000]]) {
+      if (!(k in b)) continue;
+      a[k] = typeof b[k] === 'string' ? b[k].trim().slice(0, max) : '';
+      if (!a[k]) return { fehler: 'Titel und Text dürfen nicht leer sein' };
+    }
+    if (Object.keys(a).length < 3) return { fehler: 'Keine Änderung' };
+    return { auftrag: a };
+  }
   if (b.art === 'works') {
     const w = arbeit(b.w);
     if (!KARTE.test(b.id || '') || !w) return { fehler: 'Works: Angaben ungültig' };

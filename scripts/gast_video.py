@@ -106,7 +106,7 @@ def main():
             x['vst'] = e['vst']
             if e['vst'] == 'da':
                 os.makedirs(ZIEL, exist_ok=True)
-                fn = x['id'] + os.path.splitext(e['datei'])[1]
+                fn = x['id'] + ('-%d' % x['nr'] if x.get('nr') else '') + os.path.splitext(e['datei'])[1]
                 shutil.copy(e['datei'], os.path.join(ZIEL, fn))
                 if e['art'] == 'v':
                     poster(os.path.join(ZIEL, fn))

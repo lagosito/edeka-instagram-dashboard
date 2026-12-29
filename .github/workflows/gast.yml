@@ -1,12 +1,12 @@
 # Gast-Ideen (z. B. von Coray) speichern. Aufruf über edeka-ideen.vercel.app/api/gast (workflow_dispatch).
-# Schreibt ausschließlich data/social/gast_ideen.json und video/gast/: Gäste können nur ihre eigenen Ideen anlegen und löschen.
+# Schreibt ausschließlich data/social/gast_ideen.json und video/gast/: Gäste können nur ihre eigenen Ideen anlegen und löschen, bearbeiten kann das Team alle.
 name: Gast-Idee speichern
 
 on:
   workflow_dispatch:
     inputs:
       auftrag:
-        description: 'Auftrag als JSON {art: neu|weg, id, th, ...}'
+        description: 'Auftrag als JSON {art: neu|aendern|weg, id, th, ...}'
         type: string
         required: true
 
@@ -36,7 +36,7 @@ jobs:
           scripts/commit_push.sh "Gast-Idee: Änderung von außen" "data/social/gast_ideen.json data/social/codes.json data/social/works.json video/gast" python3 scripts/gast_speichern.py
 
       - name: Video holen
-        if: fromJSON(inputs.auftrag).art == 'neu' && fromJSON(inputs.auftrag).link != ''
+        if: contains(fromJSON('["neu","aendern"]'), fromJSON(inputs.auftrag).art) && fromJSON(inputs.auftrag).link
         run: |
           command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -yq ffmpeg >/dev/null; }
           python3 scripts/gast_video.py holen

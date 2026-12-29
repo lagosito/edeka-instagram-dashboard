@@ -29,6 +29,7 @@ button.o:hover{background:#FDECEC;border-color:#C92A2A;color:#C92A2A}
 .msg.err{color:#C92A2A}
 .it{border-top:1px solid #E1DED6;padding:16px 0;display:flex;gap:16px;justify-content:space-between;align-items:flex-start}
 .it:first-child{border-top:0;padding-top:0}
+@media(max-width:560px){.it{flex-wrap:wrap;gap:8px}.it>div{flex:1 1 100%}}
 .it b{display:block;font-size:16px}
 .pill{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:#F2F0EB;color:#45423A;margin:4px 6px 0 0}
 .it a{color:#2A60FF;font-size:13px;word-break:break-all}
@@ -40,7 +41,7 @@ button.o:hover{background:#FDECEC;border-color:#C92A2A;color:#C92A2A}
   <div class="card">
     <span class="eyb">EDEKA · Ideen-Werkstatt</span>
     <h1>Idee einreichen.</h1>
-    <p>Deine Idee erscheint im Dashboard in der Ideen-Werkstatt, mit deinem Namen. Löschen kannst du nur deine eigenen Ideen, und nur in diesem Browser.</p>
+    <p>Deine Idee erscheint im Dashboard in der Ideen-Werkstatt, mit deinem Namen. Bearbeiten und löschen kannst du hier nur deine eigenen Ideen, und nur in diesem Browser.</p>
     <form id="f" autocomplete="off">
       <label for="von">Dein Name</label>
       <input id="von" maxlength="40" required>
@@ -67,6 +68,7 @@ button.o:hover{background:#FDECEC;border-color:#C92A2A;color:#C92A2A}
   </div>
 </div>
 <script src="static/hochladen.js"></script>
+<script src="static/bearbeiten.js"></script>
 <script>
 (function(){
   var API='https://edeka-ideen.vercel.app/api/gast', KEY='edeka-gast-ideen', DATA='data/social/gast_ideen.json';
@@ -77,7 +79,9 @@ button.o:hover{background:#FDECEC;border-color:#C92A2A;color:#C92A2A}
   function rnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,function(b){return 'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]}).join('')}
   var q=new URLSearchParams(location.search), von=document.getElementById('von');
   von.value=q.get('von')||localStorage.getItem(KEY+'-von')||'';
-  var msg=document.getElementById('msg'), mine=document.getElementById('mine'), ALL=[];
+  var msg=document.getElementById('msg'), mine=document.getElementById('mine'), ALL=[], NEU={};
+  /* hier geändert, noch nicht gespeichert */
+  function mit(i){var n=NEU[i.id];return n?Object.assign({},i,n,'text' in n?{idee:n.text}:{}):i}
 
   fetch('data/social/format_themen.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
     var s=document.getElementById('kategorie');(j.themen||[]).forEach(function(t){var o=document.createElement('option');o.value=t.titel;o.textContent=t.titel;s.appendChild(o)})}).catch(function(){});
@@ -86,7 +90,7 @@ button.o:hover{background:#FDECEC;border-color:#C92A2A;color:#C92A2A}
   function load(){return fetch(DATA+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():{ideen:[]}}).then(function(j){ALL=j.ideen||[];render();return ALL}).catch(function(){render();return ALL})}
 
   function render(){
-    var S=store(), ids=Object.keys(S), on={}; ALL.forEach(function(i){on[i.id]=i});
+    var S=store(), ids=Object.keys(S), on={}; ALL.forEach(function(i){on[i.id]=mit(i)});
     var rows=ids.map(function(id){var s=S[id], i=on[id];
       if(s.weg) return i?{id:id,t:s.titel,st:'Wird gelöscht …'}:null;
       if(i) return {id:id,i:i};
@@ -98,10 +102,10 @@ button.o:hover{background:#FDECEC;border-color:#C92A2A;color:#C92A2A}
       if(!r.i) return '<div class="it"><div><b>'+esc(r.t)+'</b><span class="wait">'+esc(r.st)+'</span></div></div>';
       var i=r.i;return '<div class="it"><div><b>'+esc(i.titel)+'</b>'+(i.kategorie?'<span class="pill">'+esc(i.kategorie)+'</span>':'<span class="pill">Noch ohne Format</span>')
         +(i.idee?'<p style="margin-top:8px">'+esc(i.idee)+'</p>':'')+(i.link?'<a href="'+esc(i.link)+'" target="_blank" rel="noopener">'+esc(i.link)+'</a>':'')
-        +'</div><button class="o" data-weg="'+esc(i.id)+'" type="button">Löschen</button></div>'}).join('');
+        +(NEU[i.id]?'<span class="wait">Änderung wird gespeichert …</span>':'')+'</div><button class="o" data-be="'+esc(i.id)+'" type="button">Bearbeiten</button><button class="o" data-weg="'+esc(i.id)+'" type="button">Löschen</button></div>'}).join('');
   }
 
-  var timer=null;function poll(n){clearTimeout(timer);if(n<=0)return;timer=setTimeout(function(){load().then(function(){var S=store();var offen=Object.keys(S).some(function(id){var da=ALL.some(function(i){return i.id===id});return S[id].weg?da:!da});if(offen)poll(n-1)})},10000)}
+  var timer=null;function poll(n){clearTimeout(timer);if(n<=0)return;timer=setTimeout(function(){load().then(function(){var S=store();var offen=Object.keys(S).some(function(id){var da=ALL.some(function(i){return i.id===id});return S[id].weg?da:!da});ALL.forEach(function(i){if(NEU[i.id]&&window.EDBEARB.da(Object.assign({},i,{text:i.idee}),NEU[i.id])){delete NEU[i.id];render()}});if(offen||Object.keys(NEU).length)poll(n-1)})},10000)}
 
   function send(body){return window.EDSEND(API,body).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.fehler||('Fehler '+r.status));return j})})}
 
@@ -127,6 +131,15 @@ button.o:hover{background:#FDECEC;border-color:#C92A2A;color:#C92A2A}
     if(!confirm('Diese Idee wirklich löschen?'))return;
     bt.disabled=true;send({art:'weg',id:id,schluessel:S[id].schluessel}).then(function(){S[id].weg=1;save(S);render();poll(24)})
     .catch(function(e){bt.disabled=false;alert('Löschen hat nicht geklappt: '+e.message)})});
+
+  mine.addEventListener('click',function(ev){var bt=ev.target.closest('[data-be]');if(!bt)return;
+    var i=ALL.filter(function(x){return x.id===bt.getAttribute('data-be')}).map(mit)[0];if(!i)return;
+    var O=Array.from(document.getElementById('kategorie').options).map(function(o){return o.value}).filter(function(v){return v&&v!=='+'});if(i.kategorie&&O.indexOf(i.kategorie)<0)O.push(i.kategorie);
+    window.EDBEARB.auf({name:'Idee',titel:i.titel,text:i.idee,voll:true,link:i.link,dateien:i.dateien,formatAlt:i.kategorie,
+      formatHtml:'<label>Format<select name="kategorie"><option value="">Noch ohne Format</option>'+O.map(function(n){return '<option'+(n===i.kategorie?' selected':'')+'>'+esc(n)+'</option>'}).join('')+'</select></label>',
+      format:function(f){return f.elements.kategorie.value},
+      sende:function(n){var b={art:'aendern',id:i.id};Object.keys(n).forEach(function(k){b[k==='text'?'idee':k]=n[k]});return send(b)},
+      fertig:function(n){NEU[i.id]=Object.assign({},NEU[i.id],n);render();poll(24)}})});
 
   load();poll(24);
 })();
