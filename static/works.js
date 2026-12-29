@@ -68,7 +68,7 @@
     d.innerHTML=v.text&&!v.v&&!v.img&&!v.gast?'<div class="wp-cell gi-t"><span class="gi-v">'+esc(v.art)+'</span><b>'+esc(v.titel)+'</b><p>'+esc(v.text)+'</p></div>':X().kachel(x.t,v);
     var c=d.firstElementChild; c.removeAttribute('data-cid'); c.removeAttribute('data-fgid'); c.id='wk-'+id;
     c.querySelectorAll('.ft-fg,.w-tags .w-tg:nth-of-type(3)').forEach(function(e){e.remove()});
-    k.innerHTML=karte(x); var T=k.querySelector('.wk-t'), kopf=document.createElement('div'), ph=c.querySelector('.w-ph,iframe'), w=T.querySelector('.wk-w'); kopf.className='wk-kf';
+    k.innerHTML=karte(x); var T=k.querySelector('.wk-t'), kopf=document.createElement('div'), ph=c.querySelector('.w-ph,iframe')||(c.classList.contains('gi-t')?c.querySelector('.gi-sl'):null), w=T.querySelector('.wk-w'); kopf.className='wk-kf';
     kopf.appendChild(T.querySelector('.wk-p')); if(w)kopf.appendChild(w); if(ph)ph.after(kopf);else c.prepend(kopf);
     T.querySelectorAll('.wk-ae,.wk-z,.wk-a').forEach(function(e){c.appendChild(e)}); var f=k.querySelector('.wk-e'); if(f)c.appendChild(f);
     return c.outerHTML;

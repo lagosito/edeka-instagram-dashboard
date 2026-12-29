@@ -14,7 +14,7 @@ window.EDHOCH=(function(){
   function pruefe(L){
     var v=L.filter(function(f){return VID.test(f.name)});
     if(v.length>1)return 'Bitte nur ein Video pro Idee.';
-    if(L.length-v.length>5)return 'Bitte höchstens fünf Dokumente pro Idee.';
+    if(L.length-v.length>10)return 'Bitte höchstens zehn Bilder oder Dokumente pro Idee.';
     for(var i=0;i<L.length;i++){var f=L[i],m=VID.test(f.name)?100:10;
       if(!VID.test(f.name)&&!BILD.test(f.name)&&!DOK.test(f.name))return '„'+f.name+'“ geht nicht. Möglich sind Video, PDF, Word, PowerPoint, Excel und Bilder.';
       if(f.size>m*1048576)return '„'+f.name+'“ ist zu groß (höchstens '+m+' MB). '+(m===100?'Größere Videos bitte als Google-Drive-Link eintragen.':'Bitte verkleinern oder als Link eintragen.')}

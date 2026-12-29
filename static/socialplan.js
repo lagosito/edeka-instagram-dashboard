@@ -350,8 +350,8 @@ window.LAZYV=(function(){
       +formatFeld('')
       +'<label class="w">Titel<input name="titel" maxlength="120" required></label>'
       +'<label class="w">Video-Link<input name="link" type="url" maxlength="500" placeholder="https://…"><small>Google Drive, Dropbox, YouTube, Instagram oder TikTok. Der Link muss für alle zu öffnen sein.</small></label>'
-      +'<label class="w">Oder Dateien hochladen<input name="dateien" type="file" multiple accept="'+window.EDHOCH.accept+'"><small>Ein Video (bis 100 MB) und bis zu fünf Dokumente (PDF, Word, PowerPoint, Excel, Bilder, je bis 10 MB).</small></label>'
-      +'<label class="w">'+(wk?'Notiz':'Die Idee')+'<textarea name="idee" maxlength="1500" placeholder="'+(wk?'Worum geht es? Optional.':'Was sieht man? Wofür ist es gut?')+'"></textarea></label>'
+      +'<label class="w">Oder Dateien hochladen<input name="dateien" type="file" multiple accept="'+window.EDHOCH.accept+'"><small>Ein Video (bis 100 MB) und bis zu zehn Bilder oder Dokumente (PDF, Word, PowerPoint, Excel, Bilder, je bis 10 MB).</small></label>'
+      +'<label class="w">'+(wk?'Notiz':'Die Idee')+'<textarea name="idee" maxlength="10000" placeholder="'+(wk?'Worum geht es? Optional.':'Was sieht man? Wofür ist es gut?')+'"></textarea></label>'
       +(wk?'<label>Schon gepostet am<input name="wd" type="date"><small>Leer lassen, wenn es noch kommt.</small></label><label>Instagram-Link<input name="wig" type="url" placeholder="https://www.instagram.com/p/…"><small>Nur wenn schon gepostet: damit kommen Likes und Kommentare dazu.</small></label><label class="ck w"><input name="win" type="checkbox"> Nur intern, wird nicht gepostet</label>':'')
       +'<div class="w"><button type="submit">'+(wk?'Hinzufügen':'Einreichen')+'</button> <button type="button" class="o" data-einzu="1">Abbrechen</button></div><p class="w ms" role="status"></p></form>';
     el.querySelector(von?'[name=titel]':'[name=von]').focus();
@@ -402,11 +402,28 @@ window.LAZYV=(function(){
   function gastText(p){
     var i=p.gast, e=gastEinbetten(i.link||''), l=/^https:\/\//.test(i.link||'')?'<a class="ft-dl" href="'+esc(i.link)+'" target="_blank" rel="noopener">Link öffnen &#8599;</a>':'';
     if(e)return '<div class="wp-cell ft-feed gi-e"><iframe src="'+esc(e.u)+'" style="aspect-ratio:'+e.r+'" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="'+esc(i.titel)+'"></iframe><div class="ft-fmeta"><span class="ft-fch">'+esc(p.ch)+'</span></div><b class="ft-fhk">'+esc(i.titel)+'</b><p class="ft-fid">'+esc(i.idee)+'</p>'+l+'</div>';
-    return '<div class="wp-cell gi-t"><span class="gi-v">'+esc(p.ch)+'</span><b>'+esc(i.titel)+'</b>'+(i.idee?'<p>'+esc(i.idee)+'</p>':'')+(GST[i.vst]?'<p class="gi-s">'+GST[i.vst]+'</p>':'')+l+'</div>';
+    var lang=(i.idee||'').length>320;
+    return '<div class="wp-cell gi-t">'+gastSlider(i)+'<span class="gi-v">'+esc(p.ch)+'</span><b>'+esc(i.titel)+'</b>'+(i.idee?'<p'+(lang?' class="gi-lt" tabindex="0" role="region" aria-label="Text zur Idee, scrollbar"':'')+'>'+esc(i.idee)+'</p>':'')+(GST[i.vst]?'<p class="gi-s">'+GST[i.vst]+'</p>':'')+l+'</div>';
   }
+  /* Hochgeladene Bilder und PDF-Seiten direkt in der Karte, mehrere als Slider. Einwilligungen (Daten von Privatpersonen) und Office-Dateien bleiben Knöpfe. */
+  function bildDok(d){return /\/image\/upload\//.test(d.url)&&!/einwillig|einverst/i.test(d.name)}
+  function gastSlider(i){
+    if(!window.TEAM)return '';
+    var S=[];(i.dateien||[]).forEach(function(d,n){if(!bildDok(d))return;var z=Math.min(d.seiten||0,60)||1,k;for(k=1;k<=z;k++)S.push([n,k,d.url.replace('/upload/','/upload/'+(d.seiten?'pg_'+k+',f_jpg':'f_auto')+',q_auto,w_900,c_limit/'),d.name+(z>1?', Seite '+k:'')])});
+    return S.length?'<div class="gi-sl"><div class="gi-sr">'+S.map(function(s,k){return '<button type="button" data-dok="'+esc(i.id)+':'+s[0]+':'+s[1]+'" aria-label="Groß ansehen: '+esc(s[3])+'"><img src="'+esc(s[2])+'" alt="'+esc(s[3])+'" loading="lazy"></button>'}).join('')+'</div>'
+      +(S.length>1?'<button type="button" class="gi-pf l" data-gsl="-1" aria-label="Zurück" disabled>‹</button><button type="button" class="gi-pf r" data-gsl="1" aria-label="Weiter">›</button><span class="gi-nr">1 / '+S.length+'</span>':'')+'</div>':'';
+  }
+  /* Höhe nach dem ersten Bild, damit nichts beschnitten wird; load und scroll steigen nicht auf, daher capture */
+  document.addEventListener('load',function(ev){var m=ev.target;if(!m.matches||!m.matches('.gi-sr>button:first-child img')||!m.naturalWidth)return;m.closest('.gi-sr').style.aspectRatio=Math.max(.5625,Math.min(1.7778,m.naturalWidth/m.naturalHeight))},true);
+  document.addEventListener('scroll',function(ev){var r=ev.target;if(!r.classList||!r.classList.contains('gi-sr'))return;var b=r.parentNode,n=r.children.length,k=Math.round(r.scrollLeft/r.clientWidth),e=b.querySelector('.gi-nr');if(!e)return;e.textContent=(k+1)+' / '+n;b.querySelector('.l').disabled=k<1;b.querySelector('.r').disabled=k>n-2},true);
+  document.addEventListener('click',function(ev){
+    var t=ev.target.closest&&ev.target.closest('[data-gsl]'); if(!t)return;
+    var r=t.parentNode.querySelector('.gi-sr');r.scrollBy({left:+t.getAttribute('data-gsl')*r.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  });
   function gastZusatz(i){
     if(!window.TEAM)return '';
-    return ((i.dateien||[]).length?'<div class="gi-d">'+i.dateien.map(function(d,n){return '<button type="button" data-dok="'+esc(i.id)+':'+n+'"><b>'+esc(endung(d.name))+'</b>'+esc(d.name)+'</button>'}).join('')+'</div>':'');
+    var k=(i.dateien||[]).map(function(d,n){return bildDok(d)?'':'<button type="button" data-dok="'+esc(i.id)+':'+n+'"><b>'+esc(endung(d.name))+'</b>'+esc(d.name)+'</button>'}).join('');
+    return (i.v||i.img||gastEinbetten(i.link||'')?gastSlider(i):'')+(k?'<div class="gi-d">'+k+'</div>':'');
   }
   /* Dokument ansehen: PDF-Seiten und Bilder direkt hier, Office-Dateien als Download */
   document.addEventListener('click',function(ev){
@@ -419,6 +436,7 @@ window.LAZYV=(function(){
     z=document.createElement('div');z.id='spdok';z.setAttribute('role','dialog');z.setAttribute('aria-modal','true');z.setAttribute('aria-label',d.name);
     z.innerHTML='<div class="k"><b>'+esc(d.name)+'</b>'+(d.seiten>1?'<span>'+d.seiten+' Seiten</span>':'')+'<button type="button" class="x" aria-label="Schließen">×</button></div><div class="s">'+S.map(function(u,k){return '<img src="'+esc(u)+'" alt="Seite '+(k+1)+'" loading="'+(k<2?'eager':'lazy')+'">'}).join('')+'</div>';
     document.body.appendChild(z);document.body.style.overflow='hidden';z.querySelector('.x').focus();
+    if(+a[2]>1){var zi=z.querySelectorAll('.s img');zi.forEach(function(m,k){if(k<+a[2])m.loading='eager'});Promise.all([].slice.call(zi,0,+a[2]).map(function(m){return m.decode().catch(function(){})})).then(function(){if(z.isConnected&&!z.scrollTop)z.scrollTop=zi[+a[2]-1].offsetTop-z.querySelector('.k').offsetHeight-8})}
   });
   document.addEventListener('keydown',function(ev){var z=document.getElementById('spdok');if(ev.key==='Escape'&&z){z.remove();document.body.style.overflow=''}});
   /* Löschen (27.12.2026): Videos, Ideen und ganze Formate verschwinden für alle, bleiben aber unter „Gelöscht“ wiederherstellbar.
@@ -464,6 +482,9 @@ window.LAZYV=(function(){
       +'#spfmt .gi-t{background:#fff;border-radius:16px;padding:18px}#spfmt .gi-t b{display:block;margin:12px 0 6px;font-size:18px;line-height:1.2;letter-spacing:-.2px}#spfmt .gi-t p{margin:0;font-size:14.5px;line-height:1.45;color:#3E3B33;white-space:pre-line;overflow-wrap:anywhere}#spfmt .gi-t .gi-s{margin-top:8px;font-weight:600}#spfmt .ft-row>.gi-t.wp-cell,#spfmt .gi-e+.wp-cell{grid-column-start:auto!important}#spfmt .gi-v{display:inline-block;align-self:flex-start;background:#F2F0EB;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:#5B574D}'
       +'#spfmt .gi-e iframe{display:block;width:100%;border:0;border-radius:14px;background:#F2F0EB}#spfmt .wp-cell>.ft-dl{align-self:flex-start;max-width:100%;box-sizing:border-box;white-space:normal}'
       +'#spfmt .gi-d{display:grid;gap:6px;margin-top:10px}#spfmt .gi-d button{display:flex;align-items:center;gap:9px;text-align:left;border:0;border-radius:12px;background:#fff;color:#16150F;padding:9px 11px;min-height:44px;font:600 13.5px/1.3 "Inter Tight",Inter,sans-serif;cursor:pointer;overflow-wrap:anywhere}#spfmt .gi-t .gi-d button{background:#F2F0EB}#spfmt .gi-d button b{display:inline;flex:none;margin:0;font-size:11px;letter-spacing:.03em;background:#16150F;color:#fff;border-radius:6px;padding:4px 6px}#spfmt .gi-d button:hover{text-decoration:underline}'
+      +'#spfmt .gi-sl{position:relative;margin:0 0 14px;border-radius:12px;overflow:hidden;background:#E7E4DC}#spfmt .gi-t .gi-sl{order:-1;margin:-18px -18px 4px;border-radius:16px 16px 0 0}#spfmt .ft-vid .gi-sl,#spfmt .gi-e .gi-sl{margin:10px 0 0}#spfmt .gi-sr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/3}#spfmt .gi-sr::-webkit-scrollbar{display:none}#spfmt .gi-sr button{flex:0 0 100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in;scroll-snap-align:start}#spfmt .gi-sr img{display:block;width:100%;height:100%;object-fit:contain}#spfmt .gi-sr button:focus-visible{outline:3px solid #2A60FF;outline-offset:-3px}'
+      +'#spfmt .gi-pf{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border:0;border-radius:50%;background:#fff;color:#16150F;font:600 24px/1 "Inter Tight",Inter,sans-serif;padding:0 0 3px;cursor:pointer;box-shadow:0 2px 10px rgba(22,21,15,.22)}#spfmt .gi-pf.l{left:8px}#spfmt .gi-pf.r{right:8px}#spfmt .gi-pf:disabled{display:none}#spfmt .gi-pf:focus-visible{outline:2px solid #2A60FF;outline-offset:2px}#spfmt .gi-nr{position:absolute;right:8px;bottom:8px;background:rgba(22,21,15,.78);color:#fff;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:600}'
+      +'#spfmt .gi-t p.gi-lt{max-height:232px;overflow-y:auto;padding:12px;margin:0 -6px;border-radius:12px;background:#F2F0EB;scrollbar-width:thin;scrollbar-color:#8A867B transparent}#spfmt .gi-lt:focus-visible{outline:2px solid #2A60FF;outline-offset:2px}@media(max-width:640px){#spfmt .ft-row>.gi-t.wp-cell{grid-column:1/-1!important}}#spfmt .ft-vid .w-id,#spfmt .ft-feed .ft-fid{max-height:200px;overflow-y:auto;scrollbar-width:thin}'
       +'#spdok{position:fixed;inset:0;z-index:9999;background:rgba(10,10,10,.88);overflow:auto;padding:0 16px 32px}#spdok .k{position:sticky;top:0;display:flex;align-items:center;gap:14px;max-width:900px;margin:0 auto;padding:14px 0;color:#fff;background:#0A0A0A}#spdok .k b{flex:1;overflow-wrap:anywhere}#spdok .x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#16150F;font:600 28px/1 inherit;cursor:pointer}#spdok img{display:block;width:100%;max-width:900px;margin:0 auto 14px;background:#fff;border-radius:6px;min-height:80px}'
       +'#spfmt .ft-cd{display:flex;align-items:baseline;gap:8px;margin:0;font-size:13px;line-height:1.4;color:#16150F}#spfmt .ft-cd b{flex:none;display:inline-block!important;margin:0!important;background:#16150F;color:#fff;border-radius:6px;padding:2px 7px;font-size:12px!important;line-height:1.4;font-weight:600;letter-spacing:.02em}#spfmt .ft-cd span{font-weight:600}#spfmt .ft-ak .ft-cd span{background:none;padding:0}'
       +'#spfmt .ft-ac{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}#spfmt .ft-ac .ft-weg{align-self:center}#spfmt .ft-wk{border:0;background:#2A60FF;color:#fff;border-radius:999px;padding:9px 16px;min-height:44px;font:600 14px/1.2 "Inter Tight",Inter,sans-serif;cursor:pointer}#spfmt .ft-wk:hover{background:#1D4FE0}#spfmt .ft-wk:focus-visible{outline:2px solid #2A60FF;outline-offset:2px}'

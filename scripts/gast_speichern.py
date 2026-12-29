@@ -52,13 +52,13 @@ def main():
             fail('ID gibt es schon')
         if len(L) >= MAX:
             fail('Zu viele Ideen')
-        e = {k: str(a.get(k, ''))[:1500] for k in ('id', 'th', 'titel', 'idee', 'kategorie', 'link', 'von', 'datum')}
+        e = {k: str(a.get(k, ''))[:10000 if k == 'idee' else 1500] for k in ('id', 'th', 'titel', 'idee', 'kategorie', 'link', 'von', 'datum')}
         if e['link'] and not e['link'].startswith('https://'):
             fail('Link ungültig')
         if e['link']:
             e['vst'] = 'laedt'
         D = [{'name': str(x.get('name', ''))[:120] or 'Dokument', 'url': x['url'], 'seiten': int(x.get('seiten') or 0)}
-             for x in (a.get('dateien') or [])[:5] if isinstance(x, dict) and DOK.match(str(x.get('url', '')))]
+             for x in (a.get('dateien') or [])[:10] if isinstance(x, dict) and DOK.match(str(x.get('url', '')))]
         if D:
             e['dateien'] = D
         L.insert(0, e)

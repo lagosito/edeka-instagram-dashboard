@@ -50,13 +50,13 @@ button.o:hover{background:#FDECEC;border-color:#C92A2A;color:#C92A2A}
       <select id="kategorie"><option value="">Noch ohne Format</option><option value="+">+ Neues Format anlegen</option></select>
       <input id="fneu" maxlength="80" placeholder="Name, z. B. Ask Toni" aria-label="Name des neuen Formats" style="margin-top:8px" hidden>
       <label for="idee">Die Idee</label>
-      <textarea id="idee" maxlength="1500" placeholder="Was sieht man? Was ist der Witz? Wofür ist es gut?"></textarea>
+      <textarea id="idee" maxlength="10000" placeholder="Was sieht man? Was ist der Witz? Wofür ist es gut?"></textarea>
       <label for="link">Video-Link (optional)</label>
       <input id="link" type="url" maxlength="500" placeholder="https://…">
       <div class="hint">Google Drive, Dropbox, YouTube, Instagram oder TikTok. Der Link muss für alle zu öffnen sein.</div>
       <label for="dateien">Oder Dateien hochladen (optional)</label>
       <input id="dateien" type="file" multiple>
-      <div class="hint">Ein Video (bis 100 MB) und bis zu fünf Dokumente (PDF, Word, PowerPoint, Excel, Bilder, je bis 10 MB).</div>
+      <div class="hint">Ein Video (bis 100 MB) und bis zu zehn Bilder oder Dokumente (PDF, Word, PowerPoint, Excel, Bilder, je bis 10 MB).</div>
       <div style="margin-top:22px"><button id="go" type="submit">Idee einreichen</button></div>
       <div id="msg" class="msg" role="status"></div>
     </form>

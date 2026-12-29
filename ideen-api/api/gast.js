@@ -41,10 +41,10 @@ function pruefen(b) {
   const th = hash(b.schluessel);
   if (b.art === 'weg') return { auftrag: { art: 'weg', id: b.id, th } };
   if (b.art !== 'neu') return { fehler: 'Unbekannte Art' };
-  const titel = txt(b.titel, 120), idee = txt(b.idee, 1500), kategorie = txt(b.kategorie, 80), von = txt(b.von, 40) || 'Gast';
+  const titel = txt(b.titel, 120), idee = txt(b.idee, 10000), kategorie = txt(b.kategorie, 80), von = txt(b.von, 40) || 'Gast';
   let link = txt(b.link, 500);
   if (!titel) return { fehler: 'Titel fehlt' };
-  const dateien = (Array.isArray(b.dateien) ? b.dateien : []).slice(0, 5)
+  const dateien = (Array.isArray(b.dateien) ? b.dateien : []).slice(0, 10)
     .map((d) => ({ name: txt(d && d.name, 120) || 'Dokument', url: txt(d && d.url, 500), seiten: Math.min(300, Math.max(0, parseInt(d && d.seiten, 10) || 0)) }));
   if (!dateien.every((d) => DOK.test(d.url))) return { fehler: 'Dokument ungültig' };
   if (!idee && !link && !dateien.length) return { fehler: 'Idee, Video oder Dokument fehlt' };
