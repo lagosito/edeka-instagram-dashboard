@@ -61,6 +61,52 @@
       "ziel": "Zuschauerbindung & Wiederkehr"
     },
     {
+      "id": "bon-geheimnisse",
+      "titel": "Bon-Geheimnisse",
+      "bo": "frequenz",
+      "was": "Was verrät ein vergessener Kassenbon über das Leben eines Menschen? Wir machen aus alltäglichen Einkäufen überraschende Geschichten, bedienen die natürliche Neugier der Zuschauer und laden die Community dazu ein, ihre eigenen Theorien zu entwickeln.",
+      "ziel": "Community-Interaktion & Wiederkehr",
+      "saeule": [
+        "Unterhaltung"
+      ],
+      "videos": [
+        {
+          "id": "fmt-bon-ep01",
+          "f": "reel",
+          "v": "video/format/EDEKA_Bon_Geheimnisse_EP01_Die_120_Gurken.mp4",
+          "dl": "video/download/EDEKA_Bon_Geheimnisse_EP01_Die_120_Gurken_9x16_1080p.mp4",
+          "st": "frei",
+          "hook": "Ep. 01: Die 120 Gurken",
+          "idee": "30 s: Nach Ladenschluss findet die Kassiererin einen Bon. „120 Salatgurken. Und drei Packungen Kondome.“ Ein Mann trägt alles heimlich durchs Treppenhaus: „Hast du alles dabei?“ – „Alle 120.“ Auflösung in der Hochzeitsküche: „Und die Kondome?“ – „Die sind privat.“",
+          "cta": "Was glaubt ihr?",
+          "ch": "Reel · 30 s · Ep. 01 · Beispiel"
+        },
+        {
+          "id": "fmt-bon-ep02",
+          "f": "reel",
+          "v": "video/format/EDEKA_Bon_Geheimnisse_EP02_Der_Optimist.mp4",
+          "dl": "video/download/EDEKA_Bon_Geheimnisse_EP02_Der_Optimist_9x16_1080p.mp4",
+          "st": "frei",
+          "hook": "Ep. 02: Der Optimist",
+          "idee": "34 s: „Rote Rosen. Belgische Pralinen. Und eine Packung Kondome. Da ist jemand optimistisch.“ Er klingelt: „Überraschung!“ – „Was machst du denn hier?“ Dann kommt einer im Bademantel dazu: „Schatz, wer ist das?“ – „Mein Mann.“",
+          "cta": "Was glaubt ihr?",
+          "ch": "Reel · 34 s · Ep. 02 · Beispiel"
+        },
+        {
+          "id": "fmt-bon-ep03",
+          "f": "reel",
+          "v": "video/format/EDEKA_Bon_Geheimnisse_EP03_Das_erste_Date.mp4",
+          "dl": "video/download/EDEKA_Bon_Geheimnisse_EP03_Das_erste_Date_9x16_1080p.mp4",
+          "st": "frei",
+          "hook": "Ep. 03: Das erste Date",
+          "idee": "35 s: „Zwei Steaks. Zwei Kerzen. Eine Flasche Rotwein. Ein Date.“ Nach 23 Jahren Ehe macht er sich nervös bereit. Sie steht vor der Tür: „Bist du nervös?“ – „Genau wie vor 23 Jahren.“ Es ist seine eigene Frau.",
+          "cta": "Wann war euer letztes erstes Date?",
+          "ch": "Reel · 35 s · Ep. 03 · Beispiel"
+        }
+      ],
+      "ki": true
+    },
+    {
       "id": "butter",
       "titel": "Butter",
       "bo": "frequenz",
