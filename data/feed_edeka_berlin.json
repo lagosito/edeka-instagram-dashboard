@@ -14,14 +14,24 @@
    "kommentare": 0
   },
   {
+   "code": "DhhYnUuCiLb",
+   "url": "https://www.instagram.com/p/DhhYnUuCiLb/",
+   "ts": "2026-12-29T06:01:09Z",
+   "kind": "carousel",
+   "pin": false,
+   "img": "img/feed/DhhYnUuCiLb.jpg",
+   "likes": 18,
+   "kommentare": 1
+  },
+  {
    "code": "DhgCuSZI6X4",
    "url": "https://www.instagram.com/p/DhgCuSZI6X4/",
    "ts": "2026-12-28T17:31:29Z",
    "kind": "reel",
    "pin": false,
    "img": "img/feed/DhgCuSZI6X4.jpg",
-   "likes": 53,
-   "kommentare": 5
+   "likes": 66,
+   "kommentare": 6
   },
   {
    "code": "DhcV6nfsAmL",
@@ -60,7 +70,7 @@
    "kind": "carousel",
    "pin": false,
    "img": "img/feed/DhPafjclKq3.jpg",
-   "likes": 142,
+   "likes": 144,
    "kommentare": 37
   },
   {
@@ -112,16 +122,6 @@
    "img": "img/feed/DgxcIjxAvj6.jpg",
    "likes": 97,
    "kommentare": 10
-  },
-  {
-   "code": "DgrodpXu2LK",
-   "url": "https://www.instagram.com/p/DgrodpXu2LK/",
-   "ts": "2026-12-08T09:01:03Z",
-   "kind": "reel",
-   "pin": false,
-   "img": "img/feed/DgrodpXu2LK.jpg",
-   "likes": 57,
-   "kommentare": 3
   }
  ]
 }

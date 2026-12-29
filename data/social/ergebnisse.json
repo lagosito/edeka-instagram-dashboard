@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28",
+ "stand": "2026-12-29",
  "posts": {
   "DfrGSaHBOEk": {
    "url": "https://www.instagram.com/p/DfrGSaHBOEk/",
@@ -180,8 +180,15 @@
    "url": "https://www.instagram.com/p/DhcV6nfsAmL/",
    "ts": "2026-12-27T07:01:33Z",
    "kind": "reel",
-   "likes": 18,
+   "likes": 19,
    "kommentare": 0
+  },
+  "DhgCuSZI6X4": {
+   "url": "https://www.instagram.com/p/DhgCuSZI6X4/",
+   "ts": "2026-12-28T17:31:29Z",
+   "kind": "reel",
+   "likes": 53,
+   "kommentare": 5
   }
  }
 }
