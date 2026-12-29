@@ -7,7 +7,7 @@
       "id": "marktgefluester",
       "titel": "Marktgeflüster",
       "bo": "frequenz",
-      "was": "Telenovela aus dem Markt mit Cliffhanger, damit man die nächste Folge sehen will und EDEKA zur Bühne wird statt zur Werbung.",
+      "was": "Was wäre, wenn Menschen EDEKA genauso gespannt verfolgen würden wie ihre Lieblingsserie? Mit Marktgeflüster schaffen wir ein wiederkehrendes Format, das unterhält, emotional bindet und Woche für Woche einen Grund zum Wiederkommen liefert.",
       "saeule": [
         "Unterhaltung"
       ],
@@ -57,13 +57,14 @@
           "ch": "Reel · 31 s · Ep. 03"
         }
       ],
-      "ki": true
+      "ki": true,
+      "ziel": "Zuschauerbindung & Wiederkehr"
     },
     {
       "id": "butter",
       "titel": "Butter",
       "bo": "frequenz",
-      "was": "Markenbutter zum Preis der Eigenmarke, weil jeder Butter kauft und sofort versteht: Marke und günstig geht bei EDEKA zusammen.",
+      "was": "Jeder braucht Butter, und jeder kennt ihren Preis. Mit einer bekannten Marke zum Eigenmarken-Preis machen wir aus einem alltäglichen Produkt den einfachsten Beweis, dass gute Marken bei EDEKA nicht teuer sein müssen.",
       "saeule": [
         "Angebote"
       ],
@@ -101,13 +102,14 @@
           "idee": "Gleiches Video wie Version 1 final, für den Instagram-Feed im Format 3:4. Gültig bis 24.12.2026.",
           "ch": "Feed · 13 s · 3:4"
         }
-      ]
+      ],
+      "ziel": "Preisimage & Marktfrequenz"
     },
     {
       "id": "temptation-markt",
       "titel": "Temptation Markt",
       "bo": "frequenz",
-      "was": "Reality-TV-Parodie, in der der Einkauf bei der Konkurrenz zum Vertrauensbruch wird, damit man lacht und EDEKA treu bleibt.",
+      "was": "Wie treu sind wir eigentlich unserem Supermarkt? Wir nutzen die Mechaniken erfolgreicher Reality-TV-Formate, um Markentreue humorvoll zu inszenieren, Diskussionen auszulösen und EDEKA ins Gespräch zu bringen.",
       "saeule": [
         "Unterhaltung"
       ],
@@ -124,13 +126,14 @@
           "ch": "Reel · 26 s · Ep. 01"
         }
       ],
-      "ki": true
+      "ki": true,
+      "ziel": "Markenloyalität & Engagement"
     },
     {
       "id": "frag-deinen-kaufmann",
       "titel": "Frag deinen Kaufmann",
       "bo": "frequenz",
-      "was": "Der Kaufmann beantwortet echte Kommentare direkt am Regal, um das Vorurteil „EDEKA ist teuer“ ehrlich und mit Gesicht zu entkräften.",
+      "was": "„EDEKA ist teuer.“ Was passiert, wenn wir genau diese Aussage zum Ausgangspunkt unserer Kommunikation machen? Mit ehrlichen Antworten, konkreten Preisbeispielen und einem echten Gesicht schaffen wir Vertrauen und verändern die Preiswahrnehmung.",
       "saeule": [
         "Angebote",
         "Unterhaltung"
@@ -147,13 +150,14 @@
           "cta": "Schreib deine Frage in die Kommentare",
           "ch": "Reel · 19 s · Test"
         }
-      ]
+      ],
+      "ziel": "Vertrauen & Preiswahrnehmung"
     },
     {
       "id": "podcast-preischeck",
       "titel": "Podcast: Preis-Check",
       "bo": "frequenz",
-      "was": "Gespräch im Markt, bei dem der Kassenbon den Beweis liefert, weil ein ehrlicher Dialog mehr überzeugt als ein Preisschild.",
+      "was": "Über Preise kann man viel erzählen. Wir lassen den Kassenbon für sich sprechen und nutzen die Glaubwürdigkeit eines offenen Gesprächs, um Preisvorurteile abzubauen und die Preisattraktivität von EDEKA erlebbar zu machen.",
       "saeule": [
         "Angebote",
         "Unterhaltung"
@@ -182,13 +186,14 @@
           "ch": "Reel · 15 s · Test"
         }
       ],
-      "ki": true
+      "ki": true,
+      "ziel": "Glaubwürdigkeit & Preisimage"
     },
     {
       "id": "einkaufszettel",
       "titel": "Einkaufszettel",
       "bo": "frequenz",
-      "was": "Ein Menü für heute mit allen Zutaten und dem Preis pro Gericht, damit die Frage „Was koche ich heute?“ gleich beantwortet ist.",
+      "was": "Die tägliche Frage „Was koche ich heute?“ ist für EDEKA eine tägliche Chance. Mit konkreten Rezeptideen, passenden Angeboten und transparenten Kosten machen wir aus Inspiration einen fertigen Einkaufszettel und aus Zuschauern potenzielle Kunden.",
       "saeule": [
         "Angebote"
       ],
@@ -223,13 +228,14 @@
           "cta": "Rezept in der App",
           "ch": "Reel/Story · Entwurf"
         }
-      ]
+      ],
+      "ziel": "Kaufimpulse & Marktfrequenz"
     },
     {
       "id": "super-app-payback",
       "titel": "Super App + PAYBACK",
       "bo": "app",
-      "was": "Die Pointees führen durch die EDEKA App, damit aus einem technischen Thema ein klarer Vorteil wird: laden und sparen.",
+      "was": "Eine App wird dann relevant, wenn Menschen verstehen, was sie ihnen im Alltag bringt. Mit den Pointees machen wir das Sparen spielerisch verständlich und schaffen konkrete Anreize für Downloads, Aktivierung und regelmäßige Nutzung.",
       "saeule": [
         "Angebote",
         "PAYBACK"
@@ -256,13 +262,14 @@
           "cta": "Hol dir die EDEKA App",
           "ch": "Reel · 10 s"
         }
-      ]
+      ],
+      "ziel": "Downloads & App-Nutzung"
     },
     {
       "id": "wrapped",
       "titel": "EDEKA Wrapped",
       "bo": "marke",
-      "was": "Der Jahresrückblick in großen Zahlen, weil man überraschende Fakten über den eigenen Einkauf gern weiterschickt.",
+      "was": "Was verrät unser Einkauf über uns? Mit überraschenden Zahlen und unterhaltsamen Erkenntnissen machen wir aus alltäglichen Einkaufsgewohnheiten persönlichen Gesprächsstoff und schaffen einen Jahresrückblick, den Menschen gerne mit anderen teilen.",
       "saeule": [
         "Unterhaltung"
       ],
@@ -325,13 +332,14 @@
       "zeit": [
         "12-26",
         "01-06"
-      ]
+      ],
+      "ziel": "Shares & organische Reichweite"
     },
     {
       "id": "frische-theke",
       "titel": "Frische Theke",
       "bo": "frische",
-      "was": "Echtes Handwerk an der Bedientheke, dem man gern zuschaut und das zeigt, was EDEKA vom Discounter unterscheidet.",
+      "was": "Was für unsere Mitarbeiter Alltag ist, kann für unsere Kunden faszinierend sein. Wir machen echtes Handwerk sichtbar, stärken die Wahrnehmung unserer Frischekompetenz und schaffen einen konkreten Grund, sich für EDEKA zu entscheiden.",
       "saeule": [
         "Regionalität",
         "Unterhaltung"
@@ -356,13 +364,14 @@
           "idee": "30 s an der Fleischtheke: Die Mitarbeiterin klopft das Fleisch, bestreicht es mit Senf, legt Speck und Gurke darauf, rollt es auf und zeigt die fertige Roulade in die Kamera.",
           "ch": "Reel · 30 s"
         }
-      ]
+      ],
+      "ziel": "Frischekompetenz & Differenzierung"
     },
     {
       "id": "ganz-normaler-kunde",
       "titel": "Ganz normaler Kunde",
       "bo": "frische",
-      "was": "Ein attraktiver Kunde kocht mit viel zu viel Gefühl und die Verkäuferin von der Frischetheke kommentiert trocken in der Ecke, weil man das gern weiterschickt und die Theke dabei die Heldin ist.",
+      "was": "Was passiert, wenn Foodporn auf trockenen Berliner Humor trifft? Wir spielen mit den Erwartungen der Zuschauer und machen die Frischetheke zum Mittelpunkt eines unterhaltsamen Formats mit hohem Wiedererkennungs- und Teilungspotenzial.",
       "saeule": [
         "Unterhaltung"
       ],
@@ -378,13 +387,14 @@
           "ch": "Reel · 30 s"
         }
       ],
-      "ki": true
+      "ki": true,
+      "ziel": "Entertainment & Markenpräferenz"
     },
     {
       "id": "wo-kommst-du-her",
       "titel": "Schäfer's: Wo kommst du her?",
       "bo": "frische",
-      "was": "Der Bäcker fragt neue Kunden, was ihnen von zu Hause fehlt, und hat es schon im Ofen, weil Gebäck so zur Erinnerung wird und Schäfer's zum Stück Heimat.",
+      "was": "Manchmal reicht ein einziger Bissen, um sich wieder wie zu Hause zu fühlen. Wir verbinden die kulturelle Vielfalt Berlins mit der Backkompetenz von Schäfer’s und schaffen emotionale Nähe durch persönliche Geschichten und vertraute Geschmäcker.",
       "saeule": [
         "Regionalität",
         "Unterhaltung"
@@ -401,13 +411,14 @@
           "ch": "Reel · 28 s"
         }
       ],
-      "ki": true
+      "ki": true,
+      "ziel": "Emotionale Markenbindung"
     },
     {
       "id": "drei-gerichte",
       "titel": "Aus dem Markt auf deinen Tisch",
       "bo": "frische",
-      "was": "Oben die Zutat ganz nah, unten kommt ein fertiges Gericht nach dem anderen auf den Tisch, weil das Lust aufs Kochen macht und zeigt, was in frischen Produkten steckt.",
+      "was": "In jeder frischen Zutat steckt mehr als nur ein Gericht. Wir zeigen die kulinarischen Möglichkeiten unseres Sortiments, wecken den Appetit und machen aus einem kurzen Moment im Feed einen konkreten Impuls für den nächsten Einkauf.",
       "saeule": [
         "Regionalität",
         "Unterhaltung"
@@ -444,13 +455,14 @@
           "ch": "Reel · 7 s · ohne Text"
         }
       ],
-      "ki": true
+      "ki": true,
+      "ziel": "Inspiration & Kaufimpulse"
     },
     {
       "id": "gute-vorsaetze",
       "titel": "Gute Vorsätze",
       "bo": "frische",
-      "was": "Typische Vorsätze zum Jahresstart mit kleinem Preis, weil im Januar alle darüber sprechen und EDEKA sie einfach macht.",
+      "was": "Jedes neue Jahr beginnt mit großen Ambitionen. Wir greifen die Motivation zum Jahresstart auf und zeigen mit passenden Produkten und attraktiven Preisen, wie einfach und bezahlbar sich gute Vorsätze mit EDEKA umsetzen lassen.",
       "saeule": [
         "Angebote",
         "Thema des Moments"
@@ -490,13 +502,14 @@
       "zeit": [
         "12-26",
         "01-24"
-      ]
+      ],
+      "ziel": "Aktualität & Aktivierung"
     },
     {
       "id": "wein-der-woche",
       "titel": "Wein der Woche",
       "bo": "frequenz",
-      "was": "Jede Woche probieren andere Menschen einen anderen Wein, weil echte Reaktionen Lust machen und man wiederkommt, um den nächsten zu sehen.",
+      "was": "Wie findet man seinen Lieblingswein, wenn man kein Weinexperte ist? Mit ehrlichen Reaktionen unterschiedlicher Menschen machen wir Wein zugänglich, fördern die Entdeckung unseres Sortiments und schaffen einen wöchentlichen Anlass zum Wiederkommen.",
       "saeule": [
         "Unterhaltung",
         "Thema des Moments"
@@ -512,13 +525,14 @@
           "idee": "22 s, Beispiel mit KI: Drei Freunde probieren im Markt einen Wein, wie in einem Podcast. Die eine will dieses Jahr sparen, der andere endlich Wein verstehen, und ein EDEKA Mitarbeiter erklärt es ihnen. Jede Woche andere Menschen und ein anderer Wein.",
           "ch": "Reel · 22 s · Beispiel"
         }
-      ]
+      ],
+      "ziel": "Produktentdeckung & Wiederkehr"
     },
     {
       "id": "einwegkamera",
       "titel": "Die Einwegkamera",
       "bo": "frequenz",
-      "was": "Jede Folge schenken wir einem Menschen im Markt einen Abend mit Freunden: EDEKA zahlt den Einkauf und schickt unseren Koch, er oder sie macht die Fotos. Der Koch kommt in jeder Folge wieder.",
+      "was": "Was passiert eigentlich mit einem Einkauf, nachdem er unseren Markt verlassen hat? Wir schenken Menschen einen gemeinsamen Abend und lassen sie ihre Geschichte selbst erzählen. So wird EDEKA zum Ermöglicher echter Begegnungen und unvergesslicher Momente.",
       "saeule": [
         "Unterhaltung"
       ],
@@ -533,13 +547,14 @@
           "idee": "49 s, Beispiel mit KI: Ein Creator fragt eine Kundin im Markt, wann sie zuletzt alle Freunde bei sich hatte. Für acht Leute kochen ist ihr zu teuer. EDEKA zahlt den Einkauf und schickt einen Koch, sie macht nur die Fotos. Am besten mit einem Influencer als Stimme.",
           "ch": "Reel · 49 s · Beispiel"
         }
-      ]
+      ],
+      "ziel": "Markensympathie & Kundennähe"
     },
     {
       "id": "macro",
       "titel": "Macro",
       "bo": "frische",
-      "was": "Extreme Nahaufnahmen als Rätsel, damit man bis zur Auflösung dranbleibt und die Frische selbst sieht.",
+      "was": "Wie nah muss man einem Lebensmittel kommen, bis man es nicht mehr erkennt? Wir nutzen die natürliche Neugier der Zuschauer, um die Verweildauer zu erhöhen und Frische bis ins kleinste Detail sichtbar zu machen.",
       "saeule": [
         "Unterhaltung"
       ],
@@ -558,13 +573,14 @@
           "idee": "Drei Macro-Shots im Takt der Musik, harte Schnitte, am Ende das Produkt im Regal mit Preis.",
           "cta": "Diese Woche im Angebot"
         }
-      ]
+      ],
+      "ziel": "Watchtime & Frischewahrnehmung"
     },
     {
       "id": "essen-preis",
       "titel": "Das Essen – der Preis",
       "bo": "frequenz",
-      "was": "Oben das Gericht, unten der Preis, damit man auf einen Blick sieht, dass gutes Essen bezahlbar ist.",
+      "was": "Wie viel kostet eigentlich ein richtig gutes Essen? Mit dem direkten Vergleich von appetitlichen Gerichten und überraschend kleinen Preisen stärken wir die Preiswahrnehmung und zeigen, wie viel Genuss man bei EDEKA für sein Geld bekommt.",
       "saeule": [
         "Angebote"
       ],
@@ -583,13 +599,14 @@
           "idee": "Oben die Familie am Tisch, unten der Kassenbon, der Zeile für Zeile aufgeht.",
           "cta": "Rechne nach"
         }
-      ]
+      ],
+      "ziel": "Preis-Leistungs-Wahrnehmung"
     },
     {
       "id": "animationen",
       "titel": "Animationen",
       "bo": "frequenz",
-      "was": "Animierte Vorlagen für Angebote und App, weil wir sie jede Woche schnell mit neuen Produkten und Preisen füllen können.",
+      "was": "Angebote wechseln jede Woche. Der Wiedererkennungswert bleibt. Mit einer eigenen, flexiblen Bewegungssprache schaffen wir eine konsistente visuelle Identität, die Preise schnell verständlich macht und eine effiziente, skalierbare Angebotskommunikation ermöglicht.",
       "saeule": [
         "Angebote"
       ],
@@ -634,13 +651,14 @@
           "idee": "Produktname, Preis und App-Preis kommen als animierte Labels über ein fertiges Video.",
           "ch": "Reel · 15 s · Beispiel KW 50"
         }
-      ]
+      ],
+      "ziel": "Wiedererkennung & Effizienz"
     },
     {
       "id": "installationen-aktionen",
       "titel": "Installationen & Aktionen",
       "bo": "frequenz",
-      "was": "Ideen für die Stadt und den Markt statt nur fürs Handy, weil man so etwas erleben, filmen und weitererzählen will.",
+      "was": "Was wäre, wenn Berlin selbst zu unserem Kommunikationskanal wird? Mit überraschenden Aktionen im öffentlichen Raum und im Markt schaffen wir Erlebnisse, die Menschen fotografieren, teilen und weitererzählen – und bringen EDEKA direkt ins Stadtgespräch.",
       "saeule": [
         "Unterhaltung"
       ],
@@ -706,7 +724,20 @@
           "titel": "Die Einwegkamera",
           "text": "Wir geben Kunden eine Einwegkamera mit zu ihrer Party oder ihrem Abendessen. Danach posten wir die Fotos. Geht mit echten Gästen oder nachgestellt."
         }
-      ]
+      ],
+      "ziel": "Earned Media & lokale Sichtbarkeit"
+    },
+    {
+      "id": "gewinnspiel-jahresstart",
+      "titel": "Gewinnspiel Jahresstart",
+      "bo": "marke",
+      "was": "Was nimmt sich Berlin für das neue Jahr vor? Gemeinsam mit bekannten Radiostimmen geben wir den Menschen eine Bühne für ihre persönlichen Ziele, verbinden die Reichweite von Radio und Social Media und positionieren EDEKA als Unterstützer ihrer Vorhaben.",
+      "ziel": "Reichweite & Aktivierung",
+      "saeule": [
+        "Unterhaltung",
+        "Thema des Moments"
+      ],
+      "videos": []
     }
   ]
 }
