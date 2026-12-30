@@ -545,7 +545,130 @@
      "info": "Speisequark 500g 0,89 € · Pesto 190g 0,79 € · Teigwaren 500g 0,49 € · Frischwurst-Aufschnitt 200g 0,89 €"
     }
    ]
+  },
+  "2027-W02": {
+   "kw": 2,
+   "von": "2027-01-11",
+   "arts": [
+    {
+     "p": 1,
+     "n": "Erdbeeren 250g, Himbeeren oder Brombeeren 125g",
+     "k": [
+      "social",
+      "radio",
+      "web"
+     ],
+     "app": "1,49",
+     "preis": "1,99",
+     "statt": "2,49",
+     "rabatt": 40
+    },
+    {
+     "p": 2,
+     "n": "Barilla Klassische Pasta 500g",
+     "k": [
+      "social",
+      "radio",
+      "web"
+     ],
+     "app": "0,77",
+     "preis": "0,88",
+     "statt": "1,99",
+     "rabatt": 61
+    },
+    {
+     "p": 3,
+     "n": "Barilla Saucenklassiker oder Pesto 190/200/400g Glas",
+     "k": [
+      "social",
+      "radio",
+      "web"
+     ],
+     "app": "1,79",
+     "preis": "1,99",
+     "statt": "2,99",
+     "rabatt": 40
+    },
+    {
+     "p": 4,
+     "n": "Müller Joghurt mit der Ecke 150g",
+     "k": [
+      "social"
+     ],
+     "app": "0,35",
+     "preis": "0,39",
+     "statt": "0,89",
+     "rabatt": 60
+    },
+    {
+     "p": 5,
+     "n": "Bauerngut Rinderrouladen, Rinderschmorbraten oder Rindergulasch",
+     "k": [
+      "social",
+      "web"
+     ],
+     "app": "1,29",
+     "preis": "1,49",
+     "statt": "1,99",
+     "rabatt": 35,
+     "info": "Preis je 100g"
+    },
+    {
+     "p": 6,
+     "n": "Melitta Filterkaffee 500g",
+     "k": [
+      "social",
+      "web"
+     ],
+     "app": "5,99",
+     "preis": "6,49",
+     "statt": "8,49",
+     "rabatt": 29
+    },
+    {
+     "p": 7,
+     "n": "Original Wagner Steinofen-Pizza oder Flammkuchen",
+     "k": [
+      "social"
+     ],
+     "app": "1,79",
+     "preis": "1,99",
+     "statt": "3,49",
+     "rabatt": 48
+    },
+    {
+     "p": 8,
+     "n": "Jacobs Kaffeekapseln oder Tassimo",
+     "k": [
+      "social",
+      "web"
+     ],
+     "app": "3,99",
+     "preis": "4,29",
+     "statt": "5,49",
+     "rabatt": 27
+    },
+    {
+     "p": 9,
+     "n": "Maggi Fix-Produkte, Herzensküche oder Würzpaste",
+     "k": [
+      "social"
+     ],
+     "app": "0,39",
+     "preis": "0,49",
+     "statt": "1,09",
+     "rabatt": 64
+    },
+    {
+     "p": 10,
+     "n": "Thema Discountbillig (GUT&GÜNSTIG)",
+     "k": [
+      "social"
+     ],
+     "info": "Cola, Orangen- oder Zitronenlimonade 1,5l 0,39 € zzgl. Pfand · Hirtenkäse 250g 1,11 € · Buttergemüse 300g 0,79 € · Backofen-Frites 1kg 1,19 €"
+    }
+   ]
   }
  },
- "quelle": "Artikelplanung EDEKA Minden-Hannover (online extern), Stand 22.12.2026"
+ "quelle": "Artikelplanung EDEKA Minden-Hannover (online extern), Stand 23.12.2026"
 }

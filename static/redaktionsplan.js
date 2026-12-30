@@ -572,7 +572,7 @@
   function arN(n){return n?'· '+n+' ausgewählt':'· mehrere möglich'}
   function artUse(m,name){var e=add(m,6);return EN().filter(function(x){return x.d&&x.d>=m&&x.d<=e&&ars(x).indexOf(name)>-1})}
   function articles(){
-    var ws=artWeeks(); if(!ws.length)return '';
+    var ws=artWeeks().slice(-4); if(!ws.length)return ''; /* nur die letzten 4 geplanten Wochen (Wunsch Gabriel, 30.12.2026); ältere bleiben in den Daten */
     var m=artPick(), w=artWeek(m);
     var h='<div class="rp-arw">'+ws.map(function(x){return '<button data-rparw="'+x.von+'" class="'+(x.von===m?'on':'')+'">KW '+x.kw+' · '+dm(x.von)+'</button>'}).join('')+'</div>';
     if(!w)return h+'<p class="sub2" style="margin:0">Für KW '+kw(m)+' liegt noch keine Artikelplanung vor. Sie wird donnerstags für die übernächste Woche gepflegt.</p>';
