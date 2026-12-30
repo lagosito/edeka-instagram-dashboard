@@ -1073,6 +1073,19 @@
    "o": "2026-12-31",
    "bo": null,
    "vid": "fmt-wrapped-blau-2"
+  },
+  {
+   "id": "nmyaj2nnlpc5",
+   "d": "2026-12-31",
+   "t": "17:00",
+   "ch": "reel",
+   "ti": "So schmeckt euer 2026",
+   "de": "",
+   "src": "Works · EDEKA Wrapped",
+   "st": "g",
+   "o": "2026-12-31",
+   "bo": null,
+   "vid": "fmt-wrapped-regen"
   }
  ],
  "weekNotes": {
@@ -1088,7 +1101,7 @@
   "2026-12-26",
   "2027-01-01"
  ],
- "updated": "2026-12-30T12:53:12.101Z",
+ "updated": "2026-12-30T19:28:27.969Z",
  "campaigns": [
   {
    "id": "bw",
