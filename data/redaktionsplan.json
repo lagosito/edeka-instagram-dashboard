@@ -1086,6 +1086,19 @@
    "o": "2026-12-31",
    "bo": null,
    "vid": "fmt-wrapped-regen"
+  },
+  {
+   "id": "nmyaj2y5xdbx",
+   "d": "2026-12-31",
+   "t": "17:00",
+   "ch": "reel",
+   "ti": "So habt ihr 2026 eingekauft",
+   "de": "",
+   "src": "Works · EDEKA Wrapped",
+   "st": "g",
+   "o": "2026-12-31",
+   "bo": null,
+   "vid": "fmt-wrapped-regen-2"
   }
  ],
  "weekNotes": {
@@ -1101,7 +1114,7 @@
   "2026-12-26",
   "2027-01-01"
  ],
- "updated": "2026-12-30T19:28:27.969Z",
+ "updated": "2026-12-30T19:33:47.221Z",
  "campaigns": [
   {
    "id": "bw",
