@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-30T19:29:09Z",
+ "stand": "2026-12-30T19:30:39Z",
  "freigaben": {
   "fmt-butter-v1-final": {
    "st": "ok",
@@ -32,6 +32,14 @@
   "fmt-wrapped-blau": {
    "st": "frei",
    "zeit": "2026-12-30T19:29:09Z"
+  },
+  "fmt-wrapped-regen": {
+   "st": "an",
+   "zeit": "2026-12-30T19:30:39Z"
+  },
+  "fmt-wrapped-regen-2": {
+   "st": "an",
+   "zeit": "2026-12-30T19:30:39Z"
   }
  }
 }
