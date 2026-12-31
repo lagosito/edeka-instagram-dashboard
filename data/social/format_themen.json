@@ -530,6 +530,66 @@
       ],
       "videos": [
         {
+          "id": "fmt-vorsatz-reel-zuzweit-a",
+          "f": "reel",
+          "v": "video/format/EDEKA_Gute_Vorsaetze_Mehr_Zeit_zu_zweit_A.mp4",
+          "dl": "video/download/EDEKA_Gute_Vorsaetze_Mehr_Zeit_zu_zweit_A_9x16_1080p.mp4",
+          "st": "frei",
+          "hook": "Mehr Zeit zu zweit",
+          "idee": "Sie wartet mit zwei Tassen Kaffee auf dem Sofa, er kommt dazu und beide kuscheln sich zusammen. Jacobs Krönung oder Café Hag, App-Preis 5,49 € (KW 1).",
+          "ch": "Reel · 15 s · Version A"
+        },
+        {
+          "id": "fmt-vorsatz-reel-zuzweit-b",
+          "f": "reel",
+          "v": "video/format/EDEKA_Gute_Vorsaetze_Mehr_Zeit_zu_zweit_B.mp4",
+          "dl": "video/download/EDEKA_Gute_Vorsaetze_Mehr_Zeit_zu_zweit_B_9x16_1080p.mp4",
+          "st": "frei",
+          "hook": "Mehr Zeit zu zweit",
+          "idee": "Beide kommen mit ihrer Tasse Kaffee, umarmen sich kurz und lachen zusammen auf dem Sofa. Jacobs Krönung oder Café Hag, App-Preis 5,49 € (KW 1).",
+          "ch": "Reel · 15 s · Version B"
+        },
+        {
+          "id": "fmt-vorsatz-reel-filmabend-pizza-a",
+          "f": "reel",
+          "v": "video/format/EDEKA_Gute_Vorsaetze_Mehr_Filmabende_Pizza_A.mp4",
+          "dl": "video/download/EDEKA_Gute_Vorsaetze_Mehr_Filmabende_Pizza_A_9x16_1080p.mp4",
+          "st": "frei",
+          "hook": "Mehr Filmabende mit Pizza",
+          "idee": "Sechs Freunde machen es sich mit Pizza auf dem Sofa bequem, als würde der Film gleich starten. Original Wagner Pizza, App-Preis 1,79 € (KW 1). Packungsbild wird noch getauscht.",
+          "ch": "Reel · 15 s · Version A"
+        },
+        {
+          "id": "fmt-vorsatz-reel-filmabend-pizza-b",
+          "f": "reel",
+          "v": "video/format/EDEKA_Gute_Vorsaetze_Mehr_Filmabende_Pizza_B.mp4",
+          "dl": "video/download/EDEKA_Gute_Vorsaetze_Mehr_Filmabende_Pizza_B_9x16_1080p.mp4",
+          "st": "frei",
+          "hook": "Mehr Filmabende mit Pizza",
+          "idee": "Freunde teilen sich eine Pizza auf dem Sofa. Original Wagner Pizza, App-Preis 1,79 € (KW 1). Packungsbild wird noch getauscht.",
+          "ch": "Reel · 15 s · Version B"
+        },
+        {
+          "id": "fmt-vorsatz-reel-kochen-paar",
+          "f": "reel",
+          "v": "video/format/EDEKA_Gute_Vorsaetze_Oefter_selber_kochen_Paar.mp4",
+          "dl": "video/download/EDEKA_Gute_Vorsaetze_Oefter_selber_kochen_Paar_9x16_1080p.mp4",
+          "st": "frei",
+          "hook": "Öfter selber kochen",
+          "idee": "Er hat gekocht und lässt sie seine Pasta probieren. Ihr schmeckt es. Barilla Klassische Pasta, App-Preis 0,77 € (KW 2). Abbinder mit Packung folgt.",
+          "ch": "Reel · 12 s · Version A"
+        },
+        {
+          "id": "fmt-vorsatz-reel-kochen-freunde",
+          "f": "reel",
+          "v": "video/format/EDEKA_Gute_Vorsaetze_Oefter_selber_kochen_Freunde.mp4",
+          "dl": "video/download/EDEKA_Gute_Vorsaetze_Oefter_selber_kochen_Freunde_9x16_1080p.mp4",
+          "st": "frei",
+          "hook": "Öfter selber kochen",
+          "idee": "Er setzt sich mit seiner Pasta zwischen seine Freunde und feiert sich mit der typisch italienischen Handbewegung. Barilla Klassische Pasta, App-Preis 0,77 € (KW 2). Abbinder mit Packung folgt.",
+          "ch": "Reel · 12 s · Version B"
+        },
+        {
           "id": "fmt-vorsatz-reel-filmabende",
           "f": "reel",
           "v": "video/format/EDEKA_Gute_Vorsaetze_Filmabende_10s.mp4",
