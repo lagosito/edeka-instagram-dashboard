@@ -1,16 +1,16 @@
 {
- "stand": "2026-12-29",
- "erstellt": "2026-12-30T11:41",
+ "stand": "2026-12-30",
+ "erstellt": "2026-12-31T12:04",
  "konto": "edeka.berlin",
- "follower": 27164,
+ "follower": 27035,
  "basis": "Likes + Kommentare (öffentlich); bei Gewinnspielen nur Likes",
- "normal": 19.5,
- "beitraege": 48,
+ "normal": 20,
+ "beitraege": 47,
  "fruehes_signal": false,
  "kernsatz": "Karussells holen bei @edeka.berlin 5,1x so viel wie ein normaler Beitrag.",
  "woche": {
-  "von": "2026-12-23",
-  "bis": "2026-12-29",
+  "von": "2026-12-24",
+  "bis": "2026-12-30",
   "posts": [
    {
     "url": "https://www.instagram.com/p/DhhYnUuCiLb/",
@@ -18,8 +18,8 @@
     "datum": "2026-12-29T06:01:09Z",
     "format": "Karussell",
     "thema": "nicht zugeordnet",
-    "wert": 19,
-    "multiple": 0.97,
+    "wert": 24,
+    "multiple": 1.2,
     "urteil": "normal",
     "gewinnspiel": false,
     "pruefen": false,
@@ -31,8 +31,8 @@
     "datum": "2026-12-28T17:31:29Z",
     "format": "Reel",
     "thema": "nicht zugeordnet",
-    "wert": 72,
-    "multiple": 3.69,
+    "wert": 77,
+    "multiple": 3.85,
     "urteil": "stark",
     "gewinnspiel": false,
     "pruefen": false,
@@ -45,7 +45,7 @@
     "format": "Reel",
     "thema": "nicht zugeordnet",
     "wert": 19,
-    "multiple": 0.97,
+    "multiple": 0.95,
     "urteil": "normal",
     "gewinnspiel": false,
     "pruefen": false,
@@ -58,24 +58,11 @@
     "format": "Reel",
     "thema": "nicht zugeordnet",
     "wert": 14,
-    "multiple": 0.72,
+    "multiple": 0.7,
     "urteil": "unter normal",
     "gewinnspiel": false,
     "pruefen": false,
     "caption_anfang": "Wer ist euer größtes Geschenk am Tisch? "
-   },
-   {
-    "url": "https://www.instagram.com/p/DhSeiNLq2YM/",
-    "img": "img/feed/DhSeiNLq2YM.jpg",
-    "datum": "2026-12-23T11:05:10Z",
-    "format": "Reel",
-    "thema": "Humor/Team/Azubi",
-    "wert": 35,
-    "multiple": 1.79,
-    "urteil": "über normal",
-    "gewinnspiel": false,
-    "pruefen": false,
-    "caption_anfang": "Morgen früh noch schnell Sahne holen? Du und halb Berlin. 😂"
    }
   ]
  },
@@ -84,22 +71,22 @@
    {
     "gruppe": "Karussell",
     "beitraege": 2,
-    "median": 100.0,
-    "multiple": 5.13,
+    "median": 102.5,
+    "multiple": 5.12,
     "belastbar": true
    },
    {
     "gruppe": "Reel",
     "beitraege": 7,
     "median": 20,
-    "multiple": 1.03,
+    "multiple": 1.0,
     "belastbar": true
    },
    {
     "gruppe": "Einzelbild",
     "beitraege": 3,
     "median": 18,
-    "multiple": 0.92,
+    "multiple": 0.9,
     "belastbar": true
    }
   ],
@@ -108,56 +95,56 @@
     "gruppe": "Recruiting/Karriere",
     "beitraege": 1,
     "median": 80,
-    "multiple": 4.1,
+    "multiple": 4.0,
     "belastbar": false
    },
    {
     "gruppe": "Sonstiges",
-    "beitraege": 12,
-    "median": 63.0,
-    "multiple": 3.23,
+    "beitraege": 11,
+    "median": 59,
+    "multiple": 2.95,
     "belastbar": true
    },
    {
     "gruppe": "Gewinnspiel",
     "beitraege": 4,
     "median": 58.0,
-    "multiple": 2.97,
+    "multiple": 2.9,
     "belastbar": true
    },
    {
     "gruppe": "Event/Aktion",
     "beitraege": 2,
     "median": 47.0,
-    "multiple": 2.41,
+    "multiple": 2.35,
     "belastbar": true
    },
    {
     "gruppe": "Humor/Team/Azubi",
     "beitraege": 5,
     "median": 45,
-    "multiple": 2.31,
+    "multiple": 2.25,
     "belastbar": true
    },
    {
     "gruppe": "Region/Lieferant",
     "beitraege": 1,
     "median": 45,
-    "multiple": 2.31,
+    "multiple": 2.25,
     "belastbar": false
    },
    {
     "gruppe": "nicht zugeordnet",
     "beitraege": 5,
     "median": 19,
-    "multiple": 0.97,
+    "multiple": 0.95,
     "belastbar": true
    },
    {
     "gruppe": "Angebot/Preis",
     "beitraege": 8,
     "median": 9.0,
-    "multiple": 0.46,
+    "multiple": 0.45,
     "belastbar": true
    },
    {
@@ -180,28 +167,28 @@
     "gruppe": "nachmittags (14-17)",
     "beitraege": 1,
     "median": 97,
-    "multiple": 4.97,
+    "multiple": 4.85,
+    "belastbar": false
+   },
+   {
+    "gruppe": "morgens (vor 11)",
+    "beitraege": 3,
+    "median": 24,
+    "multiple": 1.2,
     "belastbar": false
    },
    {
     "gruppe": "mittags (11-14)",
     "beitraege": 3,
     "median": 21,
-    "multiple": 1.08,
-    "belastbar": false
-   },
-   {
-    "gruppe": "morgens (vor 11)",
-    "beitraege": 3,
-    "median": 19,
-    "multiple": 0.97,
+    "multiple": 1.05,
     "belastbar": false
    },
    {
     "gruppe": "abends (17-21)",
     "beitraege": 5,
     "median": 18,
-    "multiple": 0.92,
+    "multiple": 0.9,
     "belastbar": true
    }
   ],
@@ -209,50 +196,50 @@
    {
     "gruppe": "Di",
     "beitraege": 2,
-    "median": 100.0,
-    "multiple": 5.13,
+    "median": 102.5,
+    "multiple": 5.12,
     "belastbar": false
    },
    {
     "gruppe": "Mo",
     "beitraege": 2,
-    "median": 46.5,
-    "multiple": 2.38,
+    "median": 49.0,
+    "multiple": 2.45,
     "belastbar": false
    },
    {
     "gruppe": "Mi",
     "beitraege": 1,
     "median": 35,
-    "multiple": 1.79,
+    "multiple": 1.75,
     "belastbar": false
    },
    {
     "gruppe": "Do",
     "beitraege": 3,
     "median": 20,
-    "multiple": 1.03,
+    "multiple": 1.0,
     "belastbar": false
    },
    {
     "gruppe": "So",
     "beitraege": 1,
     "median": 19,
-    "multiple": 0.97,
+    "multiple": 0.95,
     "belastbar": false
    },
    {
     "gruppe": "Sa",
     "beitraege": 1,
     "median": 18,
-    "multiple": 0.92,
+    "multiple": 0.9,
     "belastbar": false
    },
    {
     "gruppe": "Fr",
     "beitraege": 2,
     "median": 11.5,
-    "multiple": 0.59,
+    "multiple": 0.57,
     "belastbar": false
    }
   ],
@@ -261,35 +248,28 @@
     "gruppe": "1-3 Emoji",
     "beitraege": 7,
     "median": 35,
-    "multiple": 1.79,
+    "multiple": 1.75,
     "belastbar": true
    },
    {
     "gruppe": "mittel",
-    "beitraege": 11,
-    "median": 20,
-    "multiple": 1.03,
+    "beitraege": 10,
+    "median": 22.5,
+    "multiple": 1.12,
     "belastbar": true
    },
    {
     "gruppe": "Einstieg mit Frage",
     "beitraege": 5,
     "median": 20,
-    "multiple": 1.03,
+    "multiple": 1.0,
     "belastbar": true
    },
    {
     "gruppe": "1-5 Hashtags",
-    "beitraege": 9,
-    "median": 19,
+    "beitraege": 8,
+    "median": 19.5,
     "multiple": 0.97,
-    "belastbar": true
-   },
-   {
-    "gruppe": "4+ Emoji",
-    "beitraege": 5,
-    "median": 18,
-    "multiple": 0.92,
     "belastbar": true
    }
   ],
@@ -304,26 +284,26 @@
  "botschaften": [
   {
    "botschaft": "frequenz",
-   "beitraege": 15,
-   "multiple": 0.67
+   "beitraege": 16,
+   "multiple": 0.7
   },
   {
    "botschaft": "app",
-   "beitraege": 2,
-   "multiple": 0.74
+   "beitraege": 1,
+   "multiple": 0.55
   },
   {
    "botschaft": "frische",
    "beitraege": 13,
-   "multiple": 0.41
+   "multiple": 0.4
   },
   {
    "botschaft": "region",
    "beitraege": 2,
-   "multiple": 2.31
+   "multiple": 2.25
   }
  ],
- "ohne_botschaft": 21,
+ "ohne_botschaft": 20,
  "pruefen": [
   {
    "url": "https://www.instagram.com/p/DfrGSaHBOEk/",
@@ -331,18 +311,7 @@
    "format": null,
    "thema": "Gewinnspiel",
    "wert": 5208,
-   "multiple": 267.08,
-   "quelle": "historie (Zahlen bei Erfassung)",
-   "caption_anfang": "",
-   "pruefen": "extrem (>= 10x): prüfen, ob beworben oder Gewinnspiel, bevor daraus ein Format wird"
-  },
-  {
-   "url": "https://www.instagram.com/p/Dd8bj-Bj_b8/",
-   "datum": "2026-10-01",
-   "format": null,
-   "thema": "Sonstiges",
-   "wert": 4648,
-   "multiple": 238.36,
+   "multiple": 260.4,
    "quelle": "historie (Zahlen bei Erfassung)",
    "caption_anfang": "",
    "pruefen": "extrem (>= 10x): prüfen, ob beworben oder Gewinnspiel, bevor daraus ein Format wird"
@@ -353,7 +322,7 @@
    "format": null,
    "thema": "Sonstiges",
    "wert": 1497,
-   "multiple": 76.77,
+   "multiple": 74.85,
    "quelle": "historie (Zahlen bei Erfassung)",
    "caption_anfang": "",
    "pruefen": "extrem (>= 10x): prüfen, ob beworben oder Gewinnspiel, bevor daraus ein Format wird"
@@ -364,7 +333,7 @@
    "format": null,
    "thema": "Sonstiges",
    "wert": 287,
-   "multiple": 14.72,
+   "multiple": 14.35,
    "quelle": "historie (Zahlen bei Erfassung)",
    "caption_anfang": "",
    "pruefen": "extrem (>= 10x): prüfen, ob beworben oder Gewinnspiel, bevor daraus ein Format wird"
@@ -375,7 +344,7 @@
    "format": null,
    "thema": "Angebot/Preis",
    "wert": 215,
-   "multiple": 11.03,
+   "multiple": 10.75,
    "quelle": "historie (Zahlen bei Erfassung)",
    "caption_anfang": "",
    "pruefen": "extrem (>= 10x): prüfen, ob beworben oder Gewinnspiel, bevor daraus ein Format wird"
@@ -384,22 +353,12 @@
  "referenz": [
   {
    "gruppe": "EDEKA-Konten",
-   "handle": "edeka_klein",
-   "url": "https://www.instagram.com/p/DhU8KqHpJmi/",
+   "handle": "edeka_niemerszein",
+   "url": "https://www.instagram.com/p/DhP_d7hhZ6S/",
    "format": "Einzelbild",
-   "thema": "nicht zugeordnet",
-   "multiple": 9.35,
-   "caption_anfang": "Weihnachtliche Grüße von eurem EDEKA Klein! 🎄 ",
-   "messung": "gegen den eigenen Median des Kontos"
-  },
-  {
-   "gruppe": "EDEKA-Konten",
-   "handle": "edekavossler",
-   "url": "https://www.instagram.com/p/DhYsQxhitt8/",
-   "format": "Reel",
-   "thema": "nicht zugeordnet",
-   "multiple": 9.0,
-   "caption_anfang": "🎄🚛 Weihnachtsfreude auf vier Rädern – eine Tradition mit Herz! ❤️",
+   "thema": "Region/Lieferant",
+   "multiple": 9.43,
+   "caption_anfang": "Wir haben es wieder geschafft! 😍 Auch 2026 konnten wir weitere 20.000 Alster-Schlaufentaschen in unseren Geschäften verk",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
@@ -414,22 +373,22 @@
   },
   {
    "gruppe": "EDEKA-Konten",
-   "handle": "edeka_hayunga",
-   "url": "https://www.instagram.com/p/Dgh3O8LIL4b/",
-   "format": "Reel",
-   "thema": "Sonstiges",
-   "multiple": 8.75,
-   "caption_anfang": "Wir haben Neuigkeiten, also kurz aufpassen! 🤓",
-   "messung": "gegen den eigenen Median des Kontos"
-  },
-  {
-   "gruppe": "EDEKA-Konten",
    "handle": "edeka.sigmund",
    "url": "https://www.instagram.com/p/DhQnbWEjO1p/",
    "format": "Einzelbild",
    "thema": "Region/Lieferant",
-   "multiple": 8.31,
+   "multiple": 8.72,
    "caption_anfang": "❤️ Gemeinsam Gutes tun!",
+   "messung": "gegen den eigenen Median des Kontos"
+  },
+  {
+   "gruppe": "EDEKA-Konten",
+   "handle": "edeka_hayunga",
+   "url": "https://www.instagram.com/p/Dgh3O8LIL4b/",
+   "format": "Reel",
+   "thema": "Sonstiges",
+   "multiple": 8.63,
+   "caption_anfang": "Wir haben Neuigkeiten, also kurz aufpassen! 🤓",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
@@ -444,12 +403,32 @@
   },
   {
    "gruppe": "EDEKA-Konten",
-   "handle": "edeka.center.fischer.neumarkt",
-   "url": "https://www.instagram.com/p/DhUZL8lzmKK/",
+   "handle": "edeka_klein",
+   "url": "https://www.instagram.com/p/DhU8KqHpJmi/",
+   "format": "Einzelbild",
+   "thema": "nicht zugeordnet",
+   "multiple": 8.13,
+   "caption_anfang": "Weihnachtliche Grüße von eurem EDEKA Klein! 🎄 ",
+   "messung": "gegen den eigenen Median des Kontos"
+  },
+  {
+   "gruppe": "EDEKA-Konten",
+   "handle": "edekacenterspecht",
+   "url": "https://www.instagram.com/p/DhVOUinousE/",
    "format": "Reel",
-   "thema": "Sonstiges",
-   "multiple": 8.12,
-   "caption_anfang": "Wir übernehmen Verantwortung und setzen ein Zeichen für mehr Rücksicht und Nachhaltigkeit und verkaufen kein Feuerwerk b",
+   "thema": "nicht zugeordnet",
+   "multiple": 7.82,
+   "caption_anfang": "Wir wünschen frohe Weihnachten und erholsame Feiertage! 🎄",
+   "messung": "gegen den eigenen Median des Kontos"
+  },
+  {
+   "gruppe": "EDEKA-Konten",
+   "handle": "edekavossler",
+   "url": "https://www.instagram.com/p/DhYsQxhitt8/",
+   "format": "Reel",
+   "thema": "nicht zugeordnet",
+   "multiple": 7.5,
+   "caption_anfang": "🎄🚛 Weihnachtsfreude auf vier Rädern – eine Tradition mit Herz! ❤️",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
@@ -458,7 +437,7 @@
    "url": "https://www.instagram.com/p/DhFuuJLI6RH/",
    "format": "Einzelbild",
    "thema": "Humor/Team/Azubi",
-   "multiple": 7.07,
+   "multiple": 7.12,
    "caption_anfang": "Hinter jedem entspannten Einkauf steckt ein starkes Team. 💛💙💛",
    "messung": "gegen den eigenen Median des Kontos"
   },
@@ -470,16 +449,6 @@
    "thema": "Humor/Team/Azubi",
    "multiple": 7.0,
    "caption_anfang": "Wer kann die Geräusche am besten nachmachen?😎👀",
-   "messung": "gegen den eigenen Median des Kontos"
-  },
-  {
-   "gruppe": "EDEKA-Konten",
-   "handle": "edekalippstadt",
-   "url": "https://www.instagram.com/p/DhIgzLpOdTi/",
-   "format": "Reel",
-   "thema": "Rezept/Food",
-   "multiple": 6.96,
-   "caption_anfang": "Neue Effect-Sorten mit Ballaststoffen! 👀🔥",
    "messung": "gegen den eigenen Median des Kontos"
   },
   {
