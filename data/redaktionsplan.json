@@ -1099,6 +1099,32 @@
    "o": "2026-12-31",
    "bo": null,
    "vid": "fmt-wrapped-regen-2"
+  },
+  {
+   "id": "nmybaektop45",
+   "d": "2027-01-01",
+   "t": "17:00",
+   "ch": "reel",
+   "ti": "So schmeckt euer 2026",
+   "de": "",
+   "src": "Works · EDEKA Wrapped",
+   "st": "g",
+   "o": "2027-01-01",
+   "bo": null,
+   "vid": "fmt-wrapped-blau"
+  },
+  {
+   "id": "nmybaeskfmlg",
+   "d": "2027-01-01",
+   "t": "17:00",
+   "ch": "reel",
+   "ti": "So habt ihr 2026 eingekauft",
+   "de": "",
+   "src": "Works · EDEKA Wrapped",
+   "st": "g",
+   "o": "2027-01-01",
+   "bo": null,
+   "vid": "fmt-wrapped-regen-2"
   }
  ],
  "weekNotes": {
@@ -1114,7 +1140,7 @@
   "2026-12-26",
   "2027-01-01"
  ],
- "updated": "2026-12-31T08:13:14.300Z",
+ "updated": "2026-12-31T08:13:43.840Z",
  "campaigns": [
   {
    "id": "bw",
